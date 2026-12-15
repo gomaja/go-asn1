@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func uERadioCapabilityIDMappingRequestfreshMust(value s19.UERadioCapabilityIDMappingRequest, err error) s19.UERadioCapabilityIDMappingRequest {
+func uERadioCapabilityIDMappingRequestfreshMust(value s15.UERadioCapabilityIDMappingRequest, err error) s15.UERadioCapabilityIDMappingRequest {
 	if err != nil {
 		panic(err)
 	}

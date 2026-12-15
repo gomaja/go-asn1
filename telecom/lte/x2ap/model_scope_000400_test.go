@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s17 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s17"
+	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
 )
 
-func rachIndicationIEFieldfreshMust(value s17.RachIndicationIEField, err error) s17.RachIndicationIEField {
+func rachIndicationIEFieldfreshMust(value s12.RachIndicationIEField, err error) s12.RachIndicationIEField {
 	if err != nil {
 		panic(err)
 	}

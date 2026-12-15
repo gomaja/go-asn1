@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func sgNBReconfigurationCompletefreshMust(value s19.SgNBReconfigurationComplete, err error) s19.SgNBReconfigurationComplete {
+func sgNBReconfigurationCompletefreshMust(value s15.SgNBReconfigurationComplete, err error) s15.SgNBReconfigurationComplete {
 	if err != nil {
 		panic(err)
 	}

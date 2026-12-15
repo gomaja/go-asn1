@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/bitbuffer.go; SHA-256 ae82a2909102184f7d1965101d28d032ea4f3d2d699c70083345b66b051e2108.
+// Runtime source: runtime/uper/bitbuffer.go; SHA-256 7b7a1466a9420f97980f914eb9752f3becea68d5152bbc926219fcb8df1b111b.
 package uper
 
 import (
@@ -20,11 +20,8 @@ type BitBuffer struct {
 	// extension addition short. A nested buffer, bounded by an open type or
 	// contained string that arrived in full, never has it.
 	outermost bool
-	// zeroWidthLimit is DecodeOptions.MaxZeroWidthCharacters; zero selects
-	// DefaultMaxZeroWidthCharacters.
-	zeroWidthLimit uint32
-	budget         *DecodeBudget // shared by every buffer in this decode
-	trace          *decodeTrace  // non-nil only for a decode with tolerance or deferral
+	budget    *DecodeBudget // shared by every buffer in this decode
+	trace     *decodeTrace  // non-nil only for a decode with tolerance or deferral
 }
 
 // DecodeOptions configures receiver behaviour for PER decoding: tolerance for
@@ -120,23 +117,20 @@ type DecodeOptions struct {
 	// decode kept raw. DeferOnError and DeferAll require it: a decode that
 	// sets either without a log fails, so no deferral goes unreported.
 	Deferrals *DeferralLog
-	// MaxZeroWidthCharacters bounds the characters decoded through a length
-	// determinant for a permitted alphabet of one character, whose UNALIGNED
-	// characters take no bits (X.691 (02/2021) 30.5.2), so each length
-	// octet can stand for up to 64K characters. Zero selects
-	// DefaultMaxZeroWidthCharacters. This is an operational limit, not an
-	// X.691 rule; fixed and constrained lengths below 64K never reach it.
+	// MaxZeroWidthCharacters must be zero. The LTE runtime has no
+	// permitted-alphabet decoder for zero-bit characters.
 	MaxZeroWidthCharacters uint32
 }
 
-// DefaultMaxZeroWidthCharacters is the default MaxZeroWidthCharacters.
+// DefaultMaxZeroWidthCharacters is retained for source compatibility.
+// Deprecated: LTE does not support zero-width characters.
 const DefaultMaxZeroWidthCharacters = 1 << 20
 
 // SetDecodeOptions starts a top-level decode with validated options. bb reads
 // the outermost input, whose end alone can cut an extension addition short
 // under TruncatedExtensionTolerance.
 func (bb *BitBuffer) SetDecodeOptions(options DecodeOptions) error {
-	limits, err := effectiveDecodeLimits(options.Limits)
+	limits, err := validateDecodeOptions(options)
 	if err != nil {
 		*bb.decodeBudget() = DecodeBudget{limits: DefaultDecodeLimits(), err: err}
 		return err
@@ -144,7 +138,7 @@ func (bb *BitBuffer) SetDecodeOptions(options DecodeOptions) error {
 	*bb.decodeBudget() = DecodeBudget{limits: limits, report: options.Usage, workInputBits: -1}
 	bb.budget.publish()
 	bb.contained, bb.trace = options.ContainedDecoding, nil
-	bb.zeroWidthLimit, bb.outermost = options.MaxZeroWidthCharacters, options.TruncatedExtensionTolerance != nil || options.InlineBitmapRecoveryTolerance != nil || options.PaddingObservations != nil
+	bb.outermost = options.TruncatedExtensionTolerance != nil || options.InlineBitmapRecoveryTolerance != nil || options.PaddingObservations != nil
 	if options.InputSpans || options.InlineBitmapRecoveryTolerance != nil || options.PaddingObservations != nil || options.EmptyEncodingTolerance != nil || options.TrailingBitsTolerance != nil || options.ContainedDecoding != Eager || options.TruncatedExtensionTolerance != nil || options.ExtensionRecoveryTolerance != nil {
 		bb.trace = &decodeTrace{inline: options.InlineBitmapRecoveryTolerance, empty: options.EmptyEncodingTolerance, trailing: options.TrailingBitsTolerance, deferrals: options.Deferrals, truncated: options.TruncatedExtensionTolerance, recovery: options.ExtensionRecoveryTolerance}
 		bb.startPaddingObservations(options.PaddingObservations, options.InputSpans)
@@ -155,17 +149,12 @@ func (bb *BitBuffer) SetDecodeOptions(options DecodeOptions) error {
 	return nil
 }
 
-// SetDecodeOptionsAligned starts a top-level APER decode with options.
-// Generated APER decoders decode contained values eagerly and accept only the
-// final padding of X.691 (02/2021) 11.1.3.1, so TrailingBitsTolerance and a
-// ContainedDecoding other than Eager are rejected rather than ignored.
-
 // InheritDecodeOptions starts a contained decode with the parent's receiver
 // options, shared resource budget, field path and pending records. For an
 // open type, use InheritOpenTypeDecodeOptions.
 func (bb *BitBuffer) InheritDecodeOptions(parent *BitBuffer) {
 	bb.contained, bb.trace = parent.contained, parent.trace
-	bb.zeroWidthLimit, bb.outermost = parent.zeroWidthLimit, false
+	bb.outermost = false
 	bb.budget = parent.decodeBudget()
 }
 
@@ -247,8 +236,8 @@ func NewNestedDecodeBuffer(data []byte, parent *BitBuffer) *BitBuffer {
 		length = len(data) * 8
 	}
 	return &BitBuffer{data: data, bitLen: length, invalidLength: invalid,
-		contained: parent.contained, zeroWidthLimit: parent.zeroWidthLimit,
-		trace: parent.trace, budget: parent.decodeBudget()}
+		contained: parent.contained,
+		trace:     parent.trace, budget: parent.decodeBudget()}
 }
 
 // WriteBit writes a single bit (0 or 1).

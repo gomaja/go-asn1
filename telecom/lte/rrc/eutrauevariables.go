@@ -457,7 +457,7 @@ func (v *VarConditionalReconfiguration) MarshalUPERTo(bb *uper.BitBuffer) error 
 		return err
 	}
 	if v.CondReconfigurationListR16 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.CondReconfigurationListR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_condreconfigurationlistr16, fragmentLength_condreconfigurationlistr16 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.CondReconfigurationListR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_condreconfigurationlistr16, fragmentLength_condreconfigurationlistr16 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_condreconfigurationlistr16 < 0 || fragmentOffset_condreconfigurationlistr16 > int64(len(v.CondReconfigurationListR16)) || fragmentLength_condreconfigurationlistr16 < 0 || fragmentLength_condreconfigurationlistr16 > int64(len(v.CondReconfigurationListR16[fragmentOffset_condreconfigurationlistr16:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -513,7 +513,7 @@ func (v *VarConditionalReconfiguration) UnmarshalUPERFrom(bb *uper.BitBuffer) er
 	if opt_condreconfigurationlistr16 {
 		toleranceMark_condreconfigurationlistr16 := bb.EnterComponent("CondReconfigurationListR16")
 		tmp_condreconfigurationlistr16 := make(CondReconfigurationToAddModListR16, 0)
-		_, errCollection_condreconfigurationlistr16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_condreconfigurationlistr16, fragmentLength_condreconfigurationlistr16 int64) error {
+		_, errCollection_condreconfigurationlistr16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_condreconfigurationlistr16, fragmentLength_condreconfigurationlistr16 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_condreconfigurationlistr16 < 0 || fragmentLength_condreconfigurationlistr16 < 0 || fragmentLength_condreconfigurationlistr16 > int64(^uint(0)>>1) || fragmentOffset_condreconfigurationlistr16 > int64(^uint(0)>>1)-fragmentLength_condreconfigurationlistr16 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -817,7 +817,7 @@ func (v *VarLogMeasConfigR12) MarshalUPERTo(bb *uper.BitBuffer) error {
 		return fmt.Errorf("encoding loggingInterval-r10: %w", err)
 	}
 	if v.TargetMBSFNAreaListR12 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.TargetMBSFNAreaListR12)), uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.TargetMBSFNAreaListR12)), uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_targetmbsfnarealistr12 < 0 || fragmentOffset_targetmbsfnarealistr12 > int64(len(v.TargetMBSFNAreaListR12)) || fragmentLength_targetmbsfnarealistr12 < 0 || fragmentLength_targetmbsfnarealistr12 > int64(len(v.TargetMBSFNAreaListR12[fragmentOffset_targetmbsfnarealistr12:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -904,7 +904,7 @@ func (v *VarLogMeasConfigR12) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_targetmbsfnarealistr12 {
 		toleranceMark_targetmbsfnarealistr12 := bb.EnterComponent("TargetMBSFNAreaListR12")
 		tmp_targetmbsfnarealistr12 := make(TargetMBSFNAreaListR12, 0)
-		_, errCollection_targetmbsfnarealistr12 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
+		_, errCollection_targetmbsfnarealistr12 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_targetmbsfnarealistr12 < 0 || fragmentLength_targetmbsfnarealistr12 < 0 || fragmentLength_targetmbsfnarealistr12 > int64(^uint(0)>>1) || fragmentOffset_targetmbsfnarealistr12 > int64(^uint(0)>>1)-fragmentLength_targetmbsfnarealistr12 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -972,7 +972,7 @@ func (v *VarLogMeasConfigR15) MarshalUPERTo(bb *uper.BitBuffer) error {
 		return fmt.Errorf("encoding loggingInterval-r10: %w", err)
 	}
 	if v.TargetMBSFNAreaListR12 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.TargetMBSFNAreaListR12)), uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.TargetMBSFNAreaListR12)), uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_targetmbsfnarealistr12 < 0 || fragmentOffset_targetmbsfnarealistr12 > int64(len(v.TargetMBSFNAreaListR12)) || fragmentLength_targetmbsfnarealistr12 < 0 || fragmentLength_targetmbsfnarealistr12 > int64(len(v.TargetMBSFNAreaListR12[fragmentOffset_targetmbsfnarealistr12:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -988,7 +988,7 @@ func (v *VarLogMeasConfigR15) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.BtNameListR15 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.BtNameListR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_btnamelistr15, fragmentLength_btnamelistr15 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.BtNameListR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_btnamelistr15, fragmentLength_btnamelistr15 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_btnamelistr15 < 0 || fragmentOffset_btnamelistr15 > int64(len(v.BtNameListR15)) || fragmentLength_btnamelistr15 < 0 || fragmentLength_btnamelistr15 > int64(len(v.BtNameListR15[fragmentOffset_btnamelistr15:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1004,7 +1004,7 @@ func (v *VarLogMeasConfigR15) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.WlanNameListR15 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.WlanNameListR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_wlannamelistr15, fragmentLength_wlannamelistr15 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.WlanNameListR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_wlannamelistr15, fragmentLength_wlannamelistr15 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_wlannamelistr15 < 0 || fragmentOffset_wlannamelistr15 > int64(len(v.WlanNameListR15)) || fragmentLength_wlannamelistr15 < 0 || fragmentLength_wlannamelistr15 > int64(len(v.WlanNameListR15[fragmentOffset_wlannamelistr15:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1099,7 +1099,7 @@ func (v *VarLogMeasConfigR15) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_targetmbsfnarealistr12 {
 		toleranceMark_targetmbsfnarealistr12 := bb.EnterComponent("TargetMBSFNAreaListR12")
 		tmp_targetmbsfnarealistr12 := make(TargetMBSFNAreaListR12, 0)
-		_, errCollection_targetmbsfnarealistr12 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
+		_, errCollection_targetmbsfnarealistr12 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_targetmbsfnarealistr12 < 0 || fragmentLength_targetmbsfnarealistr12 < 0 || fragmentLength_targetmbsfnarealistr12 > int64(^uint(0)>>1) || fragmentOffset_targetmbsfnarealistr12 > int64(^uint(0)>>1)-fragmentLength_targetmbsfnarealistr12 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -1123,7 +1123,7 @@ func (v *VarLogMeasConfigR15) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_btnamelistr15 {
 		tmp_btnamelistr15 := make(BTNameListR15, 0)
-		_, errCollection_btnamelistr15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_btnamelistr15, fragmentLength_btnamelistr15 int64) error {
+		_, errCollection_btnamelistr15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_btnamelistr15, fragmentLength_btnamelistr15 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_5: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1196
 			if fragmentOffset_btnamelistr15 < 0 || fragmentLength_btnamelistr15 < 0 || fragmentLength_btnamelistr15 > int64(^uint(0)>>1) || fragmentOffset_btnamelistr15 > int64(^uint(0)>>1)-fragmentLength_btnamelistr15 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -1144,7 +1144,7 @@ func (v *VarLogMeasConfigR15) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_wlannamelistr15 {
 		tmp_wlannamelistr15 := make(WLANNameListR15, 0)
-		_, errCollection_wlannamelistr15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_wlannamelistr15, fragmentLength_wlannamelistr15 int64) error {
+		_, errCollection_wlannamelistr15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_wlannamelistr15, fragmentLength_wlannamelistr15 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_5: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1196
 			if fragmentOffset_wlannamelistr15 < 0 || fragmentLength_wlannamelistr15 < 0 || fragmentLength_wlannamelistr15 > int64(^uint(0)>>1) || fragmentOffset_wlannamelistr15 > int64(^uint(0)>>1)-fragmentLength_wlannamelistr15 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -1215,7 +1215,7 @@ func (v *VarLogMeasConfigR17) MarshalUPERTo(bb *uper.BitBuffer) error {
 		return fmt.Errorf("encoding loggingInterval-r10: %w", err)
 	}
 	if v.TargetMBSFNAreaListR12 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.TargetMBSFNAreaListR12)), uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.TargetMBSFNAreaListR12)), uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_targetmbsfnarealistr12 < 0 || fragmentOffset_targetmbsfnarealistr12 > int64(len(v.TargetMBSFNAreaListR12)) || fragmentLength_targetmbsfnarealistr12 < 0 || fragmentLength_targetmbsfnarealistr12 > int64(len(v.TargetMBSFNAreaListR12[fragmentOffset_targetmbsfnarealistr12:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1231,7 +1231,7 @@ func (v *VarLogMeasConfigR17) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.BtNameListR15 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.BtNameListR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_btnamelistr15, fragmentLength_btnamelistr15 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.BtNameListR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_btnamelistr15, fragmentLength_btnamelistr15 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_btnamelistr15 < 0 || fragmentOffset_btnamelistr15 > int64(len(v.BtNameListR15)) || fragmentLength_btnamelistr15 < 0 || fragmentLength_btnamelistr15 > int64(len(v.BtNameListR15[fragmentOffset_btnamelistr15:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1247,7 +1247,7 @@ func (v *VarLogMeasConfigR17) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.WlanNameListR15 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.WlanNameListR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_wlannamelistr15, fragmentLength_wlannamelistr15 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.WlanNameListR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_wlannamelistr15, fragmentLength_wlannamelistr15 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_wlannamelistr15 < 0 || fragmentOffset_wlannamelistr15 > int64(len(v.WlanNameListR15)) || fragmentLength_wlannamelistr15 < 0 || fragmentLength_wlannamelistr15 > int64(len(v.WlanNameListR15[fragmentOffset_wlannamelistr15:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1360,7 +1360,7 @@ func (v *VarLogMeasConfigR17) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_targetmbsfnarealistr12 {
 		toleranceMark_targetmbsfnarealistr12 := bb.EnterComponent("TargetMBSFNAreaListR12")
 		tmp_targetmbsfnarealistr12 := make(TargetMBSFNAreaListR12, 0)
-		_, errCollection_targetmbsfnarealistr12 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
+		_, errCollection_targetmbsfnarealistr12 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 0, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_targetmbsfnarealistr12, fragmentLength_targetmbsfnarealistr12 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_targetmbsfnarealistr12 < 0 || fragmentLength_targetmbsfnarealistr12 < 0 || fragmentLength_targetmbsfnarealistr12 > int64(^uint(0)>>1) || fragmentOffset_targetmbsfnarealistr12 > int64(^uint(0)>>1)-fragmentLength_targetmbsfnarealistr12 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -1384,7 +1384,7 @@ func (v *VarLogMeasConfigR17) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_btnamelistr15 {
 		tmp_btnamelistr15 := make(BTNameListR15, 0)
-		_, errCollection_btnamelistr15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_btnamelistr15, fragmentLength_btnamelistr15 int64) error {
+		_, errCollection_btnamelistr15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_btnamelistr15, fragmentLength_btnamelistr15 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_5: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1196
 			if fragmentOffset_btnamelistr15 < 0 || fragmentLength_btnamelistr15 < 0 || fragmentLength_btnamelistr15 > int64(^uint(0)>>1) || fragmentOffset_btnamelistr15 > int64(^uint(0)>>1)-fragmentLength_btnamelistr15 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -1405,7 +1405,7 @@ func (v *VarLogMeasConfigR17) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_wlannamelistr15 {
 		tmp_wlannamelistr15 := make(WLANNameListR15, 0)
-		_, errCollection_wlannamelistr15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_wlannamelistr15, fragmentLength_wlannamelistr15 int64) error {
+		_, errCollection_wlannamelistr15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_wlannamelistr15, fragmentLength_wlannamelistr15 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_5: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1196
 			if fragmentOffset_wlannamelistr15 < 0 || fragmentLength_wlannamelistr15 < 0 || fragmentLength_wlannamelistr15 > int64(^uint(0)>>1) || fragmentOffset_wlannamelistr15 > int64(^uint(0)>>1)-fragmentLength_wlannamelistr15 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -1466,7 +1466,7 @@ func (v *VarLogMeasReportR10) MarshalUPERTo(bb *uper.BitBuffer) error {
 	if err := uper.EncodeBitStringExt(bb, v.AbsoluteTimeInfoR10.Bytes, v.AbsoluteTimeInfoR10.BitLength, 48, 48, true, false); err != nil {
 		return fmt.Errorf("encoding absoluteTimeInfo-r10: %w", err)
 	}
-	if err := uper.EncodeCollection(bb, int64(len(v.LogMeasInfoListR10)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, false, func(fragmentOffset_logmeasinfolistr10, fragmentLength_logmeasinfolistr10 int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.LogMeasInfoListR10)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, func(fragmentOffset_logmeasinfolistr10, fragmentLength_logmeasinfolistr10 int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_logmeasinfolistr10 < 0 || fragmentOffset_logmeasinfolistr10 > int64(len(v.LogMeasInfoListR10)) || fragmentLength_logmeasinfolistr10 < 0 || fragmentLength_logmeasinfolistr10 > int64(len(v.LogMeasInfoListR10[fragmentOffset_logmeasinfolistr10:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -1535,7 +1535,7 @@ func (v *VarLogMeasReportR10) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	v.AbsoluteTimeInfoR10 = runtime.BitString{Bytes: bsBytes_absolutetimeinfor10, BitLength: bsBitLen_absolutetimeinfor10}
 	toleranceMark_logmeasinfolistr10 := bb.EnterComponent("LogMeasInfoListR10")
 	v.LogMeasInfoListR10 = make(LogMeasInfoList2R10, 0)
-	_, errCollection_logmeasinfolistr10 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, false, func(fragmentOffset_logmeasinfolistr10, fragmentLength_logmeasinfolistr10 int64) error {
+	_, errCollection_logmeasinfolistr10 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, func(fragmentOffset_logmeasinfolistr10, fragmentLength_logmeasinfolistr10 int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 		if fragmentOffset_logmeasinfolistr10 < 0 || fragmentLength_logmeasinfolistr10 < 0 || fragmentLength_logmeasinfolistr10 > int64(^uint(0)>>1) || fragmentOffset_logmeasinfolistr10 > int64(^uint(0)>>1)-fragmentLength_logmeasinfolistr10 {
 			return fmt.Errorf("collection fragment count out of range")
@@ -1577,7 +1577,7 @@ func (v *VarLogMeasReportR11) MarshalUPERTo(bb *uper.BitBuffer) error {
 	if err := uper.EncodeOctetStringExt(bb, v.TceIdR10, 1, 1, true, false); err != nil {
 		return fmt.Errorf("encoding tce-Id-r10: %w", err)
 	}
-	if err := uper.EncodeCollection(bb, int64(len(v.PlmnIdentityListR11)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, false, func(fragmentOffset_plmnidentitylistr11, fragmentLength_plmnidentitylistr11 int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.PlmnIdentityListR11)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, func(fragmentOffset_plmnidentitylistr11, fragmentLength_plmnidentitylistr11 int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_plmnidentitylistr11 < 0 || fragmentOffset_plmnidentitylistr11 > int64(len(v.PlmnIdentityListR11)) || fragmentLength_plmnidentitylistr11 < 0 || fragmentLength_plmnidentitylistr11 > int64(len(v.PlmnIdentityListR11[fragmentOffset_plmnidentitylistr11:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -1594,7 +1594,7 @@ func (v *VarLogMeasReportR11) MarshalUPERTo(bb *uper.BitBuffer) error {
 	if err := uper.EncodeBitStringExt(bb, v.AbsoluteTimeInfoR10.Bytes, v.AbsoluteTimeInfoR10.BitLength, 48, 48, true, false); err != nil {
 		return fmt.Errorf("encoding absoluteTimeInfo-r10: %w", err)
 	}
-	if err := uper.EncodeCollection(bb, int64(len(v.LogMeasInfoListR10)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, false, func(fragmentOffset_logmeasinfolistr10, fragmentLength_logmeasinfolistr10 int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.LogMeasInfoListR10)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, func(fragmentOffset_logmeasinfolistr10, fragmentLength_logmeasinfolistr10 int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_logmeasinfolistr10 < 0 || fragmentOffset_logmeasinfolistr10 > int64(len(v.LogMeasInfoListR10)) || fragmentLength_logmeasinfolistr10 < 0 || fragmentLength_logmeasinfolistr10 > int64(len(v.LogMeasInfoListR10[fragmentOffset_logmeasinfolistr10:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -1657,7 +1657,7 @@ func (v *VarLogMeasReportR11) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	v.TceIdR10 = val_tceidr10
 	v.PlmnIdentityListR11 = make(PLMNIdentityList3R11, 0)
-	_, errCollection_plmnidentitylistr11 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, false, func(fragmentOffset_plmnidentitylistr11, fragmentLength_plmnidentitylistr11 int64) error {
+	_, errCollection_plmnidentitylistr11 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, func(fragmentOffset_plmnidentitylistr11, fragmentLength_plmnidentitylistr11 int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 		if fragmentOffset_plmnidentitylistr11 < 0 || fragmentLength_plmnidentitylistr11 < 0 || fragmentLength_plmnidentitylistr11 > int64(^uint(0)>>1) || fragmentOffset_plmnidentitylistr11 > int64(^uint(0)>>1)-fragmentLength_plmnidentitylistr11 {
 			return fmt.Errorf("collection fragment count out of range")
@@ -1681,7 +1681,7 @@ func (v *VarLogMeasReportR11) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	v.AbsoluteTimeInfoR10 = runtime.BitString{Bytes: bsBytes_absolutetimeinfor10, BitLength: bsBitLen_absolutetimeinfor10}
 	toleranceMark_logmeasinfolistr10 := bb.EnterComponent("LogMeasInfoListR10")
 	v.LogMeasInfoListR10 = make(LogMeasInfoList2R10, 0)
-	_, errCollection_logmeasinfolistr10 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, false, func(fragmentOffset_logmeasinfolistr10, fragmentLength_logmeasinfolistr10 int64) error {
+	_, errCollection_logmeasinfolistr10 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, func(fragmentOffset_logmeasinfolistr10, fragmentLength_logmeasinfolistr10 int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 		if fragmentOffset_logmeasinfolistr10 < 0 || fragmentLength_logmeasinfolistr10 < 0 || fragmentLength_logmeasinfolistr10 > int64(^uint(0)>>1) || fragmentOffset_logmeasinfolistr10 > int64(^uint(0)>>1)-fragmentLength_logmeasinfolistr10 {
 			return fmt.Errorf("collection fragment count out of range")
@@ -1758,7 +1758,7 @@ func MarshalUPERLogMeasInfoList2R10(list LogMeasInfoList2R10Complete) ([]byte, e
 // MarshalUPERLogMeasInfoList2R10To appends a LogMeasInfoList2R10 list to bb.
 func MarshalUPERLogMeasInfoList2R10To(list LogMeasInfoList2R10, bb *uper.BitBuffer) error {
 	v := asn1cUPERLogMeasInfoList2R10ListValue{Value: list}
-	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -1800,7 +1800,7 @@ func UnmarshalUPERLogMeasInfoList2R10From(bb *uper.BitBuffer) (LogMeasInfoList2R
 func unmarshalUPERLogMeasInfoList2R10Into(v *asn1cUPERLogMeasInfoList2R10ListValue, bb *uper.BitBuffer) error {
 	toleranceMark_value := bb.EnterComponent("Value")
 	v.Value = make(LogMeasInfoList2R10, 0)
-	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4060, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
@@ -1874,7 +1874,7 @@ func (v *VarMeasConfig) MarshalUPERTo(bb *uper.BitBuffer) error {
 		return err
 	}
 	if v.MeasIdList != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdList)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measidlist, fragmentLength_measidlist int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdList)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measidlist, fragmentLength_measidlist int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measidlist < 0 || fragmentOffset_measidlist > int64(len(v.MeasIdList)) || fragmentLength_measidlist < 0 || fragmentLength_measidlist > int64(len(v.MeasIdList[fragmentOffset_measidlist:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1890,7 +1890,7 @@ func (v *VarMeasConfig) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.MeasIdListExtR12 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdListExtR12)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measidlistextr12, fragmentLength_measidlistextr12 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdListExtR12)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measidlistextr12, fragmentLength_measidlistextr12 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measidlistextr12 < 0 || fragmentOffset_measidlistextr12 > int64(len(v.MeasIdListExtR12)) || fragmentLength_measidlistextr12 < 0 || fragmentLength_measidlistextr12 > int64(len(v.MeasIdListExtR12[fragmentOffset_measidlistextr12:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1906,7 +1906,7 @@ func (v *VarMeasConfig) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.MeasIdListV1310 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdListV1310)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measidlistv1310, fragmentLength_measidlistv1310 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdListV1310)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measidlistv1310, fragmentLength_measidlistv1310 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measidlistv1310 < 0 || fragmentOffset_measidlistv1310 > int64(len(v.MeasIdListV1310)) || fragmentLength_measidlistv1310 < 0 || fragmentLength_measidlistv1310 > int64(len(v.MeasIdListV1310[fragmentOffset_measidlistv1310:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1922,7 +1922,7 @@ func (v *VarMeasConfig) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.MeasIdListExtV1310 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdListExtV1310)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measidlistextv1310, fragmentLength_measidlistextv1310 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdListExtV1310)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measidlistextv1310, fragmentLength_measidlistextv1310 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measidlistextv1310 < 0 || fragmentOffset_measidlistextv1310 > int64(len(v.MeasIdListExtV1310)) || fragmentLength_measidlistextv1310 < 0 || fragmentLength_measidlistextv1310 > int64(len(v.MeasIdListExtV1310[fragmentOffset_measidlistextv1310:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1938,7 +1938,7 @@ func (v *VarMeasConfig) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.MeasObjectList != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasObjectList)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measobjectlist, fragmentLength_measobjectlist int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasObjectList)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measobjectlist, fragmentLength_measobjectlist int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measobjectlist < 0 || fragmentOffset_measobjectlist > int64(len(v.MeasObjectList)) || fragmentLength_measobjectlist < 0 || fragmentLength_measobjectlist > int64(len(v.MeasObjectList[fragmentOffset_measobjectlist:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1954,7 +1954,7 @@ func (v *VarMeasConfig) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.MeasObjectListExtR13 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasObjectListExtR13)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measobjectlistextr13, fragmentLength_measobjectlistextr13 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasObjectListExtR13)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measobjectlistextr13, fragmentLength_measobjectlistextr13 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measobjectlistextr13 < 0 || fragmentOffset_measobjectlistextr13 > int64(len(v.MeasObjectListExtR13)) || fragmentLength_measobjectlistextr13 < 0 || fragmentLength_measobjectlistextr13 > int64(len(v.MeasObjectListExtR13[fragmentOffset_measobjectlistextr13:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1970,7 +1970,7 @@ func (v *VarMeasConfig) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.MeasObjectListV9i0 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasObjectListV9i0)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measobjectlistv9i0, fragmentLength_measobjectlistv9i0 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasObjectListV9i0)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measobjectlistv9i0, fragmentLength_measobjectlistv9i0 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measobjectlistv9i0 < 0 || fragmentOffset_measobjectlistv9i0 > int64(len(v.MeasObjectListV9i0)) || fragmentLength_measobjectlistv9i0 < 0 || fragmentLength_measobjectlistv9i0 > int64(len(v.MeasObjectListV9i0[fragmentOffset_measobjectlistv9i0:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -1986,7 +1986,7 @@ func (v *VarMeasConfig) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.ReportConfigList != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.ReportConfigList)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_reportconfiglist, fragmentLength_reportconfiglist int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.ReportConfigList)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_reportconfiglist, fragmentLength_reportconfiglist int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_reportconfiglist < 0 || fragmentOffset_reportconfiglist > int64(len(v.ReportConfigList)) || fragmentLength_reportconfiglist < 0 || fragmentLength_reportconfiglist > int64(len(v.ReportConfigList[fragmentOffset_reportconfiglist:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -2114,7 +2114,7 @@ func (v *VarMeasConfig) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_measidlist {
 		tmp_measidlist := make(MeasIdToAddModList, 0)
-		_, errCollection_measidlist := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measidlist, fragmentLength_measidlist int64) error {
+		_, errCollection_measidlist := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measidlist, fragmentLength_measidlist int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_measidlist < 0 || fragmentLength_measidlist < 0 || fragmentLength_measidlist > int64(^uint(0)>>1) || fragmentOffset_measidlist > int64(^uint(0)>>1)-fragmentLength_measidlist {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2135,7 +2135,7 @@ func (v *VarMeasConfig) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_measidlistextr12 {
 		tmp_measidlistextr12 := make(MeasIdToAddModListExtR12, 0)
-		_, errCollection_measidlistextr12 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measidlistextr12, fragmentLength_measidlistextr12 int64) error {
+		_, errCollection_measidlistextr12 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measidlistextr12, fragmentLength_measidlistextr12 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_measidlistextr12 < 0 || fragmentLength_measidlistextr12 < 0 || fragmentLength_measidlistextr12 > int64(^uint(0)>>1) || fragmentOffset_measidlistextr12 > int64(^uint(0)>>1)-fragmentLength_measidlistextr12 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2156,7 +2156,7 @@ func (v *VarMeasConfig) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_measidlistv1310 {
 		tmp_measidlistv1310 := make(MeasIdToAddModListV1310, 0)
-		_, errCollection_measidlistv1310 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measidlistv1310, fragmentLength_measidlistv1310 int64) error {
+		_, errCollection_measidlistv1310 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measidlistv1310, fragmentLength_measidlistv1310 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_measidlistv1310 < 0 || fragmentLength_measidlistv1310 < 0 || fragmentLength_measidlistv1310 > int64(^uint(0)>>1) || fragmentOffset_measidlistv1310 > int64(^uint(0)>>1)-fragmentLength_measidlistv1310 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2177,7 +2177,7 @@ func (v *VarMeasConfig) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_measidlistextv1310 {
 		tmp_measidlistextv1310 := make(MeasIdToAddModListExtV1310, 0)
-		_, errCollection_measidlistextv1310 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measidlistextv1310, fragmentLength_measidlistextv1310 int64) error {
+		_, errCollection_measidlistextv1310 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measidlistextv1310, fragmentLength_measidlistextv1310 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_measidlistextv1310 < 0 || fragmentLength_measidlistextv1310 < 0 || fragmentLength_measidlistextv1310 > int64(^uint(0)>>1) || fragmentOffset_measidlistextv1310 > int64(^uint(0)>>1)-fragmentLength_measidlistextv1310 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2199,7 +2199,7 @@ func (v *VarMeasConfig) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_measobjectlist {
 		toleranceMark_measobjectlist := bb.EnterComponent("MeasObjectList")
 		tmp_measobjectlist := make(MeasObjectToAddModList, 0)
-		_, errCollection_measobjectlist := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measobjectlist, fragmentLength_measobjectlist int64) error {
+		_, errCollection_measobjectlist := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measobjectlist, fragmentLength_measobjectlist int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_measobjectlist < 0 || fragmentLength_measobjectlist < 0 || fragmentLength_measobjectlist > int64(^uint(0)>>1) || fragmentOffset_measobjectlist > int64(^uint(0)>>1)-fragmentLength_measobjectlist {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2224,7 +2224,7 @@ func (v *VarMeasConfig) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_measobjectlistextr13 {
 		toleranceMark_measobjectlistextr13 := bb.EnterComponent("MeasObjectListExtR13")
 		tmp_measobjectlistextr13 := make(MeasObjectToAddModListExtR13, 0)
-		_, errCollection_measobjectlistextr13 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measobjectlistextr13, fragmentLength_measobjectlistextr13 int64) error {
+		_, errCollection_measobjectlistextr13 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measobjectlistextr13, fragmentLength_measobjectlistextr13 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_measobjectlistextr13 < 0 || fragmentLength_measobjectlistextr13 < 0 || fragmentLength_measobjectlistextr13 > int64(^uint(0)>>1) || fragmentOffset_measobjectlistextr13 > int64(^uint(0)>>1)-fragmentLength_measobjectlistextr13 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2248,7 +2248,7 @@ func (v *VarMeasConfig) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_measobjectlistv9i0 {
 		tmp_measobjectlistv9i0 := make(MeasObjectToAddModListV9e0, 0)
-		_, errCollection_measobjectlistv9i0 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_measobjectlistv9i0, fragmentLength_measobjectlistv9i0 int64) error {
+		_, errCollection_measobjectlistv9i0 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_measobjectlistv9i0, fragmentLength_measobjectlistv9i0 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_measobjectlistv9i0 < 0 || fragmentLength_measobjectlistv9i0 < 0 || fragmentLength_measobjectlistv9i0 > int64(^uint(0)>>1) || fragmentOffset_measobjectlistv9i0 > int64(^uint(0)>>1)-fragmentLength_measobjectlistv9i0 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2270,7 +2270,7 @@ func (v *VarMeasConfig) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_reportconfiglist {
 		toleranceMark_reportconfiglist := bb.EnterComponent("ReportConfigList")
 		tmp_reportconfiglist := make(ReportConfigToAddModList, 0)
-		_, errCollection_reportconfiglist := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_reportconfiglist, fragmentLength_reportconfiglist int64) error {
+		_, errCollection_reportconfiglist := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_reportconfiglist, fragmentLength_reportconfiglist int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_reportconfiglist < 0 || fragmentLength_reportconfiglist < 0 || fragmentLength_reportconfiglist > int64(^uint(0)>>1) || fragmentOffset_reportconfiglist > int64(^uint(0)>>1)-fragmentLength_reportconfiglist {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2348,7 +2348,7 @@ func (v *VarMeasIdleConfigR15) MarshalUPERTo(bb *uper.BitBuffer) error {
 		return err
 	}
 	if v.MeasIdleCarrierListEUTRAR15 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdleCarrierListEUTRAR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_measidlecarrierlisteutrar15, fragmentLength_measidlecarrierlisteutrar15 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdleCarrierListEUTRAR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_measidlecarrierlisteutrar15, fragmentLength_measidlecarrierlisteutrar15 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measidlecarrierlisteutrar15 < 0 || fragmentOffset_measidlecarrierlisteutrar15 > int64(len(v.MeasIdleCarrierListEUTRAR15)) || fragmentLength_measidlecarrierlisteutrar15 < 0 || fragmentLength_measidlecarrierlisteutrar15 > int64(len(v.MeasIdleCarrierListEUTRAR15[fragmentOffset_measidlecarrierlisteutrar15:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -2406,7 +2406,7 @@ func (v *VarMeasIdleConfigR15) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_measidlecarrierlisteutrar15 {
 		toleranceMark_measidlecarrierlisteutrar15 := bb.EnterComponent("MeasIdleCarrierListEUTRAR15")
 		tmp_measidlecarrierlisteutrar15 := make(EUTRACarrierListR15, 0)
-		_, errCollection_measidlecarrierlisteutrar15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_measidlecarrierlisteutrar15, fragmentLength_measidlecarrierlisteutrar15 int64) error {
+		_, errCollection_measidlecarrierlisteutrar15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_measidlecarrierlisteutrar15, fragmentLength_measidlecarrierlisteutrar15 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_measidlecarrierlisteutrar15 < 0 || fragmentLength_measidlecarrierlisteutrar15 < 0 || fragmentLength_measidlecarrierlisteutrar15 > int64(^uint(0)>>1) || fragmentOffset_measidlecarrierlisteutrar15 > int64(^uint(0)>>1)-fragmentLength_measidlecarrierlisteutrar15 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2454,7 +2454,7 @@ func (v *VarMeasIdleConfigR16) MarshalUPERTo(bb *uper.BitBuffer) error {
 		return err
 	}
 	if v.MeasIdleCarrierListNRR16 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdleCarrierListNRR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_measidlecarrierlistnrr16, fragmentLength_measidlecarrierlistnrr16 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasIdleCarrierListNRR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_measidlecarrierlistnrr16, fragmentLength_measidlecarrierlistnrr16 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measidlecarrierlistnrr16 < 0 || fragmentOffset_measidlecarrierlistnrr16 > int64(len(v.MeasIdleCarrierListNRR16)) || fragmentLength_measidlecarrierlistnrr16 < 0 || fragmentLength_measidlecarrierlistnrr16 > int64(len(v.MeasIdleCarrierListNRR16[fragmentOffset_measidlecarrierlistnrr16:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -2470,7 +2470,7 @@ func (v *VarMeasIdleConfigR16) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.ValidityAreaListR16 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.ValidityAreaListR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_validityarealistr16, fragmentLength_validityarealistr16 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.ValidityAreaListR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_validityarealistr16, fragmentLength_validityarealistr16 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_validityarealistr16 < 0 || fragmentOffset_validityarealistr16 > int64(len(v.ValidityAreaListR16)) || fragmentLength_validityarealistr16 < 0 || fragmentLength_validityarealistr16 > int64(len(v.ValidityAreaListR16[fragmentOffset_validityarealistr16:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -2530,7 +2530,7 @@ func (v *VarMeasIdleConfigR16) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_measidlecarrierlistnrr16 {
 		toleranceMark_measidlecarrierlistnrr16 := bb.EnterComponent("MeasIdleCarrierListNRR16")
 		tmp_measidlecarrierlistnrr16 := make(NRCarrierListR16, 0)
-		_, errCollection_measidlecarrierlistnrr16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_measidlecarrierlistnrr16, fragmentLength_measidlecarrierlistnrr16 int64) error {
+		_, errCollection_measidlecarrierlistnrr16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_measidlecarrierlistnrr16, fragmentLength_measidlecarrierlistnrr16 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_measidlecarrierlistnrr16 < 0 || fragmentLength_measidlecarrierlistnrr16 < 0 || fragmentLength_measidlecarrierlistnrr16 > int64(^uint(0)>>1) || fragmentOffset_measidlecarrierlistnrr16 > int64(^uint(0)>>1)-fragmentLength_measidlecarrierlistnrr16 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2554,7 +2554,7 @@ func (v *VarMeasIdleConfigR16) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_validityarealistr16 {
 		tmp_validityarealistr16 := make(ValidityAreaListR16, 0)
-		_, errCollection_validityarealistr16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_validityarealistr16, fragmentLength_validityarealistr16 int64) error {
+		_, errCollection_validityarealistr16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_validityarealistr16, fragmentLength_validityarealistr16 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_validityarealistr16 < 0 || fragmentLength_validityarealistr16 < 0 || fragmentLength_validityarealistr16 > int64(^uint(0)>>1) || fragmentOffset_validityarealistr16 > int64(^uint(0)>>1)-fragmentLength_validityarealistr16 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2586,7 +2586,7 @@ func (v *VarMeasIdleReportR15) MarshalUPER() ([]byte, error) {
 }
 
 func (v *VarMeasIdleReportR15) MarshalUPERTo(bb *uper.BitBuffer) error {
-	if err := uper.EncodeCollection(bb, int64(len(v.MeasReportIdleR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 3, HasUpper: true}, false, func(fragmentOffset_measreportidler15, fragmentLength_measreportidler15 int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.MeasReportIdleR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 3, HasUpper: true}, func(fragmentOffset_measreportidler15, fragmentLength_measreportidler15 int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_measreportidler15 < 0 || fragmentOffset_measreportidler15 > int64(len(v.MeasReportIdleR15)) || fragmentLength_measreportidler15 < 0 || fragmentLength_measreportidler15 > int64(len(v.MeasReportIdleR15[fragmentOffset_measreportidler15:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -2634,7 +2634,7 @@ func (v *VarMeasIdleReportR15) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	*v = VarMeasIdleReportR15{}
 	toleranceMark_measreportidler15 := bb.EnterComponent("MeasReportIdleR15")
 	v.MeasReportIdleR15 = make(MeasResultListIdleR15, 0)
-	_, errCollection_measreportidler15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 3, HasUpper: true}, false, func(fragmentOffset_measreportidler15, fragmentLength_measreportidler15 int64) error {
+	_, errCollection_measreportidler15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 3, HasUpper: true}, func(fragmentOffset_measreportidler15, fragmentLength_measreportidler15 int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 		if fragmentOffset_measreportidler15 < 0 || fragmentLength_measreportidler15 < 0 || fragmentLength_measreportidler15 > int64(^uint(0)>>1) || fragmentOffset_measreportidler15 > int64(^uint(0)>>1)-fragmentLength_measreportidler15 {
 			return fmt.Errorf("collection fragment count out of range")
@@ -2675,7 +2675,7 @@ func (v *VarMeasIdleReportR16) MarshalUPERTo(bb *uper.BitBuffer) error {
 		return err
 	}
 	if v.MeasReportIdleR16 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasReportIdleR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 5, HasUpper: true}, false, func(fragmentOffset_measreportidler16, fragmentLength_measreportidler16 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasReportIdleR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 5, HasUpper: true}, func(fragmentOffset_measreportidler16, fragmentLength_measreportidler16 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measreportidler16 < 0 || fragmentOffset_measreportidler16 > int64(len(v.MeasReportIdleR16)) || fragmentLength_measreportidler16 < 0 || fragmentLength_measreportidler16 > int64(len(v.MeasReportIdleR16[fragmentOffset_measreportidler16:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -2691,7 +2691,7 @@ func (v *VarMeasIdleReportR16) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.MeasReportIdleNRR16 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.MeasReportIdleNRR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_measreportidlenrr16, fragmentLength_measreportidlenrr16 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.MeasReportIdleNRR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_measreportidlenrr16, fragmentLength_measreportidlenrr16 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_measreportidlenrr16 < 0 || fragmentOffset_measreportidlenrr16 > int64(len(v.MeasReportIdleNRR16)) || fragmentLength_measreportidlenrr16 < 0 || fragmentLength_measreportidlenrr16 > int64(len(v.MeasReportIdleNRR16[fragmentOffset_measreportidlenrr16:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -2751,7 +2751,7 @@ func (v *VarMeasIdleReportR16) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_measreportidler16 {
 		toleranceMark_measreportidler16 := bb.EnterComponent("MeasReportIdleR16")
 		tmp_measreportidler16 := make(MeasResultListExtIdleR16, 0)
-		_, errCollection_measreportidler16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 5, HasUpper: true}, false, func(fragmentOffset_measreportidler16, fragmentLength_measreportidler16 int64) error {
+		_, errCollection_measreportidler16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 5, HasUpper: true}, func(fragmentOffset_measreportidler16, fragmentLength_measreportidler16 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_4: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1180
 			if fragmentOffset_measreportidler16 < 0 || fragmentLength_measreportidler16 < 0 || fragmentLength_measreportidler16 > int64(^uint(0)>>1) || fragmentOffset_measreportidler16 > int64(^uint(0)>>1)-fragmentLength_measreportidler16 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2776,7 +2776,7 @@ func (v *VarMeasIdleReportR16) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_measreportidlenrr16 {
 		toleranceMark_measreportidlenrr16 := bb.EnterComponent("MeasReportIdleNRR16")
 		tmp_measreportidlenrr16 := make(MeasResultListIdleNRR16, 0)
-		_, errCollection_measreportidlenrr16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, false, func(fragmentOffset_measreportidlenrr16, fragmentLength_measreportidlenrr16 int64) error {
+		_, errCollection_measreportidlenrr16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 8, HasUpper: true}, func(fragmentOffset_measreportidlenrr16, fragmentLength_measreportidlenrr16 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_measreportidlenrr16 < 0 || fragmentLength_measreportidlenrr16 < 0 || fragmentLength_measreportidlenrr16 > int64(^uint(0)>>1) || fragmentOffset_measreportidlenrr16 > int64(^uint(0)>>1)-fragmentLength_measreportidlenrr16 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -2850,7 +2850,7 @@ func MarshalUPERVarMeasReportList(list VarMeasReportListComplete) ([]byte, error
 // MarshalUPERVarMeasReportListTo appends a VarMeasReportList list to bb.
 func MarshalUPERVarMeasReportListTo(list VarMeasReportList, bb *uper.BitBuffer) error {
 	v := asn1cUPERVarMeasReportListListValue{Value: list}
-	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -2892,7 +2892,7 @@ func UnmarshalUPERVarMeasReportListFrom(bb *uper.BitBuffer) (VarMeasReportList, 
 func unmarshalUPERVarMeasReportListInto(v *asn1cUPERVarMeasReportListListValue, bb *uper.BitBuffer) error {
 	toleranceMark_value := bb.EnterComponent("Value")
 	v.Value = make(VarMeasReportList, 0)
-	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
@@ -2964,7 +2964,7 @@ func MarshalUPERVarMeasReportListR12(list VarMeasReportListR12Complete) ([]byte,
 // MarshalUPERVarMeasReportListR12To appends a VarMeasReportListR12 list to bb.
 func MarshalUPERVarMeasReportListR12To(list VarMeasReportListR12, bb *uper.BitBuffer) error {
 	v := asn1cUPERVarMeasReportListR12ListValue{Value: list}
-	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -3006,7 +3006,7 @@ func UnmarshalUPERVarMeasReportListR12From(bb *uper.BitBuffer) (VarMeasReportLis
 func unmarshalUPERVarMeasReportListR12Into(v *asn1cUPERVarMeasReportListR12ListValue, bb *uper.BitBuffer) error {
 	toleranceMark_value := bb.EnterComponent("Value")
 	v.Value = make(VarMeasReportListR12, 0)
-	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
@@ -3061,7 +3061,7 @@ func (v *VarMeasReport) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.CellsTriggeredList != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.CellsTriggeredList)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_cellstriggeredlist, fragmentLength_cellstriggeredlist int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.CellsTriggeredList)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_cellstriggeredlist, fragmentLength_cellstriggeredlist int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_cellstriggeredlist < 0 || fragmentOffset_cellstriggeredlist > int64(len(v.CellsTriggeredList)) || fragmentLength_cellstriggeredlist < 0 || fragmentLength_cellstriggeredlist > int64(len(v.CellsTriggeredList[fragmentOffset_cellstriggeredlist:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -3077,7 +3077,7 @@ func (v *VarMeasReport) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.CsiRSTriggeredListR12 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.CsiRSTriggeredListR12)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 96, HasUpper: true}, false, func(fragmentOffset_csirstriggeredlistr12, fragmentLength_csirstriggeredlistr12 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.CsiRSTriggeredListR12)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 96, HasUpper: true}, func(fragmentOffset_csirstriggeredlistr12, fragmentLength_csirstriggeredlistr12 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_csirstriggeredlistr12 < 0 || fragmentOffset_csirstriggeredlistr12 > int64(len(v.CsiRSTriggeredListR12)) || fragmentLength_csirstriggeredlistr12 < 0 || fragmentLength_csirstriggeredlistr12 > int64(len(v.CsiRSTriggeredListR12[fragmentOffset_csirstriggeredlistr12:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -3093,7 +3093,7 @@ func (v *VarMeasReport) MarshalUPERTo(bb *uper.BitBuffer) error {
 		}
 	}
 	if v.PoolsTriggeredListR14 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.PoolsTriggeredListR14)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 72, HasUpper: true}, false, func(fragmentOffset_poolstriggeredlistr14, fragmentLength_poolstriggeredlistr14 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.PoolsTriggeredListR14)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 72, HasUpper: true}, func(fragmentOffset_poolstriggeredlistr14, fragmentLength_poolstriggeredlistr14 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_poolstriggeredlistr14 < 0 || fragmentOffset_poolstriggeredlistr14 > int64(len(v.PoolsTriggeredListR14)) || fragmentLength_poolstriggeredlistr14 < 0 || fragmentLength_poolstriggeredlistr14 > int64(len(v.PoolsTriggeredListR14[fragmentOffset_poolstriggeredlistr14:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -3176,7 +3176,7 @@ func (v *VarMeasReport) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_cellstriggeredlist {
 		toleranceMark_cellstriggeredlist := bb.EnterComponent("CellsTriggeredList")
 		tmp_cellstriggeredlist := make(CellsTriggeredList, 0)
-		_, errCollection_cellstriggeredlist := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_cellstriggeredlist, fragmentLength_cellstriggeredlist int64) error {
+		_, errCollection_cellstriggeredlist := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_cellstriggeredlist, fragmentLength_cellstriggeredlist int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_cellstriggeredlist < 0 || fragmentLength_cellstriggeredlist < 0 || fragmentLength_cellstriggeredlist > int64(^uint(0)>>1) || fragmentOffset_cellstriggeredlist > int64(^uint(0)>>1)-fragmentLength_cellstriggeredlist {
 				return fmt.Errorf("collection fragment count out of range")
@@ -3200,7 +3200,7 @@ func (v *VarMeasReport) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_csirstriggeredlistr12 {
 		tmp_csirstriggeredlistr12 := make(CSIRSTriggeredListR12, 0)
-		_, errCollection_csirstriggeredlistr12 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 96, HasUpper: true}, false, func(fragmentOffset_csirstriggeredlistr12, fragmentLength_csirstriggeredlistr12 int64) error {
+		_, errCollection_csirstriggeredlistr12 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 96, HasUpper: true}, func(fragmentOffset_csirstriggeredlistr12, fragmentLength_csirstriggeredlistr12 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_2: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1161
 			if fragmentOffset_csirstriggeredlistr12 < 0 || fragmentLength_csirstriggeredlistr12 < 0 || fragmentLength_csirstriggeredlistr12 > int64(^uint(0)>>1) || fragmentOffset_csirstriggeredlistr12 > int64(^uint(0)>>1)-fragmentLength_csirstriggeredlistr12 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -3221,7 +3221,7 @@ func (v *VarMeasReport) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	if opt_poolstriggeredlistr14 {
 		tmp_poolstriggeredlistr14 := make(TxResourcePoolMeasListR14, 0)
-		_, errCollection_poolstriggeredlistr14 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 72, HasUpper: true}, false, func(fragmentOffset_poolstriggeredlistr14, fragmentLength_poolstriggeredlistr14 int64) error {
+		_, errCollection_poolstriggeredlistr14 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 72, HasUpper: true}, func(fragmentOffset_poolstriggeredlistr14, fragmentLength_poolstriggeredlistr14 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_2: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1161
 			if fragmentOffset_poolstriggeredlistr14 < 0 || fragmentLength_poolstriggeredlistr14 < 0 || fragmentLength_poolstriggeredlistr14 > int64(^uint(0)>>1) || fragmentOffset_poolstriggeredlistr14 > int64(^uint(0)>>1)-fragmentLength_poolstriggeredlistr14 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -3297,7 +3297,7 @@ func MarshalUPERCellsTriggeredList(list CellsTriggeredListComplete) ([]byte, err
 // MarshalUPERCellsTriggeredListTo appends a CellsTriggeredList list to bb.
 func MarshalUPERCellsTriggeredListTo(list CellsTriggeredList, bb *uper.BitBuffer) error {
 	v := asn1cUPERCellsTriggeredListListValue{Value: list}
-	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -3339,7 +3339,7 @@ func UnmarshalUPERCellsTriggeredListFrom(bb *uper.BitBuffer) (CellsTriggeredList
 func unmarshalUPERCellsTriggeredListInto(v *asn1cUPERCellsTriggeredListListValue, bb *uper.BitBuffer) error {
 	toleranceMark_value := bb.EnterComponent("Value")
 	v.Value = make(CellsTriggeredList, 0)
-	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
@@ -3411,7 +3411,7 @@ func MarshalUPERCSIRSTriggeredListR12(list CSIRSTriggeredListR12Complete) ([]byt
 // MarshalUPERCSIRSTriggeredListR12To appends a CSIRSTriggeredListR12 list to bb.
 func MarshalUPERCSIRSTriggeredListR12To(list CSIRSTriggeredListR12, bb *uper.BitBuffer) error {
 	v := asn1cUPERCSIRSTriggeredListR12ListValue{Value: list}
-	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 96, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 96, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -3452,7 +3452,7 @@ func UnmarshalUPERCSIRSTriggeredListR12From(bb *uper.BitBuffer) (CSIRSTriggeredL
 
 func unmarshalUPERCSIRSTriggeredListR12Into(v *asn1cUPERCSIRSTriggeredListR12ListValue, bb *uper.BitBuffer) error {
 	v.Value = make(CSIRSTriggeredListR12, 0)
-	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 96, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 96, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_2: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1161
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
@@ -3521,7 +3521,7 @@ func MarshalUPERSSBIndexListR15(list SSBIndexListR15Complete) ([]byte, error) {
 // MarshalUPERSSBIndexListR15To appends a SSBIndexListR15 list to bb.
 func MarshalUPERSSBIndexListR15To(list SSBIndexListR15, bb *uper.BitBuffer) error {
 	v := asn1cUPERSSBIndexListR15ListValue{Value: list}
-	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -3562,7 +3562,7 @@ func UnmarshalUPERSSBIndexListR15From(bb *uper.BitBuffer) (SSBIndexListR15, erro
 
 func unmarshalUPERSSBIndexListR15Into(v *asn1cUPERSSBIndexListR15ListValue, bb *uper.BitBuffer) error {
 	v.Value = make(SSBIndexListR15, 0)
-	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_2: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1161
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
@@ -3631,7 +3631,7 @@ func MarshalUPERVarMobilityHistoryReportR12(list VarMobilityHistoryReportR12Comp
 // MarshalUPERVarMobilityHistoryReportR12To appends a VarMobilityHistoryReportR12 list to bb.
 func MarshalUPERVarMobilityHistoryReportR12To(list VarMobilityHistoryReportR12, bb *uper.BitBuffer) error {
 	v := asn1cUPERVarMobilityHistoryReportR12ListValue{Value: list}
-	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.Value)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -3673,7 +3673,7 @@ func UnmarshalUPERVarMobilityHistoryReportR12From(bb *uper.BitBuffer) (VarMobili
 func unmarshalUPERVarMobilityHistoryReportR12Into(v *asn1cUPERVarMobilityHistoryReportR12ListValue, bb *uper.BitBuffer) error {
 	toleranceMark_value := bb.EnterComponent("Value")
 	v.Value = make(VarMobilityHistoryReportR12, 0)
-	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, false, func(fragmentOffset_value, fragmentLength_value int64) error {
+	_, errCollection_value := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, func(fragmentOffset_value, fragmentLength_value int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
@@ -3835,7 +3835,7 @@ func (v *VarRLFReportR11) MarshalUPERTo(bb *uper.BitBuffer) error {
 	if err := v.RlfReportR10.MarshalUPERTo(bb); err != nil {
 		return fmt.Errorf("encoding rlf-Report-r10: %w", err)
 	}
-	if err := uper.EncodeCollection(bb, int64(len(v.PlmnIdentityListR11)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, false, func(fragmentOffset_plmnidentitylistr11, fragmentLength_plmnidentitylistr11 int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.PlmnIdentityListR11)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, func(fragmentOffset_plmnidentitylistr11, fragmentLength_plmnidentitylistr11 int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_plmnidentitylistr11 < 0 || fragmentOffset_plmnidentitylistr11 > int64(len(v.PlmnIdentityListR11)) || fragmentLength_plmnidentitylistr11 < 0 || fragmentLength_plmnidentitylistr11 > int64(len(v.PlmnIdentityListR11[fragmentOffset_plmnidentitylistr11:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -3887,7 +3887,7 @@ func (v *VarRLFReportR11) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	bb.LeaveComponent(toleranceMark_rlfreportr10)
 	v.PlmnIdentityListR11 = make(PLMNIdentityList3R11, 0)
-	_, errCollection_plmnidentitylistr11 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, false, func(fragmentOffset_plmnidentitylistr11, fragmentLength_plmnidentitylistr11 int64) error {
+	_, errCollection_plmnidentitylistr11 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, func(fragmentOffset_plmnidentitylistr11, fragmentLength_plmnidentitylistr11 int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 		if fragmentOffset_plmnidentitylistr11 < 0 || fragmentLength_plmnidentitylistr11 < 0 || fragmentLength_plmnidentitylistr11 > int64(^uint(0)>>1) || fragmentOffset_plmnidentitylistr11 > int64(^uint(0)>>1)-fragmentLength_plmnidentitylistr11 {
 			return fmt.Errorf("collection fragment count out of range")
@@ -4143,7 +4143,7 @@ func (v *VarWLANMobilityConfig) MarshalUPERTo(bb *uper.BitBuffer) error {
 		return err
 	}
 	if v.WlanMobilitySetR13 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.WlanMobilitySetR13)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_wlanmobilitysetr13, fragmentLength_wlanmobilitysetr13 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.WlanMobilitySetR13)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_wlanmobilitysetr13, fragmentLength_wlanmobilitysetr13 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_wlanmobilitysetr13 < 0 || fragmentOffset_wlanmobilitysetr13 > int64(len(v.WlanMobilitySetR13)) || fragmentLength_wlanmobilitysetr13 < 0 || fragmentLength_wlanmobilitysetr13 > int64(len(v.WlanMobilitySetR13[fragmentOffset_wlanmobilitysetr13:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -4217,7 +4217,7 @@ func (v *VarWLANMobilityConfig) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_wlanmobilitysetr13 {
 		toleranceMark_wlanmobilitysetr13 := bb.EnterComponent("WlanMobilitySetR13")
 		tmp_wlanmobilitysetr13 := make(WLANIdListR13, 0)
-		_, errCollection_wlanmobilitysetr13 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_wlanmobilitysetr13, fragmentLength_wlanmobilitysetr13 int64) error {
+		_, errCollection_wlanmobilitysetr13 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_wlanmobilitysetr13, fragmentLength_wlanmobilitysetr13 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_wlanmobilitysetr13 < 0 || fragmentLength_wlanmobilitysetr13 < 0 || fragmentLength_wlanmobilitysetr13 > int64(^uint(0)>>1) || fragmentOffset_wlanmobilitysetr13 > int64(^uint(0)>>1)-fragmentLength_wlanmobilitysetr13 {
 				return fmt.Errorf("collection fragment count out of range")
@@ -4802,7 +4802,7 @@ func (v *CellsTriggeredListElemPhysCellIdNRR15) MarshalUPERTo(bb *uper.BitBuffer
 		return fmt.Errorf("encoding physCellId: %w", err)
 	}
 	if v.RsIndexListR15 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.RsIndexListR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, false, func(fragmentOffset_rsindexlistr15, fragmentLength_rsindexlistr15 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.RsIndexListR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, func(fragmentOffset_rsindexlistr15, fragmentLength_rsindexlistr15 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_rsindexlistr15 < 0 || fragmentOffset_rsindexlistr15 > int64(len(v.RsIndexListR15)) || fragmentLength_rsindexlistr15 < 0 || fragmentLength_rsindexlistr15 > int64(len(v.RsIndexListR15[fragmentOffset_rsindexlistr15:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -4866,7 +4866,7 @@ func (v *CellsTriggeredListElemPhysCellIdNRR15) UnmarshalUPERFrom(bb *uper.BitBu
 	v.PhysCellId = PhysCellIdNRR15(val_physcellid)
 	if opt_rsindexlistr15 {
 		tmp_rsindexlistr15 := make(SSBIndexListR15, 0)
-		_, errCollection_rsindexlistr15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, false, func(fragmentOffset_rsindexlistr15, fragmentLength_rsindexlistr15 int64) error {
+		_, errCollection_rsindexlistr15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 64, HasUpper: true}, func(fragmentOffset_rsindexlistr15, fragmentLength_rsindexlistr15 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_2: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1161
 			if fragmentOffset_rsindexlistr15 < 0 || fragmentLength_rsindexlistr15 < 0 || fragmentLength_rsindexlistr15 > int64(^uint(0)>>1) || fragmentOffset_rsindexlistr15 > int64(^uint(0)>>1)-fragmentLength_rsindexlistr15 {
 				return fmt.Errorf("collection fragment count out of range")

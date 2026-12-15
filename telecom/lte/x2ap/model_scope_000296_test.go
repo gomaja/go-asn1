@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 )
 
-func sgNBReconfigurationCompleteIEFieldfreshMust(value s12.SgNBReconfigurationCompleteIEField, err error) s12.SgNBReconfigurationCompleteIEField {
+func sgNBReconfigurationCompleteIEFieldfreshMust(value s08.SgNBReconfigurationCompleteIEField, err error) s08.SgNBReconfigurationCompleteIEField {
 	if err != nil {
 		panic(err)
 	}

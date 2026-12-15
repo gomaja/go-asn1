@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/integer_budget_test.go; SHA-256 b9c40fb087d011825d00d742a11a729fc750ec97c00e6fe3d254d3b24308ccc1.
+// Runtime source: runtime/aper/integer_budget_test.go; SHA-256 7dbc42b5fd7ded7b95ecef98b2ae0f22457932cd740b444921004b1840f362e4.
 package aper
 
 import (
@@ -98,5 +98,38 @@ func TestOIDValidationScanIsCharged(t *testing.T) {
 	// octet reader, one 3-byte string copy and one 3-byte validation scan.
 	if got := reader.Usage().Work; got != operationMetadataBytes+42 {
 		t.Fatalf("OID scan work=%d", got)
+	}
+}
+
+func TestIntegerSetBudgetBeforeTraversal(t *testing.T) {
+	ranges := []IntegerRange{{Min: 1, Max: 1}, {Min: 3, Max: 3}}
+	for _, bigValue := range []bool{false, true} {
+		state := ApplyDecodeOptions(WithLimits(Limits{MaxWork: operationMetadataBytes + 3}))
+		reader := NewBitBufferFromBytes([]byte{0})
+		if err := reader.SetDecodeOptionsAligned(state); err != nil {
+			t.Fatal(err)
+		}
+		var err error
+		if bigValue {
+			_, err = DecodeIntegerValueSetBigAligned(reader, ranges, false)
+		} else {
+			_, err = DecodeIntegerValueSetAligned(reader, ranges, false)
+		}
+		if !errors.Is(err, ErrLimit) || reader.BitPos() != 0 {
+			t.Errorf("big=%t: unchecked set decode: %v", bigValue, err)
+		}
+		budget, err := EncodeBudget(WithEncodeLimits(Limits{MaxWork: operationMetadataBytes + 3}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		writer := NewBudgetBuffer(budget)
+		if bigValue {
+			err = EncodeIntegerValueSetBigAligned(writer, big.NewInt(1), ranges, false)
+		} else {
+			err = EncodeIntegerValueSetAligned(writer, 1, ranges, false)
+		}
+		if !errors.Is(err, ErrLimit) || writer.BitPos() != 0 {
+			t.Errorf("big=%t: unchecked set encode: %v", bigValue, err)
+		}
 	}
 }

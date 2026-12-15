@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/character_guards_test.go; SHA-256 ae649c7e86ce9d7ca2780264d0f999b49f4b59d023cd75268c8ee43083aeb546.
+// Runtime source: runtime/uper/character_guards_test.go; SHA-256 e3b5f3c22bf190655d16e2fbd8108a4ae61d5bd4f19a0d8429d7084983385ae5.
 package uper
 
 import (
@@ -110,7 +110,7 @@ func TestCharacterInternalSafetyGuards(t *testing.T) {
 			t.Fatal("invalid internal read accepted")
 		}
 	}
-	if err := encodeLengthDelimitedCharacters(NewBitBuffer(), "invalid", 99, characterCodec{bits: 7, valueBits: 7}, false); err == nil {
+	if err := encodeLengthDelimitedCharacters(NewBitBuffer(), "invalid", 99, characterCodec{bits: 7, valueBits: 7}); err == nil {
 		t.Fatal("invalid internal count accepted")
 	}
 	var log ToleranceLog
@@ -122,14 +122,14 @@ func TestCharacterInternalSafetyGuards(t *testing.T) {
 		t.Fatal("character count limit changed")
 	}
 	codec := characterCodec{bits: 0, valueBits: 1}
-	if _, _, err := decodeLengthDelimitedCharacters(NewBitBufferFromBytes([]byte{0xc4, 0}), codec, false, math.MaxInt64); err != nil {
+	if _, _, err := decodeLengthDelimitedCharacters(NewBitBufferFromBytes([]byte{0xc4, 0}), codec, math.MaxInt64); err != nil {
 		t.Fatal(err)
 	}
 	reader = NewBitBufferFromBytes([]byte{13})
 	if err := reader.SetDecodeOptions(DecodeOptions{MaxZeroWidthCharacters: 12}); err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := decodeLengthDelimitedCharacters(reader, codec, false, math.MaxInt64); !errors.Is(err, ErrResourceLimit) {
+	if _, _, err := decodeLengthDelimitedCharacters(reader, codec, math.MaxInt64); !errors.Is(err, ErrResourceLimit) {
 		t.Fatal("zero width limit ignored", err)
 	}
 }

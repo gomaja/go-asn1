@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 )
 
-func eNDCResourceStatusFailurefreshMust(value s14.ENDCResourceStatusFailure, err error) s14.ENDCResourceStatusFailure {
+func eNDCResourceStatusFailurefreshMust(value s10.ENDCResourceStatusFailure, err error) s10.ENDCResourceStatusFailure {
 	if err != nil {
 		panic(err)
 	}

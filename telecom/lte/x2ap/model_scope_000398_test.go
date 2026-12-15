@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
+	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
 )
 
-func cPCCancelIEFieldfreshMust(value s11.CPCCancelIEField, err error) s11.CPCCancelIEField {
+func cPCCancelIEFieldfreshMust(value s07.CPCCancelIEField, err error) s07.CPCCancelIEField {
 	if err != nil {
 		panic(err)
 	}

@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func handoverCancelfreshMust(value s19.HandoverCancel, err error) s19.HandoverCancel {
+func handoverCancelfreshMust(value s15.HandoverCancel, err error) s15.HandoverCancel {
 	if err != nil {
 		panic(err)
 	}

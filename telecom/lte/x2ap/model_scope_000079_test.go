@@ -4,12 +4,12 @@ package x2ap
 
 import (
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 	strings "strings"
 	testing "testing"
 )
 
-func portRequireRepeated(t *testing.T, report s12.ValidationReport, id s00.ProtocolIEID, index string) {
+func portRequireRepeated(t *testing.T, report s08.ValidationReport, id s00.ProtocolIEID, index string) {
 	t.Helper()
 	count := 0
 	for _, issue := range report.Issues {

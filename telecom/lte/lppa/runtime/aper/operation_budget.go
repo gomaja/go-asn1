@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/operation_budget.go; SHA-256 599de53e7621b30cd50fc5a61384550a25b5d1fa888966ee59f6900f9c48b4cf.
+// Runtime source: runtime/aper/operation_budget.go; SHA-256 83906c532f7f8663f645226e622a5a291206a9845a740164d83f13a218ff79c5.
 package aper
 
 import (
@@ -89,8 +89,14 @@ func (bb *BitBuffer) resourceError(message string) error {
 	}
 	location := Location{}
 	budget.locating = true
-	if budget.reading && bb.BitPos() >= 0 {
-		location.Spans, location.HasWireLocation = originalRange(bb, uint64(bb.BitPos()), uint64(bb.BitPos()))
+	reader := bb
+	// Snapshot copies share the decode budget but have no cursor. Locate
+	// their failure at the complete root reader's consumed boundary.
+	if budget.reading && !reader.sourceReader && budget.owner != nil && budget.owner.nextBuffer > 0 && len(budget.owner.buffers) != 0 {
+		reader = &budget.owner.buffers[0]
+	}
+	if budget.reading && reader.BitPos() >= 0 {
+		location.Spans, location.HasWireLocation = originalRange(reader, uint64(reader.BitPos()), uint64(reader.BitPos()))
 	}
 	budget.locating = false
 	budget.err = &DecodeError{Kind: Limit, Location: location, Err: fmt.Errorf("%w: %s", ErrResourceLimit, message)}

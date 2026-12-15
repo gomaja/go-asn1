@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func secondaryRATDataUsageReportfreshMust(value s19.SecondaryRATDataUsageReport, err error) s19.SecondaryRATDataUsageReport {
+func secondaryRATDataUsageReportfreshMust(value s15.SecondaryRATDataUsageReport, err error) s15.SecondaryRATDataUsageReport {
 	if err != nil {
 		panic(err)
 	}

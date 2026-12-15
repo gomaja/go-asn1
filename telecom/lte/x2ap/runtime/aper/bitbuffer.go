@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/bitbuffer.go; SHA-256 7d9a10a7160aed090a9c18bd368ed4c2448a9b7fe4cd8207f87f8523ba191f16.
+// Runtime source: runtime/aper/bitbuffer.go; SHA-256 d6f647aa6cff32bd4af4b1d2bb5872c4a40c84b988cc2e15b95874d516511281.
 package aper
 
 import (
@@ -57,7 +57,7 @@ func (bb *BitBuffer) setDecodeSettings(options decodeSettings) error {
 			}
 		}
 		if owner := bb.budget.owner; bb.sourceReader && !bb.ownedInput && owner != nil {
-			bb.ownedInput = len(bb.data) == len(owner.original) && (len(bb.data) == 0 || &bb.data[0] == &owner.original[0])
+			bb.ownedInput = sameInput(bb.data, owner.original)
 		}
 		if bb.budget.err != nil {
 			return bb.budget.err
@@ -351,7 +351,8 @@ func (bb *BitBuffer) ReadBytes(n int) ([]byte, error) {
 	return result, nil
 }
 
-// Bytes returns the underlying byte slice, with the last byte zero-padded.
+// Bytes returns the writer's storage or a copy of borrowed input, joining
+// any fragments. A failed reservation returns nil and latches the budget error.
 func (bb *BitBuffer) Bytes() []byte {
 	if bb.sourceReader && (bb.nested || bb.ownsInput()) {
 		data, _ := bb.copyInputOctets()
@@ -669,4 +670,8 @@ func (bb *BitBuffer) prepareInputWrite() error {
 	bb.data = data
 	bb.sourceReader = false
 	return nil
+}
+
+func sameInput(data, original []byte) bool {
+	return len(data) == len(original) && (len(data) == 0 || &data[0] == &original[0])
 }

@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "generator": "map-gsm0902_v4_19_1",
+  "files": [
+    {
+      "path": "gsm0902_v4_19_1/COVERAGE.json",
+      "sha256": "890c1a7f88c326f0c0aeafd3492a5b56a4612197dd9b48c31a84f922e89f5564",
+      "role": "auxiliary"
+    },
+    {
+      "path": "gsm0902_v4_19_1/DATATYPE-SOURCES.json",
+      "sha256": "029551f30b58a0c84a86573c78491e3031a9f0a62685640ab024cfba290de620",
+      "role": "auxiliary"
+    },
+    {
+      "path": "gsm0902_v4_19_1/NATIVE-MACROS.json",
+      "sha256": "a1982db006d005c5349085831587fcaa102d76a0e8014d45db25b3d5a707ef84",
+      "role": "auxiliary"
+    },
+    {
+      "path": "gsm0902_v4_19_1/RELEASE-EVIDENCE.json",
+      "sha256": "15a3f1523dd3dff2e8013b0cd9f40577b950fd15c31451a13c6b68bd8112f3bc",
+      "role": "evidence"
+    },
+    {
+      "path": "gsm0902_v4_19_1/SYNTHETIC-ORACLE.json",
+      "sha256": "6e7a745f67e09af38d8778735b091043f5394239cb5d40f7e2e9545ce2189374",
+      "role": "auxiliary"
+    },
+    {
+      "path": "gsm0902_v4_19_1/VERSION-COMMENTS.json",
+      "sha256": "265255d5b2d657eaa70282713b3477af61c653defc73acacc10c6ed2c162fdcd",
+      "role": "auxiliary"
+    },
+    {
+      "path": "gsm0902_v4_19_1/ber-error-paths.go",
+      "sha256": "53c679efde655999987cc667f0d288ac8aba863eb5296151eba8412054a6d1ea",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/ber_value.go",
+      "sha256": "70d22fb22a1b7ed57a4e8b1ee4ecfebddb8b6a9e73f14bfb51751b24d5fa0849",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/descriptors.go",
+      "sha256": "4081d054d909b8aa96d0f00513b96f4b6d98bd8239b1bdc54304ecd658bcf3db",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/doc.go",
+      "sha256": "5027def91162b394a0d06b118eab02ec555ab267a8e6afa1887eb4a1c9f24b8e",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/edition-bits_test.go",
+      "sha256": "6da7f2441727fd907fd6faa5887303395f0635f07505ac6793a3cb5d40a0565e",
+      "role": "test"
+    },
+    {
+      "path": "gsm0902_v4_19_1/edition-encoding.json",
+      "sha256": "cddb188ecc4a7484ec815645719fd6d74971bc9ebe473e02f22a902e19211d32",
+      "role": "auxiliary"
+    },
+    {
+      "path": "gsm0902_v4_19_1/edition-formal.json",
+      "sha256": "09c830f188b22f5d9c86b0464733b491f11ad52079b805837a973860d9b6e8f5",
+      "role": "auxiliary"
+    },
+    {
+      "path": "gsm0902_v4_19_1/edition-validation_test.go",
+      "sha256": "85d7c9bbdc16b3fae378a5061bed8372c6dfbb9f7f62179173db8a8deb5a4545",
+      "role": "test"
+    },
+    {
+      "path": "gsm0902_v4_19_1/edition-values.json",
+      "sha256": "58812b09eda5a6260d35a632d8c518cfb4861094306a2365272a33b4b1c45f4a",
+      "role": "auxiliary"
+    },
+    {
+      "path": "gsm0902_v4_19_1/edition-values_test.go",
+      "sha256": "054b0283dd4cecd4b0c22f3700159dab499ae45991704d0de8ca8fd31bb4fddb",
+      "role": "test"
+    },
+    {
+      "path": "gsm0902_v4_19_1/macro-catalogue.go",
+      "sha256": "a60462969eebb8ab87bbdd565d3a49692b706cf19b4c8178c90bd0c0c3410956",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mapapplicationcontexts.go",
+      "sha256": "56d62b95c0eabd5c93737850c000fa95d8de50f3dcc85eec47b20ae8cceba3e3",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mapbscode.go",
+      "sha256": "a85e71520c96fb312076051d951fe222b6b8a30a00c587385695777d74d05ffc",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mapchdatatypes.go",
+      "sha256": "4a7cfbb7e48a99dcbbef65aff91d58c94ca7fac838208b9730859aea78003116",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mapcommondatatypes.go",
+      "sha256": "9ce67e6c6838eebfbaa641f1c0916c95d7ee1e079f549328d82e1e8b80e5c0c5",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mapdialogueinformation.go",
+      "sha256": "d30c74bdac2d6e12fedcaaf9e00c971a82d449a836d2bacfecbc3f993a34471a",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/maperdatatypes.go",
+      "sha256": "c2ab8ed9310ee51fc9dd3507240999b224320303cc48ec72e1f92b81d8042e90",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mapmsdatatypes.go",
+      "sha256": "21eb9df638f4bd397272dcc921920e40cba960c5b1dae55fc3c42370e76c823d",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mapomdatatypes.go",
+      "sha256": "c2adaf1bb496b892511d939acef1e4b36589c904ef4edc1b61a8b163c4e0b385",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mapsmdatatypes.go",
+      "sha256": "55f8eaf62d2a38662622215083dc7a0a71f91766c9028c2175761f4d891ad387",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mapsscode.go",
+      "sha256": "c0c137a2d7ce81fe35f40750da2c7f21e432c83e9e536527975a1ffd8f33db51",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mapssdatatypes.go",
+      "sha256": "2f1cc1b374a6c9196f1fdc69463f9e87bf0ad2df125e18002fedeb23d0955f42",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/maptscode.go",
+      "sha256": "e6118c597e95e6f397b02cec604058e80edb75b357131a74a33732097639ed4b",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/mobiledomaindefinitions.go",
+      "sha256": "671e642bb8e654e355ce74989a865ad89df412938b7557f247eef17030202e1d",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/named_bits.go",
+      "sha256": "bb151e59a90c4cbb960aeebcf526e485b80ccb3c6d997824392123841aa6912d",
+      "role": "source"
+    },
+    {
+      "path": "gsm0902_v4_19_1/typed-coverage_test.go",
+      "sha256": "bee67173a57e7d5c3090f1d631e864ac3c496703fe825dc62974c90ad6c05677",
+      "role": "test"
+    },
+    {
+      "path": "gsm0902_v4_19_1/value-codecs.go",
+      "sha256": "9b80678dc04dd2c6c8017c60a4b284fc9144465155ae4caaf8ecc45ac62e8771",
+      "role": "source"
+    }
+  ]
+}

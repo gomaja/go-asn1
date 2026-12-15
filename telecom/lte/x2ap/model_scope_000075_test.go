@@ -5,18 +5,16 @@ package x2ap
 import (
 	bytes "bytes"
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
+	s09 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s09"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
 	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
 	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
 	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	s16 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s16"
-	s17 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s17"
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
-	s20 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s20"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
@@ -25,41 +23,41 @@ import (
 // from minimal source-allowed IE sets; golden bytes use an independent encoder.
 func TestEveryProcedureFreshConstruction(t *testing.T) {
 	t.Run("HandoverRequest", func(t *testing.T) {
-		var fields s18.HandoverRequestIEContainer
-		v0, _, err0 := s18.HandoverRequestIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s13.HandoverRequestIEContainer
+		v0, _, err0 := s13.HandoverRequestIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, handoverRequestIEFieldfreshMust(s18.HandoverRequestIEs().OldENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s18.HandoverRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, handoverRequestIEFieldfreshMust(s13.HandoverRequestIEs().OldENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s13.HandoverRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, handoverRequestIEFieldfreshMust(s18.HandoverRequestIEs().Cause().New(v1.Value)))
-		v2, _, err2 := s18.HandoverRequestIEs().TargetCellID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, handoverRequestIEFieldfreshMust(s13.HandoverRequestIEs().Cause().New(v1.Value)))
+		v2, _, err2 := s13.HandoverRequestIEs().TargetCellID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, handoverRequestIEFieldfreshMust(s18.HandoverRequestIEs().TargetCellID().New(v2.Value)))
-		v3, _, err3 := s18.HandoverRequestIEs().GUMMEIID().Codec().DecodeAPER(freshHex("00000000000000"))
+		fields = append(fields, handoverRequestIEFieldfreshMust(s13.HandoverRequestIEs().TargetCellID().New(v2.Value)))
+		v3, _, err3 := s13.HandoverRequestIEs().GUMMEIID().Codec().DecodeAPER(freshHex("00000000000000"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, handoverRequestIEFieldfreshMust(s18.HandoverRequestIEs().GUMMEIID().New(v3.Value)))
-		v4, _, err4 := s18.HandoverRequestIEs().UEContextInformation().Codec().DecodeAPER(freshHex("00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004400b000000000000000000000000"))
+		fields = append(fields, handoverRequestIEFieldfreshMust(s13.HandoverRequestIEs().GUMMEIID().New(v3.Value)))
+		v4, _, err4 := s13.HandoverRequestIEs().UEContextInformation().Codec().DecodeAPER(freshHex("00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004400b000000000000000000000000"))
 		if err4 != nil {
 			t.Fatal(err4)
 		}
-		fields = append(fields, handoverRequestIEFieldfreshMust(s18.HandoverRequestIEs().UEContextInformation().New(v4.Value)))
-		v5, _, err5 := s18.HandoverRequestIEs().UEHistoryInformation().Codec().DecodeAPER(freshHex("000000000000000000000000"))
+		fields = append(fields, handoverRequestIEFieldfreshMust(s13.HandoverRequestIEs().UEContextInformation().New(v4.Value)))
+		v5, _, err5 := s13.HandoverRequestIEs().UEHistoryInformation().Codec().DecodeAPER(freshHex("000000000000000000000000"))
 		if err5 != nil {
 			t.Fatal(err5)
 		}
-		fields = append(fields, handoverRequestIEFieldfreshMust(s18.HandoverRequestIEs().UEHistoryInformation().New(v5.Value)))
-		body := handoverRequestfreshMust(s19.NewHandoverRequest(fields))
-		env := initiatingMessagefreshMust(s19.HandoverPreparationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, handoverRequestIEFieldfreshMust(s13.HandoverRequestIEs().UEHistoryInformation().New(v5.Value)))
+		body := handoverRequestfreshMust(s15.NewHandoverRequest(fields))
+		env := initiatingMessagefreshMust(s15.HandoverPreparationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -69,31 +67,31 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("HandoverRequestAcknowledge", func(t *testing.T) {
-		var fields s14.HandoverRequestAcknowledgeIEContainer
-		v0, _, err0 := s14.HandoverRequestAcknowledgeIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s10.HandoverRequestAcknowledgeIEContainer
+		v0, _, err0 := s10.HandoverRequestAcknowledgeIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, handoverRequestAcknowledgeIEFieldfreshMust(s14.HandoverRequestAcknowledgeIEs().OldENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s14.HandoverRequestAcknowledgeIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, handoverRequestAcknowledgeIEFieldfreshMust(s10.HandoverRequestAcknowledgeIEs().OldENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s10.HandoverRequestAcknowledgeIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, handoverRequestAcknowledgeIEFieldfreshMust(s14.HandoverRequestAcknowledgeIEs().NewENBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s14.HandoverRequestAcknowledgeIEs().ERABsAdmittedList().Codec().DecodeAPER(freshHex("00000040020000"))
+		fields = append(fields, handoverRequestAcknowledgeIEFieldfreshMust(s10.HandoverRequestAcknowledgeIEs().NewENBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s10.HandoverRequestAcknowledgeIEs().ERABsAdmittedList().Codec().DecodeAPER(freshHex("00000040020000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, handoverRequestAcknowledgeIEFieldfreshMust(s14.HandoverRequestAcknowledgeIEs().ERABsAdmittedList().New(v2.Value)))
-		v3, _, err3 := s14.HandoverRequestAcknowledgeIEs().TargeteNBtoSourceENBTransparentContainer().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, handoverRequestAcknowledgeIEFieldfreshMust(s10.HandoverRequestAcknowledgeIEs().ERABsAdmittedList().New(v2.Value)))
+		v3, _, err3 := s10.HandoverRequestAcknowledgeIEs().TargeteNBtoSourceENBTransparentContainer().Codec().DecodeAPER(freshHex("00"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, handoverRequestAcknowledgeIEFieldfreshMust(s14.HandoverRequestAcknowledgeIEs().TargeteNBtoSourceENBTransparentContainer().New(v3.Value)))
-		body := handoverRequestAcknowledgefreshMust(s19.NewHandoverRequestAcknowledge(fields))
-		env := successfulOutcomefreshMust(s19.HandoverPreparationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, handoverRequestAcknowledgeIEFieldfreshMust(s10.HandoverRequestAcknowledgeIEs().TargeteNBtoSourceENBTransparentContainer().New(v3.Value)))
+		body := handoverRequestAcknowledgefreshMust(s15.NewHandoverRequestAcknowledge(fields))
+		env := successfulOutcomefreshMust(s15.HandoverPreparationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -103,21 +101,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("HandoverPreparationFailure", func(t *testing.T) {
-		var fields s11.HandoverPreparationFailureIEContainer
-		v0, _, err0 := s11.HandoverPreparationFailureIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.HandoverPreparationFailureIEContainer
+		v0, _, err0 := s08.HandoverPreparationFailureIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, handoverPreparationFailureIEFieldfreshMust(s11.HandoverPreparationFailureIEs().OldENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.HandoverPreparationFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, handoverPreparationFailureIEFieldfreshMust(s08.HandoverPreparationFailureIEs().OldENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.HandoverPreparationFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, handoverPreparationFailureIEFieldfreshMust(s11.HandoverPreparationFailureIEs().Cause().New(v1.Value)))
-		body := handoverPreparationFailurefreshMust(s14.NewHandoverPreparationFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.HandoverPreparationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, handoverPreparationFailureIEFieldfreshMust(s08.HandoverPreparationFailureIEs().Cause().New(v1.Value)))
+		body := handoverPreparationFailurefreshMust(s10.NewHandoverPreparationFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.HandoverPreparationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -127,26 +125,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SNStatusTransfer", func(t *testing.T) {
-		var fields s15.SNStatusTransferIEContainer
-		v0, _, err0 := s15.SNStatusTransferIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SNStatusTransferIEContainer
+		v0, _, err0 := s11.SNStatusTransferIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sNStatusTransferIEFieldfreshMust(s15.SNStatusTransferIEs().OldENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SNStatusTransferIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sNStatusTransferIEFieldfreshMust(s11.SNStatusTransferIEs().OldENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.SNStatusTransferIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sNStatusTransferIEFieldfreshMust(s15.SNStatusTransferIEs().NewENBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s15.SNStatusTransferIEs().ERABsSubjectToStatusTransferList().Codec().DecodeAPER(freshHex("000013400b0000000000000000000000"))
+		fields = append(fields, sNStatusTransferIEFieldfreshMust(s11.SNStatusTransferIEs().NewENBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s11.SNStatusTransferIEs().ERABsSubjectToStatusTransferList().Codec().DecodeAPER(freshHex("000013400b0000000000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sNStatusTransferIEFieldfreshMust(s15.SNStatusTransferIEs().ERABsSubjectToStatusTransferList().New(v2.Value)))
-		body := sNStatusTransferfreshMust(s19.NewSNStatusTransfer(fields))
-		env := initiatingMessagefreshMust(s19.SnStatusTransferProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sNStatusTransferIEFieldfreshMust(s11.SNStatusTransferIEs().ERABsSubjectToStatusTransferList().New(v2.Value)))
+		body := sNStatusTransferfreshMust(s15.NewSNStatusTransfer(fields))
+		env := initiatingMessagefreshMust(s15.SnStatusTransferProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -156,21 +154,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("UEContextRelease", func(t *testing.T) {
-		var fields s12.UEContextReleaseIEContainer
-		v0, _, err0 := s12.UEContextReleaseIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.UEContextReleaseIEContainer
+		v0, _, err0 := s08.UEContextReleaseIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, uEContextReleaseIEFieldfreshMust(s12.UEContextReleaseIEs().OldENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.UEContextReleaseIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, uEContextReleaseIEFieldfreshMust(s08.UEContextReleaseIEs().OldENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.UEContextReleaseIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, uEContextReleaseIEFieldfreshMust(s12.UEContextReleaseIEs().NewENBUEX2APID().New(v1.Value)))
-		body := uEContextReleasefreshMust(s20.NewUEContextRelease(fields))
-		env := initiatingMessagefreshMust(s20.UEContextReleaseProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, uEContextReleaseIEFieldfreshMust(s08.UEContextReleaseIEs().NewENBUEX2APID().New(v1.Value)))
+		body := uEContextReleasefreshMust(s16.NewUEContextRelease(fields))
+		env := initiatingMessagefreshMust(s16.UEContextReleaseProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -180,21 +178,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("HandoverCancel", func(t *testing.T) {
-		var fields s14.HandoverCancelIEContainer
-		v0, _, err0 := s14.HandoverCancelIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s10.HandoverCancelIEContainer
+		v0, _, err0 := s10.HandoverCancelIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, handoverCancelIEFieldfreshMust(s14.HandoverCancelIEs().OldENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s14.HandoverCancelIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, handoverCancelIEFieldfreshMust(s10.HandoverCancelIEs().OldENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s10.HandoverCancelIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, handoverCancelIEFieldfreshMust(s14.HandoverCancelIEs().Cause().New(v1.Value)))
-		body := handoverCancelfreshMust(s19.NewHandoverCancel(fields))
-		env := initiatingMessagefreshMust(s19.HandoverCancelProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, handoverCancelIEFieldfreshMust(s10.HandoverCancelIEs().Cause().New(v1.Value)))
+		body := handoverCancelfreshMust(s15.NewHandoverCancel(fields))
+		env := initiatingMessagefreshMust(s15.HandoverCancelProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -204,31 +202,31 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("HandoverReport", func(t *testing.T) {
-		var fields s11.HandoverReportIEContainer
-		v0, _, err0 := s11.HandoverReportIEs().HandoverReportType().Codec().DecodeAPER(freshHex("00"))
+		var fields s07.HandoverReportIEContainer
+		v0, _, err0 := s07.HandoverReportIEs().HandoverReportType().Codec().DecodeAPER(freshHex("00"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, handoverReportIEFieldfreshMust(s11.HandoverReportIEs().HandoverReportType().New(v0.Value)))
-		v1, _, err1 := s11.HandoverReportIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, handoverReportIEFieldfreshMust(s07.HandoverReportIEs().HandoverReportType().New(v0.Value)))
+		v1, _, err1 := s07.HandoverReportIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, handoverReportIEFieldfreshMust(s11.HandoverReportIEs().Cause().New(v1.Value)))
-		v2, _, err2 := s11.HandoverReportIEs().SourceCellECGI().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, handoverReportIEFieldfreshMust(s07.HandoverReportIEs().Cause().New(v1.Value)))
+		v2, _, err2 := s07.HandoverReportIEs().SourceCellECGI().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, handoverReportIEFieldfreshMust(s11.HandoverReportIEs().SourceCellECGI().New(v2.Value)))
-		v3, _, err3 := s11.HandoverReportIEs().FailureCellECGI().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, handoverReportIEFieldfreshMust(s07.HandoverReportIEs().SourceCellECGI().New(v2.Value)))
+		v3, _, err3 := s07.HandoverReportIEs().FailureCellECGI().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, handoverReportIEFieldfreshMust(s11.HandoverReportIEs().FailureCellECGI().New(v3.Value)))
-		body := handoverReportfreshMust(s19.NewHandoverReport(fields))
-		env := initiatingMessagefreshMust(s19.HandoverReportProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, handoverReportIEFieldfreshMust(s07.HandoverReportIEs().FailureCellECGI().New(v3.Value)))
+		body := handoverReportfreshMust(s15.NewHandoverReport(fields))
+		env := initiatingMessagefreshMust(s15.HandoverReportProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -238,11 +236,11 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ErrorIndication", func(t *testing.T) {
-		var fields s11.ErrorIndicationIEContainer
-		body := errorIndicationfreshMust(s19.NewErrorIndication(fields))
-		env := initiatingMessagefreshMust(s19.ErrorIndicationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		var fields s08.ErrorIndicationIEContainer
+		body := errorIndicationfreshMust(s15.NewErrorIndication(fields))
+		env := initiatingMessagefreshMust(s15.ErrorIndicationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -252,16 +250,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ResetRequest", func(t *testing.T) {
-		var fields s07.ResetRequestIEContainer
-		v0, _, err0 := s07.ResetRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		var fields s04.ResetRequestIEContainer
+		v0, _, err0 := s04.ResetRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, resetRequestIEFieldfreshMust(s07.ResetRequestIEs().Cause().New(v0.Value)))
-		body := resetRequestfreshMust(s19.NewResetRequest(fields))
-		env := initiatingMessagefreshMust(s19.ResetProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, resetRequestIEFieldfreshMust(s04.ResetRequestIEs().Cause().New(v0.Value)))
+		body := resetRequestfreshMust(s15.NewResetRequest(fields))
+		env := initiatingMessagefreshMust(s15.ResetProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -271,11 +269,11 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ResetResponse", func(t *testing.T) {
-		var fields s07.ResetResponseIEContainer
-		body := resetResponsefreshMust(s19.NewResetResponse(fields))
-		env := successfulOutcomefreshMust(s19.ResetProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		var fields s04.ResetResponseIEContainer
+		body := resetResponsefreshMust(s15.NewResetResponse(fields))
+		env := successfulOutcomefreshMust(s15.ResetProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -285,21 +283,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("X2SetupRequest", func(t *testing.T) {
-		var fields s17.X2SetupRequestIEContainer
-		v0, _, err0 := s17.X2SetupRequestIEs().GlobalENBID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		var fields s13.X2SetupRequestIEContainer
+		v0, _, err0 := s13.X2SetupRequestIEs().GlobalENBID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, x2SetupRequestIEFieldfreshMust(s17.X2SetupRequestIEs().GlobalENBID().New(v0.Value)))
-		v1, _, err1 := s17.X2SetupRequestIEs().ServedCells().Codec().DecodeAPER(freshHex("0000000000000000000000000000000000000000000000"))
+		fields = append(fields, x2SetupRequestIEFieldfreshMust(s13.X2SetupRequestIEs().GlobalENBID().New(v0.Value)))
+		v1, _, err1 := s13.X2SetupRequestIEs().ServedCells().Codec().DecodeAPER(freshHex("0000000000000000000000000000000000000000000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, x2SetupRequestIEFieldfreshMust(s17.X2SetupRequestIEs().ServedCells().New(v1.Value)))
-		body := x2SetupRequestfreshMust(s20.NewX2SetupRequest(fields))
-		env := initiatingMessagefreshMust(s20.X2SetupProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, x2SetupRequestIEFieldfreshMust(s13.X2SetupRequestIEs().ServedCells().New(v1.Value)))
+		body := x2SetupRequestfreshMust(s16.NewX2SetupRequest(fields))
+		env := initiatingMessagefreshMust(s16.X2SetupProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -309,21 +307,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("X2SetupResponse", func(t *testing.T) {
-		var fields s17.X2SetupResponseIEContainer
-		v0, _, err0 := s17.X2SetupResponseIEs().GlobalENBID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		var fields s13.X2SetupResponseIEContainer
+		v0, _, err0 := s13.X2SetupResponseIEs().GlobalENBID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, x2SetupResponseIEFieldfreshMust(s17.X2SetupResponseIEs().GlobalENBID().New(v0.Value)))
-		v1, _, err1 := s17.X2SetupResponseIEs().ServedCells().Codec().DecodeAPER(freshHex("0000000000000000000000000000000000000000000000"))
+		fields = append(fields, x2SetupResponseIEFieldfreshMust(s13.X2SetupResponseIEs().GlobalENBID().New(v0.Value)))
+		v1, _, err1 := s13.X2SetupResponseIEs().ServedCells().Codec().DecodeAPER(freshHex("0000000000000000000000000000000000000000000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, x2SetupResponseIEFieldfreshMust(s17.X2SetupResponseIEs().ServedCells().New(v1.Value)))
-		body := x2SetupResponsefreshMust(s20.NewX2SetupResponse(fields))
-		env := successfulOutcomefreshMust(s20.X2SetupProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, x2SetupResponseIEFieldfreshMust(s13.X2SetupResponseIEs().ServedCells().New(v1.Value)))
+		body := x2SetupResponsefreshMust(s16.NewX2SetupResponse(fields))
+		env := successfulOutcomefreshMust(s16.X2SetupProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -333,16 +331,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("X2SetupFailure", func(t *testing.T) {
-		var fields s07.X2SetupFailureIEContainer
-		v0, _, err0 := s07.X2SetupFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		var fields s04.X2SetupFailureIEContainer
+		v0, _, err0 := s04.X2SetupFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, x2SetupFailureIEFieldfreshMust(s07.X2SetupFailureIEs().Cause().New(v0.Value)))
-		body := x2SetupFailurefreshMust(s14.NewX2SetupFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s20.X2SetupProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, x2SetupFailureIEFieldfreshMust(s04.X2SetupFailureIEs().Cause().New(v0.Value)))
+		body := x2SetupFailurefreshMust(s10.NewX2SetupFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s16.X2SetupProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -352,16 +350,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("LoadInformation", func(t *testing.T) {
-		var fields s14.LoadInformationIEContainer
-		v0, _, err0 := s14.LoadInformationIEs().CellInformation().Codec().DecodeAPER(freshHex("00000740080000000000000000"))
+		var fields s10.LoadInformationIEContainer
+		v0, _, err0 := s10.LoadInformationIEs().CellInformation().Codec().DecodeAPER(freshHex("00000740080000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, loadInformationIEFieldfreshMust(s14.LoadInformationIEs().CellInformation().New(v0.Value)))
-		body := loadInformationfreshMust(s19.NewLoadInformation(fields))
-		env := initiatingMessagefreshMust(s19.LoadIndicationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, loadInformationIEFieldfreshMust(s10.LoadInformationIEs().CellInformation().New(v0.Value)))
+		body := loadInformationfreshMust(s15.NewLoadInformation(fields))
+		env := initiatingMessagefreshMust(s15.LoadIndicationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -371,11 +369,11 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENBConfigurationUpdate", func(t *testing.T) {
-		var fields s17.ENBConfigurationUpdateIEContainer
-		body := eNBConfigurationUpdatefreshMust(s19.NewENBConfigurationUpdate(fields))
-		env := initiatingMessagefreshMust(s19.ENBConfigurationUpdateProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		var fields s13.ENBConfigurationUpdateIEContainer
+		body := eNBConfigurationUpdatefreshMust(s15.NewENBConfigurationUpdate(fields))
+		env := initiatingMessagefreshMust(s15.ENBConfigurationUpdateProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -385,11 +383,11 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENBConfigurationUpdateAcknowledge", func(t *testing.T) {
-		var fields s06.ENBConfigurationUpdateAcknowledgeIEContainer
-		body := eNBConfigurationUpdateAcknowledgefreshMust(s19.NewENBConfigurationUpdateAcknowledge(fields))
-		env := successfulOutcomefreshMust(s19.ENBConfigurationUpdateProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		var fields s04.ENBConfigurationUpdateAcknowledgeIEContainer
+		body := eNBConfigurationUpdateAcknowledgefreshMust(s15.NewENBConfigurationUpdateAcknowledge(fields))
+		env := successfulOutcomefreshMust(s15.ENBConfigurationUpdateProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -399,16 +397,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENBConfigurationUpdateFailure", func(t *testing.T) {
-		var fields s06.ENBConfigurationUpdateFailureIEContainer
-		v0, _, err0 := s06.ENBConfigurationUpdateFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		var fields s04.ENBConfigurationUpdateFailureIEContainer
+		v0, _, err0 := s04.ENBConfigurationUpdateFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNBConfigurationUpdateFailureIEFieldfreshMust(s06.ENBConfigurationUpdateFailureIEs().Cause().New(v0.Value)))
-		body := eNBConfigurationUpdateFailurefreshMust(s14.NewENBConfigurationUpdateFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.ENBConfigurationUpdateProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNBConfigurationUpdateFailureIEFieldfreshMust(s04.ENBConfigurationUpdateFailureIEs().Cause().New(v0.Value)))
+		body := eNBConfigurationUpdateFailurefreshMust(s10.NewENBConfigurationUpdateFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.ENBConfigurationUpdateProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -418,26 +416,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ResourceStatusRequest", func(t *testing.T) {
-		var fields s14.ResourceStatusRequestIEContainer
-		v0, _, err0 := s14.ResourceStatusRequestIEs().ENB1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		var fields s10.ResourceStatusRequestIEContainer
+		v0, _, err0 := s10.ResourceStatusRequestIEs().ENB1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, resourceStatusRequestIEFieldfreshMust(s14.ResourceStatusRequestIEs().ENB1MeasurementID().New(v0.Value)))
-		v1, _, err1 := s14.ResourceStatusRequestIEs().RegistrationRequest().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, resourceStatusRequestIEFieldfreshMust(s10.ResourceStatusRequestIEs().ENB1MeasurementID().New(v0.Value)))
+		v1, _, err1 := s10.ResourceStatusRequestIEs().RegistrationRequest().Codec().DecodeAPER(freshHex("00"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, resourceStatusRequestIEFieldfreshMust(s14.ResourceStatusRequestIEs().RegistrationRequest().New(v1.Value)))
-		v2, _, err2 := s14.ResourceStatusRequestIEs().CellToReport().Codec().DecodeAPER(freshHex("00001f40080000000000000000"))
+		fields = append(fields, resourceStatusRequestIEFieldfreshMust(s10.ResourceStatusRequestIEs().RegistrationRequest().New(v1.Value)))
+		v2, _, err2 := s10.ResourceStatusRequestIEs().CellToReport().Codec().DecodeAPER(freshHex("00001f40080000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, resourceStatusRequestIEFieldfreshMust(s14.ResourceStatusRequestIEs().CellToReport().New(v2.Value)))
-		body := resourceStatusRequestfreshMust(s19.NewResourceStatusRequest(fields))
-		env := initiatingMessagefreshMust(s19.ResourceStatusReportingInitiationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, resourceStatusRequestIEFieldfreshMust(s10.ResourceStatusRequestIEs().CellToReport().New(v2.Value)))
+		body := resourceStatusRequestfreshMust(s15.NewResourceStatusRequest(fields))
+		env := initiatingMessagefreshMust(s15.ResourceStatusReportingInitiationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -447,21 +445,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ResourceStatusResponse", func(t *testing.T) {
-		var fields s16.ResourceStatusResponseIEContainer
-		v0, _, err0 := s16.ResourceStatusResponseIEs().ENB1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		var fields s11.ResourceStatusResponseIEContainer
+		v0, _, err0 := s11.ResourceStatusResponseIEs().ENB1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, resourceStatusResponseIEFieldfreshMust(s16.ResourceStatusResponseIEs().ENB1MeasurementID().New(v0.Value)))
-		v1, _, err1 := s16.ResourceStatusResponseIEs().ENB2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		fields = append(fields, resourceStatusResponseIEFieldfreshMust(s11.ResourceStatusResponseIEs().ENB1MeasurementID().New(v0.Value)))
+		v1, _, err1 := s11.ResourceStatusResponseIEs().ENB2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, resourceStatusResponseIEFieldfreshMust(s16.ResourceStatusResponseIEs().ENB2MeasurementID().New(v1.Value)))
-		body := resourceStatusResponsefreshMust(s19.NewResourceStatusResponse(fields))
-		env := successfulOutcomefreshMust(s19.ResourceStatusReportingInitiationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, resourceStatusResponseIEFieldfreshMust(s11.ResourceStatusResponseIEs().ENB2MeasurementID().New(v1.Value)))
+		body := resourceStatusResponsefreshMust(s15.NewResourceStatusResponse(fields))
+		env := successfulOutcomefreshMust(s15.ResourceStatusReportingInitiationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -471,26 +469,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ResourceStatusFailure", func(t *testing.T) {
-		var fields s14.ResourceStatusFailureIEContainer
-		v0, _, err0 := s14.ResourceStatusFailureIEs().ENB1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		var fields s10.ResourceStatusFailureIEContainer
+		v0, _, err0 := s10.ResourceStatusFailureIEs().ENB1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, resourceStatusFailureIEFieldfreshMust(s14.ResourceStatusFailureIEs().ENB1MeasurementID().New(v0.Value)))
-		v1, _, err1 := s14.ResourceStatusFailureIEs().ENB2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		fields = append(fields, resourceStatusFailureIEFieldfreshMust(s10.ResourceStatusFailureIEs().ENB1MeasurementID().New(v0.Value)))
+		v1, _, err1 := s10.ResourceStatusFailureIEs().ENB2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, resourceStatusFailureIEFieldfreshMust(s14.ResourceStatusFailureIEs().ENB2MeasurementID().New(v1.Value)))
-		v2, _, err2 := s14.ResourceStatusFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, resourceStatusFailureIEFieldfreshMust(s10.ResourceStatusFailureIEs().ENB2MeasurementID().New(v1.Value)))
+		v2, _, err2 := s10.ResourceStatusFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, resourceStatusFailureIEFieldfreshMust(s14.ResourceStatusFailureIEs().Cause().New(v2.Value)))
-		body := resourceStatusFailurefreshMust(s14.NewResourceStatusFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.ResourceStatusReportingInitiationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, resourceStatusFailureIEFieldfreshMust(s10.ResourceStatusFailureIEs().Cause().New(v2.Value)))
+		body := resourceStatusFailurefreshMust(s10.NewResourceStatusFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.ResourceStatusReportingInitiationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -500,26 +498,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ResourceStatusUpdate", func(t *testing.T) {
-		var fields s17.ResourceStatusUpdateIEContainer
-		v0, _, err0 := s17.ResourceStatusUpdateIEs().ENB1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		var fields s12.ResourceStatusUpdateIEContainer
+		v0, _, err0 := s12.ResourceStatusUpdateIEs().ENB1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, resourceStatusUpdateIEFieldfreshMust(s17.ResourceStatusUpdateIEs().ENB1MeasurementID().New(v0.Value)))
-		v1, _, err1 := s17.ResourceStatusUpdateIEs().ENB2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		fields = append(fields, resourceStatusUpdateIEFieldfreshMust(s12.ResourceStatusUpdateIEs().ENB1MeasurementID().New(v0.Value)))
+		v1, _, err1 := s12.ResourceStatusUpdateIEs().ENB2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, resourceStatusUpdateIEFieldfreshMust(s17.ResourceStatusUpdateIEs().ENB2MeasurementID().New(v1.Value)))
-		v2, _, err2 := s17.ResourceStatusUpdateIEs().CellMeasurementResult().Codec().DecodeAPER(freshHex("00002140080000000000000000"))
+		fields = append(fields, resourceStatusUpdateIEFieldfreshMust(s12.ResourceStatusUpdateIEs().ENB2MeasurementID().New(v1.Value)))
+		v2, _, err2 := s12.ResourceStatusUpdateIEs().CellMeasurementResult().Codec().DecodeAPER(freshHex("00002140080000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, resourceStatusUpdateIEFieldfreshMust(s17.ResourceStatusUpdateIEs().CellMeasurementResult().New(v2.Value)))
-		body := resourceStatusUpdatefreshMust(s19.NewResourceStatusUpdate(fields))
-		env := initiatingMessagefreshMust(s19.ResourceStatusReportingProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, resourceStatusUpdateIEFieldfreshMust(s12.ResourceStatusUpdateIEs().CellMeasurementResult().New(v2.Value)))
+		body := resourceStatusUpdatefreshMust(s15.NewResourceStatusUpdate(fields))
+		env := initiatingMessagefreshMust(s15.ResourceStatusReportingProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -529,26 +527,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("RLFIndication", func(t *testing.T) {
-		var fields s11.RLFIndicationIEContainer
-		v0, _, err0 := s11.RLFIndicationIEs().FailureCellPCI().Codec().DecodeAPER(freshHex("000000"))
+		var fields s07.RLFIndicationIEContainer
+		v0, _, err0 := s07.RLFIndicationIEs().FailureCellPCI().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, rLFIndicationIEFieldfreshMust(s11.RLFIndicationIEs().FailureCellPCI().New(v0.Value)))
-		v1, _, err1 := s11.RLFIndicationIEs().ReEstablishmentCellECGI().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, rLFIndicationIEFieldfreshMust(s07.RLFIndicationIEs().FailureCellPCI().New(v0.Value)))
+		v1, _, err1 := s07.RLFIndicationIEs().ReEstablishmentCellECGI().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, rLFIndicationIEFieldfreshMust(s11.RLFIndicationIEs().ReEstablishmentCellECGI().New(v1.Value)))
-		v2, _, err2 := s11.RLFIndicationIEs().FailureCellCRNTI().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, rLFIndicationIEFieldfreshMust(s07.RLFIndicationIEs().ReEstablishmentCellECGI().New(v1.Value)))
+		v2, _, err2 := s07.RLFIndicationIEs().FailureCellCRNTI().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, rLFIndicationIEFieldfreshMust(s11.RLFIndicationIEs().FailureCellCRNTI().New(v2.Value)))
-		body := rLFIndicationfreshMust(s19.NewRLFIndication(fields))
-		env := initiatingMessagefreshMust(s19.RLFIndicationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, rLFIndicationIEFieldfreshMust(s07.RLFIndicationIEs().FailureCellCRNTI().New(v2.Value)))
+		body := rLFIndicationfreshMust(s15.NewRLFIndication(fields))
+		env := initiatingMessagefreshMust(s15.RLFIndicationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -558,10 +556,10 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("PrivateMessage", func(t *testing.T) {
-		body := privateMessagefreshMust(s19.NewPrivateMessage(s00.PrivateMessageIEsValuePrivateIEContainer{privateMessageIEsValuePrivateIEFieldfreshMust(s00.PrivateMessageIEs().NewOpaque(privateIEIDfreshMust(s00.NewPrivateIEIDLocal(1)), s00.CriticalityIgnore, []byte{0}))}))
-		env := initiatingMessagefreshMust(s19.PrivateMessageProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		body := privateMessagefreshMust(s15.NewPrivateMessage(s00.PrivateMessageIEsValuePrivateIEContainer{privateMessageIEsValuePrivateIEFieldfreshMust(s00.PrivateMessageIEs().NewOpaque(privateIEIDfreshMust(s00.NewPrivateIEIDLocal(1)), s00.CriticalityIgnore, []byte{0}))}))
+		env := initiatingMessagefreshMust(s15.PrivateMessageProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -571,31 +569,31 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("MobilityChangeRequest", func(t *testing.T) {
-		var fields s07.MobilityChangeRequestIEContainer
-		v0, _, err0 := s07.MobilityChangeRequestIEs().ENB1CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		var fields s04.MobilityChangeRequestIEContainer
+		v0, _, err0 := s04.MobilityChangeRequestIEs().ENB1CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, mobilityChangeRequestIEFieldfreshMust(s07.MobilityChangeRequestIEs().ENB1CellID().New(v0.Value)))
-		v1, _, err1 := s07.MobilityChangeRequestIEs().ENB2CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, mobilityChangeRequestIEFieldfreshMust(s04.MobilityChangeRequestIEs().ENB1CellID().New(v0.Value)))
+		v1, _, err1 := s04.MobilityChangeRequestIEs().ENB2CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, mobilityChangeRequestIEFieldfreshMust(s07.MobilityChangeRequestIEs().ENB2CellID().New(v1.Value)))
-		v2, _, err2 := s07.MobilityChangeRequestIEs().ENB2ProposedMobilityParameters().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, mobilityChangeRequestIEFieldfreshMust(s04.MobilityChangeRequestIEs().ENB2CellID().New(v1.Value)))
+		v2, _, err2 := s04.MobilityChangeRequestIEs().ENB2ProposedMobilityParameters().Codec().DecodeAPER(freshHex("00"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, mobilityChangeRequestIEFieldfreshMust(s07.MobilityChangeRequestIEs().ENB2ProposedMobilityParameters().New(v2.Value)))
-		v3, _, err3 := s07.MobilityChangeRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, mobilityChangeRequestIEFieldfreshMust(s04.MobilityChangeRequestIEs().ENB2ProposedMobilityParameters().New(v2.Value)))
+		v3, _, err3 := s04.MobilityChangeRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, mobilityChangeRequestIEFieldfreshMust(s07.MobilityChangeRequestIEs().Cause().New(v3.Value)))
-		body := mobilityChangeRequestfreshMust(s19.NewMobilityChangeRequest(fields))
-		env := initiatingMessagefreshMust(s19.MobilitySettingsChangeProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, mobilityChangeRequestIEFieldfreshMust(s04.MobilityChangeRequestIEs().Cause().New(v3.Value)))
+		body := mobilityChangeRequestfreshMust(s15.NewMobilityChangeRequest(fields))
+		env := initiatingMessagefreshMust(s15.MobilitySettingsChangeProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -605,21 +603,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("MobilityChangeAcknowledge", func(t *testing.T) {
-		var fields s07.MobilityChangeAcknowledgeIEContainer
-		v0, _, err0 := s07.MobilityChangeAcknowledgeIEs().ENB1CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		var fields s04.MobilityChangeAcknowledgeIEContainer
+		v0, _, err0 := s04.MobilityChangeAcknowledgeIEs().ENB1CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, mobilityChangeAcknowledgeIEFieldfreshMust(s07.MobilityChangeAcknowledgeIEs().ENB1CellID().New(v0.Value)))
-		v1, _, err1 := s07.MobilityChangeAcknowledgeIEs().ENB2CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, mobilityChangeAcknowledgeIEFieldfreshMust(s04.MobilityChangeAcknowledgeIEs().ENB1CellID().New(v0.Value)))
+		v1, _, err1 := s04.MobilityChangeAcknowledgeIEs().ENB2CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, mobilityChangeAcknowledgeIEFieldfreshMust(s07.MobilityChangeAcknowledgeIEs().ENB2CellID().New(v1.Value)))
-		body := mobilityChangeAcknowledgefreshMust(s19.NewMobilityChangeAcknowledge(fields))
-		env := successfulOutcomefreshMust(s19.MobilitySettingsChangeProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, mobilityChangeAcknowledgeIEFieldfreshMust(s04.MobilityChangeAcknowledgeIEs().ENB2CellID().New(v1.Value)))
+		body := mobilityChangeAcknowledgefreshMust(s15.NewMobilityChangeAcknowledge(fields))
+		env := successfulOutcomefreshMust(s15.MobilitySettingsChangeProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -629,26 +627,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("MobilityChangeFailure", func(t *testing.T) {
-		var fields s07.MobilityChangeFailureIEContainer
-		v0, _, err0 := s07.MobilityChangeFailureIEs().ENB1CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		var fields s04.MobilityChangeFailureIEContainer
+		v0, _, err0 := s04.MobilityChangeFailureIEs().ENB1CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, mobilityChangeFailureIEFieldfreshMust(s07.MobilityChangeFailureIEs().ENB1CellID().New(v0.Value)))
-		v1, _, err1 := s07.MobilityChangeFailureIEs().ENB2CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, mobilityChangeFailureIEFieldfreshMust(s04.MobilityChangeFailureIEs().ENB1CellID().New(v0.Value)))
+		v1, _, err1 := s04.MobilityChangeFailureIEs().ENB2CellID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, mobilityChangeFailureIEFieldfreshMust(s07.MobilityChangeFailureIEs().ENB2CellID().New(v1.Value)))
-		v2, _, err2 := s07.MobilityChangeFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, mobilityChangeFailureIEFieldfreshMust(s04.MobilityChangeFailureIEs().ENB2CellID().New(v1.Value)))
+		v2, _, err2 := s04.MobilityChangeFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, mobilityChangeFailureIEFieldfreshMust(s07.MobilityChangeFailureIEs().Cause().New(v2.Value)))
-		body := mobilityChangeFailurefreshMust(s14.NewMobilityChangeFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.MobilitySettingsChangeProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, mobilityChangeFailureIEFieldfreshMust(s04.MobilityChangeFailureIEs().Cause().New(v2.Value)))
+		body := mobilityChangeFailurefreshMust(s10.NewMobilityChangeFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.MobilitySettingsChangeProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -658,16 +656,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("CellActivationRequest", func(t *testing.T) {
-		var fields s17.CellActivationRequestIEContainer
-		v0, _, err0 := s17.CellActivationRequestIEs().ServedCellsToActivate().Codec().DecodeAPER(freshHex("000000000000000000"))
+		var fields s13.CellActivationRequestIEContainer
+		v0, _, err0 := s13.CellActivationRequestIEs().ServedCellsToActivate().Codec().DecodeAPER(freshHex("000000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, cellActivationRequestIEFieldfreshMust(s17.CellActivationRequestIEs().ServedCellsToActivate().New(v0.Value)))
-		body := cellActivationRequestfreshMust(s19.NewCellActivationRequest(fields))
-		env := initiatingMessagefreshMust(s19.CellActivationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, cellActivationRequestIEFieldfreshMust(s13.CellActivationRequestIEs().ServedCellsToActivate().New(v0.Value)))
+		body := cellActivationRequestfreshMust(s15.NewCellActivationRequest(fields))
+		env := initiatingMessagefreshMust(s15.CellActivationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -677,16 +675,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("CellActivationResponse", func(t *testing.T) {
-		var fields s13.CellActivationResponseIEContainer
-		v0, _, err0 := s13.CellActivationResponseIEs().ActivatedCellList().Codec().DecodeAPER(freshHex("000000000000000000"))
+		var fields s09.CellActivationResponseIEContainer
+		v0, _, err0 := s09.CellActivationResponseIEs().ActivatedCellList().Codec().DecodeAPER(freshHex("000000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, cellActivationResponseIEFieldfreshMust(s13.CellActivationResponseIEs().ActivatedCellList().New(v0.Value)))
-		body := cellActivationResponsefreshMust(s19.NewCellActivationResponse(fields))
-		env := successfulOutcomefreshMust(s19.CellActivationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, cellActivationResponseIEFieldfreshMust(s09.CellActivationResponseIEs().ActivatedCellList().New(v0.Value)))
+		body := cellActivationResponsefreshMust(s15.NewCellActivationResponse(fields))
+		env := successfulOutcomefreshMust(s15.CellActivationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -696,16 +694,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("CellActivationFailure", func(t *testing.T) {
-		var fields s06.CellActivationFailureIEContainer
-		v0, _, err0 := s06.CellActivationFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		var fields s04.CellActivationFailureIEContainer
+		v0, _, err0 := s04.CellActivationFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, cellActivationFailureIEFieldfreshMust(s06.CellActivationFailureIEs().Cause().New(v0.Value)))
-		body := cellActivationFailurefreshMust(s14.NewCellActivationFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.CellActivationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, cellActivationFailureIEFieldfreshMust(s04.CellActivationFailureIEs().Cause().New(v0.Value)))
+		body := cellActivationFailurefreshMust(s10.NewCellActivationFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.CellActivationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -715,16 +713,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("X2Release", func(t *testing.T) {
-		var fields s07.X2ReleaseIEContainer
-		v0, _, err0 := s07.X2ReleaseIEs().GlobalENBID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		var fields s04.X2ReleaseIEContainer
+		v0, _, err0 := s04.X2ReleaseIEs().GlobalENBID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, x2ReleaseIEFieldfreshMust(s07.X2ReleaseIEs().GlobalENBID().New(v0.Value)))
-		body := x2ReleasefreshMust(s20.NewX2Release(fields))
-		env := initiatingMessagefreshMust(s20.X2ReleaseProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, x2ReleaseIEFieldfreshMust(s04.X2ReleaseIEs().GlobalENBID().New(v0.Value)))
+		body := x2ReleasefreshMust(s16.NewX2Release(fields))
+		env := initiatingMessagefreshMust(s16.X2ReleaseProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -734,16 +732,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("X2APMessageTransfer", func(t *testing.T) {
-		var fields s13.X2APMessageTransferIEContainer
-		v0, _, err0 := s13.X2APMessageTransferIEs().RNLHeader().Codec().DecodeAPER(freshHex("0000000000000000"))
+		var fields s09.X2APMessageTransferIEContainer
+		v0, _, err0 := s09.X2APMessageTransferIEs().RNLHeader().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, x2APMessageTransferIEFieldfreshMust(s13.X2APMessageTransferIEs().RNLHeader().New(v0.Value)))
-		body := x2APMessageTransferfreshMust(s20.NewX2APMessageTransfer(fields))
-		env := initiatingMessagefreshMust(s20.X2APMessageTransferProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, x2APMessageTransferIEFieldfreshMust(s09.X2APMessageTransferIEs().RNLHeader().New(v0.Value)))
+		body := x2APMessageTransferfreshMust(s16.NewX2APMessageTransfer(fields))
+		env := initiatingMessagefreshMust(s16.X2APMessageTransferProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -753,31 +751,31 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBAdditionRequest", func(t *testing.T) {
-		var fields s15.SeNBAdditionRequestIEContainer
-		v0, _, err0 := s15.SeNBAdditionRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SeNBAdditionRequestIEContainer
+		v0, _, err0 := s11.SeNBAdditionRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBAdditionRequestIEFieldfreshMust(s15.SeNBAdditionRequestIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SeNBAdditionRequestIEs().SeNBUEAggregateMaximumBitRate().Codec().DecodeAPER(freshHex("00000000"))
+		fields = append(fields, seNBAdditionRequestIEFieldfreshMust(s11.SeNBAdditionRequestIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.SeNBAdditionRequestIEs().SeNBUEAggregateMaximumBitRate().Codec().DecodeAPER(freshHex("00000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBAdditionRequestIEFieldfreshMust(s15.SeNBAdditionRequestIEs().SeNBUEAggregateMaximumBitRate().New(v1.Value)))
-		v2, _, err2 := s15.SeNBAdditionRequestIEs().ERABsToBeAddedList().Codec().DecodeAPER(freshHex("000076000b0000000000000000000000"))
+		fields = append(fields, seNBAdditionRequestIEFieldfreshMust(s11.SeNBAdditionRequestIEs().SeNBUEAggregateMaximumBitRate().New(v1.Value)))
+		v2, _, err2 := s11.SeNBAdditionRequestIEs().ERABsToBeAddedList().Codec().DecodeAPER(freshHex("000076000b0000000000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, seNBAdditionRequestIEFieldfreshMust(s15.SeNBAdditionRequestIEs().ERABsToBeAddedList().New(v2.Value)))
-		v3, _, err3 := s15.SeNBAdditionRequestIEs().MeNBtoSeNBContainer().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, seNBAdditionRequestIEFieldfreshMust(s11.SeNBAdditionRequestIEs().ERABsToBeAddedList().New(v2.Value)))
+		v3, _, err3 := s11.SeNBAdditionRequestIEs().MeNBtoSeNBContainer().Codec().DecodeAPER(freshHex("00"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, seNBAdditionRequestIEFieldfreshMust(s15.SeNBAdditionRequestIEs().MeNBtoSeNBContainer().New(v3.Value)))
-		body := seNBAdditionRequestfreshMust(s19.NewSeNBAdditionRequest(fields))
-		env := initiatingMessagefreshMust(s19.SeNBAdditionPreparationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBAdditionRequestIEFieldfreshMust(s11.SeNBAdditionRequestIEs().MeNBtoSeNBContainer().New(v3.Value)))
+		body := seNBAdditionRequestfreshMust(s15.NewSeNBAdditionRequest(fields))
+		env := initiatingMessagefreshMust(s15.SeNBAdditionPreparationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -787,31 +785,31 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBAdditionRequestAcknowledge", func(t *testing.T) {
-		var fields s14.SeNBAdditionRequestAcknowledgeIEContainer
-		v0, _, err0 := s14.SeNBAdditionRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s10.SeNBAdditionRequestAcknowledgeIEContainer
+		v0, _, err0 := s10.SeNBAdditionRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBAdditionRequestAcknowledgeIEFieldfreshMust(s14.SeNBAdditionRequestAcknowledgeIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s14.SeNBAdditionRequestAcknowledgeIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBAdditionRequestAcknowledgeIEFieldfreshMust(s10.SeNBAdditionRequestAcknowledgeIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s10.SeNBAdditionRequestAcknowledgeIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBAdditionRequestAcknowledgeIEFieldfreshMust(s14.SeNBAdditionRequestAcknowledgeIEs().SeNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s14.SeNBAdditionRequestAcknowledgeIEs().ERABsAdmittedToBeAddedList().Codec().DecodeAPER(freshHex("00007940080000000000000000"))
+		fields = append(fields, seNBAdditionRequestAcknowledgeIEFieldfreshMust(s10.SeNBAdditionRequestAcknowledgeIEs().SeNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s10.SeNBAdditionRequestAcknowledgeIEs().ERABsAdmittedToBeAddedList().Codec().DecodeAPER(freshHex("00007940080000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, seNBAdditionRequestAcknowledgeIEFieldfreshMust(s14.SeNBAdditionRequestAcknowledgeIEs().ERABsAdmittedToBeAddedList().New(v2.Value)))
-		v3, _, err3 := s14.SeNBAdditionRequestAcknowledgeIEs().SeNBtoMeNBContainer().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, seNBAdditionRequestAcknowledgeIEFieldfreshMust(s10.SeNBAdditionRequestAcknowledgeIEs().ERABsAdmittedToBeAddedList().New(v2.Value)))
+		v3, _, err3 := s10.SeNBAdditionRequestAcknowledgeIEs().SeNBtoMeNBContainer().Codec().DecodeAPER(freshHex("00"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, seNBAdditionRequestAcknowledgeIEFieldfreshMust(s14.SeNBAdditionRequestAcknowledgeIEs().SeNBtoMeNBContainer().New(v3.Value)))
-		body := seNBAdditionRequestAcknowledgefreshMust(s19.NewSeNBAdditionRequestAcknowledge(fields))
-		env := successfulOutcomefreshMust(s19.SeNBAdditionPreparationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBAdditionRequestAcknowledgeIEFieldfreshMust(s10.SeNBAdditionRequestAcknowledgeIEs().SeNBtoMeNBContainer().New(v3.Value)))
+		body := seNBAdditionRequestAcknowledgefreshMust(s15.NewSeNBAdditionRequestAcknowledge(fields))
+		env := successfulOutcomefreshMust(s15.SeNBAdditionPreparationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -821,26 +819,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBAdditionRequestReject", func(t *testing.T) {
-		var fields s11.SeNBAdditionRequestRejectIEContainer
-		v0, _, err0 := s11.SeNBAdditionRequestRejectIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SeNBAdditionRequestRejectIEContainer
+		v0, _, err0 := s08.SeNBAdditionRequestRejectIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBAdditionRequestRejectIEFieldfreshMust(s11.SeNBAdditionRequestRejectIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.SeNBAdditionRequestRejectIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBAdditionRequestRejectIEFieldfreshMust(s08.SeNBAdditionRequestRejectIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SeNBAdditionRequestRejectIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBAdditionRequestRejectIEFieldfreshMust(s11.SeNBAdditionRequestRejectIEs().SeNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s11.SeNBAdditionRequestRejectIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBAdditionRequestRejectIEFieldfreshMust(s08.SeNBAdditionRequestRejectIEs().SeNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SeNBAdditionRequestRejectIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, seNBAdditionRequestRejectIEFieldfreshMust(s11.SeNBAdditionRequestRejectIEs().Cause().New(v2.Value)))
-		body := seNBAdditionRequestRejectfreshMust(s14.NewSeNBAdditionRequestReject(fields))
-		env := unsuccessfulOutcomefreshMust(s19.SeNBAdditionPreparationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBAdditionRequestRejectIEFieldfreshMust(s08.SeNBAdditionRequestRejectIEs().Cause().New(v2.Value)))
+		body := seNBAdditionRequestRejectfreshMust(s10.NewSeNBAdditionRequestReject(fields))
+		env := unsuccessfulOutcomefreshMust(s15.SeNBAdditionPreparationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -850,26 +848,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBReconfigurationComplete", func(t *testing.T) {
-		var fields s12.SeNBReconfigurationCompleteIEContainer
-		v0, _, err0 := s12.SeNBReconfigurationCompleteIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SeNBReconfigurationCompleteIEContainer
+		v0, _, err0 := s08.SeNBReconfigurationCompleteIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBReconfigurationCompleteIEFieldfreshMust(s12.SeNBReconfigurationCompleteIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.SeNBReconfigurationCompleteIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBReconfigurationCompleteIEFieldfreshMust(s08.SeNBReconfigurationCompleteIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SeNBReconfigurationCompleteIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBReconfigurationCompleteIEFieldfreshMust(s12.SeNBReconfigurationCompleteIEs().SeNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s12.SeNBReconfigurationCompleteIEs().ResponseInformationSeNBReconfComp().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, seNBReconfigurationCompleteIEFieldfreshMust(s08.SeNBReconfigurationCompleteIEs().SeNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SeNBReconfigurationCompleteIEs().ResponseInformationSeNBReconfComp().Codec().DecodeAPER(freshHex("00"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, seNBReconfigurationCompleteIEFieldfreshMust(s12.SeNBReconfigurationCompleteIEs().ResponseInformationSeNBReconfComp().New(v2.Value)))
-		body := seNBReconfigurationCompletefreshMust(s19.NewSeNBReconfigurationComplete(fields))
-		env := initiatingMessagefreshMust(s19.SeNBReconfigurationCompletionProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBReconfigurationCompleteIEFieldfreshMust(s08.SeNBReconfigurationCompleteIEs().ResponseInformationSeNBReconfComp().New(v2.Value)))
+		body := seNBReconfigurationCompletefreshMust(s15.NewSeNBReconfigurationComplete(fields))
+		env := initiatingMessagefreshMust(s15.SeNBReconfigurationCompletionProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -879,26 +877,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBModificationRequest", func(t *testing.T) {
-		var fields s12.SeNBModificationRequestIEContainer
-		v0, _, err0 := s12.SeNBModificationRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SeNBModificationRequestIEContainer
+		v0, _, err0 := s08.SeNBModificationRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBModificationRequestIEFieldfreshMust(s12.SeNBModificationRequestIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.SeNBModificationRequestIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBModificationRequestIEFieldfreshMust(s08.SeNBModificationRequestIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SeNBModificationRequestIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBModificationRequestIEFieldfreshMust(s12.SeNBModificationRequestIEs().SeNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s12.SeNBModificationRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBModificationRequestIEFieldfreshMust(s08.SeNBModificationRequestIEs().SeNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SeNBModificationRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, seNBModificationRequestIEFieldfreshMust(s12.SeNBModificationRequestIEs().Cause().New(v2.Value)))
-		body := seNBModificationRequestfreshMust(s19.NewSeNBModificationRequest(fields))
-		env := initiatingMessagefreshMust(s19.MeNBinitiatedSeNBModificationPreparationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBModificationRequestIEFieldfreshMust(s08.SeNBModificationRequestIEs().Cause().New(v2.Value)))
+		body := seNBModificationRequestfreshMust(s15.NewSeNBModificationRequest(fields))
+		env := initiatingMessagefreshMust(s15.MeNBinitiatedSeNBModificationPreparationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -908,21 +906,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBModificationRequestAcknowledge", func(t *testing.T) {
-		var fields s15.SeNBModificationRequestAcknowledgeIEContainer
-		v0, _, err0 := s15.SeNBModificationRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SeNBModificationRequestAcknowledgeIEContainer
+		v0, _, err0 := s11.SeNBModificationRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBModificationRequestAcknowledgeIEFieldfreshMust(s15.SeNBModificationRequestAcknowledgeIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SeNBModificationRequestAcknowledgeIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBModificationRequestAcknowledgeIEFieldfreshMust(s11.SeNBModificationRequestAcknowledgeIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.SeNBModificationRequestAcknowledgeIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBModificationRequestAcknowledgeIEFieldfreshMust(s15.SeNBModificationRequestAcknowledgeIEs().SeNBUEX2APID().New(v1.Value)))
-		body := seNBModificationRequestAcknowledgefreshMust(s19.NewSeNBModificationRequestAcknowledge(fields))
-		env := successfulOutcomefreshMust(s19.MeNBinitiatedSeNBModificationPreparationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBModificationRequestAcknowledgeIEFieldfreshMust(s11.SeNBModificationRequestAcknowledgeIEs().SeNBUEX2APID().New(v1.Value)))
+		body := seNBModificationRequestAcknowledgefreshMust(s15.NewSeNBModificationRequestAcknowledge(fields))
+		env := successfulOutcomefreshMust(s15.MeNBinitiatedSeNBModificationPreparationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -932,26 +930,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBModificationRequestReject", func(t *testing.T) {
-		var fields s12.SeNBModificationRequestRejectIEContainer
-		v0, _, err0 := s12.SeNBModificationRequestRejectIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SeNBModificationRequestRejectIEContainer
+		v0, _, err0 := s08.SeNBModificationRequestRejectIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBModificationRequestRejectIEFieldfreshMust(s12.SeNBModificationRequestRejectIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.SeNBModificationRequestRejectIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBModificationRequestRejectIEFieldfreshMust(s08.SeNBModificationRequestRejectIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SeNBModificationRequestRejectIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBModificationRequestRejectIEFieldfreshMust(s12.SeNBModificationRequestRejectIEs().SeNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s12.SeNBModificationRequestRejectIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBModificationRequestRejectIEFieldfreshMust(s08.SeNBModificationRequestRejectIEs().SeNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SeNBModificationRequestRejectIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, seNBModificationRequestRejectIEFieldfreshMust(s12.SeNBModificationRequestRejectIEs().Cause().New(v2.Value)))
-		body := seNBModificationRequestRejectfreshMust(s14.NewSeNBModificationRequestReject(fields))
-		env := unsuccessfulOutcomefreshMust(s19.MeNBinitiatedSeNBModificationPreparationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBModificationRequestRejectIEFieldfreshMust(s08.SeNBModificationRequestRejectIEs().Cause().New(v2.Value)))
+		body := seNBModificationRequestRejectfreshMust(s10.NewSeNBModificationRequestReject(fields))
+		env := unsuccessfulOutcomefreshMust(s15.MeNBinitiatedSeNBModificationPreparationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -961,26 +959,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBModificationRequired", func(t *testing.T) {
-		var fields s15.SeNBModificationRequiredIEContainer
-		v0, _, err0 := s15.SeNBModificationRequiredIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SeNBModificationRequiredIEContainer
+		v0, _, err0 := s11.SeNBModificationRequiredIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBModificationRequiredIEFieldfreshMust(s15.SeNBModificationRequiredIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SeNBModificationRequiredIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBModificationRequiredIEFieldfreshMust(s11.SeNBModificationRequiredIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.SeNBModificationRequiredIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBModificationRequiredIEFieldfreshMust(s15.SeNBModificationRequiredIEs().SeNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s15.SeNBModificationRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBModificationRequiredIEFieldfreshMust(s11.SeNBModificationRequiredIEs().SeNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s11.SeNBModificationRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, seNBModificationRequiredIEFieldfreshMust(s15.SeNBModificationRequiredIEs().Cause().New(v2.Value)))
-		body := seNBModificationRequiredfreshMust(s19.NewSeNBModificationRequired(fields))
-		env := initiatingMessagefreshMust(s19.SeNBinitiatedSeNBModificationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBModificationRequiredIEFieldfreshMust(s11.SeNBModificationRequiredIEs().Cause().New(v2.Value)))
+		body := seNBModificationRequiredfreshMust(s15.NewSeNBModificationRequired(fields))
+		env := initiatingMessagefreshMust(s15.SeNBinitiatedSeNBModificationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -990,21 +988,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBModificationConfirm", func(t *testing.T) {
-		var fields s11.SeNBModificationConfirmIEContainer
-		v0, _, err0 := s11.SeNBModificationConfirmIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SeNBModificationConfirmIEContainer
+		v0, _, err0 := s08.SeNBModificationConfirmIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBModificationConfirmIEFieldfreshMust(s11.SeNBModificationConfirmIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.SeNBModificationConfirmIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBModificationConfirmIEFieldfreshMust(s08.SeNBModificationConfirmIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SeNBModificationConfirmIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBModificationConfirmIEFieldfreshMust(s11.SeNBModificationConfirmIEs().SeNBUEX2APID().New(v1.Value)))
-		body := seNBModificationConfirmfreshMust(s19.NewSeNBModificationConfirm(fields))
-		env := successfulOutcomefreshMust(s19.SeNBinitiatedSeNBModificationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBModificationConfirmIEFieldfreshMust(s08.SeNBModificationConfirmIEs().SeNBUEX2APID().New(v1.Value)))
+		body := seNBModificationConfirmfreshMust(s15.NewSeNBModificationConfirm(fields))
+		env := successfulOutcomefreshMust(s15.SeNBinitiatedSeNBModificationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1014,26 +1012,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBModificationRefuse", func(t *testing.T) {
-		var fields s11.SeNBModificationRefuseIEContainer
-		v0, _, err0 := s11.SeNBModificationRefuseIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SeNBModificationRefuseIEContainer
+		v0, _, err0 := s08.SeNBModificationRefuseIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBModificationRefuseIEFieldfreshMust(s11.SeNBModificationRefuseIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.SeNBModificationRefuseIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBModificationRefuseIEFieldfreshMust(s08.SeNBModificationRefuseIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SeNBModificationRefuseIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBModificationRefuseIEFieldfreshMust(s11.SeNBModificationRefuseIEs().SeNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s11.SeNBModificationRefuseIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBModificationRefuseIEFieldfreshMust(s08.SeNBModificationRefuseIEs().SeNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SeNBModificationRefuseIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, seNBModificationRefuseIEFieldfreshMust(s11.SeNBModificationRefuseIEs().Cause().New(v2.Value)))
-		body := seNBModificationRefusefreshMust(s14.NewSeNBModificationRefuse(fields))
-		env := unsuccessfulOutcomefreshMust(s19.SeNBinitiatedSeNBModificationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBModificationRefuseIEFieldfreshMust(s08.SeNBModificationRefuseIEs().Cause().New(v2.Value)))
+		body := seNBModificationRefusefreshMust(s10.NewSeNBModificationRefuse(fields))
+		env := unsuccessfulOutcomefreshMust(s15.SeNBinitiatedSeNBModificationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1043,16 +1041,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBReleaseRequest", func(t *testing.T) {
-		var fields s15.SeNBReleaseRequestIEContainer
-		v0, _, err0 := s15.SeNBReleaseRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SeNBReleaseRequestIEContainer
+		v0, _, err0 := s11.SeNBReleaseRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBReleaseRequestIEFieldfreshMust(s15.SeNBReleaseRequestIEs().MeNBUEX2APID().New(v0.Value)))
-		body := seNBReleaseRequestfreshMust(s19.NewSeNBReleaseRequest(fields))
-		env := initiatingMessagefreshMust(s19.MeNBinitiatedSeNBReleaseProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBReleaseRequestIEFieldfreshMust(s11.SeNBReleaseRequestIEs().MeNBUEX2APID().New(v0.Value)))
+		body := seNBReleaseRequestfreshMust(s15.NewSeNBReleaseRequest(fields))
+		env := initiatingMessagefreshMust(s15.MeNBinitiatedSeNBReleaseProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1062,26 +1060,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBReleaseRequired", func(t *testing.T) {
-		var fields s12.SeNBReleaseRequiredIEContainer
-		v0, _, err0 := s12.SeNBReleaseRequiredIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SeNBReleaseRequiredIEContainer
+		v0, _, err0 := s08.SeNBReleaseRequiredIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBReleaseRequiredIEFieldfreshMust(s12.SeNBReleaseRequiredIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.SeNBReleaseRequiredIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBReleaseRequiredIEFieldfreshMust(s08.SeNBReleaseRequiredIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SeNBReleaseRequiredIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBReleaseRequiredIEFieldfreshMust(s12.SeNBReleaseRequiredIEs().SeNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s12.SeNBReleaseRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBReleaseRequiredIEFieldfreshMust(s08.SeNBReleaseRequiredIEs().SeNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SeNBReleaseRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, seNBReleaseRequiredIEFieldfreshMust(s12.SeNBReleaseRequiredIEs().Cause().New(v2.Value)))
-		body := seNBReleaseRequiredfreshMust(s19.NewSeNBReleaseRequired(fields))
-		env := initiatingMessagefreshMust(s19.SeNBinitiatedSeNBReleaseProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBReleaseRequiredIEFieldfreshMust(s08.SeNBReleaseRequiredIEs().Cause().New(v2.Value)))
+		body := seNBReleaseRequiredfreshMust(s15.NewSeNBReleaseRequired(fields))
+		env := initiatingMessagefreshMust(s15.SeNBinitiatedSeNBReleaseProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1091,21 +1089,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBReleaseConfirm", func(t *testing.T) {
-		var fields s15.SeNBReleaseConfirmIEContainer
-		v0, _, err0 := s15.SeNBReleaseConfirmIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SeNBReleaseConfirmIEContainer
+		v0, _, err0 := s11.SeNBReleaseConfirmIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBReleaseConfirmIEFieldfreshMust(s15.SeNBReleaseConfirmIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SeNBReleaseConfirmIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBReleaseConfirmIEFieldfreshMust(s11.SeNBReleaseConfirmIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.SeNBReleaseConfirmIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBReleaseConfirmIEFieldfreshMust(s15.SeNBReleaseConfirmIEs().SeNBUEX2APID().New(v1.Value)))
-		body := seNBReleaseConfirmfreshMust(s19.NewSeNBReleaseConfirm(fields))
-		env := successfulOutcomefreshMust(s19.SeNBinitiatedSeNBReleaseProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBReleaseConfirmIEFieldfreshMust(s11.SeNBReleaseConfirmIEs().SeNBUEX2APID().New(v1.Value)))
+		body := seNBReleaseConfirmfreshMust(s15.NewSeNBReleaseConfirm(fields))
+		env := successfulOutcomefreshMust(s15.SeNBinitiatedSeNBReleaseProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1115,26 +1113,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBCounterCheckRequest", func(t *testing.T) {
-		var fields s15.SeNBCounterCheckRequestIEContainer
-		v0, _, err0 := s15.SeNBCounterCheckRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SeNBCounterCheckRequestIEContainer
+		v0, _, err0 := s11.SeNBCounterCheckRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, seNBCounterCheckRequestIEFieldfreshMust(s15.SeNBCounterCheckRequestIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SeNBCounterCheckRequestIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, seNBCounterCheckRequestIEFieldfreshMust(s11.SeNBCounterCheckRequestIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.SeNBCounterCheckRequestIEs().SeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, seNBCounterCheckRequestIEFieldfreshMust(s15.SeNBCounterCheckRequestIEs().SeNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s15.SeNBCounterCheckRequestIEs().ERABsSubjectToCounterCheckList().Codec().DecodeAPER(freshHex("00008e40050000000000"))
+		fields = append(fields, seNBCounterCheckRequestIEFieldfreshMust(s11.SeNBCounterCheckRequestIEs().SeNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s11.SeNBCounterCheckRequestIEs().ERABsSubjectToCounterCheckList().Codec().DecodeAPER(freshHex("00008e40050000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, seNBCounterCheckRequestIEFieldfreshMust(s15.SeNBCounterCheckRequestIEs().ERABsSubjectToCounterCheckList().New(v2.Value)))
-		body := seNBCounterCheckRequestfreshMust(s19.NewSeNBCounterCheckRequest(fields))
-		env := initiatingMessagefreshMust(s19.SeNBCounterCheckProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, seNBCounterCheckRequestIEFieldfreshMust(s11.SeNBCounterCheckRequestIEs().ERABsSubjectToCounterCheckList().New(v2.Value)))
+		body := seNBCounterCheckRequestfreshMust(s15.NewSeNBCounterCheckRequest(fields))
+		env := initiatingMessagefreshMust(s15.SeNBCounterCheckProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1144,16 +1142,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("X2RemovalRequest", func(t *testing.T) {
-		var fields s13.X2RemovalRequestIEContainer
-		v0, _, err0 := s13.X2RemovalRequestIEs().GlobalENBID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		var fields s09.X2RemovalRequestIEContainer
+		v0, _, err0 := s09.X2RemovalRequestIEs().GlobalENBID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, x2RemovalRequestIEFieldfreshMust(s13.X2RemovalRequestIEs().GlobalENBID().New(v0.Value)))
-		body := x2RemovalRequestfreshMust(s20.NewX2RemovalRequest(fields))
-		env := initiatingMessagefreshMust(s20.X2RemovalProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, x2RemovalRequestIEFieldfreshMust(s09.X2RemovalRequestIEs().GlobalENBID().New(v0.Value)))
+		body := x2RemovalRequestfreshMust(s16.NewX2RemovalRequest(fields))
+		env := initiatingMessagefreshMust(s16.X2RemovalProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1163,16 +1161,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("X2RemovalResponse", func(t *testing.T) {
-		var fields s07.X2RemovalResponseIEContainer
-		v0, _, err0 := s07.X2RemovalResponseIEs().GlobalENBID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		var fields s04.X2RemovalResponseIEContainer
+		v0, _, err0 := s04.X2RemovalResponseIEs().GlobalENBID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, x2RemovalResponseIEFieldfreshMust(s07.X2RemovalResponseIEs().GlobalENBID().New(v0.Value)))
-		body := x2RemovalResponsefreshMust(s20.NewX2RemovalResponse(fields))
-		env := successfulOutcomefreshMust(s20.X2RemovalProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, x2RemovalResponseIEFieldfreshMust(s04.X2RemovalResponseIEs().GlobalENBID().New(v0.Value)))
+		body := x2RemovalResponsefreshMust(s16.NewX2RemovalResponse(fields))
+		env := successfulOutcomefreshMust(s16.X2RemovalProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1182,16 +1180,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("X2RemovalFailure", func(t *testing.T) {
-		var fields s07.X2RemovalFailureIEContainer
-		v0, _, err0 := s07.X2RemovalFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		var fields s04.X2RemovalFailureIEContainer
+		v0, _, err0 := s04.X2RemovalFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, x2RemovalFailureIEFieldfreshMust(s07.X2RemovalFailureIEs().Cause().New(v0.Value)))
-		body := x2RemovalFailurefreshMust(s14.NewX2RemovalFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s20.X2RemovalProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, x2RemovalFailureIEFieldfreshMust(s04.X2RemovalFailureIEs().Cause().New(v0.Value)))
+		body := x2RemovalFailurefreshMust(s10.NewX2RemovalFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s16.X2RemovalProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1201,31 +1199,31 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("RetrieveUEContextRequest", func(t *testing.T) {
-		var fields s11.RetrieveUEContextRequestIEContainer
-		v0, _, err0 := s11.RetrieveUEContextRequestIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.RetrieveUEContextRequestIEContainer
+		v0, _, err0 := s08.RetrieveUEContextRequestIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, retrieveUEContextRequestIEFieldfreshMust(s11.RetrieveUEContextRequestIEs().NewENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.RetrieveUEContextRequestIEs().ResumeID().Codec().DecodeAPER(freshHex("000000000000"))
+		fields = append(fields, retrieveUEContextRequestIEFieldfreshMust(s08.RetrieveUEContextRequestIEs().NewENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.RetrieveUEContextRequestIEs().ResumeID().Codec().DecodeAPER(freshHex("000000000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, retrieveUEContextRequestIEFieldfreshMust(s11.RetrieveUEContextRequestIEs().ResumeID().New(v1.Value)))
-		v2, _, err2 := s11.RetrieveUEContextRequestIEs().ShortMACI().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, retrieveUEContextRequestIEFieldfreshMust(s08.RetrieveUEContextRequestIEs().ResumeID().New(v1.Value)))
+		v2, _, err2 := s08.RetrieveUEContextRequestIEs().ShortMACI().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, retrieveUEContextRequestIEFieldfreshMust(s11.RetrieveUEContextRequestIEs().ShortMACI().New(v2.Value)))
-		v3, _, err3 := s11.RetrieveUEContextRequestIEs().NewEUTRANCellIdentifier().Codec().DecodeAPER(freshHex("00000000"))
+		fields = append(fields, retrieveUEContextRequestIEFieldfreshMust(s08.RetrieveUEContextRequestIEs().ShortMACI().New(v2.Value)))
+		v3, _, err3 := s08.RetrieveUEContextRequestIEs().NewEUTRANCellIdentifier().Codec().DecodeAPER(freshHex("00000000"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, retrieveUEContextRequestIEFieldfreshMust(s11.RetrieveUEContextRequestIEs().NewEUTRANCellIdentifier().New(v3.Value)))
-		body := retrieveUEContextRequestfreshMust(s19.NewRetrieveUEContextRequest(fields))
-		env := initiatingMessagefreshMust(s19.RetrieveUEContextProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, retrieveUEContextRequestIEFieldfreshMust(s08.RetrieveUEContextRequestIEs().NewEUTRANCellIdentifier().New(v3.Value)))
+		body := retrieveUEContextRequestfreshMust(s15.NewRetrieveUEContextRequest(fields))
+		env := initiatingMessagefreshMust(s15.RetrieveUEContextProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1235,31 +1233,31 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("RetrieveUEContextResponse", func(t *testing.T) {
-		var fields s17.RetrieveUEContextResponseIEContainer
-		v0, _, err0 := s17.RetrieveUEContextResponseIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s12.RetrieveUEContextResponseIEContainer
+		v0, _, err0 := s12.RetrieveUEContextResponseIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, retrieveUEContextResponseIEFieldfreshMust(s17.RetrieveUEContextResponseIEs().NewENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s17.RetrieveUEContextResponseIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, retrieveUEContextResponseIEFieldfreshMust(s12.RetrieveUEContextResponseIEs().NewENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s12.RetrieveUEContextResponseIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, retrieveUEContextResponseIEFieldfreshMust(s17.RetrieveUEContextResponseIEs().OldENBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s17.RetrieveUEContextResponseIEs().GUMMEIID().Codec().DecodeAPER(freshHex("00000000000000"))
+		fields = append(fields, retrieveUEContextResponseIEFieldfreshMust(s12.RetrieveUEContextResponseIEs().OldENBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s12.RetrieveUEContextResponseIEs().GUMMEIID().Codec().DecodeAPER(freshHex("00000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, retrieveUEContextResponseIEFieldfreshMust(s17.RetrieveUEContextResponseIEs().GUMMEIID().New(v2.Value)))
-		v3, _, err3 := s17.RetrieveUEContextResponseIEs().UEContextInformationRetrieve().Codec().DecodeAPER(freshHex("00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ae40040000000000"))
+		fields = append(fields, retrieveUEContextResponseIEFieldfreshMust(s12.RetrieveUEContextResponseIEs().GUMMEIID().New(v2.Value)))
+		v3, _, err3 := s12.RetrieveUEContextResponseIEs().UEContextInformationRetrieve().Codec().DecodeAPER(freshHex("00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ae40040000000000"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, retrieveUEContextResponseIEFieldfreshMust(s17.RetrieveUEContextResponseIEs().UEContextInformationRetrieve().New(v3.Value)))
-		body := retrieveUEContextResponsefreshMust(s19.NewRetrieveUEContextResponse(fields))
-		env := successfulOutcomefreshMust(s19.RetrieveUEContextProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, retrieveUEContextResponseIEFieldfreshMust(s12.RetrieveUEContextResponseIEs().UEContextInformationRetrieve().New(v3.Value)))
+		body := retrieveUEContextResponsefreshMust(s15.NewRetrieveUEContextResponse(fields))
+		env := successfulOutcomefreshMust(s15.RetrieveUEContextProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1269,21 +1267,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("RetrieveUEContextFailure", func(t *testing.T) {
-		var fields s11.RetrieveUEContextFailureIEContainer
-		v0, _, err0 := s11.RetrieveUEContextFailureIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.RetrieveUEContextFailureIEContainer
+		v0, _, err0 := s08.RetrieveUEContextFailureIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, retrieveUEContextFailureIEFieldfreshMust(s11.RetrieveUEContextFailureIEs().NewENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.RetrieveUEContextFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, retrieveUEContextFailureIEFieldfreshMust(s08.RetrieveUEContextFailureIEs().NewENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.RetrieveUEContextFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, retrieveUEContextFailureIEFieldfreshMust(s11.RetrieveUEContextFailureIEs().Cause().New(v1.Value)))
-		body := retrieveUEContextFailurefreshMust(s14.NewRetrieveUEContextFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.RetrieveUEContextProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, retrieveUEContextFailureIEFieldfreshMust(s08.RetrieveUEContextFailureIEs().Cause().New(v1.Value)))
+		body := retrieveUEContextFailurefreshMust(s10.NewRetrieveUEContextFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.RetrieveUEContextProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1293,46 +1291,46 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBAdditionRequest", func(t *testing.T) {
-		var fields s18.SgNBAdditionRequestIEContainer
-		v0, _, err0 := s18.SgNBAdditionRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s13.SgNBAdditionRequestIEContainer
+		v0, _, err0 := s13.SgNBAdditionRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s18.SgNBAdditionRequestIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s18.SgNBAdditionRequestIEs().NRUESecurityCapabilities().Codec().DecodeAPER(freshHex("0000000000"))
+		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s13.SgNBAdditionRequestIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s13.SgNBAdditionRequestIEs().NRUESecurityCapabilities().Codec().DecodeAPER(freshHex("0000000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s18.SgNBAdditionRequestIEs().NRUESecurityCapabilities().New(v1.Value)))
-		v2, _, err2 := s18.SgNBAdditionRequestIEs().SgNBSecurityKey().Codec().DecodeAPER(freshHex("0000000000000000000000000000000000000000000000000000000000000000"))
+		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s13.SgNBAdditionRequestIEs().NRUESecurityCapabilities().New(v1.Value)))
+		v2, _, err2 := s13.SgNBAdditionRequestIEs().SgNBSecurityKey().Codec().DecodeAPER(freshHex("0000000000000000000000000000000000000000000000000000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s18.SgNBAdditionRequestIEs().SgNBSecurityKey().New(v2.Value)))
-		v3, _, err3 := s18.SgNBAdditionRequestIEs().SgNBUEAggregateMaximumBitRate().Codec().DecodeAPER(freshHex("00000000"))
+		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s13.SgNBAdditionRequestIEs().SgNBSecurityKey().New(v2.Value)))
+		v3, _, err3 := s13.SgNBAdditionRequestIEs().SgNBUEAggregateMaximumBitRate().Codec().DecodeAPER(freshHex("00000000"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s18.SgNBAdditionRequestIEs().SgNBUEAggregateMaximumBitRate().New(v3.Value)))
-		v4, _, err4 := s18.SgNBAdditionRequestIEs().ERABsToBeAddedSgNBAddReqList().Codec().DecodeAPER(freshHex("0000d1000d00000000000000000000000000"))
+		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s13.SgNBAdditionRequestIEs().SgNBUEAggregateMaximumBitRate().New(v3.Value)))
+		v4, _, err4 := s13.SgNBAdditionRequestIEs().ERABsToBeAddedSgNBAddReqList().Codec().DecodeAPER(freshHex("0000d1000d00000000000000000000000000"))
 		if err4 != nil {
 			t.Fatal(err4)
 		}
-		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s18.SgNBAdditionRequestIEs().ERABsToBeAddedSgNBAddReqList().New(v4.Value)))
-		v5, _, err5 := s18.SgNBAdditionRequestIEs().MeNBtoSgNBContainer().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s13.SgNBAdditionRequestIEs().ERABsToBeAddedSgNBAddReqList().New(v4.Value)))
+		v5, _, err5 := s13.SgNBAdditionRequestIEs().MeNBtoSgNBContainer().Codec().DecodeAPER(freshHex("00"))
 		if err5 != nil {
 			t.Fatal(err5)
 		}
-		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s18.SgNBAdditionRequestIEs().MeNBtoSgNBContainer().New(v5.Value)))
-		v6, _, err6 := s18.SgNBAdditionRequestIEs().MeNBCellID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s13.SgNBAdditionRequestIEs().MeNBtoSgNBContainer().New(v5.Value)))
+		v6, _, err6 := s13.SgNBAdditionRequestIEs().MeNBCellID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err6 != nil {
 			t.Fatal(err6)
 		}
-		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s18.SgNBAdditionRequestIEs().MeNBCellID().New(v6.Value)))
-		body := sgNBAdditionRequestfreshMust(s19.NewSgNBAdditionRequest(fields))
-		env := initiatingMessagefreshMust(s19.SgNBAdditionPreparationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBAdditionRequestIEFieldfreshMust(s13.SgNBAdditionRequestIEs().MeNBCellID().New(v6.Value)))
+		body := sgNBAdditionRequestfreshMust(s15.NewSgNBAdditionRequest(fields))
+		env := initiatingMessagefreshMust(s15.SgNBAdditionPreparationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1342,31 +1340,31 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBAdditionRequestAcknowledge", func(t *testing.T) {
-		var fields s14.SgNBAdditionRequestAcknowledgeIEContainer
-		v0, _, err0 := s15.SgNBAdditionRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s10.SgNBAdditionRequestAcknowledgeIEContainer
+		v0, _, err0 := s10.SgNBAdditionRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBAdditionRequestAcknowledgeIEFieldfreshMust(s15.SgNBAdditionRequestAcknowledgeIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SgNBAdditionRequestAcknowledgeIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBAdditionRequestAcknowledgeIEFieldfreshMust(s10.SgNBAdditionRequestAcknowledgeIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s10.SgNBAdditionRequestAcknowledgeIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBAdditionRequestAcknowledgeIEFieldfreshMust(s15.SgNBAdditionRequestAcknowledgeIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s15.SgNBAdditionRequestAcknowledgeIEs().ERABsAdmittedToBeAddedSgNBAddReqAckList().Codec().DecodeAPER(freshHex("0000d5400a00000000000000000000"))
+		fields = append(fields, sgNBAdditionRequestAcknowledgeIEFieldfreshMust(s10.SgNBAdditionRequestAcknowledgeIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s10.SgNBAdditionRequestAcknowledgeIEs().ERABsAdmittedToBeAddedSgNBAddReqAckList().Codec().DecodeAPER(freshHex("0000d5400a00000000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBAdditionRequestAcknowledgeIEFieldfreshMust(s15.SgNBAdditionRequestAcknowledgeIEs().ERABsAdmittedToBeAddedSgNBAddReqAckList().New(v2.Value)))
-		v3, _, err3 := s15.SgNBAdditionRequestAcknowledgeIEs().SgNBtoMeNBContainer().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, sgNBAdditionRequestAcknowledgeIEFieldfreshMust(s10.SgNBAdditionRequestAcknowledgeIEs().ERABsAdmittedToBeAddedSgNBAddReqAckList().New(v2.Value)))
+		v3, _, err3 := s10.SgNBAdditionRequestAcknowledgeIEs().SgNBtoMeNBContainer().Codec().DecodeAPER(freshHex("00"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, sgNBAdditionRequestAcknowledgeIEFieldfreshMust(s15.SgNBAdditionRequestAcknowledgeIEs().SgNBtoMeNBContainer().New(v3.Value)))
-		body := sgNBAdditionRequestAcknowledgefreshMust(s19.NewSgNBAdditionRequestAcknowledge(fields))
-		env := successfulOutcomefreshMust(s19.SgNBAdditionPreparationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBAdditionRequestAcknowledgeIEFieldfreshMust(s10.SgNBAdditionRequestAcknowledgeIEs().SgNBtoMeNBContainer().New(v3.Value)))
+		body := sgNBAdditionRequestAcknowledgefreshMust(s15.NewSgNBAdditionRequestAcknowledge(fields))
+		env := successfulOutcomefreshMust(s15.SgNBAdditionPreparationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1376,21 +1374,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBAdditionRequestReject", func(t *testing.T) {
-		var fields s12.SgNBAdditionRequestRejectIEContainer
-		v0, _, err0 := s12.SgNBAdditionRequestRejectIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SgNBAdditionRequestRejectIEContainer
+		v0, _, err0 := s08.SgNBAdditionRequestRejectIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBAdditionRequestRejectIEFieldfreshMust(s12.SgNBAdditionRequestRejectIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.SgNBAdditionRequestRejectIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBAdditionRequestRejectIEFieldfreshMust(s08.SgNBAdditionRequestRejectIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SgNBAdditionRequestRejectIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBAdditionRequestRejectIEFieldfreshMust(s12.SgNBAdditionRequestRejectIEs().Cause().New(v1.Value)))
-		body := sgNBAdditionRequestRejectfreshMust(s14.NewSgNBAdditionRequestReject(fields))
-		env := unsuccessfulOutcomefreshMust(s19.SgNBAdditionPreparationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBAdditionRequestRejectIEFieldfreshMust(s08.SgNBAdditionRequestRejectIEs().Cause().New(v1.Value)))
+		body := sgNBAdditionRequestRejectfreshMust(s10.NewSgNBAdditionRequestReject(fields))
+		env := unsuccessfulOutcomefreshMust(s15.SgNBAdditionPreparationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1400,26 +1398,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBReconfigurationComplete", func(t *testing.T) {
-		var fields s12.SgNBReconfigurationCompleteIEContainer
-		v0, _, err0 := s12.SgNBReconfigurationCompleteIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SgNBReconfigurationCompleteIEContainer
+		v0, _, err0 := s08.SgNBReconfigurationCompleteIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBReconfigurationCompleteIEFieldfreshMust(s12.SgNBReconfigurationCompleteIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.SgNBReconfigurationCompleteIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBReconfigurationCompleteIEFieldfreshMust(s08.SgNBReconfigurationCompleteIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SgNBReconfigurationCompleteIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBReconfigurationCompleteIEFieldfreshMust(s12.SgNBReconfigurationCompleteIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s12.SgNBReconfigurationCompleteIEs().ResponseInformationSgNBReconfComp().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, sgNBReconfigurationCompleteIEFieldfreshMust(s08.SgNBReconfigurationCompleteIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SgNBReconfigurationCompleteIEs().ResponseInformationSgNBReconfComp().Codec().DecodeAPER(freshHex("00"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBReconfigurationCompleteIEFieldfreshMust(s12.SgNBReconfigurationCompleteIEs().ResponseInformationSgNBReconfComp().New(v2.Value)))
-		body := sgNBReconfigurationCompletefreshMust(s19.NewSgNBReconfigurationComplete(fields))
-		env := initiatingMessagefreshMust(s19.SgNBReconfigurationCompletionProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBReconfigurationCompleteIEFieldfreshMust(s08.SgNBReconfigurationCompleteIEs().ResponseInformationSgNBReconfComp().New(v2.Value)))
+		body := sgNBReconfigurationCompletefreshMust(s15.NewSgNBReconfigurationComplete(fields))
+		env := initiatingMessagefreshMust(s15.SgNBReconfigurationCompletionProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1429,26 +1427,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBModificationRequest", func(t *testing.T) {
-		var fields s16.SgNBModificationRequestIEContainer
-		v0, _, err0 := s16.SgNBModificationRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s12.SgNBModificationRequestIEContainer
+		v0, _, err0 := s12.SgNBModificationRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBModificationRequestIEFieldfreshMust(s16.SgNBModificationRequestIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s16.SgNBModificationRequestIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBModificationRequestIEFieldfreshMust(s12.SgNBModificationRequestIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s12.SgNBModificationRequestIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBModificationRequestIEFieldfreshMust(s16.SgNBModificationRequestIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s16.SgNBModificationRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBModificationRequestIEFieldfreshMust(s12.SgNBModificationRequestIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s12.SgNBModificationRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBModificationRequestIEFieldfreshMust(s16.SgNBModificationRequestIEs().Cause().New(v2.Value)))
-		body := sgNBModificationRequestfreshMust(s19.NewSgNBModificationRequest(fields))
-		env := initiatingMessagefreshMust(s19.MeNBinitiatedSgNBModificationPreparationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBModificationRequestIEFieldfreshMust(s12.SgNBModificationRequestIEs().Cause().New(v2.Value)))
+		body := sgNBModificationRequestfreshMust(s15.NewSgNBModificationRequest(fields))
+		env := initiatingMessagefreshMust(s15.MeNBinitiatedSgNBModificationPreparationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1458,21 +1456,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBModificationRequestAcknowledge", func(t *testing.T) {
-		var fields s17.SgNBModificationRequestAcknowledgeIEContainer
-		v0, _, err0 := s17.SgNBModificationRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s12.SgNBModificationRequestAcknowledgeIEContainer
+		v0, _, err0 := s12.SgNBModificationRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBModificationRequestAcknowledgeIEFieldfreshMust(s17.SgNBModificationRequestAcknowledgeIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s17.SgNBModificationRequestAcknowledgeIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBModificationRequestAcknowledgeIEFieldfreshMust(s12.SgNBModificationRequestAcknowledgeIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s12.SgNBModificationRequestAcknowledgeIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBModificationRequestAcknowledgeIEFieldfreshMust(s17.SgNBModificationRequestAcknowledgeIEs().SgNBUEX2APID().New(v1.Value)))
-		body := sgNBModificationRequestAcknowledgefreshMust(s19.NewSgNBModificationRequestAcknowledge(fields))
-		env := successfulOutcomefreshMust(s19.MeNBinitiatedSgNBModificationPreparationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBModificationRequestAcknowledgeIEFieldfreshMust(s12.SgNBModificationRequestAcknowledgeIEs().SgNBUEX2APID().New(v1.Value)))
+		body := sgNBModificationRequestAcknowledgefreshMust(s15.NewSgNBModificationRequestAcknowledge(fields))
+		env := successfulOutcomefreshMust(s15.MeNBinitiatedSgNBModificationPreparationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1482,26 +1480,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBModificationRequestReject", func(t *testing.T) {
-		var fields s12.SgNBModificationRequestRejectIEContainer
-		v0, _, err0 := s12.SgNBModificationRequestRejectIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SgNBModificationRequestRejectIEContainer
+		v0, _, err0 := s08.SgNBModificationRequestRejectIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBModificationRequestRejectIEFieldfreshMust(s12.SgNBModificationRequestRejectIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.SgNBModificationRequestRejectIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBModificationRequestRejectIEFieldfreshMust(s08.SgNBModificationRequestRejectIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SgNBModificationRequestRejectIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBModificationRequestRejectIEFieldfreshMust(s12.SgNBModificationRequestRejectIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s12.SgNBModificationRequestRejectIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBModificationRequestRejectIEFieldfreshMust(s08.SgNBModificationRequestRejectIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SgNBModificationRequestRejectIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBModificationRequestRejectIEFieldfreshMust(s12.SgNBModificationRequestRejectIEs().Cause().New(v2.Value)))
-		body := sgNBModificationRequestRejectfreshMust(s14.NewSgNBModificationRequestReject(fields))
-		env := unsuccessfulOutcomefreshMust(s19.MeNBinitiatedSgNBModificationPreparationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBModificationRequestRejectIEFieldfreshMust(s08.SgNBModificationRequestRejectIEs().Cause().New(v2.Value)))
+		body := sgNBModificationRequestRejectfreshMust(s10.NewSgNBModificationRequestReject(fields))
+		env := unsuccessfulOutcomefreshMust(s15.MeNBinitiatedSgNBModificationPreparationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1511,26 +1509,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBModificationRequired", func(t *testing.T) {
-		var fields s17.SgNBModificationRequiredIEContainer
-		v0, _, err0 := s17.SgNBModificationRequiredIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s12.SgNBModificationRequiredIEContainer
+		v0, _, err0 := s12.SgNBModificationRequiredIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBModificationRequiredIEFieldfreshMust(s17.SgNBModificationRequiredIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s17.SgNBModificationRequiredIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBModificationRequiredIEFieldfreshMust(s12.SgNBModificationRequiredIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s12.SgNBModificationRequiredIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBModificationRequiredIEFieldfreshMust(s17.SgNBModificationRequiredIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s17.SgNBModificationRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBModificationRequiredIEFieldfreshMust(s12.SgNBModificationRequiredIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s12.SgNBModificationRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBModificationRequiredIEFieldfreshMust(s17.SgNBModificationRequiredIEs().Cause().New(v2.Value)))
-		body := sgNBModificationRequiredfreshMust(s19.NewSgNBModificationRequired(fields))
-		env := initiatingMessagefreshMust(s19.SgNBinitiatedSgNBModificationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBModificationRequiredIEFieldfreshMust(s12.SgNBModificationRequiredIEs().Cause().New(v2.Value)))
+		body := sgNBModificationRequiredfreshMust(s15.NewSgNBModificationRequired(fields))
+		env := initiatingMessagefreshMust(s15.SgNBinitiatedSgNBModificationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1540,21 +1538,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBModificationConfirm", func(t *testing.T) {
-		var fields s15.SgNBModificationConfirmIEContainer
-		v0, _, err0 := s15.SgNBModificationConfirmIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s10.SgNBModificationConfirmIEContainer
+		v0, _, err0 := s10.SgNBModificationConfirmIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBModificationConfirmIEFieldfreshMust(s15.SgNBModificationConfirmIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SgNBModificationConfirmIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBModificationConfirmIEFieldfreshMust(s10.SgNBModificationConfirmIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s10.SgNBModificationConfirmIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBModificationConfirmIEFieldfreshMust(s15.SgNBModificationConfirmIEs().SgNBUEX2APID().New(v1.Value)))
-		body := sgNBModificationConfirmfreshMust(s19.NewSgNBModificationConfirm(fields))
-		env := successfulOutcomefreshMust(s19.SgNBinitiatedSgNBModificationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBModificationConfirmIEFieldfreshMust(s10.SgNBModificationConfirmIEs().SgNBUEX2APID().New(v1.Value)))
+		body := sgNBModificationConfirmfreshMust(s15.NewSgNBModificationConfirm(fields))
+		env := successfulOutcomefreshMust(s15.SgNBinitiatedSgNBModificationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1564,26 +1562,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBModificationRefuse", func(t *testing.T) {
-		var fields s12.SgNBModificationRefuseIEContainer
-		v0, _, err0 := s12.SgNBModificationRefuseIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SgNBModificationRefuseIEContainer
+		v0, _, err0 := s08.SgNBModificationRefuseIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBModificationRefuseIEFieldfreshMust(s12.SgNBModificationRefuseIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.SgNBModificationRefuseIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBModificationRefuseIEFieldfreshMust(s08.SgNBModificationRefuseIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SgNBModificationRefuseIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBModificationRefuseIEFieldfreshMust(s12.SgNBModificationRefuseIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s12.SgNBModificationRefuseIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBModificationRefuseIEFieldfreshMust(s08.SgNBModificationRefuseIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SgNBModificationRefuseIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBModificationRefuseIEFieldfreshMust(s12.SgNBModificationRefuseIEs().Cause().New(v2.Value)))
-		body := sgNBModificationRefusefreshMust(s14.NewSgNBModificationRefuse(fields))
-		env := unsuccessfulOutcomefreshMust(s19.SgNBinitiatedSgNBModificationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBModificationRefuseIEFieldfreshMust(s08.SgNBModificationRefuseIEs().Cause().New(v2.Value)))
+		body := sgNBModificationRefusefreshMust(s10.NewSgNBModificationRefuse(fields))
+		env := unsuccessfulOutcomefreshMust(s15.SgNBinitiatedSgNBModificationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1593,21 +1591,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBReleaseRequest", func(t *testing.T) {
-		var fields s15.SgNBReleaseRequestIEContainer
-		v0, _, err0 := s15.SgNBReleaseRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SgNBReleaseRequestIEContainer
+		v0, _, err0 := s11.SgNBReleaseRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBReleaseRequestIEFieldfreshMust(s15.SgNBReleaseRequestIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SgNBReleaseRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBReleaseRequestIEFieldfreshMust(s11.SgNBReleaseRequestIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.SgNBReleaseRequestIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBReleaseRequestIEFieldfreshMust(s15.SgNBReleaseRequestIEs().Cause().New(v1.Value)))
-		body := sgNBReleaseRequestfreshMust(s19.NewSgNBReleaseRequest(fields))
-		env := initiatingMessagefreshMust(s20.MeNBinitiatedSgNBReleaseProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBReleaseRequestIEFieldfreshMust(s11.SgNBReleaseRequestIEs().Cause().New(v1.Value)))
+		body := sgNBReleaseRequestfreshMust(s15.NewSgNBReleaseRequest(fields))
+		env := initiatingMessagefreshMust(s16.MeNBinitiatedSgNBReleaseProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1617,21 +1615,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBReleaseRequestAcknowledge", func(t *testing.T) {
-		var fields s17.SgNBReleaseRequestAcknowledgeIEContainer
-		v0, _, err0 := s17.SgNBReleaseRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s12.SgNBReleaseRequestAcknowledgeIEContainer
+		v0, _, err0 := s12.SgNBReleaseRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBReleaseRequestAcknowledgeIEFieldfreshMust(s17.SgNBReleaseRequestAcknowledgeIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s17.SgNBReleaseRequestAcknowledgeIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBReleaseRequestAcknowledgeIEFieldfreshMust(s12.SgNBReleaseRequestAcknowledgeIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s12.SgNBReleaseRequestAcknowledgeIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBReleaseRequestAcknowledgeIEFieldfreshMust(s17.SgNBReleaseRequestAcknowledgeIEs().SgNBUEX2APID().New(v1.Value)))
-		body := sgNBReleaseRequestAcknowledgefreshMust(s20.NewSgNBReleaseRequestAcknowledge(fields))
-		env := successfulOutcomefreshMust(s20.MeNBinitiatedSgNBReleaseProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBReleaseRequestAcknowledgeIEFieldfreshMust(s12.SgNBReleaseRequestAcknowledgeIEs().SgNBUEX2APID().New(v1.Value)))
+		body := sgNBReleaseRequestAcknowledgefreshMust(s16.NewSgNBReleaseRequestAcknowledge(fields))
+		env := successfulOutcomefreshMust(s16.MeNBinitiatedSgNBReleaseProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1641,26 +1639,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBReleaseRequestReject", func(t *testing.T) {
-		var fields s12.SgNBReleaseRequestRejectIEContainer
-		v0, _, err0 := s12.SgNBReleaseRequestRejectIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SgNBReleaseRequestRejectIEContainer
+		v0, _, err0 := s08.SgNBReleaseRequestRejectIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBReleaseRequestRejectIEFieldfreshMust(s12.SgNBReleaseRequestRejectIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.SgNBReleaseRequestRejectIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBReleaseRequestRejectIEFieldfreshMust(s08.SgNBReleaseRequestRejectIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SgNBReleaseRequestRejectIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBReleaseRequestRejectIEFieldfreshMust(s12.SgNBReleaseRequestRejectIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s12.SgNBReleaseRequestRejectIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBReleaseRequestRejectIEFieldfreshMust(s08.SgNBReleaseRequestRejectIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SgNBReleaseRequestRejectIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBReleaseRequestRejectIEFieldfreshMust(s12.SgNBReleaseRequestRejectIEs().Cause().New(v2.Value)))
-		body := sgNBReleaseRequestRejectfreshMust(s14.NewSgNBReleaseRequestReject(fields))
-		env := unsuccessfulOutcomefreshMust(s20.MeNBinitiatedSgNBReleaseProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBReleaseRequestRejectIEFieldfreshMust(s08.SgNBReleaseRequestRejectIEs().Cause().New(v2.Value)))
+		body := sgNBReleaseRequestRejectfreshMust(s10.NewSgNBReleaseRequestReject(fields))
+		env := unsuccessfulOutcomefreshMust(s16.MeNBinitiatedSgNBReleaseProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1670,26 +1668,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBReleaseRequired", func(t *testing.T) {
-		var fields s17.SgNBReleaseRequiredIEContainer
-		v0, _, err0 := s17.SgNBReleaseRequiredIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s12.SgNBReleaseRequiredIEContainer
+		v0, _, err0 := s12.SgNBReleaseRequiredIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBReleaseRequiredIEFieldfreshMust(s17.SgNBReleaseRequiredIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s17.SgNBReleaseRequiredIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBReleaseRequiredIEFieldfreshMust(s12.SgNBReleaseRequiredIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s12.SgNBReleaseRequiredIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBReleaseRequiredIEFieldfreshMust(s17.SgNBReleaseRequiredIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s17.SgNBReleaseRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBReleaseRequiredIEFieldfreshMust(s12.SgNBReleaseRequiredIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s12.SgNBReleaseRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBReleaseRequiredIEFieldfreshMust(s17.SgNBReleaseRequiredIEs().Cause().New(v2.Value)))
-		body := sgNBReleaseRequiredfreshMust(s20.NewSgNBReleaseRequired(fields))
-		env := initiatingMessagefreshMust(s20.SgNBinitiatedSgNBReleaseProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBReleaseRequiredIEFieldfreshMust(s12.SgNBReleaseRequiredIEs().Cause().New(v2.Value)))
+		body := sgNBReleaseRequiredfreshMust(s16.NewSgNBReleaseRequired(fields))
+		env := initiatingMessagefreshMust(s16.SgNBinitiatedSgNBReleaseProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1699,21 +1697,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBReleaseConfirm", func(t *testing.T) {
-		var fields s15.SgNBReleaseConfirmIEContainer
-		v0, _, err0 := s15.SgNBReleaseConfirmIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SgNBReleaseConfirmIEContainer
+		v0, _, err0 := s11.SgNBReleaseConfirmIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBReleaseConfirmIEFieldfreshMust(s15.SgNBReleaseConfirmIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SgNBReleaseConfirmIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBReleaseConfirmIEFieldfreshMust(s11.SgNBReleaseConfirmIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.SgNBReleaseConfirmIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBReleaseConfirmIEFieldfreshMust(s15.SgNBReleaseConfirmIEs().SgNBUEX2APID().New(v1.Value)))
-		body := sgNBReleaseConfirmfreshMust(s19.NewSgNBReleaseConfirm(fields))
-		env := successfulOutcomefreshMust(s20.SgNBinitiatedSgNBReleaseProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBReleaseConfirmIEFieldfreshMust(s11.SgNBReleaseConfirmIEs().SgNBUEX2APID().New(v1.Value)))
+		body := sgNBReleaseConfirmfreshMust(s15.NewSgNBReleaseConfirm(fields))
+		env := successfulOutcomefreshMust(s16.SgNBinitiatedSgNBReleaseProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1723,26 +1721,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBCounterCheckRequest", func(t *testing.T) {
-		var fields s15.SgNBCounterCheckRequestIEContainer
-		v0, _, err0 := s15.SgNBCounterCheckRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SgNBCounterCheckRequestIEContainer
+		v0, _, err0 := s11.SgNBCounterCheckRequestIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBCounterCheckRequestIEFieldfreshMust(s15.SgNBCounterCheckRequestIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SgNBCounterCheckRequestIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBCounterCheckRequestIEFieldfreshMust(s11.SgNBCounterCheckRequestIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.SgNBCounterCheckRequestIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBCounterCheckRequestIEFieldfreshMust(s15.SgNBCounterCheckRequestIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s15.SgNBCounterCheckRequestIEs().ERABsSubjectToSgNBCounterCheckList().Codec().DecodeAPER(freshHex("0000ec40050000000000"))
+		fields = append(fields, sgNBCounterCheckRequestIEFieldfreshMust(s11.SgNBCounterCheckRequestIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s11.SgNBCounterCheckRequestIEs().ERABsSubjectToSgNBCounterCheckList().Codec().DecodeAPER(freshHex("0000ec40050000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBCounterCheckRequestIEFieldfreshMust(s15.SgNBCounterCheckRequestIEs().ERABsSubjectToSgNBCounterCheckList().New(v2.Value)))
-		body := sgNBCounterCheckRequestfreshMust(s19.NewSgNBCounterCheckRequest(fields))
-		env := initiatingMessagefreshMust(s19.SgNBCounterCheckProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBCounterCheckRequestIEFieldfreshMust(s11.SgNBCounterCheckRequestIEs().ERABsSubjectToSgNBCounterCheckList().New(v2.Value)))
+		body := sgNBCounterCheckRequestfreshMust(s15.NewSgNBCounterCheckRequest(fields))
+		env := initiatingMessagefreshMust(s15.SgNBCounterCheckProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1752,31 +1750,31 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBChangeRequired", func(t *testing.T) {
-		var fields s17.SgNBChangeRequiredIEContainer
-		v0, _, err0 := s17.SgNBChangeRequiredIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s12.SgNBChangeRequiredIEContainer
+		v0, _, err0 := s12.SgNBChangeRequiredIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBChangeRequiredIEFieldfreshMust(s17.SgNBChangeRequiredIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s17.SgNBChangeRequiredIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBChangeRequiredIEFieldfreshMust(s12.SgNBChangeRequiredIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s12.SgNBChangeRequiredIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBChangeRequiredIEFieldfreshMust(s17.SgNBChangeRequiredIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s17.SgNBChangeRequiredIEs().TargetSgNBID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, sgNBChangeRequiredIEFieldfreshMust(s12.SgNBChangeRequiredIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s12.SgNBChangeRequiredIEs().TargetSgNBID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBChangeRequiredIEFieldfreshMust(s17.SgNBChangeRequiredIEs().TargetSgNBID().New(v2.Value)))
-		v3, _, err3 := s17.SgNBChangeRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBChangeRequiredIEFieldfreshMust(s12.SgNBChangeRequiredIEs().TargetSgNBID().New(v2.Value)))
+		v3, _, err3 := s12.SgNBChangeRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, sgNBChangeRequiredIEFieldfreshMust(s17.SgNBChangeRequiredIEs().Cause().New(v3.Value)))
-		body := sgNBChangeRequiredfreshMust(s19.NewSgNBChangeRequired(fields))
-		env := initiatingMessagefreshMust(s19.SgNBChangeProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBChangeRequiredIEFieldfreshMust(s12.SgNBChangeRequiredIEs().Cause().New(v3.Value)))
+		body := sgNBChangeRequiredfreshMust(s15.NewSgNBChangeRequired(fields))
+		env := initiatingMessagefreshMust(s15.SgNBChangeProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1786,21 +1784,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBChangeConfirm", func(t *testing.T) {
-		var fields s15.SgNBChangeConfirmIEContainer
-		v0, _, err0 := s15.SgNBChangeConfirmIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.SgNBChangeConfirmIEContainer
+		v0, _, err0 := s11.SgNBChangeConfirmIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBChangeConfirmIEFieldfreshMust(s15.SgNBChangeConfirmIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.SgNBChangeConfirmIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBChangeConfirmIEFieldfreshMust(s11.SgNBChangeConfirmIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.SgNBChangeConfirmIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBChangeConfirmIEFieldfreshMust(s15.SgNBChangeConfirmIEs().SgNBUEX2APID().New(v1.Value)))
-		body := sgNBChangeConfirmfreshMust(s19.NewSgNBChangeConfirm(fields))
-		env := successfulOutcomefreshMust(s19.SgNBChangeProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBChangeConfirmIEFieldfreshMust(s11.SgNBChangeConfirmIEs().SgNBUEX2APID().New(v1.Value)))
+		body := sgNBChangeConfirmfreshMust(s15.NewSgNBChangeConfirm(fields))
+		env := successfulOutcomefreshMust(s15.SgNBChangeProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1810,26 +1808,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBChangeRefuse", func(t *testing.T) {
-		var fields s12.SgNBChangeRefuseIEContainer
-		v0, _, err0 := s12.SgNBChangeRefuseIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.SgNBChangeRefuseIEContainer
+		v0, _, err0 := s08.SgNBChangeRefuseIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBChangeRefuseIEFieldfreshMust(s12.SgNBChangeRefuseIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s12.SgNBChangeRefuseIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBChangeRefuseIEFieldfreshMust(s08.SgNBChangeRefuseIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.SgNBChangeRefuseIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBChangeRefuseIEFieldfreshMust(s12.SgNBChangeRefuseIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s12.SgNBChangeRefuseIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBChangeRefuseIEFieldfreshMust(s08.SgNBChangeRefuseIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.SgNBChangeRefuseIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sgNBChangeRefuseIEFieldfreshMust(s12.SgNBChangeRefuseIEs().Cause().New(v2.Value)))
-		body := sgNBChangeRefusefreshMust(s14.NewSgNBChangeRefuse(fields))
-		env := unsuccessfulOutcomefreshMust(s19.SgNBChangeProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBChangeRefuseIEFieldfreshMust(s08.SgNBChangeRefuseIEs().Cause().New(v2.Value)))
+		body := sgNBChangeRefusefreshMust(s10.NewSgNBChangeRefuse(fields))
+		env := unsuccessfulOutcomefreshMust(s15.SgNBChangeProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1839,21 +1837,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("RRCTransfer", func(t *testing.T) {
-		var fields s11.RRCTransferIEContainer
-		v0, _, err0 := s11.RRCTransferIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.RRCTransferIEContainer
+		v0, _, err0 := s08.RRCTransferIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, rRCTransferIEFieldfreshMust(s11.RRCTransferIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.RRCTransferIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, rRCTransferIEFieldfreshMust(s08.RRCTransferIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.RRCTransferIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, rRCTransferIEFieldfreshMust(s11.RRCTransferIEs().SgNBUEX2APID().New(v1.Value)))
-		body := rRCTransferfreshMust(s19.NewRRCTransfer(fields))
-		env := initiatingMessagefreshMust(s19.RRCTransferProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, rRCTransferIEFieldfreshMust(s08.RRCTransferIEs().SgNBUEX2APID().New(v1.Value)))
+		body := rRCTransferfreshMust(s15.NewRRCTransfer(fields))
+		env := initiatingMessagefreshMust(s15.RRCTransferProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1863,16 +1861,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCX2SetupRequest", func(t *testing.T) {
-		var fields s18.ENDCX2SetupRequestIEContainer
-		v0, _, err0 := s18.ENDCX2SetupRequestIEs().InitiatingNodeTypeEndcX2Setup().Codec().DecodeAPER(freshHex("00000200150008000000000000000000fa00170000000000000000000000000000000000000000000000"))
+		var fields s13.ENDCX2SetupRequestIEContainer
+		v0, _, err0 := s13.ENDCX2SetupRequestIEs().InitiatingNodeTypeEndcX2Setup().Codec().DecodeAPER(freshHex("00000200150008000000000000000000fa00170000000000000000000000000000000000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCX2SetupRequestIEFieldfreshMust(s18.ENDCX2SetupRequestIEs().InitiatingNodeTypeEndcX2Setup().New(v0.Value)))
-		body := eNDCX2SetupRequestfreshMust(s19.NewENDCX2SetupRequest(fields))
-		env := initiatingMessagefreshMust(s19.EndcX2SetupProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCX2SetupRequestIEFieldfreshMust(s13.ENDCX2SetupRequestIEs().InitiatingNodeTypeEndcX2Setup().New(v0.Value)))
+		body := eNDCX2SetupRequestfreshMust(s15.NewENDCX2SetupRequest(fields))
+		env := initiatingMessagefreshMust(s15.EndcX2SetupProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1882,16 +1880,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCX2SetupResponse", func(t *testing.T) {
-		var fields s18.ENDCX2SetupResponseIEContainer
-		v0, _, err0 := s18.ENDCX2SetupResponseIEs().RespondingNodeTypeEndcX2Setup().Codec().DecodeAPER(freshHex("00000200150008000000000000000000fa00170000000000000000000000000000000000000000000000"))
+		var fields s13.ENDCX2SetupResponseIEContainer
+		v0, _, err0 := s13.ENDCX2SetupResponseIEs().RespondingNodeTypeEndcX2Setup().Codec().DecodeAPER(freshHex("00000200150008000000000000000000fa00170000000000000000000000000000000000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCX2SetupResponseIEFieldfreshMust(s18.ENDCX2SetupResponseIEs().RespondingNodeTypeEndcX2Setup().New(v0.Value)))
-		body := eNDCX2SetupResponsefreshMust(s19.NewENDCX2SetupResponse(fields))
-		env := successfulOutcomefreshMust(s19.EndcX2SetupProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCX2SetupResponseIEFieldfreshMust(s13.ENDCX2SetupResponseIEs().RespondingNodeTypeEndcX2Setup().New(v0.Value)))
+		body := eNDCX2SetupResponsefreshMust(s15.NewENDCX2SetupResponse(fields))
+		env := successfulOutcomefreshMust(s15.EndcX2SetupProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1901,16 +1899,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCX2SetupFailure", func(t *testing.T) {
-		var fields s06.ENDCX2SetupFailureIEContainer
-		v0, _, err0 := s06.ENDCX2SetupFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		var fields s04.ENDCX2SetupFailureIEContainer
+		v0, _, err0 := s04.ENDCX2SetupFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCX2SetupFailureIEFieldfreshMust(s06.ENDCX2SetupFailureIEs().Cause().New(v0.Value)))
-		body := eNDCX2SetupFailurefreshMust(s14.NewENDCX2SetupFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.EndcX2SetupProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCX2SetupFailureIEFieldfreshMust(s04.ENDCX2SetupFailureIEs().Cause().New(v0.Value)))
+		body := eNDCX2SetupFailurefreshMust(s10.NewENDCX2SetupFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.EndcX2SetupProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1920,16 +1918,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCConfigurationUpdate", func(t *testing.T) {
-		var fields s18.ENDCConfigurationUpdateIEContainer
-		v0, _, err0 := s18.ENDCConfigurationUpdateIEs().InitiatingNodeTypeEndcConfigUpdate().Codec().DecodeAPER(freshHex("000000"))
+		var fields s13.ENDCConfigurationUpdateIEContainer
+		v0, _, err0 := s13.ENDCConfigurationUpdateIEs().InitiatingNodeTypeEndcConfigUpdate().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCConfigurationUpdateIEFieldfreshMust(s18.ENDCConfigurationUpdateIEs().InitiatingNodeTypeEndcConfigUpdate().New(v0.Value)))
-		body := eNDCConfigurationUpdatefreshMust(s19.NewENDCConfigurationUpdate(fields))
-		env := initiatingMessagefreshMust(s19.EndcConfigurationUpdateProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCConfigurationUpdateIEFieldfreshMust(s13.ENDCConfigurationUpdateIEs().InitiatingNodeTypeEndcConfigUpdate().New(v0.Value)))
+		body := eNDCConfigurationUpdatefreshMust(s15.NewENDCConfigurationUpdate(fields))
+		env := initiatingMessagefreshMust(s15.EndcConfigurationUpdateProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1939,16 +1937,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCConfigurationUpdateAcknowledge", func(t *testing.T) {
-		var fields s18.ENDCConfigurationUpdateAcknowledgeIEContainer
-		v0, _, err0 := s18.ENDCConfigurationUpdateAcknowledgeIEs().RespondingNodeTypeEndcConfigUpdate().Codec().DecodeAPER(freshHex("000000"))
+		var fields s13.ENDCConfigurationUpdateAcknowledgeIEContainer
+		v0, _, err0 := s13.ENDCConfigurationUpdateAcknowledgeIEs().RespondingNodeTypeEndcConfigUpdate().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCConfigurationUpdateAcknowledgeIEFieldfreshMust(s18.ENDCConfigurationUpdateAcknowledgeIEs().RespondingNodeTypeEndcConfigUpdate().New(v0.Value)))
-		body := eNDCConfigurationUpdateAcknowledgefreshMust(s19.NewENDCConfigurationUpdateAcknowledge(fields))
-		env := successfulOutcomefreshMust(s19.EndcConfigurationUpdateProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCConfigurationUpdateAcknowledgeIEFieldfreshMust(s13.ENDCConfigurationUpdateAcknowledgeIEs().RespondingNodeTypeEndcConfigUpdate().New(v0.Value)))
+		body := eNDCConfigurationUpdateAcknowledgefreshMust(s15.NewENDCConfigurationUpdateAcknowledge(fields))
+		env := successfulOutcomefreshMust(s15.EndcConfigurationUpdateProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1958,16 +1956,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCConfigurationUpdateFailure", func(t *testing.T) {
-		var fields s06.ENDCConfigurationUpdateFailureIEContainer
-		v0, _, err0 := s06.ENDCConfigurationUpdateFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		var fields s04.ENDCConfigurationUpdateFailureIEContainer
+		v0, _, err0 := s04.ENDCConfigurationUpdateFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCConfigurationUpdateFailureIEFieldfreshMust(s06.ENDCConfigurationUpdateFailureIEs().Cause().New(v0.Value)))
-		body := eNDCConfigurationUpdateFailurefreshMust(s14.NewENDCConfigurationUpdateFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.EndcConfigurationUpdateProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCConfigurationUpdateFailureIEFieldfreshMust(s04.ENDCConfigurationUpdateFailureIEs().Cause().New(v0.Value)))
+		body := eNDCConfigurationUpdateFailurefreshMust(s10.NewENDCConfigurationUpdateFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.EndcConfigurationUpdateProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -1977,26 +1975,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SecondaryRATDataUsageReport", func(t *testing.T) {
-		var fields s17.SecondaryRATDataUsageReportIEContainer
-		v0, _, err0 := s17.SecondaryRATDataUsageReportIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s12.SecondaryRATDataUsageReportIEContainer
+		v0, _, err0 := s12.SecondaryRATDataUsageReportIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, secondaryRATDataUsageReportIEFieldfreshMust(s17.SecondaryRATDataUsageReportIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s17.SecondaryRATDataUsageReportIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, secondaryRATDataUsageReportIEFieldfreshMust(s12.SecondaryRATDataUsageReportIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s12.SecondaryRATDataUsageReportIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, secondaryRATDataUsageReportIEFieldfreshMust(s17.SecondaryRATDataUsageReportIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s17.SecondaryRATDataUsageReportIEs().SecondaryRATUsageReportList().Codec().DecodeAPER(freshHex("00010a001300000107400d00000000000000000000000000"))
+		fields = append(fields, secondaryRATDataUsageReportIEFieldfreshMust(s12.SecondaryRATDataUsageReportIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s12.SecondaryRATDataUsageReportIEs().SecondaryRATUsageReportList().Codec().DecodeAPER(freshHex("00010a001300000107400d00000000000000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, secondaryRATDataUsageReportIEFieldfreshMust(s17.SecondaryRATDataUsageReportIEs().SecondaryRATUsageReportList().New(v2.Value)))
-		body := secondaryRATDataUsageReportfreshMust(s19.NewSecondaryRATDataUsageReport(fields))
-		env := initiatingMessagefreshMust(s19.SecondaryRATDataUsageReportProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, secondaryRATDataUsageReportIEFieldfreshMust(s12.SecondaryRATDataUsageReportIEs().SecondaryRATUsageReportList().New(v2.Value)))
+		body := secondaryRATDataUsageReportfreshMust(s15.NewSecondaryRATDataUsageReport(fields))
+		env := initiatingMessagefreshMust(s15.SecondaryRATDataUsageReportProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2006,21 +2004,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCCellActivationRequest", func(t *testing.T) {
-		var fields s17.ENDCCellActivationRequestIEContainer
-		v0, _, err0 := s17.ENDCCellActivationRequestIEs().ServedNRCellsToActivate().Codec().DecodeAPER(freshHex("0000000000000000000000"))
+		var fields s13.ENDCCellActivationRequestIEContainer
+		v0, _, err0 := s13.ENDCCellActivationRequestIEs().ServedNRCellsToActivate().Codec().DecodeAPER(freshHex("0000000000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCCellActivationRequestIEFieldfreshMust(s17.ENDCCellActivationRequestIEs().ServedNRCellsToActivate().New(v0.Value)))
-		v1, _, err1 := s17.ENDCCellActivationRequestIEs().ActivationID().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, eNDCCellActivationRequestIEFieldfreshMust(s13.ENDCCellActivationRequestIEs().ServedNRCellsToActivate().New(v0.Value)))
+		v1, _, err1 := s13.ENDCCellActivationRequestIEs().ActivationID().Codec().DecodeAPER(freshHex("00"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, eNDCCellActivationRequestIEFieldfreshMust(s17.ENDCCellActivationRequestIEs().ActivationID().New(v1.Value)))
-		body := eNDCCellActivationRequestfreshMust(s19.NewENDCCellActivationRequest(fields))
-		env := initiatingMessagefreshMust(s19.EndcCellActivationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCCellActivationRequestIEFieldfreshMust(s13.ENDCCellActivationRequestIEs().ActivationID().New(v1.Value)))
+		body := eNDCCellActivationRequestfreshMust(s15.NewENDCCellActivationRequest(fields))
+		env := initiatingMessagefreshMust(s15.EndcCellActivationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2030,21 +2028,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCCellActivationResponse", func(t *testing.T) {
-		var fields s13.ENDCCellActivationResponseIEContainer
-		v0, _, err0 := s13.ENDCCellActivationResponseIEs().ActivatedNRCellList().Codec().DecodeAPER(freshHex("0000000000000000000000"))
+		var fields s09.ENDCCellActivationResponseIEContainer
+		v0, _, err0 := s09.ENDCCellActivationResponseIEs().ActivatedNRCellList().Codec().DecodeAPER(freshHex("0000000000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCCellActivationResponseIEFieldfreshMust(s13.ENDCCellActivationResponseIEs().ActivatedNRCellList().New(v0.Value)))
-		v1, _, err1 := s13.ENDCCellActivationResponseIEs().ActivationID().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, eNDCCellActivationResponseIEFieldfreshMust(s09.ENDCCellActivationResponseIEs().ActivatedNRCellList().New(v0.Value)))
+		v1, _, err1 := s09.ENDCCellActivationResponseIEs().ActivationID().Codec().DecodeAPER(freshHex("00"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, eNDCCellActivationResponseIEFieldfreshMust(s13.ENDCCellActivationResponseIEs().ActivationID().New(v1.Value)))
-		body := eNDCCellActivationResponsefreshMust(s19.NewENDCCellActivationResponse(fields))
-		env := successfulOutcomefreshMust(s19.EndcCellActivationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCCellActivationResponseIEFieldfreshMust(s09.ENDCCellActivationResponseIEs().ActivationID().New(v1.Value)))
+		body := eNDCCellActivationResponsefreshMust(s15.NewENDCCellActivationResponse(fields))
+		env := successfulOutcomefreshMust(s15.EndcCellActivationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2054,21 +2052,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCCellActivationFailure", func(t *testing.T) {
-		var fields s06.ENDCCellActivationFailureIEContainer
-		v0, _, err0 := s06.ENDCCellActivationFailureIEs().ActivationID().Codec().DecodeAPER(freshHex("00"))
+		var fields s04.ENDCCellActivationFailureIEContainer
+		v0, _, err0 := s04.ENDCCellActivationFailureIEs().ActivationID().Codec().DecodeAPER(freshHex("00"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCCellActivationFailureIEFieldfreshMust(s06.ENDCCellActivationFailureIEs().ActivationID().New(v0.Value)))
-		v1, _, err1 := s06.ENDCCellActivationFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, eNDCCellActivationFailureIEFieldfreshMust(s04.ENDCCellActivationFailureIEs().ActivationID().New(v0.Value)))
+		v1, _, err1 := s04.ENDCCellActivationFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, eNDCCellActivationFailureIEFieldfreshMust(s06.ENDCCellActivationFailureIEs().Cause().New(v1.Value)))
-		body := eNDCCellActivationFailurefreshMust(s14.NewENDCCellActivationFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.EndcCellActivationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCCellActivationFailureIEFieldfreshMust(s04.ENDCCellActivationFailureIEs().Cause().New(v1.Value)))
+		body := eNDCCellActivationFailurefreshMust(s10.NewENDCCellActivationFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.EndcCellActivationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2078,21 +2076,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCPartialResetRequired", func(t *testing.T) {
-		var fields s18.ENDCPartialResetRequiredIEContainer
-		v0, _, err0 := s18.ENDCPartialResetRequiredIEs().UEsToBeReset().Codec().DecodeAPER(freshHex("0000000000"))
+		var fields s13.ENDCPartialResetRequiredIEContainer
+		v0, _, err0 := s13.ENDCPartialResetRequiredIEs().UEsToBeReset().Codec().DecodeAPER(freshHex("0000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCPartialResetRequiredIEFieldfreshMust(s18.ENDCPartialResetRequiredIEs().UEsToBeReset().New(v0.Value)))
-		v1, _, err1 := s18.ENDCPartialResetRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, eNDCPartialResetRequiredIEFieldfreshMust(s13.ENDCPartialResetRequiredIEs().UEsToBeReset().New(v0.Value)))
+		v1, _, err1 := s13.ENDCPartialResetRequiredIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, eNDCPartialResetRequiredIEFieldfreshMust(s18.ENDCPartialResetRequiredIEs().Cause().New(v1.Value)))
-		body := eNDCPartialResetRequiredfreshMust(s19.NewENDCPartialResetRequired(fields))
-		env := initiatingMessagefreshMust(s19.EndcPartialResetProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCPartialResetRequiredIEFieldfreshMust(s13.ENDCPartialResetRequiredIEs().Cause().New(v1.Value)))
+		body := eNDCPartialResetRequiredfreshMust(s15.NewENDCPartialResetRequired(fields))
+		env := initiatingMessagefreshMust(s15.EndcPartialResetProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2102,16 +2100,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCPartialResetConfirm", func(t *testing.T) {
-		var fields s18.ENDCPartialResetConfirmIEContainer
-		v0, _, err0 := s18.ENDCPartialResetConfirmIEs().UEsAdmittedToBeReset().Codec().DecodeAPER(freshHex("0000000000"))
+		var fields s13.ENDCPartialResetConfirmIEContainer
+		v0, _, err0 := s13.ENDCPartialResetConfirmIEs().UEsAdmittedToBeReset().Codec().DecodeAPER(freshHex("0000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCPartialResetConfirmIEFieldfreshMust(s18.ENDCPartialResetConfirmIEs().UEsAdmittedToBeReset().New(v0.Value)))
-		body := eNDCPartialResetConfirmfreshMust(s19.NewENDCPartialResetConfirm(fields))
-		env := successfulOutcomefreshMust(s19.EndcPartialResetProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCPartialResetConfirmIEFieldfreshMust(s13.ENDCPartialResetConfirmIEs().UEsAdmittedToBeReset().New(v0.Value)))
+		body := eNDCPartialResetConfirmfreshMust(s15.NewENDCPartialResetConfirm(fields))
+		env := successfulOutcomefreshMust(s15.EndcPartialResetProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2121,16 +2119,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("EUTRANRCellResourceCoordinationRequest", func(t *testing.T) {
-		var fields s15.EUTRANRCellResourceCoordinationRequestIEContainer
-		v0, _, err0 := s15.EUTRANRCellResourceCoordinationRequestIEs().InitiatingNodeTypeEutranrCellResourceCoordination().Codec().DecodeAPER(freshHex("000003011f0007000000000000000120000100012100020000"))
+		var fields s11.EUTRANRCellResourceCoordinationRequestIEContainer
+		v0, _, err0 := s11.EUTRANRCellResourceCoordinationRequestIEs().InitiatingNodeTypeEutranrCellResourceCoordination().Codec().DecodeAPER(freshHex("000003011f0007000000000000000120000100012100020000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eUTRANRCellResourceCoordinationRequestIEFieldfreshMust(s15.EUTRANRCellResourceCoordinationRequestIEs().InitiatingNodeTypeEutranrCellResourceCoordination().New(v0.Value)))
-		body := eUTRANRCellResourceCoordinationRequestfreshMust(s19.NewEUTRANRCellResourceCoordinationRequest(fields))
-		env := initiatingMessagefreshMust(s19.EUTRANRCellResourceCoordinationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eUTRANRCellResourceCoordinationRequestIEFieldfreshMust(s11.EUTRANRCellResourceCoordinationRequestIEs().InitiatingNodeTypeEutranrCellResourceCoordination().New(v0.Value)))
+		body := eUTRANRCellResourceCoordinationRequestfreshMust(s15.NewEUTRANRCellResourceCoordinationRequest(fields))
+		env := initiatingMessagefreshMust(s15.EUTRANRCellResourceCoordinationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2140,16 +2138,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("EUTRANRCellResourceCoordinationResponse", func(t *testing.T) {
-		var fields s15.EUTRANRCellResourceCoordinationResponseIEContainer
-		v0, _, err0 := s15.EUTRANRCellResourceCoordinationResponseIEs().RespondingNodeTypeEutranrCellResourceCoordination().Codec().DecodeAPER(freshHex("000003011f0007000000000000000120000100012200020000"))
+		var fields s11.EUTRANRCellResourceCoordinationResponseIEContainer
+		v0, _, err0 := s11.EUTRANRCellResourceCoordinationResponseIEs().RespondingNodeTypeEutranrCellResourceCoordination().Codec().DecodeAPER(freshHex("000003011f0007000000000000000120000100012200020000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eUTRANRCellResourceCoordinationResponseIEFieldfreshMust(s15.EUTRANRCellResourceCoordinationResponseIEs().RespondingNodeTypeEutranrCellResourceCoordination().New(v0.Value)))
-		body := eUTRANRCellResourceCoordinationResponsefreshMust(s19.NewEUTRANRCellResourceCoordinationResponse(fields))
-		env := successfulOutcomefreshMust(s19.EUTRANRCellResourceCoordinationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eUTRANRCellResourceCoordinationResponseIEFieldfreshMust(s11.EUTRANRCellResourceCoordinationResponseIEs().RespondingNodeTypeEutranrCellResourceCoordination().New(v0.Value)))
+		body := eUTRANRCellResourceCoordinationResponsefreshMust(s15.NewEUTRANRCellResourceCoordinationResponse(fields))
+		env := successfulOutcomefreshMust(s15.EUTRANRCellResourceCoordinationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2159,21 +2157,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SgNBActivityNotification", func(t *testing.T) {
-		var fields s14.SgNBActivityNotificationIEContainer
-		v0, _, err0 := s14.SgNBActivityNotificationIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s10.SgNBActivityNotificationIEContainer
+		v0, _, err0 := s10.SgNBActivityNotificationIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sgNBActivityNotificationIEFieldfreshMust(s14.SgNBActivityNotificationIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s14.SgNBActivityNotificationIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sgNBActivityNotificationIEFieldfreshMust(s10.SgNBActivityNotificationIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s10.SgNBActivityNotificationIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sgNBActivityNotificationIEFieldfreshMust(s14.SgNBActivityNotificationIEs().SgNBUEX2APID().New(v1.Value)))
-		body := sgNBActivityNotificationfreshMust(s19.NewSgNBActivityNotification(fields))
-		env := initiatingMessagefreshMust(s19.SgNBActivityNotificationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sgNBActivityNotificationIEFieldfreshMust(s10.SgNBActivityNotificationIEs().SgNBUEX2APID().New(v1.Value)))
+		body := sgNBActivityNotificationfreshMust(s15.NewSgNBActivityNotification(fields))
+		env := initiatingMessagefreshMust(s15.SgNBActivityNotificationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2183,16 +2181,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCX2RemovalRequest", func(t *testing.T) {
-		var fields s07.ENDCX2RemovalRequestIEContainer
-		v0, _, err0 := s07.ENDCX2RemovalRequestIEs().InitiatingNodeTypeEndcX2Removal().Codec().DecodeAPER(freshHex("000001001500080000000000000000"))
+		var fields s04.ENDCX2RemovalRequestIEContainer
+		v0, _, err0 := s04.ENDCX2RemovalRequestIEs().InitiatingNodeTypeEndcX2Removal().Codec().DecodeAPER(freshHex("000001001500080000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCX2RemovalRequestIEFieldfreshMust(s07.ENDCX2RemovalRequestIEs().InitiatingNodeTypeEndcX2Removal().New(v0.Value)))
-		body := eNDCX2RemovalRequestfreshMust(s19.NewENDCX2RemovalRequest(fields))
-		env := initiatingMessagefreshMust(s19.EndcX2RemovalProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCX2RemovalRequestIEFieldfreshMust(s04.ENDCX2RemovalRequestIEs().InitiatingNodeTypeEndcX2Removal().New(v0.Value)))
+		body := eNDCX2RemovalRequestfreshMust(s15.NewENDCX2RemovalRequest(fields))
+		env := initiatingMessagefreshMust(s15.EndcX2RemovalProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2202,16 +2200,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCX2RemovalResponse", func(t *testing.T) {
-		var fields s07.ENDCX2RemovalResponseIEContainer
-		v0, _, err0 := s07.ENDCX2RemovalResponseIEs().RespondingNodeTypeEndcX2Removal().Codec().DecodeAPER(freshHex("000001001500080000000000000000"))
+		var fields s04.ENDCX2RemovalResponseIEContainer
+		v0, _, err0 := s04.ENDCX2RemovalResponseIEs().RespondingNodeTypeEndcX2Removal().Codec().DecodeAPER(freshHex("000001001500080000000000000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCX2RemovalResponseIEFieldfreshMust(s07.ENDCX2RemovalResponseIEs().RespondingNodeTypeEndcX2Removal().New(v0.Value)))
-		body := eNDCX2RemovalResponsefreshMust(s19.NewENDCX2RemovalResponse(fields))
-		env := successfulOutcomefreshMust(s19.EndcX2RemovalProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCX2RemovalResponseIEFieldfreshMust(s04.ENDCX2RemovalResponseIEs().RespondingNodeTypeEndcX2Removal().New(v0.Value)))
+		body := eNDCX2RemovalResponsefreshMust(s15.NewENDCX2RemovalResponse(fields))
+		env := successfulOutcomefreshMust(s15.EndcX2RemovalProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2221,16 +2219,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCX2RemovalFailure", func(t *testing.T) {
-		var fields s06.ENDCX2RemovalFailureIEContainer
-		v0, _, err0 := s06.ENDCX2RemovalFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		var fields s04.ENDCX2RemovalFailureIEContainer
+		v0, _, err0 := s04.ENDCX2RemovalFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCX2RemovalFailureIEFieldfreshMust(s06.ENDCX2RemovalFailureIEs().Cause().New(v0.Value)))
-		body := eNDCX2RemovalFailurefreshMust(s14.NewENDCX2RemovalFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.EndcX2RemovalProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCX2RemovalFailureIEFieldfreshMust(s04.ENDCX2RemovalFailureIEs().Cause().New(v0.Value)))
+		body := eNDCX2RemovalFailurefreshMust(s10.NewENDCX2RemovalFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.EndcX2RemovalProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2240,26 +2238,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("DataForwardingAddressIndication", func(t *testing.T) {
-		var fields s15.DataForwardingAddressIndicationIEContainer
-		v0, _, err0 := s15.DataForwardingAddressIndicationIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.DataForwardingAddressIndicationIEContainer
+		v0, _, err0 := s11.DataForwardingAddressIndicationIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, dataForwardingAddressIndicationIEFieldfreshMust(s15.DataForwardingAddressIndicationIEs().NewENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s15.DataForwardingAddressIndicationIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, dataForwardingAddressIndicationIEFieldfreshMust(s11.DataForwardingAddressIndicationIEs().NewENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.DataForwardingAddressIndicationIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, dataForwardingAddressIndicationIEFieldfreshMust(s15.DataForwardingAddressIndicationIEs().OldENBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s15.DataForwardingAddressIndicationIEs().ERABsDataForwardingAddressList().Codec().DecodeAPER(freshHex("00013440080000000000000000"))
+		fields = append(fields, dataForwardingAddressIndicationIEFieldfreshMust(s11.DataForwardingAddressIndicationIEs().OldENBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s11.DataForwardingAddressIndicationIEs().ERABsDataForwardingAddressList().Codec().DecodeAPER(freshHex("00013440080000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, dataForwardingAddressIndicationIEFieldfreshMust(s15.DataForwardingAddressIndicationIEs().ERABsDataForwardingAddressList().New(v2.Value)))
-		body := dataForwardingAddressIndicationfreshMust(s19.NewDataForwardingAddressIndication(fields))
-		env := initiatingMessagefreshMust(s19.DataForwardingAddressIndicationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, dataForwardingAddressIndicationIEFieldfreshMust(s11.DataForwardingAddressIndicationIEs().ERABsDataForwardingAddressList().New(v2.Value)))
+		body := dataForwardingAddressIndicationfreshMust(s15.NewDataForwardingAddressIndication(fields))
+		env := initiatingMessagefreshMust(s15.DataForwardingAddressIndicationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2269,16 +2267,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("GNBStatusIndication", func(t *testing.T) {
-		var fields s07.GNBStatusIndicationIEContainer
-		v0, _, err0 := s07.GNBStatusIndicationIEs().GNBOverloadInformation().Codec().DecodeAPER(freshHex("00"))
+		var fields s04.GNBStatusIndicationIEContainer
+		v0, _, err0 := s04.GNBStatusIndicationIEs().GNBOverloadInformation().Codec().DecodeAPER(freshHex("00"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, gNBStatusIndicationIEFieldfreshMust(s07.GNBStatusIndicationIEs().GNBOverloadInformation().New(v0.Value)))
-		body := gNBStatusIndicationfreshMust(s19.NewGNBStatusIndication(fields))
-		env := initiatingMessagefreshMust(s19.GNBStatusIndicationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, gNBStatusIndicationIEFieldfreshMust(s04.GNBStatusIndicationIEs().GNBOverloadInformation().New(v0.Value)))
+		body := gNBStatusIndicationfreshMust(s15.NewGNBStatusIndication(fields))
+		env := initiatingMessagefreshMust(s15.GNBStatusIndicationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2288,11 +2286,11 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCConfigurationTransfer", func(t *testing.T) {
-		var fields s06.ENDCConfigurationTransferIEContainer
-		body := eNDCConfigurationTransferfreshMust(s19.NewENDCConfigurationTransfer(fields))
-		env := initiatingMessagefreshMust(s19.EndcConfigurationTransferProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		var fields s04.ENDCConfigurationTransferIEContainer
+		body := eNDCConfigurationTransferfreshMust(s15.NewENDCConfigurationTransfer(fields))
+		env := initiatingMessagefreshMust(s15.EndcConfigurationTransferProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2302,26 +2300,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("DeactivateTrace", func(t *testing.T) {
-		var fields s11.DeactivateTraceIEContainer
-		v0, _, err0 := s11.DeactivateTraceIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.DeactivateTraceIEContainer
+		v0, _, err0 := s08.DeactivateTraceIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, deactivateTraceIEFieldfreshMust(s11.DeactivateTraceIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.DeactivateTraceIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, deactivateTraceIEFieldfreshMust(s08.DeactivateTraceIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.DeactivateTraceIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, deactivateTraceIEFieldfreshMust(s11.DeactivateTraceIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s11.DeactivateTraceIEs().EUTRANTraceID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, deactivateTraceIEFieldfreshMust(s08.DeactivateTraceIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.DeactivateTraceIEs().EUTRANTraceID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, deactivateTraceIEFieldfreshMust(s11.DeactivateTraceIEs().EUTRANTraceID().New(v2.Value)))
-		body := deactivateTracefreshMust(s19.NewDeactivateTrace(fields))
-		env := initiatingMessagefreshMust(s19.DeactivateTraceProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, deactivateTraceIEFieldfreshMust(s08.DeactivateTraceIEs().EUTRANTraceID().New(v2.Value)))
+		body := deactivateTracefreshMust(s15.NewDeactivateTrace(fields))
+		env := initiatingMessagefreshMust(s15.DeactivateTraceProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2331,26 +2329,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("TraceStart", func(t *testing.T) {
-		var fields s16.TraceStartIEContainer
-		v0, _, err0 := s16.TraceStartIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s11.TraceStartIEContainer
+		v0, _, err0 := s11.TraceStartIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, traceStartIEFieldfreshMust(s16.TraceStartIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s16.TraceStartIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, traceStartIEFieldfreshMust(s11.TraceStartIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s11.TraceStartIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, traceStartIEFieldfreshMust(s16.TraceStartIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s16.TraceStartIEs().TraceActivation().Codec().DecodeAPER(freshHex("00000000000000000000000000"))
+		fields = append(fields, traceStartIEFieldfreshMust(s11.TraceStartIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s11.TraceStartIEs().TraceActivation().Codec().DecodeAPER(freshHex("00000000000000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, traceStartIEFieldfreshMust(s16.TraceStartIEs().TraceActivation().New(v2.Value)))
-		body := traceStartfreshMust(s20.NewTraceStart(fields))
-		env := initiatingMessagefreshMust(s20.TraceStartProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, traceStartIEFieldfreshMust(s11.TraceStartIEs().TraceActivation().New(v2.Value)))
+		body := traceStartfreshMust(s16.NewTraceStart(fields))
+		env := initiatingMessagefreshMust(s16.TraceStartProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2360,26 +2358,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("HandoverSuccess", func(t *testing.T) {
-		var fields s11.HandoverSuccessIEContainer
-		v0, _, err0 := s11.HandoverSuccessIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.HandoverSuccessIEContainer
+		v0, _, err0 := s08.HandoverSuccessIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, handoverSuccessIEFieldfreshMust(s11.HandoverSuccessIEs().OldENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.HandoverSuccessIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, handoverSuccessIEFieldfreshMust(s08.HandoverSuccessIEs().OldENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.HandoverSuccessIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, handoverSuccessIEFieldfreshMust(s11.HandoverSuccessIEs().NewENBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s11.HandoverSuccessIEs().TargetCellID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, handoverSuccessIEFieldfreshMust(s08.HandoverSuccessIEs().NewENBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.HandoverSuccessIEs().TargetCellID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, handoverSuccessIEFieldfreshMust(s11.HandoverSuccessIEs().TargetCellID().New(v2.Value)))
-		body := handoverSuccessfreshMust(s19.NewHandoverSuccess(fields))
-		env := initiatingMessagefreshMust(s19.HandoverSuccessProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, handoverSuccessIEFieldfreshMust(s08.HandoverSuccessIEs().TargetCellID().New(v2.Value)))
+		body := handoverSuccessfreshMust(s15.NewHandoverSuccess(fields))
+		env := initiatingMessagefreshMust(s15.HandoverSuccessProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2389,26 +2387,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("EarlyStatusTransfer", func(t *testing.T) {
-		var fields s11.EarlyStatusTransferIEContainer
-		v0, _, err0 := s11.EarlyStatusTransferIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.EarlyStatusTransferIEContainer
+		v0, _, err0 := s08.EarlyStatusTransferIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, earlyStatusTransferIEFieldfreshMust(s11.EarlyStatusTransferIEs().OldENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.EarlyStatusTransferIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, earlyStatusTransferIEFieldfreshMust(s08.EarlyStatusTransferIEs().OldENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.EarlyStatusTransferIEs().NewENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, earlyStatusTransferIEFieldfreshMust(s11.EarlyStatusTransferIEs().NewENBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s11.EarlyStatusTransferIEs().ProcedureStage().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, earlyStatusTransferIEFieldfreshMust(s08.EarlyStatusTransferIEs().NewENBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.EarlyStatusTransferIEs().ProcedureStage().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, earlyStatusTransferIEFieldfreshMust(s11.EarlyStatusTransferIEs().ProcedureStage().New(v2.Value)))
-		body := earlyStatusTransferfreshMust(s19.NewEarlyStatusTransfer(fields))
-		env := initiatingMessagefreshMust(s19.EarlyStatusTransferProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, earlyStatusTransferIEFieldfreshMust(s08.EarlyStatusTransferIEs().ProcedureStage().New(v2.Value)))
+		body := earlyStatusTransferfreshMust(s15.NewEarlyStatusTransfer(fields))
+		env := initiatingMessagefreshMust(s15.EarlyStatusTransferProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2418,21 +2416,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ConditionalHandoverCancel", func(t *testing.T) {
-		var fields s14.ConditionalHandoverCancelIEContainer
-		v0, _, err0 := s14.ConditionalHandoverCancelIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s10.ConditionalHandoverCancelIEContainer
+		v0, _, err0 := s10.ConditionalHandoverCancelIEs().OldENBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, conditionalHandoverCancelIEFieldfreshMust(s14.ConditionalHandoverCancelIEs().OldENBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s14.ConditionalHandoverCancelIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, conditionalHandoverCancelIEFieldfreshMust(s10.ConditionalHandoverCancelIEs().OldENBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s10.ConditionalHandoverCancelIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, conditionalHandoverCancelIEFieldfreshMust(s14.ConditionalHandoverCancelIEs().Cause().New(v1.Value)))
-		body := conditionalHandoverCancelfreshMust(s19.NewConditionalHandoverCancel(fields))
-		env := initiatingMessagefreshMust(s19.ConditionalHandoverCancelProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, conditionalHandoverCancelIEFieldfreshMust(s10.ConditionalHandoverCancelIEs().Cause().New(v1.Value)))
+		body := conditionalHandoverCancelfreshMust(s15.NewConditionalHandoverCancel(fields))
+		env := initiatingMessagefreshMust(s15.ConditionalHandoverCancelProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2442,21 +2440,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCResourceStatusRequest", func(t *testing.T) {
-		var fields s14.ENDCResourceStatusRequestIEContainer
-		v0, _, err0 := s14.ENDCResourceStatusRequestIEs().EUTRANNode1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		var fields s10.ENDCResourceStatusRequestIEContainer
+		v0, _, err0 := s10.ENDCResourceStatusRequestIEs().EUTRANNode1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCResourceStatusRequestIEFieldfreshMust(s14.ENDCResourceStatusRequestIEs().EUTRANNode1MeasurementID().New(v0.Value)))
-		v1, _, err1 := s14.ENDCResourceStatusRequestIEs().RegistrationRequest().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, eNDCResourceStatusRequestIEFieldfreshMust(s10.ENDCResourceStatusRequestIEs().EUTRANNode1MeasurementID().New(v0.Value)))
+		v1, _, err1 := s10.ENDCResourceStatusRequestIEs().RegistrationRequest().Codec().DecodeAPER(freshHex("00"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, eNDCResourceStatusRequestIEFieldfreshMust(s14.ENDCResourceStatusRequestIEs().RegistrationRequest().New(v1.Value)))
-		body := eNDCResourceStatusRequestfreshMust(s19.NewENDCResourceStatusRequest(fields))
-		env := initiatingMessagefreshMust(s19.EndcresourceStatusReportingInitiationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCResourceStatusRequestIEFieldfreshMust(s10.ENDCResourceStatusRequestIEs().RegistrationRequest().New(v1.Value)))
+		body := eNDCResourceStatusRequestfreshMust(s15.NewENDCResourceStatusRequest(fields))
+		env := initiatingMessagefreshMust(s15.EndcresourceStatusReportingInitiationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2466,21 +2464,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCResourceStatusResponse", func(t *testing.T) {
-		var fields s06.ENDCResourceStatusResponseIEContainer
-		v0, _, err0 := s06.ENDCResourceStatusResponseIEs().EUTRANNode1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		var fields s04.ENDCResourceStatusResponseIEContainer
+		v0, _, err0 := s04.ENDCResourceStatusResponseIEs().EUTRANNode1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCResourceStatusResponseIEFieldfreshMust(s06.ENDCResourceStatusResponseIEs().EUTRANNode1MeasurementID().New(v0.Value)))
-		v1, _, err1 := s06.ENDCResourceStatusResponseIEs().EUTRANNode2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		fields = append(fields, eNDCResourceStatusResponseIEFieldfreshMust(s04.ENDCResourceStatusResponseIEs().EUTRANNode1MeasurementID().New(v0.Value)))
+		v1, _, err1 := s04.ENDCResourceStatusResponseIEs().EUTRANNode2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, eNDCResourceStatusResponseIEFieldfreshMust(s06.ENDCResourceStatusResponseIEs().EUTRANNode2MeasurementID().New(v1.Value)))
-		body := eNDCResourceStatusResponsefreshMust(s19.NewENDCResourceStatusResponse(fields))
-		env := successfulOutcomefreshMust(s19.EndcresourceStatusReportingInitiationProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCResourceStatusResponseIEFieldfreshMust(s04.ENDCResourceStatusResponseIEs().EUTRANNode2MeasurementID().New(v1.Value)))
+		body := eNDCResourceStatusResponsefreshMust(s15.NewENDCResourceStatusResponse(fields))
+		env := successfulOutcomefreshMust(s15.EndcresourceStatusReportingInitiationProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2490,26 +2488,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCResourceStatusFailure", func(t *testing.T) {
-		var fields s06.ENDCResourceStatusFailureIEContainer
-		v0, _, err0 := s06.ENDCResourceStatusFailureIEs().EUTRANNode1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		var fields s04.ENDCResourceStatusFailureIEContainer
+		v0, _, err0 := s04.ENDCResourceStatusFailureIEs().EUTRANNode1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCResourceStatusFailureIEFieldfreshMust(s06.ENDCResourceStatusFailureIEs().EUTRANNode1MeasurementID().New(v0.Value)))
-		v1, _, err1 := s06.ENDCResourceStatusFailureIEs().EUTRANNode2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		fields = append(fields, eNDCResourceStatusFailureIEFieldfreshMust(s04.ENDCResourceStatusFailureIEs().EUTRANNode1MeasurementID().New(v0.Value)))
+		v1, _, err1 := s04.ENDCResourceStatusFailureIEs().EUTRANNode2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, eNDCResourceStatusFailureIEFieldfreshMust(s06.ENDCResourceStatusFailureIEs().EUTRANNode2MeasurementID().New(v1.Value)))
-		v2, _, err2 := s06.ENDCResourceStatusFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, eNDCResourceStatusFailureIEFieldfreshMust(s04.ENDCResourceStatusFailureIEs().EUTRANNode2MeasurementID().New(v1.Value)))
+		v2, _, err2 := s04.ENDCResourceStatusFailureIEs().Cause().Codec().DecodeAPER(freshHex("0000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, eNDCResourceStatusFailureIEFieldfreshMust(s06.ENDCResourceStatusFailureIEs().Cause().New(v2.Value)))
-		body := eNDCResourceStatusFailurefreshMust(s14.NewENDCResourceStatusFailure(fields))
-		env := unsuccessfulOutcomefreshMust(s19.EndcresourceStatusReportingInitiationProcedure().Unsuccessful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUUnsuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCResourceStatusFailureIEFieldfreshMust(s04.ENDCResourceStatusFailureIEs().Cause().New(v2.Value)))
+		body := eNDCResourceStatusFailurefreshMust(s10.NewENDCResourceStatusFailure(fields))
+		env := unsuccessfulOutcomefreshMust(s15.EndcresourceStatusReportingInitiationProcedure().Unsuccessful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2519,21 +2517,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("ENDCResourceStatusUpdate", func(t *testing.T) {
-		var fields s14.ENDCResourceStatusUpdateIEContainer
-		v0, _, err0 := s14.ENDCResourceStatusUpdateIEs().EUTRANNode1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		var fields s10.ENDCResourceStatusUpdateIEContainer
+		v0, _, err0 := s10.ENDCResourceStatusUpdateIEs().EUTRANNode1MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, eNDCResourceStatusUpdateIEFieldfreshMust(s14.ENDCResourceStatusUpdateIEs().EUTRANNode1MeasurementID().New(v0.Value)))
-		v1, _, err1 := s14.ENDCResourceStatusUpdateIEs().EUTRANNode2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
+		fields = append(fields, eNDCResourceStatusUpdateIEFieldfreshMust(s10.ENDCResourceStatusUpdateIEs().EUTRANNode1MeasurementID().New(v0.Value)))
+		v1, _, err1 := s10.ENDCResourceStatusUpdateIEs().EUTRANNode2MeasurementID().Codec().DecodeAPER(freshHex("000000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, eNDCResourceStatusUpdateIEFieldfreshMust(s14.ENDCResourceStatusUpdateIEs().EUTRANNode2MeasurementID().New(v1.Value)))
-		body := eNDCResourceStatusUpdatefreshMust(s19.NewENDCResourceStatusUpdate(fields))
-		env := initiatingMessagefreshMust(s19.EndcresourceStatusReportingProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, eNDCResourceStatusUpdateIEFieldfreshMust(s10.ENDCResourceStatusUpdateIEs().EUTRANNode2MeasurementID().New(v1.Value)))
+		body := eNDCResourceStatusUpdatefreshMust(s15.NewENDCResourceStatusUpdate(fields))
+		env := initiatingMessagefreshMust(s15.EndcresourceStatusReportingProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2543,31 +2541,31 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("CellTrafficTrace", func(t *testing.T) {
-		var fields s11.CellTrafficTraceIEContainer
-		v0, _, err0 := s11.CellTrafficTraceIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.CellTrafficTraceIEContainer
+		v0, _, err0 := s08.CellTrafficTraceIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s11.CellTrafficTraceIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.CellTrafficTraceIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s08.CellTrafficTraceIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.CellTrafficTraceIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s11.CellTrafficTraceIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s11.CellTrafficTraceIEs().EUTRANTraceID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s08.CellTrafficTraceIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.CellTrafficTraceIEs().EUTRANTraceID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s11.CellTrafficTraceIEs().EUTRANTraceID().New(v2.Value)))
-		v3, _, err3 := s11.CellTrafficTraceIEs().TraceCollectionEntityIPAddress().Codec().DecodeAPER(freshHex("000000"))
+		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s08.CellTrafficTraceIEs().EUTRANTraceID().New(v2.Value)))
+		v3, _, err3 := s08.CellTrafficTraceIEs().TraceCollectionEntityIPAddress().Codec().DecodeAPER(freshHex("000000"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s11.CellTrafficTraceIEs().TraceCollectionEntityIPAddress().New(v3.Value)))
-		body := cellTrafficTracefreshMust(s19.NewCellTrafficTrace(fields))
-		env := initiatingMessagefreshMust(s19.CellTrafficTraceProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s08.CellTrafficTraceIEs().TraceCollectionEntityIPAddress().New(v3.Value)))
+		body := cellTrafficTracefreshMust(s15.NewCellTrafficTrace(fields))
+		env := initiatingMessagefreshMust(s15.CellTrafficTraceProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2577,26 +2575,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("F1CTrafficTransfer", func(t *testing.T) {
-		var fields s11.F1CTrafficTransferIEContainer
-		v0, _, err0 := s11.F1CTrafficTransferIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s08.F1CTrafficTransferIEContainer
+		v0, _, err0 := s08.F1CTrafficTransferIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, f1CTrafficTransferIEFieldfreshMust(s11.F1CTrafficTransferIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.F1CTrafficTransferIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, f1CTrafficTransferIEFieldfreshMust(s08.F1CTrafficTransferIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s08.F1CTrafficTransferIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, f1CTrafficTransferIEFieldfreshMust(s11.F1CTrafficTransferIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s11.F1CTrafficTransferIEs().F1CTrafficContainer().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, f1CTrafficTransferIEFieldfreshMust(s08.F1CTrafficTransferIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s08.F1CTrafficTransferIEs().F1CTrafficContainer().Codec().DecodeAPER(freshHex("00"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, f1CTrafficTransferIEFieldfreshMust(s11.F1CTrafficTransferIEs().F1CTrafficContainer().New(v2.Value)))
-		body := f1CTrafficTransferfreshMust(s19.NewF1CTrafficTransfer(fields))
-		env := initiatingMessagefreshMust(s19.F1CTrafficTransferProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, f1CTrafficTransferIEFieldfreshMust(s08.F1CTrafficTransferIEs().F1CTrafficContainer().New(v2.Value)))
+		body := f1CTrafficTransferfreshMust(s15.NewF1CTrafficTransfer(fields))
+		env := initiatingMessagefreshMust(s15.F1CTrafficTransferProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2606,16 +2604,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("UERadioCapabilityIDMappingRequest", func(t *testing.T) {
-		var fields s11.UERadioCapabilityIDMappingRequestIEContainer
-		v0, _, err0 := s11.UERadioCapabilityIDMappingRequestIEs().UERadioCapabilityID().Codec().DecodeAPER(freshHex("00"))
+		var fields s07.UERadioCapabilityIDMappingRequestIEContainer
+		v0, _, err0 := s07.UERadioCapabilityIDMappingRequestIEs().UERadioCapabilityID().Codec().DecodeAPER(freshHex("00"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, uERadioCapabilityIDMappingRequestIEFieldfreshMust(s11.UERadioCapabilityIDMappingRequestIEs().UERadioCapabilityID().New(v0.Value)))
-		body := uERadioCapabilityIDMappingRequestfreshMust(s20.NewUERadioCapabilityIDMappingRequest(fields))
-		env := initiatingMessagefreshMust(s20.UERadioCapabilityIDMappingProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, uERadioCapabilityIDMappingRequestIEFieldfreshMust(s07.UERadioCapabilityIDMappingRequestIEs().UERadioCapabilityID().New(v0.Value)))
+		body := uERadioCapabilityIDMappingRequestfreshMust(s16.NewUERadioCapabilityIDMappingRequest(fields))
+		env := initiatingMessagefreshMust(s16.UERadioCapabilityIDMappingProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2625,21 +2623,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("UERadioCapabilityIDMappingResponse", func(t *testing.T) {
-		var fields s11.UERadioCapabilityIDMappingResponseIEContainer
-		v0, _, err0 := s11.UERadioCapabilityIDMappingResponseIEs().UERadioCapabilityID().Codec().DecodeAPER(freshHex("00"))
+		var fields s07.UERadioCapabilityIDMappingResponseIEContainer
+		v0, _, err0 := s07.UERadioCapabilityIDMappingResponseIEs().UERadioCapabilityID().Codec().DecodeAPER(freshHex("00"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, uERadioCapabilityIDMappingResponseIEFieldfreshMust(s11.UERadioCapabilityIDMappingResponseIEs().UERadioCapabilityID().New(v0.Value)))
-		v1, _, err1 := s11.UERadioCapabilityIDMappingResponseIEs().UERadioCapability().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, uERadioCapabilityIDMappingResponseIEFieldfreshMust(s07.UERadioCapabilityIDMappingResponseIEs().UERadioCapabilityID().New(v0.Value)))
+		v1, _, err1 := s07.UERadioCapabilityIDMappingResponseIEs().UERadioCapability().Codec().DecodeAPER(freshHex("00"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, uERadioCapabilityIDMappingResponseIEFieldfreshMust(s11.UERadioCapabilityIDMappingResponseIEs().UERadioCapability().New(v1.Value)))
-		body := uERadioCapabilityIDMappingResponsefreshMust(s20.NewUERadioCapabilityIDMappingResponse(fields))
-		env := successfulOutcomefreshMust(s20.UERadioCapabilityIDMappingProcedure().Successful().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUSuccessfulOutcome(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, uERadioCapabilityIDMappingResponseIEFieldfreshMust(s07.UERadioCapabilityIDMappingResponseIEs().UERadioCapability().New(v1.Value)))
+		body := uERadioCapabilityIDMappingResponsefreshMust(s16.NewUERadioCapabilityIDMappingResponse(fields))
+		env := successfulOutcomefreshMust(s16.UERadioCapabilityIDMappingProcedure().Successful().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2649,11 +2647,11 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("AccessAndMobilityIndication", func(t *testing.T) {
-		var fields s16.AccessAndMobilityIndicationIEContainer
-		body := accessAndMobilityIndicationfreshMust(s19.NewAccessAndMobilityIndication(fields))
-		env := initiatingMessagefreshMust(s19.AccessAndMobilityIndicationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		var fields s12.AccessAndMobilityIndicationIEContainer
+		body := accessAndMobilityIndicationfreshMust(s15.NewAccessAndMobilityIndication(fields))
+		env := initiatingMessagefreshMust(s15.AccessAndMobilityIndicationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2663,26 +2661,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("CPCCancel", func(t *testing.T) {
-		var fields s11.CPCCancelIEContainer
-		v0, _, err0 := s11.CPCCancelIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s07.CPCCancelIEContainer
+		v0, _, err0 := s07.CPCCancelIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, cPCCancelIEFieldfreshMust(s11.CPCCancelIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.CPCCancelIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, cPCCancelIEFieldfreshMust(s07.CPCCancelIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s07.CPCCancelIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, cPCCancelIEFieldfreshMust(s11.CPCCancelIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s11.CPCCancelIEs().TargetSgNBID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, cPCCancelIEFieldfreshMust(s07.CPCCancelIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s07.CPCCancelIEs().TargetSgNBID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, cPCCancelIEFieldfreshMust(s11.CPCCancelIEs().TargetSgNBID().New(v2.Value)))
-		body := cPCCancelfreshMust(s19.NewCPCCancel(fields))
-		env := initiatingMessagefreshMust(s19.CPCCancelProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, cPCCancelIEFieldfreshMust(s07.CPCCancelIEs().TargetSgNBID().New(v2.Value)))
+		body := cPCCancelfreshMust(s15.NewCPCCancel(fields))
+		env := initiatingMessagefreshMust(s15.CPCCancelProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2692,16 +2690,16 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("RachIndication", func(t *testing.T) {
-		var fields s17.RachIndicationIEContainer
-		v0, _, err0 := s17.RachIndicationIEs().RaReportIndicationList().Codec().DecodeAPER(freshHex("00000000"))
+		var fields s12.RachIndicationIEContainer
+		v0, _, err0 := s12.RachIndicationIEs().RaReportIndicationList().Codec().DecodeAPER(freshHex("00000000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, rachIndicationIEFieldfreshMust(s17.RachIndicationIEs().RaReportIndicationList().New(v0.Value)))
-		body := rachIndicationfreshMust(s19.NewRachIndication(fields))
-		env := initiatingMessagefreshMust(s19.RachIndicationProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, rachIndicationIEFieldfreshMust(s12.RachIndicationIEs().RaReportIndicationList().New(v0.Value)))
+		body := rachIndicationfreshMust(s15.NewRachIndication(fields))
+		env := initiatingMessagefreshMust(s15.RachIndicationProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2711,26 +2709,26 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SCGFailureInformationReport", func(t *testing.T) {
-		var fields s11.SCGFailureInformationReportIEContainer
-		v0, _, err0 := s11.SCGFailureInformationReportIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s07.SCGFailureInformationReportIEContainer
+		v0, _, err0 := s07.SCGFailureInformationReportIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sCGFailureInformationReportIEFieldfreshMust(s11.SCGFailureInformationReportIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.SCGFailureInformationReportIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sCGFailureInformationReportIEFieldfreshMust(s07.SCGFailureInformationReportIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s07.SCGFailureInformationReportIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sCGFailureInformationReportIEFieldfreshMust(s11.SCGFailureInformationReportIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s11.SCGFailureInformationReportIEs().SCGFailureReportContainer().Codec().DecodeAPER(freshHex("00"))
+		fields = append(fields, sCGFailureInformationReportIEFieldfreshMust(s07.SCGFailureInformationReportIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s07.SCGFailureInformationReportIEs().SCGFailureReportContainer().Codec().DecodeAPER(freshHex("00"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, sCGFailureInformationReportIEFieldfreshMust(s11.SCGFailureInformationReportIEs().SCGFailureReportContainer().New(v2.Value)))
-		body := sCGFailureInformationReportfreshMust(s19.NewSCGFailureInformationReport(fields))
-		env := initiatingMessagefreshMust(s19.ScgFailureInformationReportProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sCGFailureInformationReportIEFieldfreshMust(s07.SCGFailureInformationReportIEs().SCGFailureReportContainer().New(v2.Value)))
+		body := sCGFailureInformationReportfreshMust(s15.NewSCGFailureInformationReport(fields))
+		env := initiatingMessagefreshMust(s15.ScgFailureInformationReportProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}
@@ -2740,21 +2738,21 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SCGFailureTransfer", func(t *testing.T) {
-		var fields s11.SCGFailureTransferIEContainer
-		v0, _, err0 := s11.SCGFailureTransferIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s07.SCGFailureTransferIEContainer
+		v0, _, err0 := s07.SCGFailureTransferIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, sCGFailureTransferIEFieldfreshMust(s11.SCGFailureTransferIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s11.SCGFailureTransferIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, sCGFailureTransferIEFieldfreshMust(s07.SCGFailureTransferIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s07.SCGFailureTransferIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, sCGFailureTransferIEFieldfreshMust(s11.SCGFailureTransferIEs().SgNBUEX2APID().New(v1.Value)))
-		body := sCGFailureTransferfreshMust(s19.NewSCGFailureTransfer(fields))
-		env := initiatingMessagefreshMust(s19.ScgFailureTransferProcedure().Initiating().Build(body))
-		pdu := x2APPDUfreshMust(s20.NewX2APPDUInitiatingMessage(env))
-		report, err := s20.ValidateMessage(&pdu)
+		fields = append(fields, sCGFailureTransferIEFieldfreshMust(s07.SCGFailureTransferIEs().SgNBUEX2APID().New(v1.Value)))
+		body := sCGFailureTransferfreshMust(s15.NewSCGFailureTransfer(fields))
+		env := initiatingMessagefreshMust(s15.ScgFailureTransferProcedure().Initiating().Build(body))
+		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
+		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
 			t.Fatalf("validation: %+v, %v", report, err)
 		}

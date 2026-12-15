@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 )
 
-func seNBModificationRequestRejectfreshMust(value s14.SeNBModificationRequestReject, err error) s14.SeNBModificationRequestReject {
+func seNBModificationRequestRejectfreshMust(value s10.SeNBModificationRequestReject, err error) s10.SeNBModificationRequestReject {
 	if err != nil {
 		panic(err)
 	}

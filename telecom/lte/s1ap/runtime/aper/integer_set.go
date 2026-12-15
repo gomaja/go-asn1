@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/integer_set.go; SHA-256 b06e99e809b814180b33939609f32063085f85000fc6893d03d417ed289e4d73.
+// Runtime source: runtime/aper/integer_set.go; SHA-256 8e4a73625dee2fb1cac63051755dc16ea325a09f357e110bb755dda7b3d3e43e.
 package aper
 
 import "fmt"
@@ -13,6 +13,9 @@ type IntegerRange struct {
 
 // EncodeIntegerValueSetAligned is the APER form of EncodeIntegerValueSet.
 func EncodeIntegerValueSetAligned(bb *BitBuffer, value int64, ranges []IntegerRange, extensible bool) error {
+	if err := bb.ChargeWork(uint64(len(ranges)) * 2); err != nil {
+		return err
+	}
 	minimum, maximum, inRoot, err := integerSetBounds(value, ranges)
 	if err != nil {
 		return err
@@ -32,6 +35,9 @@ func EncodeIntegerValueSetAligned(bb *BitBuffer, value int64, ranges []IntegerRa
 
 // DecodeIntegerValueSetAligned is the APER form of DecodeIntegerValueSet.
 func DecodeIntegerValueSetAligned(bb *BitBuffer, ranges []IntegerRange, extensible bool) (int64, error) {
+	if err := bb.ChargeWork(uint64(len(ranges)) * 2); err != nil {
+		return 0, err
+	}
 	minimum, maximum, _, err := integerSetBounds(0, ranges)
 	if err != nil {
 		return 0, err

@@ -3,13 +3,13 @@
 package x2ap
 
 import (
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 func TestUnreportedSequenceExtensionAllocations(t *testing.T) {
-	value := s06.CriticalityDiagnostics{}
+	value := s04.CriticalityDiagnostics{}
 	if err := value.SetExtension(127, []byte{0}); err != nil {
 		t.Fatal(err)
 	}
@@ -18,8 +18,8 @@ func TestUnreportedSequenceExtensionAllocations(t *testing.T) {
 		t.Fatal(err)
 	}
 	allocations := testing.AllocsPerRun(100, func() {
-		var decoded s06.CriticalityDiagnostics
-		if err := s06.X2apInternalCriticalityDiagnosticsUnmarshalAPERFrom(&decoded, aper.NewBitBufferFromBytes(wire)); err != nil {
+		var decoded s04.CriticalityDiagnostics
+		if err := s04.X2apInternalCriticalityDiagnosticsUnmarshalAPERFrom(&decoded, aper.NewBitBufferFromBytes(wire)); err != nil {
 			panic(err)
 		}
 	})

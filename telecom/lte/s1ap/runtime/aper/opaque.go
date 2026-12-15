@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/opaque.go; SHA-256 48767f3394858f6a554f52626cd72764828d7f42b9b592300aafee65d651c564.
+// Runtime source: runtime/aper/opaque.go; SHA-256 216b6ea5237f4e0235035495e4abff6e62cd4e30e1868bdaf9f884412b1d1348.
 package aper
 
 import (
@@ -146,7 +146,17 @@ func originalContiguousRange(bb *BitBuffer, start, end uint64) (BitSpan, bool) {
 // Bytes returns an independent copy of the open-type contents, or nil for the zero value.
 func (v OpaqueOpenType) Bytes() []byte {
 	if v.image.Present() {
+		if v.parent != nil {
+			if err := v.parent.ChargeAllocation(uint64(v.image.Len()), 1); err != nil {
+				return nil
+			}
+		}
 		return v.image.Bytes()
+	}
+	if v.parent != nil {
+		if err := v.parent.ChargeAllocation(uint64(len(v.bytes)), 1); err != nil {
+			return nil
+		}
 	}
 	return append([]byte(nil), v.bytes...)
 }
@@ -228,6 +238,9 @@ func (v OpaqueOpenType) ChildDecodeBuffer() *BitBuffer {
 		child = NewBitBufferFromBytes(append([]byte(nil), v.bytes...))
 		child.nested = v.hasPayloadBase || len(v.payloadSegments) != 0
 	} else {
+		if err := ChargeValue(v.parent, BitBuffer{}); err != nil {
+			return NewNestedDecodeBuffer(nil, v.parent)
+		}
 		child = NewNestedDecodeBuffer(v.bytes, v.parent)
 	}
 	if v.hasPayloadBase {
@@ -293,14 +306,12 @@ func newOpaqueOpenTypeWithSettings(data []byte, options decodeSettings) (OpaqueO
 	if err := parent.ChargeAllocation(uint64(len(data)), 1); err != nil {
 		return OpaqueOpenType{}, err
 	}
-	value := OpaqueOpenType{hasPayloadBase: true, bytes: data, origin: OpaqueOrigin{Reason: CallerSupplied}}
-	if options.owner == nil {
-		value.bytes = append([]byte(nil), data...)
-	}
-	value.parent = parent
-	if options.owner != nil {
+	// A shared budget alone does not make standalone bytes part of its image.
+	value := OpaqueOpenType{hasPayloadBase: true, parent: parent, origin: OpaqueOrigin{Reason: CallerSupplied}}
+	if parent.ownsInput() {
 		value.image = OriginalWire(data)
-		value.bytes = nil
+	} else {
+		value.bytes = append([]byte(nil), data...)
 	}
 	return value, nil
 }
@@ -532,14 +543,7 @@ func (bb *BitBuffer) MapOriginalLocation(data []byte, location Location) error {
 
 // EncodeBytes copies opaque content under its enclosing operation budget.
 func (v OpaqueOpenType) EncodeBytes(budget *DecodeBudget) ([]byte, error) {
-	bb := NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(v.bytes)), 1); err != nil {
-		return nil, err
-	}
-	if err := bb.CheckOutput(uint64(len(v.bytes))); err != nil {
-		return nil, err
-	}
-	return append([]byte(nil), v.bytes...), nil
+	return CopyOpaque(v, budget)
 }
 
 // BudgetBuffer shares operation accounting while a selected union is decoded.

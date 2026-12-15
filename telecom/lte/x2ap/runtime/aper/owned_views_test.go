@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/owned_views_test.go; SHA-256 8cc8ea83fdb8fb026db8d8ea0569fbac25af1739bb865060cd526a93b724c383.
+// Runtime source: runtime/aper/owned_views_test.go; SHA-256 d09362532815ffb1af81eada467770496e5e12b1a002690920a1056eacdea719.
 package aper
 
 import (
@@ -98,5 +98,45 @@ func TestDetachedOpaqueUsesTheEncodingOperation(t *testing.T) {
 	}
 	if EncodeWithoutReplay() || !EncodeWithoutReplay(WithoutReplay()) {
 		t.Fatal("fresh encoding option lost")
+	}
+}
+
+func TestRemoveSequenceExtensionRejectsShortContents(t *testing.T) {
+	for _, index := range []uint64{0, 1} {
+		count := int64(1)
+		present := []bool{true, true}
+		data := [][]byte{{1}}
+		var origins []OpaqueOrigin
+		if err := RemoveSequenceExtension(&count, &present, &data, &origins, index); err != ErrInvalidValue || !present[0] || !present[1] || len(data[0]) != 1 {
+			t.Fatalf("removing %d with incomplete extension storage: %v", index, err)
+		}
+	}
+}
+
+func TestSharedStateDoesNotOwnUnrelatedInput(t *testing.T) {
+	_, state := OwnDecodeOptions([]byte{1, 0x11})
+	other := []byte{1, 0x22}
+	raw, err := NewOpaqueOpenTypeWithState(other, state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	other[1] = 0x33
+	raw.BudgetBuffer().Bytes()[0] = 0xff
+	if got := raw.Detached().Bytes(); !bytes.Equal(got, []byte{1, 0x22}) {
+		t.Errorf("standalone contents changed with the caller's slice: %x", got)
+	}
+
+	_, state = OwnDecodeOptions([]byte{1, 0x11})
+	other[0] = 1
+	reader := NewCompleteDecodeBuffer(other, state)
+	if err := reader.SetDecodeOptionsAligned(state); err != nil {
+		t.Fatal(err)
+	}
+	value, err := DecodeOpaqueOpenTypeAligned(reader, UnknownSelector, SourceRule{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := value.Detached().Bytes(); !bytes.Equal(got, []byte{0x33}) {
+		t.Errorf("read another input's open type: %x", got)
 	}
 }

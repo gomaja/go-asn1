@@ -2137,7 +2137,7 @@ func (v *ReestablishmentInfoNB) MarshalUPERTo(bb *uper.BitBuffer) error {
 		return fmt.Errorf("encoding targetCellShortMAC-I-r13: %w", err)
 	}
 	if v.AdditionalReestabInfoListR13 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.AdditionalReestabInfoListR13)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_additionalreestabinfolistr13, fragmentLength_additionalreestabinfolistr13 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.AdditionalReestabInfoListR13)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_additionalreestabinfolistr13, fragmentLength_additionalreestabinfolistr13 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_additionalreestabinfolistr13 < 0 || fragmentOffset_additionalreestabinfolistr13 > int64(len(v.AdditionalReestabInfoListR13)) || fragmentLength_additionalreestabinfolistr13 < 0 || fragmentLength_additionalreestabinfolistr13 > int64(len(v.AdditionalReestabInfoListR13[fragmentOffset_additionalreestabinfolistr13:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -2244,7 +2244,7 @@ func (v *ReestablishmentInfoNB) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	v.TargetCellShortMACIR13 = runtime.BitString{Bytes: bsBytes_targetcellshortmacir13, BitLength: bsBitLen_targetcellshortmacir13}
 	if opt_additionalreestabinfolistr13 {
 		tmp_additionalreestabinfolistr13 := make(AdditionalReestabInfoList, 0)
-		_, errCollection_additionalreestabinfolistr13 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, false, func(fragmentOffset_additionalreestabinfolistr13, fragmentLength_additionalreestabinfolistr13 int64) error {
+		_, errCollection_additionalreestabinfolistr13 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, func(fragmentOffset_additionalreestabinfolistr13, fragmentLength_additionalreestabinfolistr13 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1127
 			if fragmentOffset_additionalreestabinfolistr13 < 0 || fragmentLength_additionalreestabinfolistr13 < 0 || fragmentLength_additionalreestabinfolistr13 > int64(^uint(0)>>1) || fragmentOffset_additionalreestabinfolistr13 > int64(^uint(0)>>1)-fragmentLength_additionalreestabinfolistr13 {
 				return fmt.Errorf("collection fragment count out of range")

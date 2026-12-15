@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s17 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s17"
+	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
 )
 
-func x2SetupResponseIEFieldfreshMust(value s17.X2SetupResponseIEField, err error) s17.X2SetupResponseIEField {
+func x2SetupResponseIEFieldfreshMust(value s13.X2SetupResponseIEField, err error) s13.X2SetupResponseIEField {
 	if err != nil {
 		panic(err)
 	}

@@ -42,10 +42,10 @@ func selectedAssert(t *testing.T, v selectedUnion) {
 		t.Fatalf("%T Selected allocations=%v", v, n)
 	}
 }
-func TestSelectedCompleteFailureCauseInformationItemExtIEsValue(t *testing.T) {
-	var absent *CompleteFailureCauseInformationItemExtIEsValue
+func TestSelectedPC5QoSFlowItemExtIEsValue(t *testing.T) {
+	var absent *PC5QoSFlowItemExtIEsValue
 	selectedAssert(t, absent)
-	v := CompleteFailureCauseInformationItemExtIEsValue{}
+	v := PC5QoSFlowItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -61,12 +61,12 @@ func TestSelectedCompleteFailureCauseInformationItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union CompleteFailureCauseInformationItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union PC5QoSFlowItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedCompositeAvailableCapacityExtIEsValue(t *testing.T) {
-	var absent *CompositeAvailableCapacityExtIEsValue
+func TestSelectedPC5QoSParametersExtIEsValue(t *testing.T) {
+	var absent *PC5QoSParametersExtIEsValue
 	selectedAssert(t, absent)
-	v := CompositeAvailableCapacityExtIEsValue{}
+	v := PC5QoSParametersExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -82,12 +82,12 @@ func TestSelectedCompositeAvailableCapacityExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union CompositeAvailableCapacityExtIEsValue: 0 synthetic rows")
+	t.Logf("union PC5QoSParametersExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedCompositeAvailableCapacityGroupExtIEsValue(t *testing.T) {
-	var absent *CompositeAvailableCapacityGroupExtIEsValue
+func TestSelectedPLMNAreaBasedQMCExtIEsValue(t *testing.T) {
+	var absent *PLMNAreaBasedQMCExtIEsValue
 	selectedAssert(t, absent)
-	v := CompositeAvailableCapacityGroupExtIEsValue{}
+	v := PLMNAreaBasedQMCExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -103,12 +103,12 @@ func TestSelectedCompositeAvailableCapacityGroupExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union CompositeAvailableCapacityGroupExtIEsValue: 0 synthetic rows")
+	t.Logf("union PLMNAreaBasedQMCExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedCriticalityDiagnosticsExtIEsValue(t *testing.T) {
-	var absent *CriticalityDiagnosticsExtIEsValue
+func TestSelectedPRACHConfigurationExtIEsValue(t *testing.T) {
+	var absent *PRACHConfigurationExtIEsValue
 	selectedAssert(t, absent)
-	v := CriticalityDiagnosticsExtIEsValue{}
+	v := PRACHConfigurationExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -124,12 +124,12 @@ func TestSelectedCriticalityDiagnosticsExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union CriticalityDiagnosticsExtIEsValue: 0 synthetic rows")
+	t.Logf("union PRACHConfigurationExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedCriticalityDiagnosticsIEListExtIEsValue(t *testing.T) {
-	var absent *CriticalityDiagnosticsIEListExtIEsValue
+func TestSelectedProcedureStageChoiceExtIEValue(t *testing.T) {
+	var absent *ProcedureStageChoiceExtIEValue
 	selectedAssert(t, absent)
-	v := CriticalityDiagnosticsIEListExtIEsValue{}
+	v := ProcedureStageChoiceExtIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -145,12 +145,12 @@ func TestSelectedCriticalityDiagnosticsIEListExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union CriticalityDiagnosticsIEListExtIEsValue: 0 synthetic rows")
+	t.Logf("union ProcedureStageChoiceExtIEValue: 0 synthetic rows")
 }
-func TestSelectedDAPSRequestInfoExtIEsValue(t *testing.T) {
-	var absent *DAPSRequestInfoExtIEsValue
+func TestSelectedProtectedEUTRAResourceIndicationExtIEsValue(t *testing.T) {
+	var absent *ProtectedEUTRAResourceIndicationExtIEsValue
 	selectedAssert(t, absent)
-	v := DAPSRequestInfoExtIEsValue{}
+	v := ProtectedEUTRAResourceIndicationExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -166,12 +166,12 @@ func TestSelectedDAPSRequestInfoExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union DAPSRequestInfoExtIEsValue: 0 synthetic rows")
+	t.Logf("union ProtectedEUTRAResourceIndicationExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedDAPSResponseInfoExtIEsValue(t *testing.T) {
-	var absent *DAPSResponseInfoExtIEsValue
+func TestSelectedProtectedFootprintTimePatternExtIEsValue(t *testing.T) {
+	var absent *ProtectedFootprintTimePatternExtIEsValue
 	selectedAssert(t, absent)
-	v := DAPSResponseInfoExtIEsValue{}
+	v := ProtectedFootprintTimePatternExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -187,12 +187,12 @@ func TestSelectedDAPSResponseInfoExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union DAPSResponseInfoExtIEsValue: 0 synthetic rows")
+	t.Logf("union ProtectedFootprintTimePatternExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedDLDiscardingExtIEsValue(t *testing.T) {
-	var absent *DLDiscardingExtIEsValue
+func TestSelectedProtectedResourceListItemExtIEsValue(t *testing.T) {
+	var absent *ProtectedResourceListItemExtIEsValue
 	selectedAssert(t, absent)
-	v := DLDiscardingExtIEsValue{}
+	v := ProtectedResourceListItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -208,12 +208,12 @@ func TestSelectedDLDiscardingExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union DLDiscardingExtIEsValue: 0 synthetic rows")
+	t.Logf("union ProtectedResourceListItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedDataTrafficResourceIndicationExtIEsValue(t *testing.T) {
-	var absent *DataTrafficResourceIndicationExtIEsValue
+func TestSelectedQoSMappingInformationExtIEsValue(t *testing.T) {
+	var absent *QoSMappingInformationExtIEsValue
 	selectedAssert(t, absent)
-	v := DataTrafficResourceIndicationExtIEsValue{}
+	v := QoSMappingInformationExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -229,12 +229,12 @@ func TestSelectedDataTrafficResourceIndicationExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union DataTrafficResourceIndicationExtIEsValue: 0 synthetic rows")
+	t.Logf("union QoSMappingInformationExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedDeliveryStatusExtIEsValue(t *testing.T) {
-	var absent *DeliveryStatusExtIEsValue
+func TestSelectedRATRestrictionsItemExtIEsValue(t *testing.T) {
+	var absent *RATRestrictionsItemExtIEsValue
 	selectedAssert(t, absent)
-	v := DeliveryStatusExtIEsValue{}
+	v := RATRestrictionsItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -250,12 +250,12 @@ func TestSelectedDeliveryStatusExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union DeliveryStatusExtIEsValue: 0 synthetic rows")
+	t.Logf("union RATRestrictionsItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedDynamicNAICSInformationExtIEsValue(t *testing.T) {
-	var absent *DynamicNAICSInformationExtIEsValue
+func TestSelectedRLCStatusExtIEsValue(t *testing.T) {
+	var absent *RLCStatusExtIEsValue
 	selectedAssert(t, absent)
-	v := DynamicNAICSInformationExtIEsValue{}
+	v := RLCStatusExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -271,12 +271,12 @@ func TestSelectedDynamicNAICSInformationExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union DynamicNAICSInformationExtIEsValue: 0 synthetic rows")
+	t.Logf("union RLCStatusExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedECGIExtIEsValue(t *testing.T) {
-	var absent *ECGIExtIEsValue
+func TestSelectedRNLHeaderItemExtIEsValue(t *testing.T) {
+	var absent *RNLHeaderItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ECGIExtIEsValue{}
+	v := RNLHeaderItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -292,12 +292,12 @@ func TestSelectedECGIExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ECGIExtIEsValue: 0 synthetic rows")
+	t.Logf("union RNLHeaderItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedENBENDCConfigUpdateAckIEValue(t *testing.T) {
-	var absent *ENBENDCConfigUpdateAckIEValue
+func TestSelectedRSRPMeasurementResultExtIEsValue(t *testing.T) {
+	var absent *RSRPMeasurementResultExtIEsValue
 	selectedAssert(t, absent)
-	v := ENBENDCConfigUpdateAckIEValue{}
+	v := RSRPMeasurementResultExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -313,12 +313,12 @@ func TestSelectedENBENDCConfigUpdateAckIEValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ENBENDCConfigUpdateAckIEValue: 0 synthetic rows")
+	t.Logf("union RSRPMeasurementResultExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedENDCResourceConfigurationExtIEsValue(t *testing.T) {
-	var absent *ENDCResourceConfigurationExtIEsValue
+func TestSelectedRaReportIndicationListItemExtIEsValue(t *testing.T) {
+	var absent *RaReportIndicationListItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ENDCResourceConfigurationExtIEsValue{}
+	v := RaReportIndicationListItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -334,12 +334,12 @@ func TestSelectedENDCResourceConfigurationExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ENDCResourceConfigurationExtIEsValue: 0 synthetic rows")
+	t.Logf("union RaReportIndicationListItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABActivityNotifyItemExtIEsValue(t *testing.T) {
-	var absent *ERABActivityNotifyItemExtIEsValue
+func TestSelectedReservedSubframePatternExtIEsValue(t *testing.T) {
+	var absent *ReservedSubframePatternExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABActivityNotifyItemExtIEsValue{}
+	v := ReservedSubframePatternExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -355,12 +355,12 @@ func TestSelectedERABActivityNotifyItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABActivityNotifyItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union ReservedSubframePatternExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABItemExtIEsValue(t *testing.T) {
-	var absent *ERABItemExtIEsValue
+func TestSelectedResponseInformationSeNBReconfCompRejectByMeNBItemExtIEsValue(t *testing.T) {
+	var absent *ResponseInformationSeNBReconfCompRejectByMeNBItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABItemExtIEsValue{}
+	v := ResponseInformationSeNBReconfCompRejectByMeNBItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -376,12 +376,12 @@ func TestSelectedERABItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union ResponseInformationSeNBReconfCompRejectByMeNBItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABUsageReportItemExtIEsValue(t *testing.T) {
-	var absent *ERABUsageReportItemExtIEsValue
+func TestSelectedResponseInformationSeNBReconfCompSuccessItemExtIEsValue(t *testing.T) {
+	var absent *ResponseInformationSeNBReconfCompSuccessItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABUsageReportItemExtIEsValue{}
+	v := ResponseInformationSeNBReconfCompSuccessItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -397,12 +397,12 @@ func TestSelectedERABUsageReportItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABUsageReportItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union ResponseInformationSeNBReconfCompSuccessItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsAdmittedToBeAddedSgNBModAckItemExtIEsValue(t *testing.T) {
-	var absent *ERABsAdmittedToBeAddedSgNBModAckItemExtIEsValue
+func TestSelectedResponseInformationSgNBReconfCompRejectByMeNBItemExtIEsValue(t *testing.T) {
+	var absent *ResponseInformationSgNBReconfCompRejectByMeNBItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsAdmittedToBeAddedSgNBModAckItemExtIEsValue{}
+	v := ResponseInformationSgNBReconfCompRejectByMeNBItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -418,12 +418,12 @@ func TestSelectedERABsAdmittedToBeAddedSgNBModAckItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsAdmittedToBeAddedSgNBModAckItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union ResponseInformationSgNBReconfCompRejectByMeNBItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsAdmittedToBeModifiedModAckItemSCGBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsAdmittedToBeModifiedModAckItemSCGBearerExtIEsValue
+func TestSelectedResponseInformationSgNBReconfCompSuccessItemExtIEsValue(t *testing.T) {
+	var absent *ResponseInformationSgNBReconfCompSuccessItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsAdmittedToBeModifiedModAckItemSCGBearerExtIEsValue{}
+	v := ResponseInformationSgNBReconfCompSuccessItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -439,12 +439,12 @@ func TestSelectedERABsAdmittedToBeModifiedModAckItemSCGBearerExtIEsValue(t *test
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsAdmittedToBeModifiedModAckItemSCGBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union ResponseInformationSgNBReconfCompSuccessItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsAdmittedToBeModifiedModAckItemSplitBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsAdmittedToBeModifiedModAckItemSplitBearerExtIEsValue
+func TestSelectedS1TNLLoadIndicatorExtIEsValue(t *testing.T) {
+	var absent *S1TNLLoadIndicatorExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsAdmittedToBeModifiedModAckItemSplitBearerExtIEsValue{}
+	v := S1TNLLoadIndicatorExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -460,12 +460,12 @@ func TestSelectedERABsAdmittedToBeModifiedModAckItemSplitBearerExtIEsValue(t *te
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsAdmittedToBeModifiedModAckItemSplitBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union S1TNLLoadIndicatorExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsAdmittedToBeModifiedSgNBModConfItemExtIEsValue(t *testing.T) {
-	var absent *ERABsAdmittedToBeModifiedSgNBModConfItemExtIEsValue
+func TestSelectedSFNOffsetExtIEsValue(t *testing.T) {
+	var absent *SFNOffsetExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsAdmittedToBeModifiedSgNBModConfItemExtIEsValue{}
+	v := SFNOffsetExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -481,12 +481,12 @@ func TestSelectedERABsAdmittedToBeModifiedSgNBModConfItemExtIEsValue(t *testing.
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsAdmittedToBeModifiedSgNBModConfItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union SFNOffsetExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsAdmittedToBeModifiedSgNBModConfItemSgNBPDCPpresentExtIEsValue(t *testing.T) {
-	var absent *ERABsAdmittedToBeModifiedSgNBModConfItemSgNBPDCPpresentExtIEsValue
+func TestSelectedSSBAreaCapacityValueExtIEsValue(t *testing.T) {
+	var absent *SSBAreaCapacityValueExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsAdmittedToBeModifiedSgNBModConfItemSgNBPDCPpresentExtIEsValue{}
+	v := SSBAreaCapacityValueExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -502,12 +502,12 @@ func TestSelectedERABsAdmittedToBeModifiedSgNBModConfItemSgNBPDCPpresentExtIEsVa
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsAdmittedToBeModifiedSgNBModConfItemSgNBPDCPpresentExtIEsValue: 0 synthetic rows")
+	t.Logf("union SSBAreaCapacityValueExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsAdmittedToBeReleasedModAckItemSCGBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsAdmittedToBeReleasedModAckItemSCGBearerExtIEsValue
+func TestSelectedSSBAreaRadioResourceStatusExtIEsValue(t *testing.T) {
+	var absent *SSBAreaRadioResourceStatusExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsAdmittedToBeReleasedModAckItemSCGBearerExtIEsValue{}
+	v := SSBAreaRadioResourceStatusExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -523,12 +523,12 @@ func TestSelectedERABsAdmittedToBeReleasedModAckItemSCGBearerExtIEsValue(t *test
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsAdmittedToBeReleasedModAckItemSCGBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union SSBAreaRadioResourceStatusExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsAdmittedToBeReleasedModAckItemSplitBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsAdmittedToBeReleasedModAckItemSplitBearerExtIEsValue
+func TestSelectedSSBPositionsInBurstExtIEValue(t *testing.T) {
+	var absent *SSBPositionsInBurstExtIEValue
 	selectedAssert(t, absent)
-	v := ERABsAdmittedToBeReleasedModAckItemSplitBearerExtIEsValue{}
+	v := SSBPositionsInBurstExtIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -544,12 +544,12 @@ func TestSelectedERABsAdmittedToBeReleasedModAckItemSplitBearerExtIEsValue(t *te
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsAdmittedToBeReleasedModAckItemSplitBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union SSBPositionsInBurstExtIEValue: 0 synthetic rows")
 }
-func TestSelectedERABsAdmittedToBeReleasedSgNBModAckItemSgNBPDCPnotpresentExtIEsValue(t *testing.T) {
-	var absent *ERABsAdmittedToBeReleasedSgNBModAckItemSgNBPDCPnotpresentExtIEsValue
+func TestSelectedSSBToReportItemExtIEsValue(t *testing.T) {
+	var absent *SSBToReportItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsAdmittedToBeReleasedSgNBModAckItemSgNBPDCPnotpresentExtIEsValue{}
+	v := SSBToReportItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -565,12 +565,12 @@ func TestSelectedERABsAdmittedToBeReleasedSgNBModAckItemSgNBPDCPnotpresentExtIEs
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsAdmittedToBeReleasedSgNBModAckItemSgNBPDCPnotpresentExtIEsValue: 0 synthetic rows")
+	t.Logf("union SSBToReportItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsAdmittedToBeReleasedSgNBModAckItemSgNBPDCPpresentExtIEsValue(t *testing.T) {
-	var absent *ERABsAdmittedToBeReleasedSgNBModAckItemSgNBPDCPpresentExtIEsValue
+func TestSelectedScheduledCommunicationTimeExtIEsValue(t *testing.T) {
+	var absent *ScheduledCommunicationTimeExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsAdmittedToBeReleasedSgNBModAckItemSgNBPDCPpresentExtIEsValue{}
+	v := ScheduledCommunicationTimeExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -586,12 +586,12 @@ func TestSelectedERABsAdmittedToBeReleasedSgNBModAckItemSgNBPDCPpresentExtIEsVal
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsAdmittedToBeReleasedSgNBModAckItemSgNBPDCPpresentExtIEsValue: 0 synthetic rows")
+	t.Logf("union ScheduledCommunicationTimeExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsAdmittedToBeReleasedSgNBRelReqAckItemExtIEsValue(t *testing.T) {
-	var absent *ERABsAdmittedToBeReleasedSgNBRelReqAckItemExtIEsValue
+func TestSelectedSecondaryRATUsageReportItemExtIEsValue(t *testing.T) {
+	var absent *SecondaryRATUsageReportItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsAdmittedToBeReleasedSgNBRelReqAckItemExtIEsValue{}
+	v := SecondaryRATUsageReportItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -607,12 +607,12 @@ func TestSelectedERABsAdmittedToBeReleasedSgNBRelReqAckItemExtIEsValue(t *testin
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsAdmittedToBeReleasedSgNBRelReqAckItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union SecondaryRATUsageReportItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsDataForwardingAddressItemExtIEsValue(t *testing.T) {
-	var absent *ERABsDataForwardingAddressItemExtIEsValue
+func TestSelectedSecurityIndicationExtIEsValue(t *testing.T) {
+	var absent *SecurityIndicationExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsDataForwardingAddressItemExtIEsValue{}
+	v := SecurityIndicationExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -628,12 +628,12 @@ func TestSelectedERABsDataForwardingAddressItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsDataForwardingAddressItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union SecurityIndicationExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsSubjectToCounterCheckItemExtIEsValue(t *testing.T) {
-	var absent *ERABsSubjectToCounterCheckItemExtIEsValue
+func TestSelectedSecurityResultExtIEsValue(t *testing.T) {
+	var absent *SecurityResultExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsSubjectToCounterCheckItemExtIEsValue{}
+	v := SecurityResultExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -649,12 +649,12 @@ func TestSelectedERABsSubjectToCounterCheckItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsSubjectToCounterCheckItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union SecurityResultExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsSubjectToDLDiscardingItemExtIEsValue(t *testing.T) {
-	var absent *ERABsSubjectToDLDiscardingItemExtIEsValue
+func TestSelectedSensorMeasConfigNameItemExtIEsValue(t *testing.T) {
+	var absent *SensorMeasConfigNameItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsSubjectToDLDiscardingItemExtIEsValue{}
+	v := SensorMeasConfigNameItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -670,12 +670,12 @@ func TestSelectedERABsSubjectToDLDiscardingItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsSubjectToDLDiscardingItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union SensorMeasConfigNameItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsSubjectToEarlyStatusTransferItemExtIEsValue(t *testing.T) {
-	var absent *ERABsSubjectToEarlyStatusTransferItemExtIEsValue
+func TestSelectedSensorMeasurementConfigurationExtIEsValue(t *testing.T) {
+	var absent *SensorMeasurementConfigurationExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsSubjectToEarlyStatusTransferItemExtIEsValue{}
+	v := SensorMeasurementConfigurationExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -691,12 +691,12 @@ func TestSelectedERABsSubjectToEarlyStatusTransferItemExtIEsValue(t *testing.T) 
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsSubjectToEarlyStatusTransferItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union SensorMeasurementConfigurationExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsSubjectToSgNBCounterCheckItemExtIEsValue(t *testing.T) {
-	var absent *ERABsSubjectToSgNBCounterCheckItemExtIEsValue
+func TestSelectedSensorNameConfigExtIEValue(t *testing.T) {
+	var absent *SensorNameConfigExtIEValue
 	selectedAssert(t, absent)
-	v := ERABsSubjectToSgNBCounterCheckItemExtIEsValue{}
+	v := SensorNameConfigExtIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -712,12 +712,12 @@ func TestSelectedERABsSubjectToSgNBCounterCheckItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsSubjectToSgNBCounterCheckItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union SensorNameConfigExtIEValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeAddedSgNBAddReqAckItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeAddedSgNBAddReqAckItemExtIEsValue
+func TestSelectedServedCellSpecificInfoReqNRItemExtIEsValue(t *testing.T) {
+	var absent *ServedCellSpecificInfoReqNRItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeAddedSgNBAddReqAckItemExtIEsValue{}
+	v := ServedCellSpecificInfoReqNRItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -733,12 +733,12 @@ func TestSelectedERABsToBeAddedSgNBAddReqAckItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeAddedSgNBAddReqAckItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union ServedCellSpecificInfoReqNRItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeAddedSgNBAddReqItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeAddedSgNBAddReqItemExtIEsValue
+func TestSelectedServedCellsToActivateItemExtIEsValue(t *testing.T) {
+	var absent *ServedCellsToActivateItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeAddedSgNBAddReqItemExtIEsValue{}
+	v := ServedCellsToActivateItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -754,12 +754,12 @@ func TestSelectedERABsToBeAddedSgNBAddReqItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeAddedSgNBAddReqItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union ServedCellsToActivateItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeAddedSgNBModAckItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeAddedSgNBModAckItemExtIEsValue
+func TestSelectedServedEUTRAcellsENDCX2ManagementExtIEsValue(t *testing.T) {
+	var absent *ServedEUTRAcellsENDCX2ManagementExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeAddedSgNBModAckItemExtIEsValue{}
+	v := ServedEUTRAcellsENDCX2ManagementExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -775,12 +775,12 @@ func TestSelectedERABsToBeAddedSgNBModAckItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeAddedSgNBModAckItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union ServedEUTRAcellsENDCX2ManagementExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeAddedSgNBModReqItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeAddedSgNBModReqItemExtIEsValue
+func TestSelectedServedEUTRAcellsToModifyListENDCConfUpdExtIEsValue(t *testing.T) {
+	var absent *ServedEUTRAcellsToModifyListENDCConfUpdExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeAddedSgNBModReqItemExtIEsValue{}
+	v := ServedEUTRAcellsToModifyListENDCConfUpdExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -796,12 +796,12 @@ func TestSelectedERABsToBeAddedSgNBModReqItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeAddedSgNBModReqItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union ServedEUTRAcellsToModifyListENDCConfUpdExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeModifiedModReqItemSCGBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeModifiedModReqItemSCGBearerExtIEsValue
+func TestSelectedServedNRCellsToActivateItemExtIEsValue(t *testing.T) {
+	var absent *ServedNRCellsToActivateItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeModifiedModReqItemSCGBearerExtIEsValue{}
+	v := ServedNRCellsToActivateItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -817,12 +817,12 @@ func TestSelectedERABsToBeModifiedModReqItemSCGBearerExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeModifiedModReqItemSCGBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union ServedNRCellsToActivateItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeModifiedModReqItemSplitBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeModifiedModReqItemSplitBearerExtIEsValue
+func TestSelectedServedNRCellsToModifyItemExtIEsValue(t *testing.T) {
+	var absent *ServedNRCellsToModifyItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeModifiedModReqItemSplitBearerExtIEsValue{}
+	v := ServedNRCellsToModifyItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -838,12 +838,12 @@ func TestSelectedERABsToBeModifiedModReqItemSplitBearerExtIEsValue(t *testing.T)
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeModifiedModReqItemSplitBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union ServedNRCellsToModifyItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeModifiedSgNBModReqItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeModifiedSgNBModReqItemExtIEsValue
+func TestSelectedSpecialSubframeInfoExtIEsValue(t *testing.T) {
+	var absent *SpecialSubframeInfoExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeModifiedSgNBModReqItemExtIEsValue{}
+	v := SpecialSubframeInfoExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -859,12 +859,12 @@ func TestSelectedERABsToBeModifiedSgNBModReqItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeModifiedSgNBModReqItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union SpecialSubframeInfoExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeModifiedSgNBModReqdItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeModifiedSgNBModReqdItemExtIEsValue
+func TestSelectedSplitSRBExtIEsValue(t *testing.T) {
+	var absent *SplitSRBExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeModifiedSgNBModReqdItemExtIEsValue{}
+	v := SplitSRBExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -880,12 +880,12 @@ func TestSelectedERABsToBeModifiedSgNBModReqdItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeModifiedSgNBModReqdItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union SplitSRBExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedModReqItemSCGBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedModReqItemSCGBearerExtIEsValue
+func TestSelectedSubbandCQIExtIEsValue(t *testing.T) {
+	var absent *SubbandCQIExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedModReqItemSCGBearerExtIEsValue{}
+	v := SubbandCQIExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -901,12 +901,12 @@ func TestSelectedERABsToBeReleasedModReqItemSCGBearerExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedModReqItemSCGBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union SubbandCQIExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedModReqItemSplitBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedModReqItemSplitBearerExtIEsValue
+func TestSelectedSubbandCQIItemExtIEsValue(t *testing.T) {
+	var absent *SubbandCQIItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedModReqItemSplitBearerExtIEsValue{}
+	v := SubbandCQIItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -922,12 +922,12 @@ func TestSelectedERABsToBeReleasedModReqItemSplitBearerExtIEsValue(t *testing.T)
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedModReqItemSplitBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union SubbandCQIItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedModReqdItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedModReqdItemExtIEsValue
+func TestSelectedSubscriptionBasedUEDifferentiationInfoExtIEsValue(t *testing.T) {
+	var absent *SubscriptionBasedUEDifferentiationInfoExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedModReqdItemExtIEsValue{}
+	v := SubscriptionBasedUEDifferentiationInfoExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -943,12 +943,12 @@ func TestSelectedERABsToBeReleasedModReqdItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedModReqdItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union SubscriptionBasedUEDifferentiationInfoExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedRelConfItemSCGBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedRelConfItemSCGBearerExtIEsValue
+func TestSelectedSupportedSULFreqBandItemExtIEsValue(t *testing.T) {
+	var absent *SupportedSULFreqBandItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedRelConfItemSCGBearerExtIEsValue{}
+	v := SupportedSULFreqBandItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -964,12 +964,12 @@ func TestSelectedERABsToBeReleasedRelConfItemSCGBearerExtIEsValue(t *testing.T) 
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedRelConfItemSCGBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union SupportedSULFreqBandItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedRelConfItemSplitBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedRelConfItemSplitBearerExtIEsValue
+func TestSelectedTABasedMDTExtIEsValue(t *testing.T) {
+	var absent *TABasedMDTExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedRelConfItemSplitBearerExtIEsValue{}
+	v := TABasedMDTExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -985,12 +985,12 @@ func TestSelectedERABsToBeReleasedRelConfItemSplitBearerExtIEsValue(t *testing.T
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedRelConfItemSplitBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union TABasedMDTExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedRelReqItemSCGBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedRelReqItemSCGBearerExtIEsValue
+func TestSelectedTABasedQMCExtIEsValue(t *testing.T) {
+	var absent *TABasedQMCExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedRelReqItemSCGBearerExtIEsValue{}
+	v := TABasedQMCExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1006,12 +1006,12 @@ func TestSelectedERABsToBeReleasedRelReqItemSCGBearerExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedRelReqItemSCGBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union TABasedQMCExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedRelReqItemSplitBearerExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedRelReqItemSplitBearerExtIEsValue
+func TestSelectedTAIBasedMDTExtIEsValue(t *testing.T) {
+	var absent *TAIBasedMDTExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedRelReqItemSplitBearerExtIEsValue{}
+	v := TAIBasedMDTExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1027,12 +1027,12 @@ func TestSelectedERABsToBeReleasedRelReqItemSplitBearerExtIEsValue(t *testing.T)
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedRelReqItemSplitBearerExtIEsValue: 0 synthetic rows")
+	t.Logf("union TAIBasedMDTExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBChaConfItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBChaConfItemExtIEsValue
+func TestSelectedTAIBasedQMCExtIEsValue(t *testing.T) {
+	var absent *TAIBasedQMCExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBChaConfItemExtIEsValue{}
+	v := TAIBasedQMCExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1048,12 +1048,12 @@ func TestSelectedERABsToBeReleasedSgNBChaConfItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBChaConfItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union TAIBasedQMCExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresentExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresentExtIEsValue
+func TestSelectedTAIItemExtIEsValue(t *testing.T) {
+	var absent *TAIItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresentExtIEsValue{}
+	v := TAIItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1069,12 +1069,12 @@ func TestSelectedERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresentExtIEsValue(t
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresentExtIEsValue: 0 synthetic rows")
+	t.Logf("union TAIItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBModAckItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBModAckItemExtIEsValue
+func TestSelectedTNLAFailedToSetupItemExtIEsValue(t *testing.T) {
+	var absent *TNLAFailedToSetupItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBModAckItemExtIEsValue{}
+	v := TNLAFailedToSetupItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1090,12 +1090,12 @@ func TestSelectedERABsToBeReleasedSgNBModAckItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBModAckItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union TNLAFailedToSetupItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBModReqItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBModReqItemExtIEsValue
+func TestSelectedTNLASetupItemExtIEsValue(t *testing.T) {
+	var absent *TNLASetupItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBModReqItemExtIEsValue{}
+	v := TNLASetupItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1111,12 +1111,12 @@ func TestSelectedERABsToBeReleasedSgNBModReqItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBModReqItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union TNLASetupItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBModReqItemSgNBPDCPnotpresentExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBModReqItemSgNBPDCPnotpresentExtIEsValue
+func TestSelectedTNLAToAddItemExtIEsValue(t *testing.T) {
+	var absent *TNLAToAddItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBModReqItemSgNBPDCPnotpresentExtIEsValue{}
+	v := TNLAToAddItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1132,12 +1132,12 @@ func TestSelectedERABsToBeReleasedSgNBModReqItemSgNBPDCPnotpresentExtIEsValue(t 
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBModReqItemSgNBPDCPnotpresentExtIEsValue: 0 synthetic rows")
+	t.Logf("union TNLAToAddItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBModReqItemSgNBPDCPpresentExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBModReqItemSgNBPDCPpresentExtIEsValue
+func TestSelectedTNLAToRemoveItemExtIEsValue(t *testing.T) {
+	var absent *TNLAToRemoveItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBModReqItemSgNBPDCPpresentExtIEsValue{}
+	v := TNLAToRemoveItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1153,12 +1153,12 @@ func TestSelectedERABsToBeReleasedSgNBModReqItemSgNBPDCPpresentExtIEsValue(t *te
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBModReqItemSgNBPDCPpresentExtIEsValue: 0 synthetic rows")
+	t.Logf("union TNLAToRemoveItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBRelConfItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBRelConfItemExtIEsValue
+func TestSelectedTNLAToUpdateItemExtIEsValue(t *testing.T) {
+	var absent *TNLAToUpdateItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBRelConfItemExtIEsValue{}
+	v := TNLAToUpdateItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1174,12 +1174,12 @@ func TestSelectedERABsToBeReleasedSgNBRelConfItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBRelConfItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union TNLAToUpdateItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBRelConfItemSgNBPDCPnotpresentExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBRelConfItemSgNBPDCPnotpresentExtIEsValue
+func TestSelectedTNLCapacityIndicatorExtIEsValue(t *testing.T) {
+	var absent *TNLCapacityIndicatorExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBRelConfItemSgNBPDCPnotpresentExtIEsValue{}
+	v := TNLCapacityIndicatorExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1195,12 +1195,12 @@ func TestSelectedERABsToBeReleasedSgNBRelConfItemSgNBPDCPnotpresentExtIEsValue(t
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBRelConfItemSgNBPDCPnotpresentExtIEsValue: 0 synthetic rows")
+	t.Logf("union TNLCapacityIndicatorExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBRelConfItemSgNBPDCPpresentExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBRelConfItemSgNBPDCPpresentExtIEsValue
+func TestSelectedTNLConfigurationInfoExtIEsValue(t *testing.T) {
+	var absent *TNLConfigurationInfoExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBRelConfItemSgNBPDCPpresentExtIEsValue{}
+	v := TNLConfigurationInfoExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1216,12 +1216,12 @@ func TestSelectedERABsToBeReleasedSgNBRelConfItemSgNBPDCPpresentExtIEsValue(t *t
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBRelConfItemSgNBPDCPpresentExtIEsValue: 0 synthetic rows")
+	t.Logf("union TNLConfigurationInfoExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBRelReqItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBRelReqItemExtIEsValue
+func TestSelectedTransportUPLayerAddressesInfoToAddItemExtIEsValue(t *testing.T) {
+	var absent *TransportUPLayerAddressesInfoToAddItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBRelReqItemExtIEsValue{}
+	v := TransportUPLayerAddressesInfoToAddItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1237,12 +1237,12 @@ func TestSelectedERABsToBeReleasedSgNBRelReqItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBRelReqItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union TransportUPLayerAddressesInfoToAddItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBRelReqItemSgNBPDCPnotpresentExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBRelReqItemSgNBPDCPnotpresentExtIEsValue
+func TestSelectedTransportUPLayerAddressesInfoToRemoveItemExtIEsValue(t *testing.T) {
+	var absent *TransportUPLayerAddressesInfoToRemoveItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBRelReqItemSgNBPDCPnotpresentExtIEsValue{}
+	v := TransportUPLayerAddressesInfoToRemoveItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1258,12 +1258,12 @@ func TestSelectedERABsToBeReleasedSgNBRelReqItemSgNBPDCPnotpresentExtIEsValue(t 
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBRelReqItemSgNBPDCPnotpresentExtIEsValue: 0 synthetic rows")
+	t.Logf("union TransportUPLayerAddressesInfoToRemoveItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBRelReqItemSgNBPDCPpresentExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBRelReqItemSgNBPDCPpresentExtIEsValue
+func TestSelectedTunnelInformationExtIEsValue(t *testing.T) {
+	var absent *TunnelInformationExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBRelReqItemSgNBPDCPpresentExtIEsValue{}
+	v := TunnelInformationExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1279,12 +1279,12 @@ func TestSelectedERABsToBeReleasedSgNBRelReqItemSgNBPDCPpresentExtIEsValue(t *te
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBRelReqItemSgNBPDCPpresentExtIEsValue: 0 synthetic rows")
+	t.Logf("union TunnelInformationExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedERABsToBeReleasedSgNBRelReqdItemExtIEsValue(t *testing.T) {
-	var absent *ERABsToBeReleasedSgNBRelReqdItemExtIEsValue
+func TestSelectedUEContextInformationSeNBModReqExtIEsValue(t *testing.T) {
+	var absent *UEContextInformationSeNBModReqExtIEsValue
 	selectedAssert(t, absent)
-	v := ERABsToBeReleasedSgNBRelReqdItemExtIEsValue{}
+	v := UEContextInformationSeNBModReqExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1300,12 +1300,12 @@ func TestSelectedERABsToBeReleasedSgNBRelReqdItemExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ERABsToBeReleasedSgNBRelReqdItemExtIEsValue: 0 synthetic rows")
+	t.Logf("union UEContextInformationSeNBModReqExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedEnhancedRNTPExtIEsValue(t *testing.T) {
-	var absent *EnhancedRNTPExtIEsValue
+func TestSelectedUEContextReferenceAtSeNBItemExtIEsValue(t *testing.T) {
+	var absent *UEContextReferenceAtSeNBItemExtIEsValue
 	selectedAssert(t, absent)
-	v := EnhancedRNTPExtIEsValue{}
+	v := UEContextReferenceAtSeNBItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1321,12 +1321,12 @@ func TestSelectedEnhancedRNTPExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union EnhancedRNTPExtIEsValue: 0 synthetic rows")
+	t.Logf("union UEContextReferenceAtSeNBItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedEnhancedRNTPStartTimeExtIEsValue(t *testing.T) {
-	var absent *EnhancedRNTPStartTimeExtIEsValue
+func TestSelectedUEContextReferenceAtSgNBItemExtIEsValue(t *testing.T) {
+	var absent *UEContextReferenceAtSgNBItemExtIEsValue
 	selectedAssert(t, absent)
-	v := EnhancedRNTPStartTimeExtIEsValue{}
+	v := UEContextReferenceAtSgNBItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1342,12 +1342,12 @@ func TestSelectedEnhancedRNTPStartTimeExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union EnhancedRNTPStartTimeExtIEsValue: 0 synthetic rows")
+	t.Logf("union UEContextReferenceAtSgNBItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedExpectedUEActivityBehaviourExtIEsValue(t *testing.T) {
-	var absent *ExpectedUEActivityBehaviourExtIEsValue
+func TestSelectedUEContextReferenceAtWTItemExtIEsValue(t *testing.T) {
+	var absent *UEContextReferenceAtWTItemExtIEsValue
 	selectedAssert(t, absent)
-	v := ExpectedUEActivityBehaviourExtIEsValue{}
+	v := UEContextReferenceAtWTItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1363,12 +1363,12 @@ func TestSelectedExpectedUEActivityBehaviourExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ExpectedUEActivityBehaviourExtIEsValue: 0 synthetic rows")
+	t.Logf("union UEContextReferenceAtWTItemExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedExpectedUEBehaviourExtIEsValue(t *testing.T) {
-	var absent *ExpectedUEBehaviourExtIEsValue
+func TestSelectedUESecurityCapabilitiesExtIEsValue(t *testing.T) {
+	var absent *UESecurityCapabilitiesExtIEsValue
 	selectedAssert(t, absent)
-	v := ExpectedUEBehaviourExtIEsValue{}
+	v := UESecurityCapabilitiesExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1384,12 +1384,12 @@ func TestSelectedExpectedUEBehaviourExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ExpectedUEBehaviourExtIEsValue: 0 synthetic rows")
+	t.Logf("union UESecurityCapabilitiesExtIEsValue: 0 synthetic rows")
 }
-func TestSelectedExtendedULInterferenceOverloadInfoExtIEsValue(t *testing.T) {
-	var absent *ExtendedULInterferenceOverloadInfoExtIEsValue
+func TestSelectedUESidelinkAggregateMaximumBitRateExtIEsValue(t *testing.T) {
+	var absent *UESidelinkAggregateMaximumBitRateExtIEsValue
 	selectedAssert(t, absent)
-	v := ExtendedULInterferenceOverloadInfoExtIEsValue{}
+	v := UESidelinkAggregateMaximumBitRateExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1405,5 +1405,215 @@ func TestSelectedExtendedULInterferenceOverloadInfoExtIEsValue(t *testing.T) {
 		t.Fatal("opaque arm not selected")
 	}
 	selectedAssert(t, &v)
-	t.Logf("union ExtendedULInterferenceOverloadInfoExtIEsValue: 0 synthetic rows")
+	t.Logf("union UESidelinkAggregateMaximumBitRateExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedUEsToBeResetListItemExtIEsValue(t *testing.T) {
+	var absent *UEsToBeResetListItemExtIEsValue
+	selectedAssert(t, absent)
+	v := UEsToBeResetListItemExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union UEsToBeResetListItemExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedULConfigurationExtIEsValue(t *testing.T) {
+	var absent *ULConfigurationExtIEsValue
+	selectedAssert(t, absent)
+	v := ULConfigurationExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union ULConfigurationExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedULHighInterferenceIndicationInfoItemExtIEsValue(t *testing.T) {
+	var absent *ULHighInterferenceIndicationInfoItemExtIEsValue
+	selectedAssert(t, absent)
+	v := ULHighInterferenceIndicationInfoItemExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union ULHighInterferenceIndicationInfoItemExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedULOnlySharingExtIEsValue(t *testing.T) {
+	var absent *ULOnlySharingExtIEsValue
+	selectedAssert(t, absent)
+	v := ULOnlySharingExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union ULOnlySharingExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedULandDLSharingExtIEsValue(t *testing.T) {
+	var absent *ULandDLSharingExtIEsValue
+	selectedAssert(t, absent)
+	v := ULandDLSharingExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union ULandDLSharingExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedUsableABSInformationFDDExtIEsValue(t *testing.T) {
+	var absent *UsableABSInformationFDDExtIEsValue
+	selectedAssert(t, absent)
+	v := UsableABSInformationFDDExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union UsableABSInformationFDDExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedUsableABSInformationTDDExtIEsValue(t *testing.T) {
+	var absent *UsableABSInformationTDDExtIEsValue
+	selectedAssert(t, absent)
+	v := UsableABSInformationTDDExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union UsableABSInformationTDDExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedV2XServicesAuthorizedExtIEsValue(t *testing.T) {
+	var absent *V2XServicesAuthorizedExtIEsValue
+	selectedAssert(t, absent)
+	v := V2XServicesAuthorizedExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union V2XServicesAuthorizedExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedWLANMeasurementConfigurationExtIEsValue(t *testing.T) {
+	var absent *WLANMeasurementConfigurationExtIEsValue
+	selectedAssert(t, absent)
+	v := WLANMeasurementConfigurationExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union WLANMeasurementConfigurationExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedWidebandCQIExtIEsValue(t *testing.T) {
+	var absent *WidebandCQIExtIEsValue
+	selectedAssert(t, absent)
+	v := WidebandCQIExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union WidebandCQIExtIEsValue: 0 synthetic rows")
 }

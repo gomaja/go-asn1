@@ -3,13 +3,13 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	testing "testing"
 )
 
 func FuzzAPERX2APPDU(f *testing.F) {
 	f.Add(asn1VectorHexForFuzz("002e0002bbcc"))
 	f.Fuzz(func(t *testing.T, input []byte) {
-		_, _, _ = s19.X2APPDUCodec().DecodeAPER(input)
+		_, _, _ = s15.X2APPDUCodec().DecodeAPER(input)
 	})
 }

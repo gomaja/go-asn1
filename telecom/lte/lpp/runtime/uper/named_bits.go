@@ -1,6 +1,6 @@
 // Code generated from LPP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/named_bits.go; SHA-256 3c4aed5b5d111ac2d8043af2f7e5a2c773d26dfa0a4030eb94db3dce1f597231.
+// Runtime source: runtime/uper/named_bits.go; SHA-256 d62386a83f7d98e1a63b332f054f71a0e9b540cefe91a9cca02db0d5945afb95.
 package uper
 
 import (
@@ -47,7 +47,7 @@ import (
 // is what X.691 (02/2021) 13.1, 16.6 and 17.3 reserve for values outside the
 // root (go-asn1#105, go-asn1#101).
 func namedBitLength(data []byte, bitLen int, lb, ub int64, constrained, extensible bool) (int, error) {
-	if err := validateSizeBounds(lb, ub, constrained); err != nil {
+	if err := validateSizeBounds(lb, ub, constrained, extensible); err != nil {
 		return 0, err
 	}
 	if bitLen < 0 || bitLen/8 > len(data) || bitLen%8 != 0 && bitLen/8 >= len(data) {
@@ -95,12 +95,6 @@ func NamedBitStringMinimal(data []byte, bitLen int, lb, ub int64, constrained, e
 // holds the received value (KeptBits.Keeps); it is then encoded with its
 // own length, as received.
 func EncodeNamedBitString(bb *BitBuffer, data []byte, bitLen int, lb, ub int64, constrained, extensible, keep bool) error {
-	return encodeNamedBitString(bb, data, bitLen, lb, ub, constrained, extensible, keep, false)
-}
-
-// EncodeNamedBitStringAligned is the APER form of EncodeNamedBitString.
-
-func encodeNamedBitString(bb *BitBuffer, data []byte, bitLen int, lb, ub int64, constrained, extensible, keep, aligned bool) error {
 	encode := EncodeBitStringExt
 
 	if keep {

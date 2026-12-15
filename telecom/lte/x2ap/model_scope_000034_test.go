@@ -3,7 +3,7 @@
 package x2ap
 
 import (
-	s09 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s09"
+	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
 	strings "strings"
 	testing "testing"
 )
@@ -11,7 +11,7 @@ import (
 // TestVectorAdmittedItemMalformedDapsPath verifies ITU-T X.691 (02/2021), clauses 11.1.3.1, 11.1.4, and 11.2; 3GPP TS 36.423 V19.1.0 (2025-12), sections 9.3.4, 9.3.7, and 9.3.8; zero-length DAPS open types are rejected with the complete containing path and identifier.
 func TestVectorAdmittedItemMalformedDapsPath(t *testing.T) {
 	input := asn1VectorHex(t, "12800000016e0000")
-	codec := s09.ERABsAdmittedItemCodec()
+	codec := s06.ERABsAdmittedItemCodec()
 	decoded, _, err := codec.DecodeAPER(input)
 	if err == nil {
 		t.Fatal("known malformed value decoded successfully")

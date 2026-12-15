@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/ber_test.go; SHA-256 b2840b29f542769cf1b18e80a4f43b2ee6ce51d72de236ea0c3f27cdeff4d372.
+// Runtime source: runtime/ber/ber_test.go; SHA-256 82e663ffefccf93e56bb44259f2a81ca6232aec24cdbb7a656e90ab9ee0e0653.
 package ber
 
 import (
@@ -37,7 +37,7 @@ func TestEncodeDecodeTag(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			encoded := tc.tag.Encode()
+			encoded := mustEncode(t)(tc.tag.Encode())
 			expectedBytes, _ := hex.DecodeString(tc.hex)
 			if !bytes.Equal(encoded, expectedBytes) {
 				t.Errorf("encode: got %x, want %s", encoded, tc.hex)
@@ -80,7 +80,8 @@ func TestDecodeTagRejectsOverflowAndNonMinimalHighTag(t *testing.T) {
 		})
 	}
 	maxTag := tag.Tag{Class: tag.ClassContextSpecific, Number: math.MaxInt}
-	if decoded, n, err := DecodeTag(maxTag.Encode()); err != nil || n != len(maxTag.Encode()) || !decoded.Equal(maxTag) {
+	wire := mustEncode(t)(maxTag.Encode())
+	if decoded, n, err := DecodeTag(wire); err != nil || n != len(wire) || !decoded.Equal(maxTag) {
 		t.Fatalf("maximum tag round trip: decoded=%v bytes=%d error=%v", decoded, n, err)
 	}
 }
@@ -96,7 +97,7 @@ func FuzzDecodeTagCanonical(f *testing.F) {
 	}
 	f.Fuzz(func(t *testing.T, wire []byte) {
 		decoded, n, err := DecodeTag(wire)
-		if err == nil && (n <= 0 || n > len(wire) || !bytes.Equal(decoded.Encode(), wire[:n])) {
+		if err == nil && (n <= 0 || n > len(wire) || !bytes.Equal(mustEncode(t)(decoded.Encode()), wire[:n])) {
 			t.Fatalf("DecodeTag accepted noncanonical identifier %x as %v (%d bytes)", wire, decoded, n)
 		}
 	})
@@ -112,13 +113,18 @@ func TestEncodeDecodeLength(t *testing.T) {
 		{"short 1", 1, "01"},
 		{"short 127", 127, "7f"},
 		{"long 128", 128, "8180"},
+		{"long 255", 255, "81ff"},
 		{"long 256", 256, "820100"},
 		{"long 65535", 65535, "82ffff"},
+		{"long 65536", 65536, "83010000"},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			encoded := EncodeLength(tc.length)
+			encoded := mustEncode(t)(EncodeLengthChecked(tc.length))
+			if !bytes.Equal(encoded, EncodeLength(tc.length)) {
+				t.Fatal("inconsistent definite length encodings")
+			}
 			expectedBytes, _ := hex.DecodeString(tc.hex)
 			if !bytes.Equal(encoded, expectedBytes) {
 				t.Errorf("encode: got %x, want %s", encoded, tc.hex)
@@ -142,7 +148,10 @@ func TestEncodeDecodeLength(t *testing.T) {
 }
 
 func TestIndefiniteLength(t *testing.T) {
-	data := []byte{0x80}
+	data := EncodeIndefiniteLength()
+	if !bytes.Equal(data, []byte{0x80}) {
+		t.Fatalf("indefinite length: %x", data)
+	}
 	_, indef, consumed, err := DecodeLength(data)
 	if err != nil {
 		t.Fatalf("error: %v", err)

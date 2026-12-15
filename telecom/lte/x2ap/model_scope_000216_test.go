@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func loadInformationfreshMust(value s19.LoadInformation, err error) s19.LoadInformation {
+func loadInformationfreshMust(value s15.LoadInformation, err error) s15.LoadInformation {
 	if err != nil {
 		panic(err)
 	}

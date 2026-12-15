@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/integer_big.go; SHA-256 f22353f77df00b84be96c86e1c65d88c9950d1b2b3380447220546df8228c027.
+// Runtime source: runtime/aper/integer_big.go; SHA-256 49c2a3c886ac6f8c99bbff6b27b04494d0c5be33ef88a084ae321e122b88d40d.
 package aper
 
 import (
@@ -29,6 +29,9 @@ func EncodeIntegerValueSetBigAligned(bb *BitBuffer, value *big.Int, ranges []Int
 	if err := reserveBigValues(bb, value); err != nil {
 		return err
 	}
+	if err := bb.ChargeWork(uint64(len(ranges)) * 2); err != nil {
+		return err
+	}
 	return encodeIntegerValueSetBig(bb, value, ranges, extensible, true)
 }
 
@@ -40,6 +43,12 @@ func DecodeIntegerValueSetBigAligned(bb *BitBuffer, ranges []IntegerRange, exten
 		clause = "§13.1"
 	}
 	defer bb.locateDecodeFailure(start, clause, &failure)
+	if err := reserveIntegerWorkspace(bb, 8); err != nil {
+		return nil, err
+	}
+	if err := bb.ChargeWork(uint64(len(ranges)) * 2); err != nil {
+		return nil, err
+	}
 	return decodeIntegerValueSetBig(bb, ranges, extensible, true)
 }
 

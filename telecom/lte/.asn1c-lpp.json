@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "generator": "lpp",
+  "files": [
+    {
+      "path": "lpp/asn1_wire_vectors_test.go",
+      "sha256": "97be32fcd1f05165f4245eb8248b2bc9d1ae173597308e75bfaead4beccbf91b",
+      "role": "test"
+    },
+    {
+      "path": "lpp/doc.go",
+      "sha256": "3ac7e5f73ee538cc5125e1e090aa429587e7411af5eee65b0d45a846ec811b33",
+      "role": "source"
+    },
+    {
+      "path": "lpp/lppbroadcastdefinitions.go",
+      "sha256": "81a8f3ce308a1dec05832c3f8fddd1ed9a87a0c0be2324515796c567874833e1",
+      "role": "source"
+    },
+    {
+      "path": "lpp/lpppdudefinitions.go",
+      "sha256": "8f7a3528db507ac047958f5f2a33e4dc0319d17247d9549f31b91b4934772fd1",
+      "role": "source"
+    },
+    {
+      "path": "lpp/per_helpers.go",
+      "sha256": "5bc5d8f447c64df8eb3c65e56702c7593ddb10fc0425ea2a39315b1c46d496b0",
+      "role": "source"
+    },
+    {
+      "path": "lpp/runtime/decode_path.go",
+      "sha256": "4fb9d8667ad3de3089aab222f4d7b3b0a2431e0ac43a4031b3b4c3c089cf5136",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/decode_path_test.go",
+      "sha256": "0bae9cfe0fdb527b6ceab4f246ec27f23dd654469c9f3c7e8c3255baa240e1d8",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/per_choice.go",
+      "sha256": "7202ef2e3e6979bffcedaff5f0b9886649683bae11e10aad244b61de587e173c",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/time.go",
+      "sha256": "2ffea65100a08163eb8df86b16902eaa408f120a29ddba13d1e9a3780d5c7519",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/types.go",
+      "sha256": "9ad0897bbb1e0a717437f5dcc13ea2138ef401708196e0d0a3f13499997122dd",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/types_test.go",
+      "sha256": "0b671d583b3887b6aa3af0e9c483bdd9ad7e1f2d0281c7f622e08efe9e9cbaec",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/bitbuffer.go",
+      "sha256": "922421ba20b279b82a27e05b57ec0342424091777fad6a17f1ed89867b9bfb11",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/bitbuffer_arithmetic_test.go",
+      "sha256": "098b07e6b3c0d602f90232958c8640485c80fc6ad1ef98ad6fdda28f38a2ef5e",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/bitbuffer_bounds_test.go",
+      "sha256": "3aa9536b813205fd7bf9e98a44442568d6ae952bed705a7ec911f534528b890b",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/charstring.go",
+      "sha256": "6c4e957290d249fb86e0d7820c48ca003352e734444d45879aedadf7f1c2927d",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/charstring_test.go",
+      "sha256": "41c5220ac5bdd1669b30bbb3141ec2fc2ab8f2c0e5b7089770616fc15c671dd8",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/complete_encoding_test.go",
+      "sha256": "cf878cf6305c5d8bd48e5dfa894440783146958af85c6783c61c18e9e3e81283",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/decode_limits.go",
+      "sha256": "5b1e12dea97d85a18cd129ffb7a5ffe72ba9b33fab95aa23224e0a32a9f1d78c",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/decode_limits_test.go",
+      "sha256": "e67cdc42e350c462b0f4f489f7edf80e497bb416c4484024c60240b3d894391b",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/edited_padding_test.go",
+      "sha256": "1331db2defd85dc742cd29b1493713cab365fb76d0a3532cf59a43d1e7ca5059",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/empty_encoding_tolerance_test.go",
+      "sha256": "59069dc364ddf089722e978935eeceae0e7305d1e02e44f3fe65ab7b099c61f1",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/errors.go",
+      "sha256": "a146a98c398f91fb9ca6a7fe915dfffa75f8f9939546b47c98cc44bdf0b93aa1",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/explicit_default.go",
+      "sha256": "d2c80bee95bb282dc64e9daa9938923f0e94f6b4c428bd0ff6ab04193fb3634e",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/explicit_default_test.go",
+      "sha256": "1c4a5ada7679710d44e1a3ee09f05d80c81b1bd21c76b881ad8b6e577cda3ec1",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/fragment.go",
+      "sha256": "561510a9efa2c1bf0460ffa9187d04b71264736250e854566ac19babf8ee4aa4",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/fragment_test.go",
+      "sha256": "38405cf1032c1f1c3430908dff9992aa2f295876658d0470db32760bcd441b22",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/hardening_test.go",
+      "sha256": "18a3a3f0e217ff35d628306697e4a895e5d93a037402942c8fefa8f98dd2296a",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/incomplete_input_spans_test.go",
+      "sha256": "d948358fb8853fa1f05be325dec2eca00baf621d504042005049a3fe0c26a032",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/integer_twos.go",
+      "sha256": "447a81703d9cfa26c4a2d100391d41e1373375ce2c0b7ec35e350da13c6dd9dd",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/named_bits.go",
+      "sha256": "8fab96fadfc9269baea5e046a5cf140310c0976f98c975e2ffe04b5e8ca382fd",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/named_bits_test.go",
+      "sha256": "bc1baf7ff215b57cd4698e8f09d8d8b3209a1302a93f1948c85b1176e31efcce",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/normally_small_length_test.go",
+      "sha256": "8e1a15fa93c5b4de51f0219c9645f76bcbff4aaeea396b51126877b1a8db00e3",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/padding_preserve_test.go",
+      "sha256": "917042ef2ceeca315fa52acf076526aaf011f5c38835f2ff3e16261bb29a6837",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/padding_public_test.go",
+      "sha256": "679c758779f2f6f5f9ba75d775d20d6934485e6d8dcb3201f324498001d8a4aa",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/padding_records.go",
+      "sha256": "2e5107dc439f58c3af9ce4280352378e6db6239d83569bd0871182b25d8d2efe",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/padding_records_test.go",
+      "sha256": "2201eb38cffab04e5a20c63b15dc692a2ab31f50f18f9c0950d44f84ebf9a8dc",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/range_error.go",
+      "sha256": "6282da8463779a09c900e0be83dfd6e8b6356d6976c591e0c9bc8cefeeaec4cd",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/range_error_test.go",
+      "sha256": "5db8fcc7eddc42bca28f26e99b9e40a533643e28973f6c9878039d2fa9a35543",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/readbytes_fast_test.go",
+      "sha256": "624db2b879005c0c793f9ddcfdd68e3552ba87b97921cacc36d798bd21b3f139",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/recovery_budget.go",
+      "sha256": "241f0e28cbed32f6780e615211442a8bb525328112eeff364301c63c91b9a880",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/recovery_budget_test.go",
+      "sha256": "37f354e8581f809596e88168628683d7a1b218dcc85b3d43d4bed05948fa06ef",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/recovery_cost_test.go",
+      "sha256": "7cc5912c5e97d7f32ed012825e3daef895a27cb19d40401b319fbe32a2a02ced",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/time.go",
+      "sha256": "b8102a78e9ca651e3a20079662edff482996b845e1570ffbf2af32f38235ffb2",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/time_test.go",
+      "sha256": "a0e7eccb176ec7c841276a86ae6e5e242cea879dd3b6e22fdae612a1588a5212",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/tolerance.go",
+      "sha256": "0abaf829e0499ec913530c0207142f4f1832752680bc38d317ff71018f1befa2",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/tolerance_test.go",
+      "sha256": "05fec1b505f4ef6b7aab6447bb3d6da1c5608e3e58246cd9731121510cdd01d7",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/triage_extension_recovery_test.go",
+      "sha256": "ffedd44be7fdb187432c7f36001e795d658a0faf9bf781dce5401ddf8f3868bb",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/truncated.go",
+      "sha256": "17284b44b10e1ece19b0ddc1a67bf047f01549726eb65801b79104b55373cf76",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/truncated_test.go",
+      "sha256": "6ff7711390fa5c71cafc7096db33b9d5b8ff35b5df999a8cd124de5567a6a924",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/uper.go",
+      "sha256": "17e859165328ea59ab284a4306a5e7fea5a0557bb4af66a6ec35af91a50052be",
+      "role": "runtime"
+    },
+    {
+      "path": "lpp/runtime/uper/uper_test.go",
+      "sha256": "559485823a4527d6bda226ffd37193fb66883c0131fb630fe839d9e8b9a24b87",
+      "role": "runtime"
+    }
+  ]
+}

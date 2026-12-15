@@ -4,7 +4,7 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	reflect "reflect"
 	testing "testing"
@@ -15,7 +15,7 @@ func TestRecordedTerminalPaddingTopLevel(t *testing.T) {
 	// complete value exercises the top-level terminal boundary directly.
 	canonical := []byte{0}
 	nonzero := []byte{1}
-	var value s06.CriticalityDiagnostics
+	var value s04.CriticalityDiagnostics
 	report, err := value.UnmarshalAPER(nonzero, aper.WithNonzeroTerminalPadding())
 	if err != nil || len(report.Observations) != 1 {
 		t.Fatalf("top-level decode: %+v %v", report, err)

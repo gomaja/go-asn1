@@ -4,17 +4,17 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 // uRIAddresssemanticEditRestore is the concrete semanticEditRestore[URIAddress].
-func uRIAddresssemanticEditRestore(t *testing.T, c s12.URIAddressValueCodec, initial s12.URIAddress, edit, restore func(*s12.URIAddress)) {
+func uRIAddresssemanticEditRestore(t *testing.T, c s08.URIAddressValueCodec, initial s08.URIAddress, edit, restore func(*s08.URIAddress)) {
 	t.Helper()
-	encoder := *s12.X2apInternalURIAddressValueCodecFieldEncode(&c)
+	encoder := *s08.X2apInternalURIAddressValueCodecFieldEncode(&c)
 	calls := 0
-	*s12.X2apInternalURIAddressValueCodecFieldEncode(&c) = func(v s12.URIAddress, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+	*s08.X2apInternalURIAddressValueCodecFieldEncode(&c) = func(v s08.URIAddress, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
 		calls++
 		return encoder(v, fresh, budget)
 	}

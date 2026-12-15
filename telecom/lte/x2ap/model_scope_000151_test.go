@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s16 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s16"
+	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
 )
 
-func traceActivationExtIEsExtFieldapiMust(v s16.TraceActivationExtIEsExtField, err error) s16.TraceActivationExtIEsExtField {
+func traceActivationExtIEsExtFieldapiMust(v s11.TraceActivationExtIEsExtField, err error) s11.TraceActivationExtIEsExtField {
 	if err != nil {
 		panic(err)
 	}

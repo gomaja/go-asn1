@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/choice_extension.go; SHA-256 e4558def18b8d885d840abdf8a792dc420b63b62016744784f9956f67ef11252.
+// Runtime source: runtime/aper/choice_extension.go; SHA-256 e53acfb6153218cbab398e34c304d5483cdb46df0a716fff90f0c7b59c19b773.
 package aper
 
 import (
@@ -60,10 +60,14 @@ func DecodeChoiceExtensionAligned(bb *BitBuffer, index int64) (result0 ChoiceExt
 	origin := raw.Origin()
 	origin.SourceVersion = "V19.2.0"
 	origin.Location.Path = "UnknownExtension"
-	if raw.image.Present() {
-		return ChoiceExtension{index: index, image: raw.image, origin: origin}, nil
+	var location Location
+	if !raw.image.Present() {
+		location = raw.ContentLocation()
 	}
-	return ChoiceExtension{index: index, contents: raw.bytes, origin: origin, contentLocation: raw.ContentLocation()}, nil
+	if err := bb.decodeBudget().err; err != nil {
+		return ChoiceExtension{}, err
+	}
+	return ChoiceExtension{index: index, image: raw.image, contents: raw.bytes, origin: origin, contentLocation: location}, nil
 }
 
 // Index returns the extension alternative index; the zero value returns zero.
@@ -93,7 +97,15 @@ func (v ChoiceExtension) ChildDecodeBuffer(parent *BitBuffer) *BitBuffer {
 		return v.image.decodeBuffer(parent)
 	}
 	if parent == nil {
-		return NewBitBufferFromBytes(append([]byte(nil), v.contents...))
+		child := NewBitBufferFromBytes(append([]byte(nil), v.contents...))
+		child.nested = true
+		if err := child.MapOriginalLocation(child.data, v.contentLocation); err != nil {
+			child.decodeBudget().err = err
+		}
+		return child
+	}
+	if err := ChargeValue(parent, BitBuffer{}); err != nil {
+		return NewNestedDecodeBuffer(nil, parent)
 	}
 	child := NewNestedDecodeBuffer(v.contents, parent)
 	if err := child.MapOriginalLocation(v.contents, v.contentLocation); err != nil {

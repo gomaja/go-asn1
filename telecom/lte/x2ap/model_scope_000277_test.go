@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func seNBCounterCheckRequestfreshMust(value s19.SeNBCounterCheckRequest, err error) s19.SeNBCounterCheckRequest {
+func seNBCounterCheckRequestfreshMust(value s15.SeNBCounterCheckRequest, err error) s15.SeNBCounterCheckRequest {
 	if err != nil {
 		panic(err)
 	}

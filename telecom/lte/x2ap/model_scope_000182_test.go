@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s16 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s16"
+	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
 )
 
-func lastVisitedEUTRANCellInformationExtIEsExtFieldapiMust(v s16.LastVisitedEUTRANCellInformationExtIEsExtField, err error) s16.LastVisitedEUTRANCellInformationExtIEsExtField {
+func lastVisitedEUTRANCellInformationExtIEsExtFieldapiMust(v s12.LastVisitedEUTRANCellInformationExtIEsExtField, err error) s12.LastVisitedEUTRANCellInformationExtIEsExtField {
 	if err != nil {
 		panic(err)
 	}

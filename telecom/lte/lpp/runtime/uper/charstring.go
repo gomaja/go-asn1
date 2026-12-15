@@ -1,6 +1,6 @@
 // Code generated from LPP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/charstring.go; SHA-256 4db7791ae454f186e7e77b6d0470df496eb527f9e95e69be4d710f7fbfa1b445.
+// Runtime source: runtime/uper/charstring.go; SHA-256 f8ecce6b8512b02c1972697b63f2bd4e9a4956d78a4c6b78f65251812641e8c0.
 package uper
 
 import (
@@ -29,21 +29,21 @@ var NumericStringAlphabet = PermittedAlphabet{' ', ' ', '0', '9'}
 // 30.4 and 30.5). Characters outside alphabet are rejected before anything is
 // written.
 func EncodeAlphabetString(bb *BitBuffer, s string, alphabet PermittedAlphabet, lb, ub int64, constrained, extensible bool) error {
-	codec, err := alphabet.characterCodec(false)
+	codec, err := alphabetCharacterCodec(alphabet)
 	if err != nil {
 		return err
 	}
-	return encodeCharacterString(bb, s, codec, lb, ub, constrained, extensible, false)
+	return encodeCharacterString(bb, s, codec, lb, ub, constrained, extensible)
 }
 
 // DecodeAlphabetString decodes a string encoded by EncodeAlphabetString.
 // A character value outside alphabet is rejected.
 func DecodeAlphabetString(bb *BitBuffer, alphabet PermittedAlphabet, lb, ub int64, constrained, extensible bool) (string, error) {
-	codec, err := alphabet.characterCodec(false)
+	codec, err := alphabetCharacterCodec(alphabet)
 	if err != nil {
 		return "", err
 	}
-	return decodeCharacterString(bb, codec, lb, ub, constrained, extensible, false)
+	return decodeCharacterString(bb, codec, lb, ub, constrained, extensible)
 }
 
 // characterCodec is the character encoding of ITU-T X.691 (02/2021) 30.5.2
@@ -66,7 +66,7 @@ type characterCodec struct {
 
 // identityCharacterCodec covers a type's whole alphabet when all its values
 // fit in alphabetBits, which is B of 30.5.2.
-func identityCharacterCodec(alphabetBits int, aligned bool) (characterCodec, error) {
+func identityCharacterCodec(alphabetBits int) (characterCodec, error) {
 	if err := validateKnownMultiplierWidth(alphabetBits); err != nil {
 		return characterCodec{}, err
 	}
@@ -82,9 +82,9 @@ func validateKnownMultiplierWidth(bitsPerChar int) error {
 	return nil
 }
 
-// characterCodec derives b and the value mapping of ITU-T X.691 (02/2021)
+// alphabetCharacterCodec derives b and the value mapping of ITU-T X.691 (02/2021)
 // 30.5.2 and 30.5.4 from the alphabet.
-func (alphabet PermittedAlphabet) characterCodec(aligned bool) (characterCodec, error) {
+func alphabetCharacterCodec(alphabet PermittedAlphabet) (characterCodec, error) {
 	count, err := alphabet.size()
 	if err != nil {
 		return characterCodec{}, err
@@ -287,21 +287,21 @@ func (codec characterCodec) read(bb *BitBuffer, length int64) (string, error) {
 }
 
 // encodeCharacterString implements ITU-T X.691 (02/2021) 30.4 to 30.5.7.
-func encodeCharacterString(bb *BitBuffer, value string, codec characterCodec, lb, ub int64, constrained, extensible, aligned bool) error {
-	if err := validateSizeBounds(lb, ub, constrained); err != nil {
+func encodeCharacterString(bb *BitBuffer, value string, codec characterCodec, lb, ub int64, constrained, extensible bool) error {
+	if err := validateSizeBounds(lb, ub, constrained, extensible); err != nil {
 		return err
 	}
 	length, err := codec.length(value)
 	if err != nil {
 		return err
 	}
-	if extensible && constrained {
+	if extensible {
 		inRoot := length >= lb && length <= ub
 		if err := EncodeBoolean(bb, !inRoot); err != nil {
 			return err
 		}
 		if !inRoot {
-			return encodeLengthDelimitedCharacters(bb, value, length, codec, false)
+			return encodeLengthDelimitedCharacters(bb, value, length, codec)
 		}
 	}
 	if err := validateRootSize(length, lb, ub, constrained); err != nil {
@@ -312,7 +312,7 @@ func encodeCharacterString(bb *BitBuffer, value string, codec characterCodec, lb
 		return codec.write(bb, value)
 	}
 	if !constrained || ub >= 65536 {
-		return encodeLengthDelimitedCharacters(bb, value, length, codec, false)
+		return encodeLengthDelimitedCharacters(bb, value, length, codec)
 	}
 
 	{
@@ -331,17 +331,17 @@ func encodeCharacterString(bb *BitBuffer, value string, codec characterCodec, lb
 }
 
 // decodeCharacterString mirrors encodeCharacterString.
-func decodeCharacterString(bb *BitBuffer, codec characterCodec, lb, ub int64, constrained, extensible, aligned bool) (string, error) {
-	if err := validateSizeBounds(lb, ub, constrained); err != nil {
+func decodeCharacterString(bb *BitBuffer, codec characterCodec, lb, ub int64, constrained, extensible bool) (string, error) {
+	if err := validateSizeBounds(lb, ub, constrained, extensible); err != nil {
 		return "", err
 	}
-	if extensible && constrained {
+	if extensible {
 		isExtension, err := DecodeBoolean(bb)
 		if err != nil {
 			return "", err
 		}
 		if isExtension {
-			value, decodedLength, err := decodeLengthDelimitedCharacters(bb, codec, false, math.MaxInt64)
+			value, decodedLength, err := decodeLengthDelimitedCharacters(bb, codec, math.MaxInt64)
 			if err != nil {
 				return "", err
 			}
@@ -358,7 +358,7 @@ func decodeCharacterString(bb *BitBuffer, codec characterCodec, lb, ub int64, co
 		return codec.read(bb, lb)
 	}
 	if !constrained || ub >= 65536 {
-		value, decodedLength, err := decodeLengthDelimitedCharacters(bb, codec, false, rootSizeMaximum(ub, constrained))
+		value, decodedLength, err := decodeLengthDelimitedCharacters(bb, codec, rootSizeMaximum(ub, constrained))
 		if err != nil {
 			return "", err
 		}
@@ -389,7 +389,7 @@ func decodeCharacterString(bb *BitBuffer, codec characterCodec, lb, ub int64, co
 // encodeLengthDelimitedCharacters adds the characters with a length
 // determinant counting characters (X.691 (02/2021) 11.9 and 30.5.7),
 // fragmenting at 16K characters.
-func encodeLengthDelimitedCharacters(bb *BitBuffer, value string, length int64, codec characterCodec, aligned bool) error {
+func encodeLengthDelimitedCharacters(bb *BitBuffer, value string, length int64, codec characterCodec) error {
 	var runes []rune
 	limit := int64(len(value))
 	if codec.wide {
@@ -399,7 +399,7 @@ func encodeLengthDelimitedCharacters(bb *BitBuffer, value string, length int64, 
 	if length != limit {
 		return fmt.Errorf("%w: character count %d does not match %d source characters", ErrInvalidValue, length, limit)
 	}
-	return EncodeLengthFragments(bb, length, false, func(offset, fragmentLength int64) error {
+	return EncodeLengthFragments(bb, length, func(offset, fragmentLength int64) error {
 
 		if offset < 0 || fragmentLength < 0 {
 			return fmt.Errorf("%w: negative character fragment offset %d or length %d", ErrInvalidValue, offset, fragmentLength)
@@ -421,10 +421,10 @@ func encodeLengthDelimitedCharacters(bb *BitBuffer, value string, length int64, 
 	})
 }
 
-func decodeLengthDelimitedCharacters(bb *BitBuffer, codec characterCodec, aligned bool, maximum int64) (string, int64, error) {
+func decodeLengthDelimitedCharacters(bb *BitBuffer, codec characterCodec, maximum int64) (string, int64, error) {
 	var result strings.Builder
 	zeroWidthLimit := bb.zeroWidthCharacterLimit()
-	total, err := decodeLengthFragmentsBounded(bb, false, maximum, func(offset int64, length int64) error {
+	total, err := decodeLengthFragmentsBounded(bb, maximum, func(offset int64, length int64) error {
 		// Zero-bit characters consume no input, so only this operational
 		// limit bounds a decoded length that X.691 (02/2021) 11.9 leaves
 		// unbounded. Schema-bounded lengths below 64K never reach it.

@@ -7,7 +7,7 @@ import (
 	hex "encoding/hex"
 	errors "errors"
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	reflect "reflect"
 	strings "strings"
@@ -28,14 +28,14 @@ func TestRecordedTerminalPaddingKnownIE(t *testing.T) {
 		if receiver {
 			options = append(options, aper.WithReceiverMode())
 		}
-		var refused s19.X2APPDU
+		var refused s15.X2APPDU
 		report, err := refused.UnmarshalAPER(nonzero, options...)
 		var located *aper.DecodeError
 		if !errors.Is(err, aper.ErrSyntax) || !errors.As(err, &located) || located.Location.Path == "" || strings.Contains(err.Error(), "at :") || len(report.Deviations) != 1 || len(report.Observations) != 0 {
 			t.Fatalf("strict refusal: %+v %v", report, err)
 		}
 		options = append(options, aper.WithNonzeroTerminalPadding())
-		var value s19.X2APPDU
+		var value s15.X2APPDU
 		report, err = value.UnmarshalAPER(nonzero, options...)
 		if err != nil || len(report.Observations) != 1 || len(report.Deviations) != 0 {
 			t.Fatalf("recorded decode: %+v %v", report, err)
@@ -75,7 +75,7 @@ func TestRecordedTerminalPaddingKnownIE(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var headerStrict s19.X2APPDU
+		var headerStrict s15.X2APPDU
 		if report, err := headerStrict.UnmarshalAPER(headerWire); err != nil || len(report.Observations) != 0 {
 			t.Fatalf("header edit retained nonzero child padding: %+v %v", report, err)
 		}
@@ -90,7 +90,7 @@ func TestRecordedTerminalPaddingKnownIE(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var strict s19.X2APPDU
+		var strict s15.X2APPDU
 		if report, err := strict.UnmarshalAPER(edited); err != nil || len(report.Observations) != 0 {
 			t.Fatalf("edited encoding retained nonzero padding: %x %+v %v", edited, report, err)
 		}

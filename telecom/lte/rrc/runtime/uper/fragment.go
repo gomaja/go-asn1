@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/fragment.go; SHA-256 bf3be7b9223542c89b3e761dffb0d2a1fa1a303785ae554070f6f22cd2b16469.
+// Runtime source: runtime/uper/fragment.go; SHA-256 99a1dc69175b8cc6315175f8be59fe391379972e8f11a969c697b7220d0b5716.
 package uper
 
 import (
@@ -21,7 +21,7 @@ type SizeConstraint struct {
 
 // EncodeLengthFragments writes the interleaved length determinants and value
 // fragments required by ITU-T X.691 (02/2021), 11.9.3.8 and 11.9.4.
-func EncodeLengthFragments(bb *BitBuffer, total int64, aligned bool, encodeFragment func(offset, length int64) error) error {
+func EncodeLengthFragments(bb *BitBuffer, total int64, encodeFragment func(offset, length int64) error) error {
 	if total < 0 {
 		return fmt.Errorf("%w: negative fragmented length %d", ErrInvalidValue, total)
 	}
@@ -34,7 +34,7 @@ func EncodeLengthFragments(bb *BitBuffer, total int64, aligned bool, encodeFragm
 		if offset < 0 || offset > total {
 			return fmt.Errorf("%w: fragmented offset %d exceeds length %d", ErrInvalidValue, offset, total)
 		}
-		length, more, err := encodeLengthFragmentDeterminant(bb, total-offset, false)
+		length, more, err := encodeLengthFragmentDeterminant(bb, total-offset)
 		if err != nil {
 			return err
 		}
@@ -53,11 +53,11 @@ func EncodeLengthFragments(bb *BitBuffer, total int64, aligned bool, encodeFragm
 
 // DecodeLengthFragments reads interleaved PER length determinants and invokes
 // decodeFragment once for each associated value fragment.
-func DecodeLengthFragments(bb *BitBuffer, aligned bool, decodeFragment func(offset, length int64) error) (int64, error) {
-	return decodeLengthFragmentsBounded(bb, false, math.MaxInt64, decodeFragment)
+func DecodeLengthFragments(bb *BitBuffer, decodeFragment func(offset, length int64) error) (int64, error) {
+	return decodeLengthFragmentsBounded(bb, math.MaxInt64, decodeFragment)
 }
 
-func decodeLengthFragmentsBounded(bb *BitBuffer, aligned bool, maximum int64, decodeFragment func(offset, length int64) error) (int64, error) {
+func decodeLengthFragmentsBounded(bb *BitBuffer, maximum int64, decodeFragment func(offset, length int64) error) (int64, error) {
 	if maximum < 0 {
 		return 0, fmt.Errorf("%w: negative fragmented length limit %d", ErrInvalidValue, maximum)
 	}
@@ -70,7 +70,7 @@ func decodeLengthFragmentsBounded(bb *BitBuffer, aligned bool, maximum int64, de
 		previousFragmentMultiplier int
 	)
 	for {
-		length, more, multiplier, err := decodeLengthFragmentDeterminant(bb, false)
+		length, more, multiplier, err := decodeLengthFragmentDeterminant(bb)
 		if err != nil {
 			return 0, err
 		}
@@ -107,9 +107,12 @@ func decodeLengthFragmentsBounded(bb *BitBuffer, aligned bool, maximum int64, de
 
 // EncodeCollection writes a SEQUENCE OF or SET OF length and invokes
 // encodeFragment for each interleaved group of elements.
-func EncodeCollection(bb *BitBuffer, total int64, size SizeConstraint, aligned bool, encodeFragment func(offset, length int64) error) error {
+func EncodeCollection(bb *BitBuffer, total int64, size SizeConstraint, encodeFragment func(offset, length int64) error) error {
 	if err := size.validate(); err != nil {
 		return err
+	}
+	if total < 0 {
+		return fmt.Errorf("%w: negative collection length %d", ErrInvalidValue, total)
 	}
 	if encodeFragment == nil {
 		return fmt.Errorf("%w: nil collection fragment encoder", ErrInvalidValue)
@@ -120,7 +123,7 @@ func EncodeCollection(bb *BitBuffer, total int64, size SizeConstraint, aligned b
 			return err
 		}
 		if !inRoot {
-			return EncodeLengthFragments(bb, total, false, encodeFragment)
+			return EncodeLengthFragments(bb, total, encodeFragment)
 		}
 	}
 	if err := size.validateRoot(total); err != nil {
@@ -137,12 +140,12 @@ func EncodeCollection(bb *BitBuffer, total int64, size SizeConstraint, aligned b
 		}
 		return encodeFragment(0, total)
 	}
-	return EncodeLengthFragments(bb, total, false, encodeFragment)
+	return EncodeLengthFragments(bb, total, encodeFragment)
 }
 
 // DecodeCollection reads a SEQUENCE OF or SET OF length and invokes
 // decodeFragment for each interleaved group of elements.
-func DecodeCollection(bb *BitBuffer, size SizeConstraint, aligned bool, decodeFragment func(offset, length int64) error) (int64, error) {
+func DecodeCollection(bb *BitBuffer, size SizeConstraint, decodeFragment func(offset, length int64) error) (int64, error) {
 	if err := size.validate(); err != nil {
 		return 0, err
 	}
@@ -163,14 +166,7 @@ func DecodeCollection(bb *BitBuffer, size SizeConstraint, aligned bool, decodeFr
 		if size.HasLower {
 			lower = size.Lower
 		}
-		var (
-			length int64
-			err    error
-		)
-
-		{
-			length, err = DecodeConstrainedWholeNumber(bb, lower, size.Upper)
-		}
+		length, err := DecodeConstrainedWholeNumber(bb, lower, size.Upper)
 		if err != nil {
 			return 0, err
 		}
@@ -187,7 +183,7 @@ func DecodeCollection(bb *BitBuffer, size SizeConstraint, aligned bool, decodeFr
 	if root && size.HasUpper {
 		maximum = size.Upper
 	}
-	total, err := decodeLengthFragmentsBounded(bb, false, maximum, func(offset, length int64) error {
+	total, err := decodeLengthFragmentsBounded(bb, maximum, func(offset, length int64) error {
 		if err := bb.ChargeElements(length); err != nil {
 			return err
 		}
@@ -230,7 +226,7 @@ func (size SizeConstraint) validateRoot(length int64) error {
 	return nil
 }
 
-func encodeLengthFragmentDeterminant(bb *BitBuffer, remaining int64, aligned bool) (length int64, more bool, err error) {
+func encodeLengthFragmentDeterminant(bb *BitBuffer, remaining int64) (length int64, more bool, err error) {
 	if remaining < 0 {
 		return 0, false, fmt.Errorf("%w: negative remaining length %d", ErrInvalidValue, remaining)
 	}
@@ -255,7 +251,7 @@ func encodeLengthFragmentDeterminant(bb *BitBuffer, remaining int64, aligned boo
 	return multiplier * perFragmentUnit, true, nil
 }
 
-func decodeLengthFragmentDeterminant(bb *BitBuffer, aligned bool) (length int64, more bool, multiplier int, err error) {
+func decodeLengthFragmentDeterminant(bb *BitBuffer) (length int64, more bool, multiplier int, err error) {
 
 	first, err := bb.ReadBits(8)
 	if err != nil {
@@ -291,8 +287,8 @@ func decodeLengthFragmentDeterminant(bb *BitBuffer, aligned bool) (length int64,
 	}
 }
 
-func encodeLengthDelimitedOctets(bb *BitBuffer, data []byte, aligned bool) error {
-	return EncodeLengthFragments(bb, int64(len(data)), false, func(offset, length int64) error {
+func encodeLengthDelimitedOctets(bb *BitBuffer, data []byte) error {
+	return EncodeLengthFragments(bb, int64(len(data)), func(offset, length int64) error {
 		if offset < 0 || length < 0 || offset > int64(len(data)) {
 			return fmt.Errorf("%w: fragment [%d:%d] exceeds %d octets", ErrInvalidValue, offset, length, len(data))
 		}
@@ -303,14 +299,14 @@ func encodeLengthDelimitedOctets(bb *BitBuffer, data []byte, aligned bool) error
 	})
 }
 
-func decodeLengthDelimitedOctets(bb *BitBuffer, aligned bool) ([]byte, error) {
-	return decodeLengthDelimitedOctetsBounded(bb, false, math.MaxInt64)
+func decodeLengthDelimitedOctets(bb *BitBuffer) ([]byte, error) {
+	return decodeLengthDelimitedOctetsBounded(bb, math.MaxInt64)
 }
 
-func decodeLengthDelimitedOctetsBounded(bb *BitBuffer, aligned bool, maximum int64) ([]byte, error) {
+func decodeLengthDelimitedOctetsBounded(bb *BitBuffer, maximum int64) ([]byte, error) {
 	var paddingRuns []paddingRun
 	result := []byte{} // present empty is not absent (go-asn1#91); no allocation
-	_, err := decodeLengthFragmentsBounded(bb, false, maximum, func(_ int64, length int64) error {
+	_, err := decodeLengthFragmentsBounded(bb, maximum, func(_ int64, length int64) error {
 		if length < 0 || length > int64(math.MaxInt) {
 			return fmt.Errorf("%w: fragment length %d exceeds host int", ErrInvalidValue, length)
 		}

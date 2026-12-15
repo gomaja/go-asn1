@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
 )
 
-func mobilityChangeAcknowledgefreshMust(value s18.MobilityChangeAcknowledge, err error) s18.MobilityChangeAcknowledge {
+func mobilityChangeAcknowledgefreshMust(value s14.MobilityChangeAcknowledge, err error) s14.MobilityChangeAcknowledge {
 	if err != nil {
 		panic(err)
 	}

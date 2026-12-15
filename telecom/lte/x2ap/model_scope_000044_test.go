@@ -4,7 +4,7 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
@@ -12,7 +12,7 @@ import (
 func FuzzAPERX2APPDUReceiverNonzeroTerminalPadding(f *testing.F) {
 	f.Add(asn1VectorHexForFuzz("002e0002bbcc"))
 	f.Fuzz(func(t *testing.T, input []byte) {
-		var decoded s19.X2APPDU
+		var decoded s15.X2APPDU
 		report, err := decoded.UnmarshalAPER(input, aper.WithNonzeroTerminalPadding(), aper.WithReceiverMode())
 		asn1VectorCheckPaddingReport(t, report, input, false)
 		if err != nil {
@@ -29,7 +29,7 @@ func FuzzAPERX2APPDUReceiverNonzeroTerminalPadding(f *testing.F) {
 		if err != nil {
 			t.Fatalf("fresh encode: %v", err)
 		}
-		var again s19.X2APPDU
+		var again s15.X2APPDU
 		freshReport, err := again.UnmarshalAPER(fresh, aper.WithReceiverMode())
 		asn1VectorCheckPaddingReport(t, freshReport, fresh, true)
 		if err != nil {

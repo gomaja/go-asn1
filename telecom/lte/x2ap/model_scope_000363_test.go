@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
 )
 
-func eNDCX2RemovalResponsefreshMust(value s18.ENDCX2RemovalResponse, err error) s18.ENDCX2RemovalResponse {
+func eNDCX2RemovalResponsefreshMust(value s14.ENDCX2RemovalResponse, err error) s14.ENDCX2RemovalResponse {
 	if err != nil {
 		panic(err)
 	}

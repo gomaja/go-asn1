@@ -4,14 +4,14 @@ package x2ap
 
 import (
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
+	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 )
 
 // ERABsToBeSetupItemIEFieldAPERValue is the concrete APERValue[ERABsToBeSetupItemIEField].
 type ERABsToBeSetupItemIEFieldAPERValue struct {
 	context       s00.X2apInternalCodecContext
-	Value         s10.ERABsToBeSetupItemIEField
+	Value         s07.ERABsToBeSetupItemIEField
 	received      aper.WireSpan
 	replay        aper.Snapshot
 	withoutReplay bool

@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/received_budget_regression_test.go; SHA-256 1f1d057daccbc5e9e6fc1157f0bda77edcc2ae890642e517d17499834102b526.
+// Runtime source: runtime/aper/received_budget_regression_test.go; SHA-256 b53d62786d01c6019253c133d7dc0291ff30b5f048cee1b639bd46eb636ff6bc.
 package aper
 
 import (
@@ -80,8 +80,8 @@ func TestOwnedOpenLocationCopiesAreReserved(t *testing.T) {
 		_, err = FinishDecode(state, err)
 		return state.Usage().AllocatedBytes, err
 	}
-	// No variable source map is needed for the contiguous outer input. The
-	// framed location uses an independent slot already reserved with the owner.
+	// The outer framing uses a reserved owner slot. Only the two retained
+	// content spans need a separate allocation (two uint64s each).
 	data, state := StartDecode(wire)
 	bb := NewCompleteDecodeBuffer(data, state)
 	if err := bb.SetDecodeOptionsAligned(state); err != nil {
@@ -92,8 +92,8 @@ func TestOwnedOpenLocationCopiesAreReserved(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := state.Usage().AllocatedBytes - before; got != 0 {
-		t.Fatalf("framed location overflow reservation=%d, want 0", got)
+	if got := state.Usage().AllocatedBytes - before; got != 32 {
+		t.Fatalf("content span reservation=%d, want 32", got)
 	}
 	required := state.Usage().AllocatedBytes
 	for _, limit := range []uint64{required - 1, required, required + 1} {

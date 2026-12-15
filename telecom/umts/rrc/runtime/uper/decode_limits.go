@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/decode_limits.go; SHA-256 261d427e6bfea02010863ddb0f6c5239fe9507ff581b788983a2a29567419b13.
+// Runtime source: runtime/uper/decode_limits.go; SHA-256 0fa96b1aed7b73c52e9da8fea1a5dfa6a15e1238d5b5a645136b618b01c86476.
 package uper
 
 import "fmt"
@@ -73,13 +73,26 @@ func effectiveDecodeLimits(raw DecodeLimits) (DecodeLimits, error) {
 	return limits, nil
 }
 
-// ValidateDecodeOptions rejects malformed PER limits before reading input.
+// ValidateDecodeOptions checks receiver policies and limits before reading input.
 func ValidateDecodeOptions(options DecodeOptions) error {
-	if err := validateContainedBitsPolicy(options.ContainedBitsTolerance); err != nil {
-		return err
-	}
-	_, err := effectiveDecodeLimits(options.Limits)
+	_, err := validateDecodeOptions(options)
 	return err
+}
+
+func validateDecodeOptions(options DecodeOptions) (DecodeLimits, error) {
+	if err := validateContainedBitsPolicy(options.ContainedBitsTolerance); err != nil {
+		return DecodeLimits{}, err
+	}
+	switch mode := options.ContainedDecoding; mode {
+	case Eager:
+	case DeferOnError, DeferAll:
+		if options.Deferrals == nil {
+			return DecodeLimits{}, fmt.Errorf("%w: ContainedDecoding %v requires DecodeOptions.Deferrals", ErrInvalidValue, mode)
+		}
+	default:
+		return DecodeLimits{}, fmt.Errorf("%w: unknown %v", ErrInvalidValue, mode)
+	}
+	return effectiveDecodeLimits(options.Limits)
 }
 
 func (budget *DecodeBudget) publish() {

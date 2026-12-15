@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func rLFIndicationfreshMust(value s19.RLFIndication, err error) s19.RLFIndication {
+func rLFIndicationfreshMust(value s15.RLFIndication, err error) s15.RLFIndication {
 	if err != nil {
 		panic(err)
 	}

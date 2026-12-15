@@ -6,10 +6,10 @@ import (
 	bytes "bytes"
 	errors "errors"
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
-	s20 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s20"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
+	s16 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s16"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	strings "strings"
 	testing "testing"
@@ -18,23 +18,23 @@ import (
 // TS 36.423 V19.1.0 §10 adopts TS 36.413 V19.2.0 §§10.1–10.3:
 // unknown identifiers are preserved; a known malformed value is a fatal error.
 func TestReceiverModeReportsAndAtomicReuse(t *testing.T) {
-	unknown, err := s11.ErrorIndicationIEs().NewOpaque(65532, s00.CriticalityIgnore, []byte{0xa5})
+	unknown, err := s08.ErrorIndicationIEs().NewOpaque(65532, s00.CriticalityIgnore, []byte{0xa5})
 	if err != nil {
 		t.Fatal(err)
 	}
-	known, err := s11.ErrorIndicationIEs().CriticalityDiagnostics().New(s06.CriticalityDiagnostics{})
+	known, err := s08.ErrorIndicationIEs().CriticalityDiagnostics().New(s04.CriticalityDiagnostics{})
 	if err != nil {
 		t.Fatal(err)
 	}
-	body, err := s19.NewErrorIndication(s11.ErrorIndicationIEContainer{unknown, known})
+	body, err := s15.NewErrorIndication(s08.ErrorIndicationIEContainer{unknown, known})
 	if err != nil {
 		t.Fatal(err)
 	}
-	message, err := s19.ErrorIndicationProcedure().Initiating().Build(body)
+	message, err := s15.ErrorIndicationProcedure().Initiating().Build(body)
 	if err != nil {
 		t.Fatal(err)
 	}
-	value, err := s20.NewX2APPDUInitiatingMessage(message)
+	value, err := s16.NewX2APPDUInitiatingMessage(message)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -43,7 +43,7 @@ func TestReceiverModeReportsAndAtomicReuse(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, options := range [][]aper.DecodeOption{nil, {aper.WithReceiverMode()}} {
-		var reused s19.X2APPDU
+		var reused s15.X2APPDU
 		for range 2 {
 			report, err := reused.UnmarshalAPER(wire, options...)
 			if err != nil || len(report.Deviations) != 0 || len(report.Observations) != 1 {
@@ -71,11 +71,11 @@ func TestReceiverModeReportsAndAtomicReuse(t *testing.T) {
 				t.Fatalf("failed value retained: %+v", reused)
 			}
 		}
-		codecValue, report, err := s19.X2APPDUCodec().DecodeAPER(wire, options...)
+		codecValue, report, err := s15.X2APPDUCodec().DecodeAPER(wire, options...)
 		if err != nil || len(report.Observations) != 1 {
 			t.Fatalf("codec report=%+v err=%v", report, err)
 		}
-		replay, err := s19.X2APPDUCodec().EncodeAPER(codecValue)
+		replay, err := s15.X2APPDUCodec().EncodeAPER(codecValue)
 		if err != nil || !bytes.Equal(wire, replay) {
 			t.Fatalf("codec replay=%x err=%v", replay, err)
 		}

@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
+	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
 )
 
-func eNBEUTRANRCellResourceCoordinationReqIEFieldapiMust(v s15.ENBEUTRANRCellResourceCoordinationReqIEField, err error) s15.ENBEUTRANRCellResourceCoordinationReqIEField {
+func eNBEUTRANRCellResourceCoordinationReqIEFieldapiMust(v s11.ENBEUTRANRCellResourceCoordinationReqIEField, err error) s11.ENBEUTRANRCellResourceCoordinationReqIEField {
 	if err != nil {
 		panic(err)
 	}

@@ -4,9 +4,13 @@ package s12
 
 import (
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
+	s01 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s01"
+	s02 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s02"
+	s03 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s03"
 	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 	s05 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s05"
 	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
 	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
@@ -48,10 +52,10 @@ func selectedAssert(t *testing.T, v selectedUnion) {
 		t.Fatalf("%T Selected allocations=%v", v, n)
 	}
 }
-func TestSelectedCellInformationItemExtIEsValue(t *testing.T) {
-	var absent *CellInformationItemExtIEsValue
+func TestSelectedAccessAndMobilityIndicationIEValue(t *testing.T) {
+	var absent *AccessAndMobilityIndicationIEValue
 	selectedAssert(t, absent)
-	v := CellInformationItemExtIEsValue{}
+	v := AccessAndMobilityIndicationIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -68,71 +72,21 @@ func TestSelectedCellInformationItemExtIEsValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := CellInformationItemExtIEsValue{}
-		v.id = s00.ProtocolIEID(61)
+		v := AccessAndMobilityIndicationIEValue{}
+		v.id = s00.ProtocolIEID(414)
 		selectedAssert(t, &v)
-		v.rowABSInformation = new(s00.ABSInformation)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := CellInformationItemExtIEsValue{}
-		v.id = s00.ProtocolIEID(62)
-		selectedAssert(t, &v)
-		v.rowInvokeIndication = new(s00.InvokeIndication)
+		v.rowNRRAReport = new(s05.NRRAReport)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	{
-		v := CellInformationItemExtIEsValue{}
-		v.id = s00.ProtocolIEID(99)
-		selectedAssert(t, &v)
-		v.rowIntendedULDLConfiguration = new(s00.SubframeAssignment)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := CellInformationItemExtIEsValue{}
-		v.id = s00.ProtocolIEID(100)
-		selectedAssert(t, &v)
-		v.rowExtendedULInterferenceOverloadInfo = new(ExtendedULInterferenceOverloadInfo)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := CellInformationItemExtIEsValue{}
-		v.id = s00.ProtocolIEID(108)
-		selectedAssert(t, &v)
-		v.rowCoMPInformation = new(s06.CoMPInformation)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := CellInformationItemExtIEsValue{}
-		v.id = s00.ProtocolIEID(106)
-		selectedAssert(t, &v)
-		v.rowDynamicDLTransmissionInformation = new(s04.DynamicDLTransmissionInformation)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union CellInformationItemExtIEsValue: 6 synthetic rows")
+	t.Logf("union AccessAndMobilityIndicationIEValue: 1 synthetic rows")
 }
-func TestSelectedCellInformationItemIEValue(t *testing.T) {
-	var absent *CellInformationItemIEValue
+func TestSelectedCellMeasurementResultItemExtIEsValue(t *testing.T) {
+	var absent *CellMeasurementResultItemExtIEsValue
 	selectedAssert(t, absent)
-	v := CellInformationItemIEValue{}
+	v := CellMeasurementResultItemExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -149,21 +103,71 @@ func TestSelectedCellInformationItemIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := CellInformationItemIEValue{}
-		v.id = s00.ProtocolIEID(7)
+		v := CellMeasurementResultItemExtIEsValue{}
+		v.id = s00.ProtocolIEID(42)
 		selectedAssert(t, &v)
-		v.rowCellInformationItem = new(CellInformationItem)
+		v.rowCompositeAvailableCapacityGroup = new(s02.CompositeAvailableCapacityGroup)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union CellInformationItemIEValue: 1 synthetic rows")
+	{
+		v := CellMeasurementResultItemExtIEsValue{}
+		v.id = s00.ProtocolIEID(63)
+		selectedAssert(t, &v)
+		v.rowABSStatus = new(s03.ABSStatus)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := CellMeasurementResultItemExtIEsValue{}
+		v.id = s00.ProtocolIEID(110)
+		selectedAssert(t, &v)
+		v.rowRSRPMRList = new(s07.RSRPMRList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := CellMeasurementResultItemExtIEsValue{}
+		v.id = s00.ProtocolIEID(146)
+		selectedAssert(t, &v)
+		v.rowCSIReportList = new(s07.CSIReportList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := CellMeasurementResultItemExtIEsValue{}
+		v.id = s00.ProtocolIEID(170)
+		selectedAssert(t, &v)
+		v.rowCellReportingIndicator = new(s00.CellReportingIndicator)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := CellMeasurementResultItemExtIEsValue{}
+		v.id = s00.ProtocolIEID(417)
+		selectedAssert(t, &v)
+		v.rowMeasurementResultforNRCellsPossiblyAggregated = new(s05.MeasurementResultforNRCellsPossiblyAggregated)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union CellMeasurementResultItemExtIEsValue: 6 synthetic rows")
 }
-func TestSelectedCellMeasurementResultEUTRAENDCItemIEValue(t *testing.T) {
-	var absent *CellMeasurementResultEUTRAENDCItemIEValue
+func TestSelectedCellMeasurementResultItemIEValue(t *testing.T) {
+	var absent *CellMeasurementResultItemIEValue
 	selectedAssert(t, absent)
-	v := CellMeasurementResultEUTRAENDCItemIEValue{}
+	v := CellMeasurementResultItemIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -180,21 +184,21 @@ func TestSelectedCellMeasurementResultEUTRAENDCItemIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := CellMeasurementResultEUTRAENDCItemIEValue{}
-		v.id = s00.ProtocolIEID(402)
+		v := CellMeasurementResultItemIEValue{}
+		v.id = s00.ProtocolIEID(33)
 		selectedAssert(t, &v)
-		v.rowCellMeasurementResultEUTRAENDCItem = new(CellMeasurementResultEUTRAENDCItem)
+		v.rowCellMeasurementResultItem = new(CellMeasurementResultItem)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union CellMeasurementResultEUTRAENDCItemIEValue: 1 synthetic rows")
+	t.Logf("union CellMeasurementResultItemIEValue: 1 synthetic rows")
 }
-func TestSelectedCellMeasurementResultNRENDCItemIEValue(t *testing.T) {
-	var absent *CellMeasurementResultNRENDCItemIEValue
+func TestSelectedHandoverRestrictionListExtIEsValue(t *testing.T) {
+	var absent *HandoverRestrictionListExtIEsValue
 	selectedAssert(t, absent)
-	v := CellMeasurementResultNRENDCItemIEValue{}
+	v := HandoverRestrictionListExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -211,21 +215,71 @@ func TestSelectedCellMeasurementResultNRENDCItemIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := CellMeasurementResultNRENDCItemIEValue{}
-		v.id = s00.ProtocolIEID(394)
+		v := HandoverRestrictionListExtIEsValue{}
+		v.id = s00.ProtocolIEID(202)
 		selectedAssert(t, &v)
-		v.rowCellMeasurementResultNRENDCItem = new(CellMeasurementResultNRENDCItem)
+		v.rowNRrestrictioninEPSasSecondaryRAT = new(s00.NRrestrictioninEPSasSecondaryRAT)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union CellMeasurementResultNRENDCItemIEValue: 1 synthetic rows")
+	{
+		v := HandoverRestrictionListExtIEsValue{}
+		v.id = s00.ProtocolIEID(301)
+		selectedAssert(t, &v)
+		v.rowCNTypeRestrictions = new(s03.CNTypeRestrictions)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := HandoverRestrictionListExtIEsValue{}
+		v.id = s00.ProtocolIEID(305)
+		selectedAssert(t, &v)
+		v.rowNRrestrictionin5GS = new(s00.NRrestrictionin5GS)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := HandoverRestrictionListExtIEsValue{}
+		v.id = s00.ProtocolIEID(332)
+		selectedAssert(t, &v)
+		v.rowLastNGRANPLMNIdentity = new(s00.PLMNIdentity)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := HandoverRestrictionListExtIEsValue{}
+		v.id = s00.ProtocolIEID(358)
+		selectedAssert(t, &v)
+		v.rowUnlicensedSpectrumRestriction = new(s00.UnlicensedSpectrumRestriction)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := HandoverRestrictionListExtIEsValue{}
+		v.id = s00.ProtocolIEID(437)
+		selectedAssert(t, &v)
+		v.rowRATRestrictions = new(s05.RATRestrictions)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union HandoverRestrictionListExtIEsValue: 6 synthetic rows")
 }
-func TestSelectedNRRadioResourceStatusExtIEsValue(t *testing.T) {
-	var absent *NRRadioResourceStatusExtIEsValue
+func TestSelectedLastVisitedEUTRANCellInformationExtIEsValue(t *testing.T) {
+	var absent *LastVisitedEUTRANCellInformationExtIEsValue
 	selectedAssert(t, absent)
-	v := NRRadioResourceStatusExtIEsValue{}
+	v := LastVisitedEUTRANCellInformationExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -242,21 +296,41 @@ func TestSelectedNRRadioResourceStatusExtIEsValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := NRRadioResourceStatusExtIEsValue{}
-		v.id = s00.ProtocolIEID(439)
+		v := LastVisitedEUTRANCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(77)
 		selectedAssert(t, &v)
-		v.rowMIMOPRBusageInformation = new(MIMOPRBusageInformation)
+		v.rowTimeUEStayedInCellEnhancedGranularity = new(s06.TimeUEStayedInCellEnhancedGranularity)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union NRRadioResourceStatusExtIEsValue: 1 synthetic rows")
+	{
+		v := LastVisitedEUTRANCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(80)
+		selectedAssert(t, &v)
+		v.rowHOCause = new(s00.Cause)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := LastVisitedEUTRANCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(418)
+		selectedAssert(t, &v)
+		v.rowPSCellUEHistoryInformation = new(s00.PSCellUEHistoryInformation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union LastVisitedEUTRANCellInformationExtIEsValue: 3 synthetic rows")
 }
-func TestSelectedRadioResourceStatusExtIEsValue(t *testing.T) {
-	var absent *RadioResourceStatusExtIEsValue
+func TestSelectedRachIndicationIEValue(t *testing.T) {
+	var absent *RachIndicationIEValue
 	selectedAssert(t, absent)
-	v := RadioResourceStatusExtIEsValue{}
+	v := RachIndicationIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -273,31 +347,21 @@ func TestSelectedRadioResourceStatusExtIEsValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := RadioResourceStatusExtIEsValue{}
-		v.id = s00.ProtocolIEID(193)
+		v := RachIndicationIEValue{}
+		v.id = s00.ProtocolIEID(447)
 		selectedAssert(t, &v)
-		v.rowDLSchedulingPDCCHCCEUsage = new(s00.DLSchedulingPDCCHCCEUsage)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := RadioResourceStatusExtIEsValue{}
-		v.id = s00.ProtocolIEID(194)
-		selectedAssert(t, &v)
-		v.rowULSchedulingPDCCHCCEUsage = new(ULSchedulingPDCCHCCEUsage)
+		v.rowRaReportIndicationList = new(s08.RaReportIndicationList)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union RadioResourceStatusExtIEsValue: 2 synthetic rows")
+	t.Logf("union RachIndicationIEValue: 1 synthetic rows")
 }
-func TestSelectedSeNBModificationRequestIEValue(t *testing.T) {
-	var absent *SeNBModificationRequestIEValue
+func TestSelectedResourceStatusUpdateIEValue(t *testing.T) {
+	var absent *ResourceStatusUpdateIEValue
 	selectedAssert(t, absent)
-	v := SeNBModificationRequestIEValue{}
+	v := ResourceStatusUpdateIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -314,111 +378,41 @@ func TestSelectedSeNBModificationRequestIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := SeNBModificationRequestIEValue{}
-		v.id = s00.ProtocolIEID(111)
+		v := ResourceStatusUpdateIEValue{}
+		v.id = s00.ProtocolIEID(39)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s11.UEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestIEValue{}
-		v.id = s00.ProtocolIEID(112)
-		selectedAssert(t, &v)
-		v.rowSeNBUEX2APID = new(s11.UEX2APID)
+		v.rowENB1MeasurementID = new(s00.MeasurementID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SeNBModificationRequestIEValue{}
-		v.id = s00.ProtocolIEID(5)
+		v := ResourceStatusUpdateIEValue{}
+		v.id = s00.ProtocolIEID(40)
 		selectedAssert(t, &v)
-		v.rowCause = new(s00.Cause)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestIEValue{}
-		v.id = s00.ProtocolIEID(136)
-		selectedAssert(t, &v)
-		v.rowSCGChangeIndication = new(s00.SCGChangeIndication)
+		v.rowENB2MeasurementID = new(s00.MeasurementID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SeNBModificationRequestIEValue{}
-		v.id = s00.ProtocolIEID(116)
+		v := ResourceStatusUpdateIEValue{}
+		v.id = s00.ProtocolIEID(32)
 		selectedAssert(t, &v)
-		v.rowServingPLMN = new(s00.PLMNIdentity)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestIEValue{}
-		v.id = s00.ProtocolIEID(124)
-		selectedAssert(t, &v)
-		v.rowUEContextInformationSeNBModReq = new(s11.UEContextInformationSeNBModReq)
+		v.rowCellMeasurementResult = new(CellMeasurementResultList)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	{
-		v := SeNBModificationRequestIEValue{}
-		v.id = s00.ProtocolIEID(119)
-		selectedAssert(t, &v)
-		v.rowMeNBtoSeNBContainer = new(s00.MeNBtoSeNBContainer)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestIEValue{}
-		v.id = s00.ProtocolIEID(71)
-		selectedAssert(t, &v)
-		v.rowCSGMembershipStatus = new(s00.CSGMembershipStatus)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestIEValue{}
-		v.id = s00.ProtocolIEID(157)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestIEValue{}
-		v.id = s00.ProtocolIEID(158)
-		selectedAssert(t, &v)
-		v.rowSeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union SeNBModificationRequestIEValue: 10 synthetic rows")
+	t.Logf("union ResourceStatusUpdateIEValue: 3 synthetic rows")
 }
-func TestSelectedSeNBModificationRequestRejectIEValue(t *testing.T) {
-	var absent *SeNBModificationRequestRejectIEValue
+func TestSelectedRetrieveUEContextResponseIEValue(t *testing.T) {
+	var absent *RetrieveUEContextResponseIEValue
 	selectedAssert(t, absent)
-	v := SeNBModificationRequestRejectIEValue{}
+	v := RetrieveUEContextResponseIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -435,71 +429,181 @@ func TestSelectedSeNBModificationRequestRejectIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := SeNBModificationRequestRejectIEValue{}
-		v.id = s00.ProtocolIEID(111)
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(9)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s11.UEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestRejectIEValue{}
-		v.id = s00.ProtocolIEID(112)
-		selectedAssert(t, &v)
-		v.rowSeNBUEX2APID = new(s11.UEX2APID)
+		v.rowNewENBUEX2APID = new(s07.UEX2APID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SeNBModificationRequestRejectIEValue{}
-		v.id = s00.ProtocolIEID(5)
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(155)
 		selectedAssert(t, &v)
-		v.rowCause = new(s00.Cause)
+		v.rowNewENBUEX2APIDExtension = new(s07.UEX2APIDExtension)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SeNBModificationRequestRejectIEValue{}
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(10)
+		selectedAssert(t, &v)
+		v.rowOldENBUEX2APID = new(s07.UEX2APID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(156)
+		selectedAssert(t, &v)
+		v.rowOldENBUEX2APIDExtension = new(s07.UEX2APIDExtension)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(23)
+		selectedAssert(t, &v)
+		v.rowGUMMEIID = new(s02.GUMMEI)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(173)
+		selectedAssert(t, &v)
+		v.rowUEContextInformationRetrieve = new(UEContextInformationRetrieve)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(13)
+		selectedAssert(t, &v)
+		v.rowTraceActivation = new(s11.TraceActivation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(36)
+		selectedAssert(t, &v)
+		v.rowSRVCCOperationPossible = new(s00.SRVCCOperationPossible)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(98)
+		selectedAssert(t, &v)
+		v.rowMaskedIMEISV = new(s00.MaskedIMEISV)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(104)
+		selectedAssert(t, &v)
+		v.rowExpectedUEBehaviour = new(s02.ExpectedUEBehaviour)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(103)
+		selectedAssert(t, &v)
+		v.rowProSeAuthorized = new(s05.ProSeAuthorized)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
 		v.id = s00.ProtocolIEID(17)
 		selectedAssert(t, &v)
-		v.rowCriticalityDiagnostics = new(s06.CriticalityDiagnostics)
+		v.rowCriticalityDiagnostics = new(s04.CriticalityDiagnostics)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SeNBModificationRequestRejectIEValue{}
-		v.id = s00.ProtocolIEID(157)
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(176)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
+		v.rowV2XServicesAuthorized = new(s03.V2XServicesAuthorized)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SeNBModificationRequestRejectIEValue{}
-		v.id = s00.ProtocolIEID(158)
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(277)
 		selectedAssert(t, &v)
-		v.rowSeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
+		v.rowAerialUEsubscriptionInformation = new(s00.AerialUEsubscriptionInformation)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union SeNBModificationRequestRejectIEValue: 6 synthetic rows")
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(309)
+		selectedAssert(t, &v)
+		v.rowSubscriptionBasedUEDifferentiationInfo = new(s03.SubscriptionBasedUEDifferentiationInfo)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(370)
+		selectedAssert(t, &v)
+		v.rowNRV2XServicesAuthorized = new(s03.NRV2XServicesAuthorized)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := RetrieveUEContextResponseIEValue{}
+		v.id = s00.ProtocolIEID(372)
+		selectedAssert(t, &v)
+		v.rowPC5QoSParameters = new(s05.PC5QoSParameters)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union RetrieveUEContextResponseIEValue: 17 synthetic rows")
 }
-func TestSelectedSeNBReconfigurationCompleteIEValue(t *testing.T) {
-	var absent *SeNBReconfigurationCompleteIEValue
+func TestSelectedSULInformationExtIEsValue(t *testing.T) {
+	var absent *SULInformationExtIEsValue
 	selectedAssert(t, absent)
-	v := SeNBReconfigurationCompleteIEValue{}
+	v := SULInformationExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -516,61 +620,31 @@ func TestSelectedSeNBReconfigurationCompleteIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := SeNBReconfigurationCompleteIEValue{}
-		v.id = s00.ProtocolIEID(111)
+		v := SULInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(386)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s11.UEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBReconfigurationCompleteIEValue{}
-		v.id = s00.ProtocolIEID(112)
-		selectedAssert(t, &v)
-		v.rowSeNBUEX2APID = new(s11.UEX2APID)
+		v.rowCarrierList = new(s05.NRCarrierList)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SeNBReconfigurationCompleteIEValue{}
-		v.id = s00.ProtocolIEID(123)
+		v := SULInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(388)
 		selectedAssert(t, &v)
-		v.rowResponseInformationSeNBReconfComp = new(s05.ResponseInformationSeNBReconfComp)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBReconfigurationCompleteIEValue{}
-		v.id = s00.ProtocolIEID(157)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
+		v.rowFrequencyShift7p5khz = new(s00.FrequencyShift7p5khz)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	{
-		v := SeNBReconfigurationCompleteIEValue{}
-		v.id = s00.ProtocolIEID(158)
-		selectedAssert(t, &v)
-		v.rowSeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union SeNBReconfigurationCompleteIEValue: 5 synthetic rows")
+	t.Logf("union SULInformationExtIEsValue: 2 synthetic rows")
 }
-func TestSelectedSeNBReleaseRequiredIEValue(t *testing.T) {
-	var absent *SeNBReleaseRequiredIEValue
+func TestSelectedSecondaryRATDataUsageReportIEValue(t *testing.T) {
+	var absent *SecondaryRATDataUsageReportIEValue
 	selectedAssert(t, absent)
-	v := SeNBReleaseRequiredIEValue{}
+	v := SecondaryRATDataUsageReportIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -587,98 +661,139 @@ func TestSelectedSeNBReleaseRequiredIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := SeNBReleaseRequiredIEValue{}
+		v := SecondaryRATDataUsageReportIEValue{}
 		v.id = s00.ProtocolIEID(111)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s11.UEX2APID)
+		v.rowMeNBUEX2APID = new(s07.UEX2APID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SeNBReleaseRequiredIEValue{}
-		v.id = s00.ProtocolIEID(112)
-		selectedAssert(t, &v)
-		v.rowSeNBUEX2APID = new(s11.UEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBReleaseRequiredIEValue{}
-		v.id = s00.ProtocolIEID(5)
-		selectedAssert(t, &v)
-		v.rowCause = new(s00.Cause)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBReleaseRequiredIEValue{}
-		v.id = s00.ProtocolIEID(157)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBReleaseRequiredIEValue{}
-		v.id = s00.ProtocolIEID(158)
-		selectedAssert(t, &v)
-		v.rowSeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union SeNBReleaseRequiredIEValue: 5 synthetic rows")
-}
-func TestSelectedSgNBAdditionRequestRejectIEValue(t *testing.T) {
-	var absent *SgNBAdditionRequestRejectIEValue
-	selectedAssert(t, absent)
-	v := SgNBAdditionRequestRejectIEValue{}
-	selectedAssert(t, &v)
-	opaqueBudget, err := aper.BuildBudget()
-	if err != nil {
-		t.Fatal(err)
-	}
-	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
-	if err != nil {
-		t.Fatal(err)
-	}
-	v.isOpaque = true
-	v.opaque = opaque
-	if _, ok := v.Opaque(); !ok {
-		t.Fatal("opaque arm not selected")
-	}
-	selectedAssert(t, &v)
-	{
-		v := SgNBAdditionRequestRejectIEValue{}
-		v.id = s00.ProtocolIEID(111)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s11.UEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SgNBAdditionRequestRejectIEValue{}
+		v := SecondaryRATDataUsageReportIEValue{}
 		v.id = s00.ProtocolIEID(207)
 		selectedAssert(t, &v)
-		v.rowSgNBUEX2APID = new(s08.SgNBUEX2APID)
+		v.rowSgNBUEX2APID = new(s05.SgNBUEX2APID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBAdditionRequestRejectIEValue{}
+		v := SecondaryRATDataUsageReportIEValue{}
+		v.id = s00.ProtocolIEID(265)
+		selectedAssert(t, &v)
+		v.rowSecondaryRATUsageReportList = new(s05.SecondaryRATUsageReportList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SecondaryRATDataUsageReportIEValue{}
+		v.id = s00.ProtocolIEID(157)
+		selectedAssert(t, &v)
+		v.rowMeNBUEX2APIDExtension = new(s07.UEX2APIDExtension)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union SecondaryRATDataUsageReportIEValue: 4 synthetic rows")
+}
+func TestSelectedServedCellsToModifyItemExtIEsValue(t *testing.T) {
+	var absent *ServedCellsToModifyItemExtIEsValue
+	selectedAssert(t, absent)
+	v := ServedCellsToModifyItemExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := ServedCellsToModifyItemExtIEsValue{}
+		v.id = s00.ProtocolIEID(59)
+		selectedAssert(t, &v)
+		v.rowDeactivationIndication = new(s00.DeactivationIndication)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := ServedCellsToModifyItemExtIEsValue{}
+		v.id = s00.ProtocolIEID(328)
+		selectedAssert(t, &v)
+		v.rowNRNeighbourInfoToModify = new(NRNeighbourInformation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union ServedCellsToModifyItemExtIEsValue: 2 synthetic rows")
+}
+func TestSelectedSgNBChangeRequiredIEValue(t *testing.T) {
+	var absent *SgNBChangeRequiredIEValue
+	selectedAssert(t, absent)
+	v := SgNBChangeRequiredIEValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := SgNBChangeRequiredIEValue{}
+		v.id = s00.ProtocolIEID(111)
+		selectedAssert(t, &v)
+		v.rowMeNBUEX2APID = new(s07.UEX2APID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBChangeRequiredIEValue{}
+		v.id = s00.ProtocolIEID(207)
+		selectedAssert(t, &v)
+		v.rowSgNBUEX2APID = new(s05.SgNBUEX2APID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBChangeRequiredIEValue{}
+		v.id = s00.ProtocolIEID(239)
+		selectedAssert(t, &v)
+		v.rowTargetSgNBID = new(s03.GlobalGNBID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBChangeRequiredIEValue{}
 		v.id = s00.ProtocolIEID(5)
 		selectedAssert(t, &v)
 		v.rowCause = new(s00.Cause)
@@ -688,31 +803,262 @@ func TestSelectedSgNBAdditionRequestRejectIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBAdditionRequestRejectIEValue{}
+		v := SgNBChangeRequiredIEValue{}
+		v.id = s00.ProtocolIEID(211)
+		selectedAssert(t, &v)
+		v.rowSgNBtoMeNBContainer = new(s05.SgNBtoMeNBContainer)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBChangeRequiredIEValue{}
+		v.id = s00.ProtocolIEID(157)
+		selectedAssert(t, &v)
+		v.rowMeNBUEX2APIDExtension = new(s07.UEX2APIDExtension)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBChangeRequiredIEValue{}
+		v.id = s00.ProtocolIEID(415)
+		selectedAssert(t, &v)
+		v.rowSCGUEHistoryInformation = new(s05.SCGUEHistoryInformation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBChangeRequiredIEValue{}
+		v.id = s00.ProtocolIEID(429)
+		selectedAssert(t, &v)
+		v.rowCPCinformationREQD = new(s05.CPCinformationREQD)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union SgNBChangeRequiredIEValue: 8 synthetic rows")
+}
+func TestSelectedSgNBModificationRequestAcknowledgeIEValue(t *testing.T) {
+	var absent *SgNBModificationRequestAcknowledgeIEValue
+	selectedAssert(t, absent)
+	v := SgNBModificationRequestAcknowledgeIEValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(111)
+		selectedAssert(t, &v)
+		v.rowMeNBUEX2APID = new(s07.UEX2APID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(207)
+		selectedAssert(t, &v)
+		v.rowSgNBUEX2APID = new(s05.SgNBUEX2APID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(219)
+		selectedAssert(t, &v)
+		v.rowERABsAdmittedToBeAddedSgNBModAckList = new(s07.ERABsAdmittedToBeAddedSgNBModAckList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(220)
+		selectedAssert(t, &v)
+		v.rowERABsAdmittedToBeModifiedSgNBModAckList = new(s07.ERABsAdmittedToBeModifiedSgNBModAckList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(221)
+		selectedAssert(t, &v)
+		v.rowERABsAdmittedToBeReleasedSgNBModAckList = new(s05.ERABsAdmittedToBeReleasedSgNBModAckList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(3)
+		selectedAssert(t, &v)
+		v.rowERABsNotAdmittedList = new(s05.ERABList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(211)
+		selectedAssert(t, &v)
+		v.rowSgNBtoMeNBContainer = new(s05.SgNBtoMeNBContainer)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
 		v.id = s00.ProtocolIEID(17)
 		selectedAssert(t, &v)
-		v.rowCriticalityDiagnostics = new(s06.CriticalityDiagnostics)
+		v.rowCriticalityDiagnostics = new(s04.CriticalityDiagnostics)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBAdditionRequestRejectIEValue{}
+		v := SgNBModificationRequestAcknowledgeIEValue{}
 		v.id = s00.ProtocolIEID(157)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
+		v.rowMeNBUEX2APIDExtension = new(s07.UEX2APIDExtension)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union SgNBAdditionRequestRejectIEValue: 5 synthetic rows")
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(258)
+		selectedAssert(t, &v)
+		v.rowSgNBResourceCoordinationInformation = new(s05.SgNBResourceCoordinationInformation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(212)
+		selectedAssert(t, &v)
+		v.rowAdmittedSplitSRBs = new(s00.SplitSRBs)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(281)
+		selectedAssert(t, &v)
+		v.rowAdmittedSplitSRBsrelease = new(s00.SplitSRBs)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(272)
+		selectedAssert(t, &v)
+		v.rowRRCConfigIndication = new(s00.RRCConfigInd)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(331)
+		selectedAssert(t, &v)
+		v.rowLocationInformationSgNB = new(s03.LocationInformationSgNB)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(344)
+		selectedAssert(t, &v)
+		v.rowAvailableFastMCGRecoveryViaSRB3 = new(s00.AvailableFastMCGRecoveryViaSRB3)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(346)
+		selectedAssert(t, &v)
+		v.rowReleaseFastMCGRecoveryViaSRB3 = new(s00.ReleaseFastMCGRecoveryViaSRB3)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(415)
+		selectedAssert(t, &v)
+		v.rowSCGUEHistoryInformation = new(s05.SCGUEHistoryInformation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(422)
+		selectedAssert(t, &v)
+		v.rowSCGActivationStatus = new(s00.SCGActivationStatus)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(427)
+		selectedAssert(t, &v)
+		v.rowCPAinformationMODACK = new(s03.CPAinformationMODACK)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union SgNBModificationRequestAcknowledgeIEValue: 19 synthetic rows")
 }
-func TestSelectedSgNBChangeRefuseIEValue(t *testing.T) {
-	var absent *SgNBChangeRefuseIEValue
+func TestSelectedSgNBModificationRequestIEValue(t *testing.T) {
+	var absent *SgNBModificationRequestIEValue
 	selectedAssert(t, absent)
-	v := SgNBChangeRefuseIEValue{}
+	v := SgNBModificationRequestIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -729,27 +1075,27 @@ func TestSelectedSgNBChangeRefuseIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := SgNBChangeRefuseIEValue{}
+		v := SgNBModificationRequestIEValue{}
 		v.id = s00.ProtocolIEID(111)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s11.UEX2APID)
+		v.rowMeNBUEX2APID = new(s07.UEX2APID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBChangeRefuseIEValue{}
+		v := SgNBModificationRequestIEValue{}
 		v.id = s00.ProtocolIEID(207)
 		selectedAssert(t, &v)
-		v.rowSgNBUEX2APID = new(s08.SgNBUEX2APID)
+		v.rowSgNBUEX2APID = new(s05.SgNBUEX2APID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBChangeRefuseIEValue{}
+		v := SgNBModificationRequestIEValue{}
 		v.id = s00.ProtocolIEID(5)
 		selectedAssert(t, &v)
 		v.rowCause = new(s00.Cause)
@@ -759,78 +1105,47 @@ func TestSelectedSgNBChangeRefuseIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBChangeRefuseIEValue{}
-		v.id = s00.ProtocolIEID(17)
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(269)
 		selectedAssert(t, &v)
-		v.rowCriticalityDiagnostics = new(s06.CriticalityDiagnostics)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SgNBChangeRefuseIEValue{}
-		v.id = s00.ProtocolIEID(157)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union SgNBChangeRefuseIEValue: 5 synthetic rows")
-}
-func TestSelectedSgNBModificationRefuseIEValue(t *testing.T) {
-	var absent *SgNBModificationRefuseIEValue
-	selectedAssert(t, absent)
-	v := SgNBModificationRefuseIEValue{}
-	selectedAssert(t, &v)
-	opaqueBudget, err := aper.BuildBudget()
-	if err != nil {
-		t.Fatal(err)
-	}
-	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
-	if err != nil {
-		t.Fatal(err)
-	}
-	v.isOpaque = true
-	v.opaque = opaque
-	if _, ok := v.Opaque(); !ok {
-		t.Fatal("opaque arm not selected")
-	}
-	selectedAssert(t, &v)
-	{
-		v := SgNBModificationRefuseIEValue{}
-		v.id = s00.ProtocolIEID(111)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s11.UEX2APID)
+		v.rowSelectedPLMN = new(s00.PLMNIdentity)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBModificationRefuseIEValue{}
-		v.id = s00.ProtocolIEID(207)
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(240)
 		selectedAssert(t, &v)
-		v.rowSgNBUEX2APID = new(s08.SgNBUEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SgNBModificationRefuseIEValue{}
-		v.id = s00.ProtocolIEID(5)
-		selectedAssert(t, &v)
-		v.rowCause = new(s00.Cause)
+		v.rowHandoverRestrictionList = new(HandoverRestrictionList)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBModificationRefuseIEValue{}
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(241)
+		selectedAssert(t, &v)
+		v.rowSCGConfigurationQuery = new(s00.SCGConfigurationQuery)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(215)
+		selectedAssert(t, &v)
+		v.rowUEContextInformationSgNBModReq = new(s07.UEContextInformationSgNBModReq)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
 		v.id = s00.ProtocolIEID(206)
 		selectedAssert(t, &v)
 		v.rowMeNBtoSgNBContainer = new(s00.MeNBtoSgNBContainer)
@@ -840,31 +1155,191 @@ func TestSelectedSgNBModificationRefuseIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBModificationRefuseIEValue{}
-		v.id = s00.ProtocolIEID(17)
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(157)
 		selectedAssert(t, &v)
-		v.rowCriticalityDiagnostics = new(s06.CriticalityDiagnostics)
+		v.rowMeNBUEX2APIDExtension = new(s07.UEX2APIDExtension)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBModificationRefuseIEValue{}
-		v.id = s00.ProtocolIEID(157)
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(257)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
+		v.rowMeNBResourceCoordinationInformation = new(s05.MeNBResourceCoordinationInformation)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union SgNBModificationRefuseIEValue: 6 synthetic rows")
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(208)
+		selectedAssert(t, &v)
+		v.rowRequestedSplitSRBs = new(s00.SplitSRBs)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(280)
+		selectedAssert(t, &v)
+		v.rowRequestedSplitSRBsrelease = new(s00.SplitSRBs)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(329)
+		selectedAssert(t, &v)
+		v.rowDesiredActNotificationLevel = new(s00.DesiredActNotificationLevel)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(330)
+		selectedAssert(t, &v)
+		v.rowLocationInformationSgNBReporting = new(s00.LocationInformationSgNBReporting)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(279)
+		selectedAssert(t, &v)
+		v.rowMeNBCellID = new(s02.ECGI)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(343)
+		selectedAssert(t, &v)
+		v.rowRequestedFastMCGRecoveryViaSRB3 = new(s00.RequestedFastMCGRecoveryViaSRB3)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(345)
+		selectedAssert(t, &v)
+		v.rowRequestedFastMCGRecoveryViaSRB3Release = new(s00.RequestedFastMCGRecoveryViaSRB3Release)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(379)
+		selectedAssert(t, &v)
+		v.rowSNtriggered = new(s00.SNtriggered)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(395)
+		selectedAssert(t, &v)
+		v.rowIABNodeIndication = new(s00.IABNodeIndication)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(416)
+		selectedAssert(t, &v)
+		v.rowPSCellHistoryInformationRetrieve = new(s00.PSCellHistoryInformationRetrieve)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(105)
+		selectedAssert(t, &v)
+		v.rowUEHistoryInformationFromTheUE = new(s07.UEHistoryInformationFromTheUE)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(421)
+		selectedAssert(t, &v)
+		v.rowCHOinformationModReq = new(s01.CHOinformationModReq)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(423)
+		selectedAssert(t, &v)
+		v.rowSCGActivationRequest = new(s00.SCGActivationRequest)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(426)
+		selectedAssert(t, &v)
+		v.rowCPAinformationMOD = new(s01.CPAinformationMOD)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(432)
+		selectedAssert(t, &v)
+		v.rowCPCupdateMOD = new(s03.CPCupdateMOD)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequestIEValue{}
+		v.id = s00.ProtocolIEID(449)
+		selectedAssert(t, &v)
+		v.rowIABAuthorized = new(s00.IABAuthorized)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union SgNBModificationRequestIEValue: 26 synthetic rows")
 }
-func TestSelectedSgNBModificationRequestRejectIEValue(t *testing.T) {
-	var absent *SgNBModificationRequestRejectIEValue
+func TestSelectedSgNBModificationRequiredIEValue(t *testing.T) {
+	var absent *SgNBModificationRequiredIEValue
 	selectedAssert(t, absent)
-	v := SgNBModificationRequestRejectIEValue{}
+	v := SgNBModificationRequiredIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -881,27 +1356,27 @@ func TestSelectedSgNBModificationRequestRejectIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := SgNBModificationRequestRejectIEValue{}
+		v := SgNBModificationRequiredIEValue{}
 		v.id = s00.ProtocolIEID(111)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s11.UEX2APID)
+		v.rowMeNBUEX2APID = new(s07.UEX2APID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBModificationRequestRejectIEValue{}
+		v := SgNBModificationRequiredIEValue{}
 		v.id = s00.ProtocolIEID(207)
 		selectedAssert(t, &v)
-		v.rowSgNBUEX2APID = new(s08.SgNBUEX2APID)
+		v.rowSgNBUEX2APID = new(s05.SgNBUEX2APID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBModificationRequestRejectIEValue{}
+		v := SgNBModificationRequiredIEValue{}
 		v.id = s00.ProtocolIEID(5)
 		selectedAssert(t, &v)
 		v.rowCause = new(s00.Cause)
@@ -911,31 +1386,212 @@ func TestSelectedSgNBModificationRequestRejectIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBModificationRequestRejectIEValue{}
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(249)
+		selectedAssert(t, &v)
+		v.rowPDCPChangeIndication = new(s00.PDCPChangeIndication)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(225)
+		selectedAssert(t, &v)
+		v.rowERABsToBeReleasedSgNBModReqdList = new(s05.ERABsToBeReleasedSgNBModReqdList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(211)
+		selectedAssert(t, &v)
+		v.rowSgNBtoMeNBContainer = new(s05.SgNBtoMeNBContainer)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(157)
+		selectedAssert(t, &v)
+		v.rowMeNBUEX2APIDExtension = new(s07.UEX2APIDExtension)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(226)
+		selectedAssert(t, &v)
+		v.rowERABsToBeModifiedSgNBModReqdList = new(s07.ERABsToBeModifiedSgNBModReqdList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(258)
+		selectedAssert(t, &v)
+		v.rowSgNBResourceCoordinationInformation = new(s05.SgNBResourceCoordinationInformation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(272)
+		selectedAssert(t, &v)
+		v.rowRRCConfigIndication = new(s00.RRCConfigInd)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(331)
+		selectedAssert(t, &v)
+		v.rowLocationInformationSgNB = new(s03.LocationInformationSgNB)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(415)
+		selectedAssert(t, &v)
+		v.rowSCGUEHistoryInformation = new(s05.SCGUEHistoryInformation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(423)
+		selectedAssert(t, &v)
+		v.rowSCGActivationRequest = new(s00.SCGActivationRequest)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(428)
+		selectedAssert(t, &v)
+		v.rowCPACinformationREQD = new(s03.CPACinformationREQD)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBModificationRequiredIEValue{}
+		v.id = s00.ProtocolIEID(438)
+		selectedAssert(t, &v)
+		v.rowSCGreconfigNotification = new(s00.SCGreconfigNotification)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union SgNBModificationRequiredIEValue: 15 synthetic rows")
+}
+func TestSelectedSgNBReleaseRequestAcknowledgeIEValue(t *testing.T) {
+	var absent *SgNBReleaseRequestAcknowledgeIEValue
+	selectedAssert(t, absent)
+	v := SgNBReleaseRequestAcknowledgeIEValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := SgNBReleaseRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(111)
+		selectedAssert(t, &v)
+		v.rowMeNBUEX2APID = new(s07.UEX2APID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBReleaseRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(207)
+		selectedAssert(t, &v)
+		v.rowSgNBUEX2APID = new(s05.SgNBUEX2APID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBReleaseRequestAcknowledgeIEValue{}
 		v.id = s00.ProtocolIEID(17)
 		selectedAssert(t, &v)
-		v.rowCriticalityDiagnostics = new(s06.CriticalityDiagnostics)
+		v.rowCriticalityDiagnostics = new(s04.CriticalityDiagnostics)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBModificationRequestRejectIEValue{}
+		v := SgNBReleaseRequestAcknowledgeIEValue{}
 		v.id = s00.ProtocolIEID(157)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
+		v.rowMeNBUEX2APIDExtension = new(s07.UEX2APIDExtension)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union SgNBModificationRequestRejectIEValue: 5 synthetic rows")
+	{
+		v := SgNBReleaseRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(318)
+		selectedAssert(t, &v)
+		v.rowERABsAdmittedToBeReleasedSgNBRelReqAckList = new(s05.ERABsAdmittedToBeReleasedSgNBRelReqAckList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBReleaseRequestAcknowledgeIEValue{}
+		v.id = s00.ProtocolIEID(415)
+		selectedAssert(t, &v)
+		v.rowSCGUEHistoryInformation = new(s05.SCGUEHistoryInformation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union SgNBReleaseRequestAcknowledgeIEValue: 6 synthetic rows")
 }
-func TestSelectedSgNBReconfigurationCompleteIEValue(t *testing.T) {
-	var absent *SgNBReconfigurationCompleteIEValue
+func TestSelectedSgNBReleaseRequiredIEValue(t *testing.T) {
+	var absent *SgNBReleaseRequiredIEValue
 	selectedAssert(t, absent)
-	v := SgNBReconfigurationCompleteIEValue{}
+	v := SgNBReleaseRequiredIEValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -952,88 +1608,27 @@ func TestSelectedSgNBReconfigurationCompleteIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := SgNBReconfigurationCompleteIEValue{}
+		v := SgNBReleaseRequiredIEValue{}
 		v.id = s00.ProtocolIEID(111)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s11.UEX2APID)
+		v.rowMeNBUEX2APID = new(s07.UEX2APID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBReconfigurationCompleteIEValue{}
+		v := SgNBReleaseRequiredIEValue{}
 		v.id = s00.ProtocolIEID(207)
 		selectedAssert(t, &v)
-		v.rowSgNBUEX2APID = new(s08.SgNBUEX2APID)
+		v.rowSgNBUEX2APID = new(s05.SgNBUEX2APID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBReconfigurationCompleteIEValue{}
-		v.id = s00.ProtocolIEID(214)
-		selectedAssert(t, &v)
-		v.rowResponseInformationSgNBReconfComp = new(s05.ResponseInformationSgNBReconfComp)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SgNBReconfigurationCompleteIEValue{}
-		v.id = s00.ProtocolIEID(157)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union SgNBReconfigurationCompleteIEValue: 4 synthetic rows")
-}
-func TestSelectedSgNBReleaseRequestRejectIEValue(t *testing.T) {
-	var absent *SgNBReleaseRequestRejectIEValue
-	selectedAssert(t, absent)
-	v := SgNBReleaseRequestRejectIEValue{}
-	selectedAssert(t, &v)
-	opaqueBudget, err := aper.BuildBudget()
-	if err != nil {
-		t.Fatal(err)
-	}
-	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
-	if err != nil {
-		t.Fatal(err)
-	}
-	v.isOpaque = true
-	v.opaque = opaque
-	if _, ok := v.Opaque(); !ok {
-		t.Fatal("opaque arm not selected")
-	}
-	selectedAssert(t, &v)
-	{
-		v := SgNBReleaseRequestRejectIEValue{}
-		v.id = s00.ProtocolIEID(111)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s11.UEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SgNBReleaseRequestRejectIEValue{}
-		v.id = s00.ProtocolIEID(207)
-		selectedAssert(t, &v)
-		v.rowSgNBUEX2APID = new(s08.SgNBUEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SgNBReleaseRequestRejectIEValue{}
+		v := SgNBReleaseRequiredIEValue{}
 		v.id = s00.ProtocolIEID(5)
 		selectedAssert(t, &v)
 		v.rowCause = new(s00.Cause)
@@ -1043,31 +1638,51 @@ func TestSelectedSgNBReleaseRequestRejectIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBReleaseRequestRejectIEValue{}
-		v.id = s00.ProtocolIEID(17)
+		v := SgNBReleaseRequiredIEValue{}
+		v.id = s00.ProtocolIEID(157)
 		selectedAssert(t, &v)
-		v.rowCriticalityDiagnostics = new(s06.CriticalityDiagnostics)
+		v.rowMeNBUEX2APIDExtension = new(s07.UEX2APIDExtension)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := SgNBReleaseRequestRejectIEValue{}
-		v.id = s00.ProtocolIEID(157)
+		v := SgNBReleaseRequiredIEValue{}
+		v.id = s00.ProtocolIEID(320)
 		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s11.UEX2APIDExtension)
+		v.rowERABsToBeReleasedSgNBRelReqdList = new(s05.ERABsToBeReleasedSgNBRelReqdList)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union SgNBReleaseRequestRejectIEValue: 5 synthetic rows")
+	{
+		v := SgNBReleaseRequiredIEValue{}
+		v.id = s00.ProtocolIEID(211)
+		selectedAssert(t, &v)
+		v.rowSgNBtoMeNBContainer = new(s05.SgNBtoMeNBContainer)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SgNBReleaseRequiredIEValue{}
+		v.id = s00.ProtocolIEID(415)
+		selectedAssert(t, &v)
+		v.rowSCGUEHistoryInformation = new(s05.SCGUEHistoryInformation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union SgNBReleaseRequiredIEValue: 7 synthetic rows")
 }
-func TestSelectedUEContextReleaseIEValue(t *testing.T) {
-	var absent *UEContextReleaseIEValue
+func TestSelectedTDDInfoNeighbourServedNRCellInformationExtIEsValue(t *testing.T) {
+	var absent *TDDInfoNeighbourServedNRCellInformationExtIEsValue
 	selectedAssert(t, absent)
-	v := UEContextReleaseIEValue{}
+	v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
 	selectedAssert(t, &v)
 	opaqueBudget, err := aper.BuildBudget()
 	if err != nil {
@@ -1084,64 +1699,85 @@ func TestSelectedUEContextReleaseIEValue(t *testing.T) {
 	}
 	selectedAssert(t, &v)
 	{
-		v := UEContextReleaseIEValue{}
-		v.id = s00.ProtocolIEID(10)
+		v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(399)
 		selectedAssert(t, &v)
-		v.rowOldENBUEX2APID = new(s11.UEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := UEContextReleaseIEValue{}
-		v.id = s00.ProtocolIEID(9)
-		selectedAssert(t, &v)
-		v.rowNewENBUEX2APID = new(s11.UEX2APID)
+		v.rowIntendedTDDDLULConfigurationNR = new(s00.IntendedTDDDLULConfigurationNR)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := UEContextReleaseIEValue{}
-		v.id = s00.ProtocolIEID(156)
+		v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(385)
 		selectedAssert(t, &v)
-		v.rowOldENBUEX2APIDExtension = new(s11.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := UEContextReleaseIEValue{}
-		v.id = s00.ProtocolIEID(155)
-		selectedAssert(t, &v)
-		v.rowNewENBUEX2APIDExtension = new(s11.UEX2APIDExtension)
+		v.rowTDDULDLConfigurationCommonNR = new(s06.TDDULDLConfigurationCommonNR)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := UEContextReleaseIEValue{}
-		v.id = s00.ProtocolIEID(164)
+		v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(386)
 		selectedAssert(t, &v)
-		v.rowSIPTOBearerDeactivationIndication = new(s00.SIPTOBearerDeactivationIndication)
+		v.rowCarrierList = new(s05.NRCarrierList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union TDDInfoNeighbourServedNRCellInformationExtIEsValue: 3 synthetic rows")
+}
+func TestSelectedTDDInfoServedNRCellInformationExtIEsValue(t *testing.T) {
+	var absent *TDDInfoServedNRCellInformationExtIEsValue
+	selectedAssert(t, absent)
+	v := TDDInfoServedNRCellInformationExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := TDDInfoServedNRCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(385)
+		selectedAssert(t, &v)
+		v.rowTDDULDLConfigurationCommonNR = new(s06.TDDULDLConfigurationCommonNR)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	{
-		v := UEContextReleaseIEValue{}
-		v.id = s00.ProtocolIEID(207)
+		v := TDDInfoServedNRCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(386)
 		selectedAssert(t, &v)
-		v.rowSgNBUEX2APID = new(s08.SgNBUEX2APID)
+		v.rowCarrierList = new(s05.NRCarrierList)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
-	t.Logf("union UEContextReleaseIEValue: 6 synthetic rows")
+	{
+		v := TDDInfoServedNRCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(399)
+		selectedAssert(t, &v)
+		v.rowIntendedTDDDLULConfigurationNR = new(s00.IntendedTDDDLULConfigurationNR)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union TDDInfoServedNRCellInformationExtIEsValue: 3 synthetic rows")
 }

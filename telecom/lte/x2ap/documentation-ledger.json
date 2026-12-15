@@ -6909,11 +6909,7 @@
     "internal/model/s13/model.go": "// Package s13 implements the x2ap root package.\n",
     "internal/model/s14/model.go": "// Package s14 implements the x2ap root package.\n",
     "internal/model/s15/model.go": "// Package s15 implements the x2ap root package.\n",
-    "internal/model/s16/model.go": "// Package s16 implements the x2ap root package.\n",
-    "internal/model/s17/model.go": "// Package s17 implements the x2ap root package.\n",
-    "internal/model/s18/model.go": "// Package s18 implements the x2ap root package.\n",
-    "internal/model/s19/model.go": "// Package s19 implements the x2ap root package.\n",
-    "internal/model/s20/model.go": "// Package s20 implements the x2ap root package.\n"
+    "internal/model/s16/model.go": "// Package s16 implements the x2ap root package.\n"
   },
   "methods": {
     "ABSInformation.MarshalAPER": "// MarshalAPER encodes a complete value using one per-call semantic plan.\n",

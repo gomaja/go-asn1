@@ -4,8 +4,8 @@ package x2ap
 
 import (
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
@@ -22,7 +22,7 @@ func TestEveryObservationNamesItsMember(t *testing.T) {
 		}
 	}
 	for _, options := range [][]aper.DecodeOption{nil, {aper.WithReceiverMode()}} {
-		unknown, err := s19.NewX2APPDUUnknownExtension(7, []byte{0})
+		unknown, err := s15.NewX2APPDUUnknownExtension(7, []byte{0})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -30,10 +30,10 @@ func TestEveryObservationNamesItsMember(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var pdu s19.X2APPDU
+		var pdu s15.X2APPDU
 		report, err := pdu.UnmarshalAPER(wire, options...)
 		check(report, err, "UnknownExtension")
-		cd := s06.CriticalityDiagnostics{}
+		cd := s04.CriticalityDiagnostics{}
 		if err := cd.SetExtension(3, []byte{0}); err != nil {
 			t.Fatal(err)
 		}
@@ -41,13 +41,13 @@ func TestEveryObservationNamesItsMember(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var decoded s06.CriticalityDiagnostics
+		var decoded s04.CriticalityDiagnostics
 		report, err = decoded.UnmarshalAPER(wire, options...)
 		check(report, err, "Extensions[3]")
 		if report.Observations[0].Location.Path != decoded.Extensions()[0].Origin().Location.Path {
 			t.Fatal("sequence view and observation disagree")
 		}
-		opaque, err := s19.NewOpaqueInitiatingMessage(250, s00.CriticalityIgnore, []byte{0})
+		opaque, err := s15.NewOpaqueInitiatingMessage(250, s00.CriticalityIgnore, []byte{0})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -55,13 +55,13 @@ func TestEveryObservationNamesItsMember(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var envelope s19.InitiatingMessage
+		var envelope s15.InitiatingMessage
 		report, err = envelope.UnmarshalAPER(wire, options...)
 		check(report, err, "InitiatingMessage.Value")
 		wire = receiverUnknownWire(t, 1)
 		report, err = pdu.UnmarshalAPER(wire, options...)
 		check(report, err, "ProtocolIEField.Value")
-		_, report, err = s06.TimeToWaitCodec().DecodeAPER([]byte{0x80}, options...)
+		_, report, err = s04.TimeToWaitCodec().DecodeAPER([]byte{0x80}, options...)
 		check(report, err, "TimeToWait")
 	}
 }

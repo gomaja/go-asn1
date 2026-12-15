@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/owned_fragments.go; SHA-256 88f4f832a63c0a17aede8e73f230db5478f5297b2c2c6b91860dee61f60efa32.
+// Runtime source: runtime/aper/owned_fragments.go; SHA-256 4235df8b3c107ab73412c7c7e5bdfcaccb6419bca29fa2d06a257dfa4952498b.
 package aper
 
 import (
@@ -94,14 +94,9 @@ func (s WireSpan) decodeBuffer(parent *BitBuffer) *BitBuffer {
 		child.decodeBudget().err = ErrInvalidValue
 		return child
 	}
-	child.bitLen = int(offset)
 	if err := ReserveMapEntry(child, origin.segments, child); err != nil {
 		return child
 	}
-	if origin.segments == nil {
-		origin.segments = make(map[*BitBuffer][]wireSegment)
-	}
-	origin.segments[child] = segments
 	if parent != nil {
 		if err := ReserveMapEntry(child, origin.readers, child); err != nil {
 			return child
@@ -109,11 +104,19 @@ func (s WireSpan) decodeBuffer(parent *BitBuffer) *BitBuffer {
 		if err := ChargeValue(child, fragmentedReader{}); err != nil {
 			return child
 		}
+	}
+	if origin.segments == nil {
+		origin.segments = make(map[*BitBuffer][]wireSegment)
+	}
+	origin.segments[child] = segments
+	if parent != nil {
 		if origin.readers == nil {
 			origin.readers = make(map[*BitBuffer]*fragmentedReader)
 		}
 		origin.readers[child] = &fragmentedReader{segments: segments, original: s.original}
 	}
+	// Publish the logical length only when every fragment can be read.
+	child.bitLen = int(offset)
 	return child
 }
 
@@ -190,5 +193,8 @@ func decodeOwnedOpaque(bb *BitBuffer, reason OpaqueReason, rule SourceRule) (res
 	}
 	image := WireSpan{original: bb.budget.owner.original, start: first.Start, end: first.End, segments: spans}
 	location := bb.captureSpanLocation(bb.CaptureWireSpan(start))
+	if err := bb.decodeBudget().err; err != nil {
+		return OpaqueOpenType{}, err
+	}
 	return OpaqueOpenType{image: image, parent: bb, origin: OpaqueOrigin{Reason: reason, Rule: rule, Location: location, HasWireLocation: location.HasWireLocation, SourceVersion: rule.Edition}}, nil
 }

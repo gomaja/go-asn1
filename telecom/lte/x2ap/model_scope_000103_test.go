@@ -4,9 +4,9 @@ package x2ap
 
 import (
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s05 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s05"
-	s17 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s17"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s02 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s02"
+	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	runtime "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
@@ -17,16 +17,16 @@ func TestKnownChoiceAdditionsDoNotConsumeReports(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	field, err := s17.X2SetupRequestIEs().GlobalENBID().New(s05.GlobalENBID{PLMNIdentity: make([]byte, 3), ENBID: known})
+	field, err := s13.X2SetupRequestIEs().GlobalENBID().New(s02.GlobalENBID{PLMNIdentity: make([]byte, 3), ENBID: known})
 	if err != nil {
 		t.Fatal(err)
 	}
-	body := s19.X2SetupRequest{ProtocolIEs: s17.X2SetupRequestIEContainer{field, field}}
+	body := s15.X2SetupRequest{ProtocolIEs: s13.X2SetupRequestIEContainer{field, field}}
 	wire, err := body.MarshalAPER()
 	if err != nil {
 		t.Fatal(err)
 	}
-	var value s19.X2SetupRequest
+	var value s15.X2SetupRequest
 	report, err := value.UnmarshalAPER(wire, aper.WithLimits(aper.Limits{MaxReports: 1}))
 	if err != nil || len(report.Observations) != 0 || len(report.Deviations) != 0 {
 		t.Fatalf("known choice exhausted reports: %+v %v", report, err)

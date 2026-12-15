@@ -4,20 +4,20 @@ package x2ap
 
 import (
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
-	s20 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s20"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
+	s16 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s16"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 func TestReceiverReportsOnlyUnknownBoundaries(t *testing.T) {
 	for _, options := range [][]aper.DecodeOption{nil, {aper.WithReceiverMode()}} {
-		opaque, err := s19.NewOpaqueInitiatingMessage(250, s00.CriticalityIgnore, []byte{0})
+		opaque, err := s15.NewOpaqueInitiatingMessage(250, s00.CriticalityIgnore, []byte{0})
 		if err != nil {
 			t.Fatal(err)
 		}
-		unknown, err := s20.NewX2APPDUInitiatingMessage(opaque)
+		unknown, err := s16.NewX2APPDUInitiatingMessage(opaque)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -25,12 +25,12 @@ func TestReceiverReportsOnlyUnknownBoundaries(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var pdu s19.X2APPDU
+		var pdu s15.X2APPDU
 		report, err := pdu.UnmarshalAPER(wire, options...)
 		if err != nil || len(report.Observations) != 1 || report.Observations[0].Kind != aper.UnknownProcedure {
 			t.Fatalf("procedure report=%+v err=%v", report, err)
 		}
-		choice, err := s19.NewX2APPDUUnknownExtension(7, []byte{0})
+		choice, err := s15.NewX2APPDUUnknownExtension(7, []byte{0})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -42,7 +42,7 @@ func TestReceiverReportsOnlyUnknownBoundaries(t *testing.T) {
 		if err != nil || len(report.Observations) != 1 || report.Observations[0].Kind != aper.UnknownExtension {
 			t.Fatalf("choice report=%+v err=%v", report, err)
 		}
-		known := s06.CriticalityDiagnostics{}
+		known := s04.CriticalityDiagnostics{}
 		if err := known.SetExtension(0, []byte{0}); err != nil {
 			t.Fatal(err)
 		}
@@ -50,7 +50,7 @@ func TestReceiverReportsOnlyUnknownBoundaries(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var decoded s06.CriticalityDiagnostics
+		var decoded s04.CriticalityDiagnostics
 		report, err = decoded.UnmarshalAPER(wire, options...)
 		if err != nil || len(report.Observations) != 1 || report.Observations[0].Rule.Clause != "§9.3.5" {
 			t.Fatalf("sequence source rule=%+v err=%v", report, err)

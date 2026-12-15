@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/bitbuffer.go; SHA-256 a247f5b93517639655cd81218a9984f36af105622404df65488030082b97f96d.
+// Runtime source: runtime/aper/bitbuffer.go; SHA-256 64c8223c43296d2b8130fb68a047f88c5a0a561540eb8ccb0673355d89c3233d.
 package aper
 
 import (
@@ -13,8 +13,10 @@ type BitBuffer struct {
 	data          []byte
 	bitPos        int           // current read position (read) or total bits written (write)
 	bitLen        int           // total bits available (read mode only)
+	sourceReader  bool          // cursor belongs to received input, never an internal writer
 	invalidLength bool          // input octets cannot be represented as an int bit length
 	nested        bool          // cursor positions are relative to a bounded open value
+	ownedInput    bool          // this reader borrows the operation owner's immutable image
 	budget        *DecodeBudget // shared by every buffer in this decode
 	trace         *decodeTrace  // non-nil only for terminal-padding observations
 }
@@ -48,6 +50,9 @@ type decodeSettings struct {
 func (bb *BitBuffer) setDecodeSettings(options decodeSettings) error {
 	if options.operation != nil {
 		bb.budget = options.operation
+		if owner := bb.budget.owner; bb.sourceReader && !bb.ownedInput && owner != nil {
+			bb.ownedInput = sameInput(bb.data, owner.original)
+		}
 		if bb.budget.nonzeroTerminalPadding {
 			if err := bb.startPaddingTrace(); err != nil {
 				return err
@@ -117,12 +122,13 @@ func NewDecodeBuffer(data []byte, budget *DecodeBudget) *BitBuffer {
 		*budget = DecodeBudget{limits: defaultLegacyLimits()}
 	}
 	if len(data) > math.MaxInt/8 {
-		return &BitBuffer{invalidLength: true, budget: budget}
+		return &BitBuffer{invalidLength: true, sourceReader: true, budget: budget}
 	}
 	return &BitBuffer{
-		data:   data,
-		bitLen: len(data) * 8,
-		budget: budget,
+		sourceReader: true,
+		data:         data,
+		bitLen:       len(data) * 8,
+		budget:       budget,
 	}
 }
 
@@ -137,12 +143,15 @@ func NewNestedDecodeBuffer(data []byte, parent *BitBuffer) *BitBuffer {
 	if !invalid {
 		length = len(data) * 8
 	}
-	return &BitBuffer{data: data, bitLen: length, invalidLength: invalid, nested: true,
+	return &BitBuffer{sourceReader: true, data: data, bitLen: length, invalidLength: invalid, nested: true,
 		trace: parent.trace, budget: parent.decodeBudget()}
 }
 
 // WriteBit writes a single bit (0 or 1).
 func (bb *BitBuffer) WriteBit(bit uint8) error {
+	if err := bb.prepareInputWrite(); err != nil {
+		return err
+	}
 	if bb.bitPos < 0 {
 		return fmt.Errorf("%w: negative PER bit position %d", ErrInvalidValue, bb.bitPos)
 	}
@@ -260,6 +269,9 @@ func (bb *BitBuffer) ReadBits(n int) (uint64, error) {
 
 // WriteBytes writes raw bytes (8*len bits).
 func (bb *BitBuffer) WriteBytes(data []byte) error {
+	if err := bb.prepareInputWrite(); err != nil {
+		return err
+	}
 	if len(data) != 0 && bb.bitPos >= 0 && bb.bitPos%8 == 0 {
 		if len(data) > (math.MaxInt-bb.bitPos)/8 {
 			return ErrInvalidValue
@@ -351,8 +363,13 @@ func (bb *BitBuffer) ReadBytes(n int) ([]byte, error) {
 	return result, nil
 }
 
-// Bytes returns the underlying byte slice, with the last byte zero-padded.
+// Bytes returns the writer's storage or a copy of borrowed input, joining
+// any fragments. A failed reservation returns nil and latches the budget error.
 func (bb *BitBuffer) Bytes() []byte {
+	if bb.sourceReader && (bb.nested || bb.ownsInput()) {
+		data, _ := bb.copyInputOctets()
+		return data
+	}
 	return bb.data
 }
 
@@ -365,7 +382,7 @@ func (bb *BitBuffer) CompleteBytes() []byte {
 		}
 		return []byte{0}
 	}
-	return bb.data
+	return bb.Bytes()
 }
 
 // CompletePadding carries terminal-padding state for a complete PER encoding.
@@ -638,4 +655,35 @@ func octetsForBitLength(bitLen int) (int, error) {
 func (bb *BitBuffer) InheritDecodeOptions(parent *BitBuffer) {
 	bb.trace = parent.trace
 	bb.budget = parent.decodeBudget()
+}
+
+func sameInput(data, original []byte) bool {
+	return len(data) == len(original) && (len(data) == 0 || &data[0] == &original[0])
+}
+
+// Input readers may borrow immutable original spans. Byte views copy on demand,
+// and the first writer operation gives the cursor independent writable storage.
+func (bb *BitBuffer) copyInputOctets() ([]byte, error) {
+	if bb.invalidLength || bb.bitLen < 0 || bb.bitLen%8 != 0 {
+		return nil, ErrInvalidValue
+	}
+	octets := bb.bitLen / 8
+	if err := bb.ChargeAllocation(uint64(octets), 1); err != nil {
+		return nil, err
+	}
+	out := make([]byte, octets)
+	bb.copyOctets(out, 0)
+	return out, nil
+}
+func (bb *BitBuffer) prepareInputWrite() error {
+	if !bb.sourceReader || !(bb.nested || bb.ownsInput()) {
+		return nil
+	}
+	data, err := bb.copyInputOctets()
+	if err != nil {
+		return err
+	}
+	bb.data = data
+	bb.sourceReader = false
+	return nil
 }

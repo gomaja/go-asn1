@@ -5,7 +5,7 @@ package x2ap
 import (
 	bytes "bytes"
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
@@ -13,7 +13,7 @@ import (
 // X.691 (02/2021) §14.3: an unrecognized extension index is legal.
 func TestUnknownEnumerationObservation(t *testing.T) {
 	for _, options := range [][]aper.DecodeOption{nil, {aper.WithReceiverMode()}} {
-		value, report, err := s06.TimeToWaitCodec().DecodeAPER([]byte{0x80}, options...)
+		value, report, err := s04.TimeToWaitCodec().DecodeAPER([]byte{0x80}, options...)
 		if err != nil || value.Value != s00.TimeToWait(6) || len(report.Observations) != 1 || len(report.Deviations) != 0 {
 			t.Fatalf("unknown enum value=%v report=%+v err=%v", value.Value, report, err)
 		}
@@ -21,7 +21,7 @@ func TestUnknownEnumerationObservation(t *testing.T) {
 		if observation.Kind != aper.UnknownExtension || observation.Rule.Clause != "§14.3" || !observation.Location.HasWireLocation || observation.Location.Path == "" {
 			t.Fatalf("observation=%+v", observation)
 		}
-		replay, err := s06.TimeToWaitCodec().EncodeAPER(value)
+		replay, err := s04.TimeToWaitCodec().EncodeAPER(value)
 		if err != nil || !bytes.Equal(replay, []byte{0x80}) {
 			t.Fatalf("replay=%x err=%v", replay, err)
 		}

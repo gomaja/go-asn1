@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/integer_octets.go; SHA-256 383eb383fbe8c091747772416458385ddc447b26a95c17f43f2c543152defddc.
+// Runtime source: runtime/uper/integer_octets.go; SHA-256 911f95636680b46243bdaaac5cdf4ab0197234bc579dd9ee02b36cfd116c52df.
 package uper
 
 import (
@@ -9,8 +9,8 @@ import (
 	"math/big"
 )
 
-func decodeBigTwosComplement(bb *BitBuffer, aligned bool) (*big.Int, error) {
-	data, err := decodeLengthDelimitedOctets(bb, false)
+func decodeBigTwosComplement(bb *BitBuffer) (*big.Int, error) {
+	data, err := decodeLengthDelimitedOctets(bb)
 	if err != nil {
 		return nil, err
 	}

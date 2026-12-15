@@ -3,13 +3,13 @@
 package x2ap
 
 import (
-	s09 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s09"
+	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
 	testing "testing"
 )
 
 func FuzzAPERERABsAdmittedItemProtocolExtensions(f *testing.F) {
 	f.Add(asn1VectorHexForFuzz("12800000016e0000"))
 	f.Fuzz(func(t *testing.T, input []byte) {
-		_, _, _ = s09.ERABsAdmittedItemCodec().DecodeAPER(input)
+		_, _, _ = s06.ERABsAdmittedItemCodec().DecodeAPER(input)
 	})
 }

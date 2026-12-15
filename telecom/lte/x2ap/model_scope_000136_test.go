@@ -5,10 +5,10 @@ package x2ap
 import (
 	bytes "bytes"
 	errors "errors"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
-	s20 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s20"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
+	s16 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s16"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
@@ -16,19 +16,19 @@ import (
 // X.691 (02/2021) §11.1.4 applies to every complete open value (§11.2.1),
 // including a known IE nested below a known procedure.
 func TestStrictKnownIEPaddingAndReset(t *testing.T) {
-	field, err := s11.ErrorIndicationIEs().CriticalityDiagnostics().New(s06.CriticalityDiagnostics{})
+	field, err := s08.ErrorIndicationIEs().CriticalityDiagnostics().New(s04.CriticalityDiagnostics{})
 	if err != nil {
 		t.Fatal(err)
 	}
-	body, err := s19.NewErrorIndication(s11.ErrorIndicationIEContainer{field})
+	body, err := s15.NewErrorIndication(s08.ErrorIndicationIEContainer{field})
 	if err != nil {
 		t.Fatal(err)
 	}
-	message, err := s19.ErrorIndicationProcedure().Initiating().Build(body)
+	message, err := s15.ErrorIndicationProcedure().Initiating().Build(body)
 	if err != nil {
 		t.Fatal(err)
 	}
-	pdu, err := s20.NewX2APPDUInitiatingMessage(message)
+	pdu, err := s16.NewX2APPDUInitiatingMessage(message)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -38,11 +38,11 @@ func TestStrictKnownIEPaddingAndReset(t *testing.T) {
 	}
 	malformed := bytes.Clone(wire)
 	malformed[len(malformed)-1] |= 1
-	var reused s19.X2APPDU
+	var reused s15.X2APPDU
 	if _, err := reused.UnmarshalAPER(wire); err != nil {
 		t.Fatal(err)
 	}
-	for _, receiver := range []*s19.X2APPDU{new(s19.X2APPDU), &reused} {
+	for _, receiver := range []*s15.X2APPDU{new(s15.X2APPDU), &reused} {
 		_, err := receiver.UnmarshalAPER(malformed)
 		var located *aper.DecodeError
 		if !errors.Is(err, aper.ErrSyntax) || !errors.As(err, &located) || located.Location.Path == "" || located.Rule.Clause != "§11.1.4" || !located.Location.HasWireLocation || len(located.Location.Spans) != 1 {
@@ -56,7 +56,7 @@ func TestStrictKnownIEPaddingAndReset(t *testing.T) {
 			t.Fatalf("failed decode retained receiver: %+v", receiver)
 		}
 	}
-	var decoded s19.X2APPDU
+	var decoded s15.X2APPDU
 	if _, err := decoded.UnmarshalAPER(append(bytes.Clone(wire), 0)); !errors.Is(err, aper.ErrSyntax) {
 		t.Fatalf("appended top-level octet accepted: %v", err)
 	}

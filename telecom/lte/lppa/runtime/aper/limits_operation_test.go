@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/limits_operation_test.go; SHA-256 105d6475a6e20a198e50f5c2c4be2cda17e7c5fdef09371ac635ae2d04ad8ce7.
+// Runtime source: runtime/aper/limits_operation_test.go; SHA-256 2347c9ac028722e59ff8e18863e845863393e1909935c20eeabf1281a22201d3.
 package aper
 
 import (
@@ -288,5 +288,56 @@ func TestOverflowReservationsFailBeforeAllocation(t *testing.T) {
 	}
 	if bb.Usage().Reports != 0 || bb.Usage().AllocatedBytes != operationMetadataBytes {
 		t.Fatal("overflow published a report")
+	}
+}
+
+func TestSharedBudgetWriterHasNoWireLocation(t *testing.T) {
+	for _, writerFailure := range []bool{false, true} {
+		reader := NewBitBufferFromBytes([]byte{0})
+		if err := reader.SetDecodeOptionsAligned(ApplyDecodeOptions(WithLimits(Limits{MaxAllocatedBytes: 1027}))); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := reader.ReadBits(1); err != nil {
+			t.Fatal(err)
+		}
+		writer := NewBudgetBuffer(reader.Budget())
+		var err error
+		if writerFailure {
+			err = writer.WriteBits(0, 17)
+		} else {
+			if e := writer.WriteBits(0, 1); e != nil {
+				t.Fatal(e)
+			}
+			err = reader.ChargeAllocation(4, 1)
+		}
+		var located *DecodeError
+		if !errors.Is(err, ErrLimit) || !errors.As(err, &located) {
+			t.Fatalf("expected limit: %v", err)
+		}
+		if writerFailure {
+			if located.Location.HasWireLocation || len(located.Location.Spans) != 0 {
+				t.Fatalf("writer invented input location: %+v", located.Location)
+			}
+		} else if !located.Location.HasWireLocation || len(located.Location.Spans) != 1 || located.Location.Spans[0] != (BitSpan{Start: 1, End: 1}) {
+			t.Fatalf("reader lost source location: %+v", located.Location)
+		}
+	}
+}
+
+func TestSnapshotAllocationFailureUsesRootBoundary(t *testing.T) {
+	data, state := OwnDecodeInputOptions([]byte{0x80})
+	root := NewCompleteDecodeBuffer(data, state)
+	if err := root.SetDecodeOptionsAligned(state); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := root.ReadBits(5); err != nil {
+		t.Fatal(err)
+	}
+	budget := root.Budget()
+	budget.operational.MaxAllocatedBytes = budget.allocated
+	err := NewBudgetBuffer(budget).ChargeAllocation(1, 1)
+	var located *DecodeError
+	if !errors.Is(err, ErrLimit) || !errors.As(err, &located) || !located.Location.HasWireLocation || len(located.Location.Spans) != 1 || located.Location.Spans[0] != (BitSpan{Start: 5, End: 5}) {
+		t.Fatalf("snapshot failure = %+v, want the root reader's consumed boundary", located)
 	}
 }

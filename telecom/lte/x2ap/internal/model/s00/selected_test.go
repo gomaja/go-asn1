@@ -126,6 +126,90 @@ func TestSelectedASSecurityInformationExtIEsValue(t *testing.T) {
 	selectedAssert(t, &v)
 	t.Logf("union ASSecurityInformationExtIEsValue: 0 synthetic rows")
 }
+func TestSelectedActivatedCellListItemExtIEsValue(t *testing.T) {
+	var absent *ActivatedCellListItemExtIEsValue
+	selectedAssert(t, absent)
+	v := ActivatedCellListItemExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union ActivatedCellListItemExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedActivatedNRCellListItemExtIEsValue(t *testing.T) {
+	var absent *ActivatedNRCellListItemExtIEsValue
+	selectedAssert(t, absent)
+	v := ActivatedNRCellListItemExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union ActivatedNRCellListItemExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue(t *testing.T) {
+	var absent *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue
+	selectedAssert(t, absent)
+	v := AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue: 0 synthetic rows")
+}
+func TestSelectedAdditionalMeasurementTimingConfigurationItemExtIEsValue(t *testing.T) {
+	var absent *AdditionalMeasurementTimingConfigurationItemExtIEsValue
+	selectedAssert(t, absent)
+	v := AdditionalMeasurementTimingConfigurationItemExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	t.Logf("union AdditionalMeasurementTimingConfigurationItemExtIEsValue: 0 synthetic rows")
+}
 func TestSelectedPrivateMessageIEsValue(t *testing.T) {
 	var absent *PrivateMessageIEsValue
 	selectedAssert(t, absent)

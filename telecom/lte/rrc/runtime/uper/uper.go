@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/uper.go; SHA-256 47902255b01f848332f794c7aa811a887ebee7e257408b128828d7172b8a3aaf.
+// Runtime source: runtime/uper/uper.go; SHA-256 46a185c6a60dac8958fccc226a06cb4abfcdb3ebd418bd11f5e3b08396f12331.
 package uper
 
 import (
@@ -149,7 +149,7 @@ func DecodeNormallySmallLength(bb *BitBuffer) (int64, error) {
 		value, err := bb.ReadBits(6)
 		return int64(value) + 1, err
 	}
-	n, more, _, err := decodeLengthFragmentDeterminant(bb, false)
+	n, more, _, err := decodeLengthFragmentDeterminant(bb)
 	if err != nil {
 		return 0, err
 	}
@@ -240,7 +240,7 @@ func EncodeUnconstrainedWholeNumber(bb *BitBuffer, v int64) error {
 func DecodeUnconstrainedWholeNumber(bb *BitBuffer) (int64, error) {
 	// X.691 (02/2021) §11.8 permits values outside int64. Decode through
 	// the arbitrary-precision path before applying this API's range limit.
-	value, err := decodeBigTwosComplement(bb, false)
+	value, err := decodeBigTwosComplement(bb)
 	if err != nil {
 		return 0, err
 	}
@@ -270,7 +270,7 @@ func EncodeUnconstrainedLength(bb *BitBuffer, n int64) error {
 
 // DecodeUnconstrainedLength decodes an unconstrained length determinant.
 func DecodeUnconstrainedLength(bb *BitBuffer) (int64, error) {
-	length, more, _, err := decodeLengthFragmentDeterminant(bb, false)
+	length, more, _, err := decodeLengthFragmentDeterminant(bb)
 	if err != nil {
 		return 0, err
 	}
@@ -282,6 +282,9 @@ func DecodeUnconstrainedLength(bb *BitBuffer) (int64, error) {
 
 // EncodeInteger encodes an integer using the appropriate method based on constraints.
 func EncodeInteger(bb *BitBuffer, v int64, lb, ub *int64, extensible bool) error {
+	if lb != nil && ub != nil && *lb > *ub {
+		return fmt.Errorf("%w: invalid INTEGER range [%d..%d]", ErrInvalidValue, *lb, *ub)
+	}
 	if extensible {
 		inRoot := true
 		if lb != nil && v < *lb {
@@ -313,6 +316,9 @@ func EncodeInteger(bb *BitBuffer, v int64, lb, ub *int64, extensible bool) error
 
 // DecodeInteger decodes an integer using the appropriate method based on constraints.
 func DecodeInteger(bb *BitBuffer, lb, ub *int64, extensible bool) (int64, error) {
+	if lb != nil && ub != nil && *lb > *ub {
+		return 0, fmt.Errorf("%w: invalid INTEGER range [%d..%d]", ErrInvalidValue, *lb, *ub)
+	}
 	if extensible {
 		isExtension, err := DecodeBoolean(bb)
 		if err != nil {
@@ -402,16 +408,16 @@ func EncodeBitString(bb *BitBuffer, data []byte, bitLen int, lb, ub int64, const
 
 // EncodeBitStringExt encodes a BIT STRING with optional SIZE extensibility.
 func EncodeBitStringExt(bb *BitBuffer, data []byte, bitLen int, lb, ub int64, constrained, extensible bool) error {
-	if err := validateSizeBounds(lb, ub, constrained); err != nil {
+	if err := validateSizeBounds(lb, ub, constrained, extensible); err != nil {
 		return err
 	}
-	if extensible && constrained {
+	if extensible {
 		inRoot := int64(bitLen) >= lb && int64(bitLen) <= ub
 		if err := EncodeBoolean(bb, !inRoot); err != nil {
 			return err
 		}
 		if !inRoot {
-			return encodeLengthDelimitedBits(bb, data, bitLen, false)
+			return encodeLengthDelimitedBits(bb, data, bitLen)
 		}
 	}
 	if err := validateRootSize(int64(bitLen), lb, ub, constrained); err != nil {
@@ -433,7 +439,7 @@ func EncodeBitStringExt(bb *BitBuffer, data []byte, bitLen int, lb, ub int64, co
 		}
 		return bb.WriteBitsFromBytes(data, bitLen)
 	}
-	return encodeLengthDelimitedBits(bb, data, bitLen, false)
+	return encodeLengthDelimitedBits(bb, data, bitLen)
 }
 
 // DecodeBitString decodes a bit string. Returns (bytes, bitLength, error).
@@ -443,16 +449,16 @@ func DecodeBitString(bb *BitBuffer, lb, ub int64, constrained bool) ([]byte, int
 
 // DecodeBitStringExt decodes a BIT STRING with optional SIZE extensibility.
 func DecodeBitStringExt(bb *BitBuffer, lb, ub int64, constrained, extensible bool) ([]byte, int, error) {
-	if err := validateSizeBounds(lb, ub, constrained); err != nil {
+	if err := validateSizeBounds(lb, ub, constrained, extensible); err != nil {
 		return nil, 0, err
 	}
-	if extensible && constrained {
+	if extensible {
 		isExtension, err := DecodeBoolean(bb)
 		if err != nil {
 			return nil, 0, err
 		}
 		if isExtension {
-			data, bitLen, err := decodeLengthDelimitedBits(bb, false)
+			data, bitLen, err := decodeLengthDelimitedBits(bb)
 			if err == nil {
 				err = rejectRootLengthInExtension("BIT STRING", int64(bitLen), lb, ub)
 			}
@@ -473,7 +479,7 @@ func DecodeBitStringExt(bb *BitBuffer, lb, ub int64, constrained, extensible boo
 	} else {
 		var data []byte
 		var decodedLength int
-		data, decodedLength, err = decodeLengthDelimitedBitsBounded(bb, false, rootSizeMaximum(ub, constrained))
+		data, decodedLength, err = decodeLengthDelimitedBitsBounded(bb, rootSizeMaximum(ub, constrained))
 		bitLen = int64(decodedLength)
 		if err == nil {
 			err = validateRootSize(bitLen, lb, ub, constrained)
@@ -504,17 +510,17 @@ func EncodeOctetString(bb *BitBuffer, data []byte, lb, ub int64, constrained boo
 // EncodeOctetStringExt implements the SIZE extension bit required by
 // ITU-T X.691 (02/2021) Section 17.3.
 func EncodeOctetStringExt(bb *BitBuffer, data []byte, lb, ub int64, constrained, extensible bool) error {
-	if err := validateSizeBounds(lb, ub, constrained); err != nil {
+	if err := validateSizeBounds(lb, ub, constrained, extensible); err != nil {
 		return err
 	}
 	length := int64(len(data))
-	if extensible && constrained {
+	if extensible {
 		inRoot := length >= lb && length <= ub
 		if err := EncodeBoolean(bb, !inRoot); err != nil {
 			return err
 		}
 		if !inRoot {
-			return encodeLengthDelimitedOctets(bb, data, false)
+			return encodeLengthDelimitedOctets(bb, data)
 		}
 	}
 	if err := validateRootSize(length, lb, ub, constrained); err != nil {
@@ -533,7 +539,7 @@ func EncodeOctetStringExt(bb *BitBuffer, data []byte, lb, ub int64, constrained,
 		}
 		return bb.WriteBytes(data)
 	}
-	return encodeLengthDelimitedOctets(bb, data, false)
+	return encodeLengthDelimitedOctets(bb, data)
 }
 
 // DecodeOctetString decodes an octet string.
@@ -544,16 +550,16 @@ func DecodeOctetString(bb *BitBuffer, lb, ub int64, constrained bool) ([]byte, e
 // DecodeOctetStringExt implements the SIZE extension bit required by
 // ITU-T X.691 (02/2021) Section 17.3.
 func DecodeOctetStringExt(bb *BitBuffer, lb, ub int64, constrained, extensible bool) ([]byte, error) {
-	if err := validateSizeBounds(lb, ub, constrained); err != nil {
+	if err := validateSizeBounds(lb, ub, constrained, extensible); err != nil {
 		return nil, err
 	}
-	if extensible && constrained {
+	if extensible {
 		isExtension, err := DecodeBoolean(bb)
 		if err != nil {
 			return nil, err
 		}
 		if isExtension {
-			data, err := decodeLengthDelimitedOctets(bb, false)
+			data, err := decodeLengthDelimitedOctets(bb)
 			if err == nil {
 				err = rejectRootLengthInExtension("OCTET STRING", int64(len(data)), lb, ub)
 			}
@@ -572,7 +578,7 @@ func DecodeOctetStringExt(bb *BitBuffer, lb, ub int64, constrained, extensible b
 		length, err = DecodeConstrainedWholeNumber(bb, lb, ub)
 	} else {
 		var data []byte
-		data, err = decodeLengthDelimitedOctetsBounded(bb, false, rootSizeMaximum(ub, constrained))
+		data, err = decodeLengthDelimitedOctetsBounded(bb, rootSizeMaximum(ub, constrained))
 		length = int64(len(data))
 		if err == nil {
 			err = validateRootSize(length, lb, ub, constrained)
@@ -607,7 +613,7 @@ func EncodeOpenType(bb *BitBuffer, data []byte) error {
 	if len(data) == 0 {
 		return fmt.Errorf("%w: UPER open type requires a complete encoding", ErrInvalidValue)
 	}
-	return encodeLengthDelimitedOctets(bb, data, false)
+	return encodeLengthDelimitedOctets(bb, data)
 }
 
 // DecodeOpenType decodes an open type's complete encoding.
@@ -618,7 +624,7 @@ func DecodeOpenType(bb *BitBuffer) ([]byte, error) {
 		return nil, err
 	}
 	defer bb.LeaveOpenType()
-	data, err := decodeLengthDelimitedOctets(bb, false)
+	data, err := decodeLengthDelimitedOctets(bb)
 	if err != nil {
 		return nil, err
 	}
@@ -697,7 +703,7 @@ func addExtensionIndex(rootCount int, extensionIndex int64) (int64, error) {
 
 // --- internal helpers ---
 
-func encodeLengthDelimitedBits(bb *BitBuffer, data []byte, bitLength int, aligned bool) error {
+func encodeLengthDelimitedBits(bb *BitBuffer, data []byte, bitLength int) error {
 	required, err := octetsForBitLength(bitLength)
 	if err != nil {
 		return fmt.Errorf("BIT STRING length: %w", err)
@@ -705,7 +711,7 @@ func encodeLengthDelimitedBits(bb *BitBuffer, data []byte, bitLength int, aligne
 	if required > len(data) {
 		return fmt.Errorf("%w: BIT STRING length %d bits requires %d octets, source has %d octets", ErrInvalidValue, bitLength, required, len(data))
 	}
-	return EncodeLengthFragments(bb, int64(bitLength), false, func(offset, length int64) error {
+	return EncodeLengthFragments(bb, int64(bitLength), func(offset, length int64) error {
 
 		if offset%8 != 0 {
 			return fmt.Errorf("%w: BIT STRING fragment offset %d is not octet-aligned", ErrInvalidValue, offset)
@@ -724,14 +730,14 @@ func encodeLengthDelimitedBits(bb *BitBuffer, data []byte, bitLength int, aligne
 	})
 }
 
-func decodeLengthDelimitedBits(bb *BitBuffer, aligned bool) ([]byte, int, error) {
-	return decodeLengthDelimitedBitsBounded(bb, false, math.MaxInt64)
+func decodeLengthDelimitedBits(bb *BitBuffer) ([]byte, int, error) {
+	return decodeLengthDelimitedBitsBounded(bb, math.MaxInt64)
 }
 
-func decodeLengthDelimitedBitsBounded(bb *BitBuffer, aligned bool, maximum int64) ([]byte, int, error) {
+func decodeLengthDelimitedBitsBounded(bb *BitBuffer, maximum int64) ([]byte, int, error) {
 	var paddingRuns []paddingRun
 	result := []byte{} // present empty is not absent (go-asn1#91); no allocation
-	total, err := decodeLengthFragmentsBounded(bb, false, maximum, func(_ int64, length int64) error {
+	total, err := decodeLengthFragmentsBounded(bb, maximum, func(_ int64, length int64) error {
 
 		remaining := bb.BitsRemaining()
 		if remaining < 0 {
@@ -828,7 +834,10 @@ func addNonNegativeOffset(lb int64, offset uint64) (int64, error) {
 	return int64(delta), nil
 }
 
-func validateSizeBounds(lb, ub int64, constrained bool) error {
+func validateSizeBounds(lb, ub int64, constrained, extensible bool) error {
+	if extensible && !constrained {
+		return fmt.Errorf("%w: extensible SIZE requires a root constraint", ErrInvalidValue)
+	}
 	if constrained && (lb < 0 || ub < 0 || lb > ub) {
 		return fmt.Errorf("%w: invalid SIZE range [%d..%d]", ErrInvalidValue, lb, ub)
 	}

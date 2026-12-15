@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 )
 
-func seNBAdditionRequestAcknowledgeIEFieldfreshMust(value s14.SeNBAdditionRequestAcknowledgeIEField, err error) s14.SeNBAdditionRequestAcknowledgeIEField {
+func seNBAdditionRequestAcknowledgeIEFieldfreshMust(value s10.SeNBAdditionRequestAcknowledgeIEField, err error) s10.SeNBAdditionRequestAcknowledgeIEField {
 	if err != nil {
 		panic(err)
 	}

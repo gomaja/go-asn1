@@ -4,14 +4,14 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
+	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
 	testing "testing"
 )
 
 // TestVectorErabSetupDapsExtensionRecursive verifies 3GPP TS 36.423 V19.1.0 (2025-12), sections 9.3.4, 9.3.5, and 9.3.7; id-DAPSRequestInfo 363.
 func TestVectorErabSetupDapsExtensionRecursive(t *testing.T) {
 	input := asn1VectorHex(t, "2500093c03e00a000001deadbeef0000016b400100")
-	codec := s10.ERABsToBeSetupItemCodec()
+	codec := s07.ERABsToBeSetupItemCodec()
 	decoded, _, err := codec.DecodeAPER(input)
 	if err != nil {
 		t.Fatal(err)

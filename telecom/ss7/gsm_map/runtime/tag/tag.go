@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/tag/tag.go; SHA-256 72e1b8e22b8dfbf8813fb1a920c065f102f262b520b96241cd14bfceb3d0a8df.
+// Runtime source: runtime/tag/tag.go; SHA-256 c2b451585c3f10257a75627018f9acfa4ddaa01080f017fa236310e6d90a67f4.
 // Package tag provides ASN.1 tag definitions and utilities.
 package tag
 
@@ -78,6 +78,24 @@ type Tag struct {
 	Constructed bool
 }
 
+// New constructs a tag with a representable class and number.
+func New(class Class, number int, constructed bool) (Tag, error) {
+	t := Tag{Class: class, Number: number, Constructed: constructed}
+	if err := t.Valid(); err != nil {
+		return Tag{}, err
+	}
+	return t, nil
+}
+
+// Valid checks the two-bit class and non-negative number of an identifier
+// (ITU-T X.690 (02/2021) §8.1.2).
+func (t Tag) Valid() error {
+	if t.Class > ClassPrivate || t.Number < 0 {
+		return fmt.Errorf("invalid tag class %d number %d", t.Class, t.Number)
+	}
+	return nil
+}
+
 // Equal returns true if two tags have the same class and number.
 func (t Tag) Equal(other Tag) bool {
 	return t.Class == other.Class && t.Number == other.Number
@@ -92,30 +110,29 @@ func (t Tag) String() string {
 	return fmt.Sprintf("[%s %d %s]", t.Class, t.Number, form)
 }
 
-// Encode serializes the tag to bytes per X.690 section 8.1.2.
-func (t Tag) Encode() []byte {
-	firstByte := byte(t.Class) << 6
+// Encode returns the identifier octets per ITU-T X.690 (02/2021) §8.1.2
+// and Erratum 1 (09/2021), Figure 4.
+func (t Tag) Encode() ([]byte, error) {
+	if err := t.Valid(); err != nil {
+		return nil, err
+	}
+	first := byte(t.Class) << 6
 	if t.Constructed {
-		firstByte |= 0x20
+		first |= 0x20
 	}
-
 	if t.Number < 31 {
-		return []byte{firstByte | byte(t.Number)}
+		return []byte{first | byte(t.Number)}, nil
 	}
 
-	// Long form: first byte has 11111 in low bits, then base-128 encoding.
-	firstByte |= 0x1F
-	result := []byte{firstByte}
-
-	// Encode tag number in base-128, high bit set on all but last byte.
-	num := t.Number
-	var encoded []byte
-	for num > 0 {
-		encoded = append([]byte{byte(num & 0x7F)}, encoded...)
-		num >>= 7
+	// Only the final base-128 digit has its continuation bit clear.
+	var buf [11]byte
+	i := len(buf) - 1
+	buf[i] = byte(t.Number & 0x7f)
+	for n := t.Number >> 7; n != 0; n >>= 7 {
+		i--
+		buf[i] = 0x80 | byte(n&0x7f)
 	}
-	for i := 0; i < len(encoded)-1; i++ {
-		encoded[i] |= 0x80
-	}
-	return append(result, encoded...)
+	i--
+	buf[i] = first | 0x1f
+	return append([]byte(nil), buf[i:]...), nil
 }

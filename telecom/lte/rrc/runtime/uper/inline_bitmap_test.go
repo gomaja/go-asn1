@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/inline_bitmap_test.go; SHA-256 b2cebea2059734a9eb953e1acc0558fcff1887f7a8eae16e9df0c1a04f6c34b8.
+// Runtime source: runtime/uper/inline_bitmap_test.go; SHA-256 83be923c4c48f57c164084d71df7255c918986fe540bfe0bb81cd3ea548e7436.
 package uper
 
 import (
@@ -205,7 +205,7 @@ func TestInlineBitmapFragmentFinality(t *testing.T) {
 			if err := bb.SetDecodeOptions(DecodeOptions{InlineBitmapRecoveryTolerance: &log}); err != nil {
 				t.Fatal(err)
 			}
-			_, err := DecodeLengthFragments(bb, false, func(_, _ int64) error {
+			_, err := DecodeLengthFragments(bb, func(_, _ int64) error {
 				_, accepted, err := bb.RecoverEmptyInlineBitmap(9)
 				if err != nil {
 					return err

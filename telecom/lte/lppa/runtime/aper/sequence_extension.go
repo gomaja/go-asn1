@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/sequence_extension.go; SHA-256 d2eb50cbedbd17e16a1afb21a8586ef05605130f9cc2e26978750a046eb4a3d9.
+// Runtime source: runtime/aper/sequence_extension.go; SHA-256 fc04f221e183a8f7af8c42d77482c17f8b7814dd91cbe8ef47429653007a2e31.
 package aper
 
 import (
@@ -135,7 +135,7 @@ func SetSequenceExtension(count *int64, present *[]bool, data *[][]byte, origins
 
 // RemoveSequenceExtension drops an addition and recomputes the bitmap tail.
 func RemoveSequenceExtension(count *int64, present *[]bool, data *[][]byte, origins *[]OpaqueOrigin, index uint64) error {
-	if count == nil || present == nil || data == nil || origins == nil || index >= uint64(len(*present)) || !(*present)[index] {
+	if count == nil || present == nil || data == nil || origins == nil || index >= uint64(len(*present)) || len(*data) < len(*present) || !(*present)[index] {
 		return ErrInvalidValue
 	}
 	(*present)[index] = false

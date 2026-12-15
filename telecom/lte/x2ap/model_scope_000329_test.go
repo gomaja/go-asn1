@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func rRCTransferfreshMust(value s19.RRCTransfer, err error) s19.RRCTransfer {
+func rRCTransferfreshMust(value s15.RRCTransfer, err error) s15.RRCTransfer {
 	if err != nil {
 		panic(err)
 	}

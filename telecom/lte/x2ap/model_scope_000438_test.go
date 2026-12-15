@@ -4,17 +4,17 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s09 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s09"
+	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 // transportLayerAddresssemanticEditRestore is the concrete semanticEditRestore[TransportLayerAddress].
-func transportLayerAddresssemanticEditRestore(t *testing.T, c s09.TransportLayerAddressValueCodec, initial s09.TransportLayerAddress, edit, restore func(*s09.TransportLayerAddress)) {
+func transportLayerAddresssemanticEditRestore(t *testing.T, c s06.TransportLayerAddressValueCodec, initial s06.TransportLayerAddress, edit, restore func(*s06.TransportLayerAddress)) {
 	t.Helper()
-	encoder := *s09.X2apInternalTransportLayerAddressValueCodecFieldEncode(&c)
+	encoder := *s06.X2apInternalTransportLayerAddressValueCodecFieldEncode(&c)
 	calls := 0
-	*s09.X2apInternalTransportLayerAddressValueCodecFieldEncode(&c) = func(v s09.TransportLayerAddress, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+	*s06.X2apInternalTransportLayerAddressValueCodecFieldEncode(&c) = func(v s06.TransportLayerAddress, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
 		calls++
 		return encoder(v, fresh, budget)
 	}

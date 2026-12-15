@@ -6,38 +6,38 @@ import (
 	bytes "bytes"
 	errors "errors"
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
-	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
-	s20 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s20"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
+	s16 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s16"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 func TestAllOutcomeSelectors(t *testing.T) {
-	failure := x2SetupFailureapiMust(s14.NewX2SetupFailure(s07.X2SetupFailureIEContainer{x2SetupFailureIEFieldapiMust(s07.X2SetupFailureIEs().Cause().New(apiCause()))}))
+	failure := x2SetupFailureapiMust(s10.NewX2SetupFailure(s04.X2SetupFailureIEContainer{x2SetupFailureIEFieldapiMust(s04.X2SetupFailureIEs().Cause().New(apiCause()))}))
 	for _, opaque := range []bool{false, true} {
-		initiating := initiatingMessageapiMust(s19.ErrorIndicationProcedure().Initiating().Build(s19.ErrorIndication{}))
-		successful := successfulOutcomeapiMust(s19.ResetProcedure().Successful().Build(s18.ResetResponse{}))
-		unsuccessful := unsuccessfulOutcomeapiMust(s20.X2SetupProcedure().Unsuccessful().Build(failure))
+		initiating := initiatingMessageapiMust(s15.ErrorIndicationProcedure().Initiating().Build(s15.ErrorIndication{}))
+		successful := successfulOutcomeapiMust(s15.ResetProcedure().Successful().Build(s14.ResetResponse{}))
+		unsuccessful := unsuccessfulOutcomeapiMust(s16.X2SetupProcedure().Unsuccessful().Build(failure))
 		if opaque {
-			initiating = initiatingMessageapiMust(s19.NewOpaqueInitiatingMessage(250, s00.CriticalityIgnore, []byte{0}))
-			successful = successfulOutcomeapiMust(s18.NewOpaqueSuccessfulOutcome(250, s00.CriticalityIgnore, []byte{0}))
-			unsuccessful = unsuccessfulOutcomeapiMust(s14.NewOpaqueUnsuccessfulOutcome(250, s00.CriticalityIgnore, []byte{0}))
+			initiating = initiatingMessageapiMust(s15.NewOpaqueInitiatingMessage(250, s00.CriticalityIgnore, []byte{0}))
+			successful = successfulOutcomeapiMust(s14.NewOpaqueSuccessfulOutcome(250, s00.CriticalityIgnore, []byte{0}))
+			unsuccessful = unsuccessfulOutcomeapiMust(s10.NewOpaqueUnsuccessfulOutcome(250, s00.CriticalityIgnore, []byte{0}))
 		}
 		t.Run("initiating", func(t *testing.T) {
 			wire := listByteapiMust(initiating.MarshalAPER())
-			var received s19.InitiatingMessage
+			var received s15.InitiatingMessage
 			if _, err := received.UnmarshalAPER(wire); err != nil {
 				t.Fatal(err)
 			}
-			for _, v := range []s19.InitiatingMessage{initiating, received} {
+			for _, v := range []s15.InitiatingMessage{initiating, received} {
 				original := v.ProcedureCode
 				v.ProcedureCode++
 				bb := aper.NewBitBuffer()
-				apiRefused(t, s19.X2apInternalInitiatingMessageMarshalAPERTo(&v, bb))
+				apiRefused(t, s15.X2apInternalInitiatingMessageMarshalAPERTo(&v, bb))
 				if bb.BitPos() != 0 {
 					t.Fatal("emitted envelope bits before selector refusal")
 				}
@@ -45,14 +45,14 @@ func TestAllOutcomeSelectors(t *testing.T) {
 					_, err := v.MarshalAPER(options...)
 					apiRefused(t, err)
 				}
-				pdu := s19.X2APPDU{Choice: s00.X2APPDUChoiceInitiatingMessage, InitiatingMessage: &v}
-				r, err := s20.ValidateMessage(&pdu)
+				pdu := s15.X2APPDU{Choice: s00.X2APPDUChoiceInitiatingMessage, InitiatingMessage: &v}
+				r, err := s16.ValidateMessage(&pdu)
 				if err != nil {
 					t.Fatal(err)
 				}
 				apiHas(t, r, s00.ValueIDMismatch)
-				_, err = s20.NewX2APPDUInitiatingMessage(v)
-				var build *s12.BuildError
+				_, err = s16.NewX2APPDUInitiatingMessage(v)
+				var build *s08.BuildError
 				if !errors.As(err, &build) {
 					t.Fatal("PDU builder accepted selector mismatch")
 				}
@@ -64,15 +64,15 @@ func TestAllOutcomeSelectors(t *testing.T) {
 		})
 		t.Run("successful", func(t *testing.T) {
 			wire := listByteapiMust(successful.MarshalAPER())
-			var received s18.SuccessfulOutcome
+			var received s14.SuccessfulOutcome
 			if _, err := received.UnmarshalAPER(wire); err != nil {
 				t.Fatal(err)
 			}
-			for _, v := range []s18.SuccessfulOutcome{successful, received} {
+			for _, v := range []s14.SuccessfulOutcome{successful, received} {
 				original := v.ProcedureCode
 				v.ProcedureCode++
 				bb := aper.NewBitBuffer()
-				apiRefused(t, s18.X2apInternalSuccessfulOutcomeMarshalAPERTo(&v, bb))
+				apiRefused(t, s14.X2apInternalSuccessfulOutcomeMarshalAPERTo(&v, bb))
 				if bb.BitPos() != 0 {
 					t.Fatal("emitted envelope bits before selector refusal")
 				}
@@ -80,14 +80,14 @@ func TestAllOutcomeSelectors(t *testing.T) {
 					_, err := v.MarshalAPER(options...)
 					apiRefused(t, err)
 				}
-				pdu := s19.X2APPDU{Choice: s00.X2APPDUChoiceSuccessfulOutcome, SuccessfulOutcome: &v}
-				r, err := s20.ValidateMessage(&pdu)
+				pdu := s15.X2APPDU{Choice: s00.X2APPDUChoiceSuccessfulOutcome, SuccessfulOutcome: &v}
+				r, err := s16.ValidateMessage(&pdu)
 				if err != nil {
 					t.Fatal(err)
 				}
 				apiHas(t, r, s00.ValueIDMismatch)
-				_, err = s20.NewX2APPDUSuccessfulOutcome(v)
-				var build *s12.BuildError
+				_, err = s16.NewX2APPDUSuccessfulOutcome(v)
+				var build *s08.BuildError
 				if !errors.As(err, &build) {
 					t.Fatal("PDU builder accepted selector mismatch")
 				}
@@ -99,15 +99,15 @@ func TestAllOutcomeSelectors(t *testing.T) {
 		})
 		t.Run("unsuccessful", func(t *testing.T) {
 			wire := listByteapiMust(unsuccessful.MarshalAPER())
-			var received s14.UnsuccessfulOutcome
+			var received s10.UnsuccessfulOutcome
 			if _, err := received.UnmarshalAPER(wire); err != nil {
 				t.Fatal(err)
 			}
-			for _, v := range []s14.UnsuccessfulOutcome{unsuccessful, received} {
+			for _, v := range []s10.UnsuccessfulOutcome{unsuccessful, received} {
 				original := v.ProcedureCode
 				v.ProcedureCode++
 				bb := aper.NewBitBuffer()
-				apiRefused(t, s14.X2apInternalUnsuccessfulOutcomeMarshalAPERTo(&v, bb))
+				apiRefused(t, s10.X2apInternalUnsuccessfulOutcomeMarshalAPERTo(&v, bb))
 				if bb.BitPos() != 0 {
 					t.Fatal("emitted envelope bits before selector refusal")
 				}
@@ -115,14 +115,14 @@ func TestAllOutcomeSelectors(t *testing.T) {
 					_, err := v.MarshalAPER(options...)
 					apiRefused(t, err)
 				}
-				pdu := s19.X2APPDU{Choice: s00.X2APPDUChoiceUnsuccessfulOutcome, UnsuccessfulOutcome: &v}
-				r, err := s20.ValidateMessage(&pdu)
+				pdu := s15.X2APPDU{Choice: s00.X2APPDUChoiceUnsuccessfulOutcome, UnsuccessfulOutcome: &v}
+				r, err := s16.ValidateMessage(&pdu)
 				if err != nil {
 					t.Fatal(err)
 				}
 				apiHas(t, r, s00.ValueIDMismatch)
-				_, err = s20.NewX2APPDUUnsuccessfulOutcome(v)
-				var build *s12.BuildError
+				_, err = s16.NewX2APPDUUnsuccessfulOutcome(v)
+				var build *s08.BuildError
 				if !errors.As(err, &build) {
 					t.Fatal("PDU builder accepted selector mismatch")
 				}

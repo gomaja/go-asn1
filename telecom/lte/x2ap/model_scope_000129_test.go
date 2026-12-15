@@ -4,17 +4,17 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s09 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s09"
+	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
 	runtime "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 func TestBitStringStorageOutsideValueIsIgnored(t *testing.T) {
-	c := s09.TransportLayerAddressCodec()
-	encoder := *s09.X2apInternalTransportLayerAddressValueCodecFieldEncode(&c)
+	c := s06.TransportLayerAddressCodec()
+	encoder := *s06.X2apInternalTransportLayerAddressValueCodecFieldEncode(&c)
 	calls := 0
-	*s09.X2apInternalTransportLayerAddressValueCodecFieldEncode(&c) = func(v runtime.BitString, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+	*s06.X2apInternalTransportLayerAddressValueCodecFieldEncode(&c) = func(v runtime.BitString, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
 		calls++
 		return encoder(v, fresh, budget)
 	}

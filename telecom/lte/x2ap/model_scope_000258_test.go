@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 )
 
-func seNBModificationRequestIEFieldfreshMust(value s12.SeNBModificationRequestIEField, err error) s12.SeNBModificationRequestIEField {
+func seNBModificationRequestIEFieldfreshMust(value s08.SeNBModificationRequestIEField, err error) s08.SeNBModificationRequestIEField {
 	if err != nil {
 		panic(err)
 	}

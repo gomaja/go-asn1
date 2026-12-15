@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/integer_int64_boundary_test.go; SHA-256 9035f08ff2f8a6466c44f62e16938eccfbbb2c41e7906b09aa6956502c52c6dd.
+// Runtime source: runtime/uper/integer_int64_boundary_test.go; SHA-256 d7fa3f58147f1be6d43296f63776ddcade6f46aed56028be5e0428213c25812b.
 package uper
 
 import (
@@ -116,7 +116,7 @@ func FuzzUnconstrainedInt64MatchesBigInteger(f *testing.F) {
 	f.Fuzz(func(t *testing.T, wire []byte) {
 		for _, aligned := range []bool{false} {
 			_ = aligned
-			bigValue, bigErr := decodeBigTwosComplement(NewBitBufferFromBytes(wire), aligned)
+			bigValue, bigErr := decodeBigTwosComplement(NewBitBufferFromBytes(wire))
 			if bigErr != nil {
 				continue
 			}

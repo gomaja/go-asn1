@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/operation_budget.go; SHA-256 104aa1c7880bdece74f5160a5cbd3e92331137bee6050d6714bdbb8d24ed3d8f.
+// Runtime source: runtime/aper/operation_budget.go; SHA-256 445416ac17adeff77d3edfb04fbb66cc9d99e325772ba585343c85b84708f33c.
 package aper
 
 import (
@@ -77,8 +77,14 @@ func (bb *BitBuffer) resourceError(message string) error {
 	}
 	location := Location{}
 	budget.locating = true
-	if budget.reading && bb.BitPos() >= 0 {
-		location.Spans, location.HasWireLocation = originalRange(bb, uint64(bb.BitPos()), uint64(bb.BitPos()))
+	reader := bb
+	// Snapshot copies share the decode budget but have no cursor. Locate
+	// their failure at the complete root reader's consumed boundary.
+	if budget.reading && !reader.sourceReader && budget.owner != nil && budget.owner.nextBuffer > 0 && len(budget.owner.buffers) != 0 {
+		reader = &budget.owner.buffers[0]
+	}
+	if budget.reading && reader.BitPos() >= 0 {
+		location.Spans, location.HasWireLocation = originalRange(reader, uint64(reader.BitPos()), uint64(reader.BitPos()))
 	}
 	budget.locating = false
 	budget.err = &DecodeError{Kind: Limit, Location: location, Err: fmt.Errorf("%w: %s", ErrResourceLimit, message)}

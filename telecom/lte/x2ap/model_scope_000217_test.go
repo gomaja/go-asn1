@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func eNBConfigurationUpdatefreshMust(value s19.ENBConfigurationUpdate, err error) s19.ENBConfigurationUpdate {
+func eNBConfigurationUpdatefreshMust(value s15.ENBConfigurationUpdate, err error) s15.ENBConfigurationUpdate {
 	if err != nil {
 		panic(err)
 	}

@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/replay.go; SHA-256 e55c0f2ec0362b490bb027a93cf337483efe60dae1fa6855fcc68164a5594eca.
+// Runtime source: runtime/aper/replay.go; SHA-256 2a1d063f3594e95fa9ec5b4f0732ae2975cbecd9822e6a4c2d480a14baa34469.
 package aper
 
 import (
@@ -608,7 +608,7 @@ func (o *semanticArena) buffer(data []byte, parent *BitBuffer) *BitBuffer {
 			bb = new(BitBuffer)
 		}
 	}
-	*bb = BitBuffer{data: data, budget: &o.budget, sourceReader: true, ownedInput: parent == nil || parent.ownsInput()}
+	*bb = BitBuffer{data: data, budget: &o.budget, sourceReader: true, ownedInput: parent == nil && sameInput(data, o.original) || parent != nil && parent.ownsInput()}
 	if len(data) > int(^uint(0)>>1)/8 {
 		bb.invalidLength = true
 	} else {

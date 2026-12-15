@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
 )
 
-func sgNBModificationRequestAcknowledgefreshMust(value s18.SgNBModificationRequestAcknowledge, err error) s18.SgNBModificationRequestAcknowledge {
+func sgNBModificationRequestAcknowledgefreshMust(value s14.SgNBModificationRequestAcknowledge, err error) s14.SgNBModificationRequestAcknowledge {
 	if err != nil {
 		panic(err)
 	}

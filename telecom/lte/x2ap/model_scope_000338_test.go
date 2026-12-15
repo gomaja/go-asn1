@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
 )
 
-func eNDCConfigurationUpdateAcknowledgeIEFieldfreshMust(value s18.ENDCConfigurationUpdateAcknowledgeIEField, err error) s18.ENDCConfigurationUpdateAcknowledgeIEField {
+func eNDCConfigurationUpdateAcknowledgeIEFieldfreshMust(value s13.ENDCConfigurationUpdateAcknowledgeIEField, err error) s13.ENDCConfigurationUpdateAcknowledgeIEField {
 	if err != nil {
 		panic(err)
 	}

@@ -4,13 +4,13 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 func TestReplayReplacementAndCopyGraphs(t *testing.T) {
-	c := s14.CriticalityDiagnosticsIEListCodec()
+	c := s10.CriticalityDiagnosticsIEListCodec()
 	wire := replayListWire(t, 2)
 	a, _, err := c.DecodeAPER(wire)
 	if err != nil {

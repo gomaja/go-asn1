@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/contained.go; SHA-256 beb3aae64455a2eb8c5e1a867e7ccd5487789aadcfbb54f58c06f87e5f5bb99c.
+// Runtime source: runtime/uper/contained.go; SHA-256 daf96defa47c9e4a9150e24b4d575f0a18a87969bce7e97824b5161b9c6a2e4f.
 package uper
 
 import (
@@ -29,9 +29,7 @@ import (
 // stay fail-closed in each mode. A deferred value keeps its exact raw bits and
 // re-encodes to them while unchanged (see Deferred).
 //
-// The modes apply to generated UPER decoders. Generated APER decoders always
-// decode contained values eagerly, and their UnmarshalAPERWithOptions rejects
-// the other modes (see BitBuffer.SetDecodeOptionsAligned).
+// SetDecodeOptions checks the mode and required deferral log before decoding.
 type ContainedDecoding uint8
 
 const (
@@ -211,9 +209,6 @@ func CaptureDeferredBits(bb *BitBuffer, root string) (FinalPadding, error) {
 	if err := bb.checkRecoveryBits(0); err != nil {
 		return FinalPadding{}, err
 	}
-	if err := bb.checkContainedDecoding(); err != nil {
-		return FinalPadding{}, err
-	}
 	final, err := CaptureContainedBits(bb)
 	if err != nil {
 		return FinalPadding{}, err
@@ -274,22 +269,6 @@ func (log *DeferralLog) append(records []Deferral) {
 type pendingDeferral struct {
 	record Deferral
 	err    *runtime.DecodePathError
-}
-
-// checkContainedDecoding rejects a decode with an unknown ContainedDecoding,
-// or one that defers without a log to report to.
-func (bb *BitBuffer) checkContainedDecoding() error {
-	switch bb.contained {
-	case Eager:
-		return nil
-	case DeferOnError, DeferAll:
-		if bb.trace == nil || bb.trace.deferrals == nil {
-			return fmt.Errorf("%w: ContainedDecoding %v requires DecodeOptions.Deferrals", ErrInvalidValue, bb.contained)
-		}
-		return nil
-	default:
-		return fmt.Errorf("%w: unknown %v", ErrInvalidValue, bb.contained)
-	}
 }
 
 // ContainedSite is the state of one contained value's decode. A generated

@@ -3,7 +3,7 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
@@ -13,7 +13,7 @@ func TestZeroUnionMatchesNoRow(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if s18.X2apInternalHandoverRequestIEValueMatchesID((s18.HandoverRequestIEValue{}), 0, budget) {
+	if s13.X2apInternalHandoverRequestIEValueMatchesID((s13.HandoverRequestIEValue{}), 0, budget) {
 		t.Fatal("a zero union matched id zero without an arm")
 	}
 }

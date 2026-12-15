@@ -1,0 +1,986 @@
+{
+  "version": 1,
+  "generator": "s1ap",
+  "files": [
+    {
+      "path": "s1ap/asn1_wire_vectors_test.go",
+      "sha256": "ff0de367cd9426192bbaf9ab8f2af69964dbe630eb7be59689e1f2170be9db8a",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/concrete_specializations_test.go",
+      "sha256": "dddd8a2ff55ea7e4eb31c017164387f74fd32ad024c34a21f81b09d4adb482df",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/doc.go",
+      "sha256": "61dfc57b1154393edbc1a17d1b5d7132068fade4822a91a14fdd35cc9ba1b535",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/facade.go",
+      "sha256": "b34e0b6bb1fa59c2392ed0cf832e5da9c7bbf500a5a608c51dae908c3c2f23ac",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s00/generated.go",
+      "sha256": "4ae87cdb03b11342fcd01fbcdb0c0af46ab4dbf9ef966d962ec6f33aacf9d74c",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s01/generated.go",
+      "sha256": "8403a97c85a6ad1f1f00d02729e6932f6b314b67f0d435ec2d0b044b8e57ce94",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s02/generated.go",
+      "sha256": "f2fb3fc0f59814bebd05642a978c122e22cc1953c15fe56229050f5f00880530",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s03/generated.go",
+      "sha256": "b7fee95ca0982ee82fb7d44dd82a22c4c7f474a41e04866a6b4267b84bf43da4",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s04/generated.go",
+      "sha256": "8c70761d65a752af5e5de9e0d8d2cfc87151e4f2596d2e24c018a27352aac35e",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s05/generated.go",
+      "sha256": "b770c207526d2347ae648f31a16a7fe60e22b20bf330bece69d751effe35fa3a",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s06/generated.go",
+      "sha256": "e40b7dd35011ad50b0af7ddb252783956ad8ea0ae0ae04499ee1a606b9171467",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s07/generated.go",
+      "sha256": "38574bd31074f85b90904deee3152c50559070ce0de0abba1ae83497aea0b471",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s08/generated.go",
+      "sha256": "7217d410dc6ee3e4f8f7f4c0717e23079301ed44543c5082f62f7700c752a7e4",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s09/generated.go",
+      "sha256": "1ce31d52a99402d99ae8bfb1d2dbab5e89d41a364c7cffc118eaae687a9f70e2",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s10/generated.go",
+      "sha256": "2d4a9673bfc20d7ab07a123c2a85c440a0d575e02e5726c8f84a56c34112b568",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s11/generated.go",
+      "sha256": "257ed1f818d513204debfe4da7823f6faa0b34033c40b31b412052c32cde6abb",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s12/generated.go",
+      "sha256": "963c87925a133ed83251b7cb6f46b6d420d9a2f74dbbfd61379360ac47a4bd88",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s13/generated.go",
+      "sha256": "7d845c2a24a3ed2f38d31d90260f628c694dd5acf698a045feddf77977b77831",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s14/generated.go",
+      "sha256": "8f82f910159ddf9fb3e3d82c34899904f60cafc637e1c5fd52ce6ef0fe6443bf",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s15/generated.go",
+      "sha256": "175d408292bf2c90d912db77490e7643f52ca1c9b7a32e849239479b7682f262",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s16/generated.go",
+      "sha256": "4721fd46fafbd42931802ce00588fe4bad108c20880c2ccccebf11ae1cff82e9",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s17/generated.go",
+      "sha256": "32b629ceeffdded68c82d7e7aacfaf3408c5e169f1a8b077a90cff1dc1c05e60",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s18/generated.go",
+      "sha256": "246d94f94071218c1f6b6b906d2c2037341e515ec097bb10de700264beac81b5",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s19/generated.go",
+      "sha256": "5229aeb0522868d04132074a20e1b037a8f2a044a2ed633d5b9a73e610766293",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s20/generated.go",
+      "sha256": "4a62c5d8b8806bd85899b4f534ba2722043e140486ea4b3b560d571c2d2f3b31",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s21/generated.go",
+      "sha256": "ebc0aadab6697b98bc01f6b33af42326e399b4be56918aace35f5e9bf55e381a",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s22/generated.go",
+      "sha256": "0df7a16c28629ad93f9a123d2f551e58bfdf92d071e343aeb32906a11009ff2f",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s23/generated.go",
+      "sha256": "6e66926e9c00908e9a205dd4516b1e1cc2230ce313cf7bbd818080783031ea1e",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s24/generated.go",
+      "sha256": "59891a02becba734ab2c67fe6237151c8189b7a9d4dff28f00d7225f1382da01",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s25/generated.go",
+      "sha256": "455c3916b8a46436a650bbc7bb5e6d8f5102e6fe389167e6f14b149cab97734b",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s26/generated.go",
+      "sha256": "cf14b7aba27df865316e1ba3de8c556269db03317720bbafd305c7efacb08f7f",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s27/generated.go",
+      "sha256": "4a1142e1de524b0d1905cb9cc95978329016b03384e88e62a5da250b329fbfda",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s28/generated.go",
+      "sha256": "c0c9b782e2736ee043a533d9938f0dd8e6707ebc6a1b1ef93bfc00f0cbc59785",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s29/generated.go",
+      "sha256": "132785fb0d02eefa983f6b4b1a3691d5237232ad2f8a86f2f7eda05628f0ea56",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s30/generated.go",
+      "sha256": "f75761caf99223b82c413031d57aceef6b790b3c0b919a91af5bba6d662a5a3c",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s31/generated.go",
+      "sha256": "8da4c2e0e473fe25b9deb7bc8facfcd7229df3e85fd90d932ab733fa13a1bae3",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s32/generated.go",
+      "sha256": "ade4e2ea64bd3dee731f0622e35bd61312ffca7f51c26dd26c6f148d306748d6",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s33/generated.go",
+      "sha256": "ab13a22dd266eac92e51f169b9bc9674c77d8773bf10ccfe82c52a5e8b68676d",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s34/generated.go",
+      "sha256": "2f224b57bfe50e6dac68faa4170b0d40257312134393dc2a3cbdc42cd7f10bf9",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s35/generated.go",
+      "sha256": "1b248e4b8395053da15acb9ebda1ce5047ddc19d705c9171112eb0f554779d40",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s36/generated.go",
+      "sha256": "f84af8a4e3f2c3d64a8c1164acd7a4c41a7f2d6a11f9033ffd54c088deb110df",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s37/generated.go",
+      "sha256": "5678743e32f13ff8534ad928674678acb0752f6c069817731176015a70621c3c",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s38/generated.go",
+      "sha256": "5efb70ce8d778b4658b456e16a2ed7a6625b6f9e2202eea3d96dfab2aaf9900a",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s39/generated.go",
+      "sha256": "8a27aa6e6208bbf1a0484c77c95ed240d9523d65019ebce6836acf13a9872f2f",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s40/generated.go",
+      "sha256": "378a86c1ccce19c1ca8c9057393487b875ca703f9d92efb82a9d924f7e770261",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s41/generated.go",
+      "sha256": "fc6859c713d3a733ebabf7b4501758f74c27d65355be0f40d1eaca7a099a8122",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s42/generated.go",
+      "sha256": "e25587960602744944af5174ff9634cb8b412a12cb1013a500e2ffefc4418770",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s43/generated.go",
+      "sha256": "aaf564382daca35bdeeead0784541869ba650c311eba632acab68739b8350655",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s44/generated.go",
+      "sha256": "9c73c8a6eb8aacc1311cc66ea54b5bf7de82650d798257b844b27bc2b9c8a31b",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s45/generated.go",
+      "sha256": "30e8909a50a3ecf62ca5de5de43d80dce271c98602c4e0ad00692ba1cf2b2dd2",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s46/generated.go",
+      "sha256": "f8af416e9fc4e4a7e9e0415baa4cdb3812589c79a76b99cb5465ceb73f499362",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s47/generated.go",
+      "sha256": "78e96c43f1660d9d0a2d8127eb494d8f58c2be9370819f14fc9f6f85a9fde75c",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s48/generated.go",
+      "sha256": "383049d2d7db76df594b121e1dcc9bf4a70f61f3f1878c34eb2b9a722ca7460c",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s49/generated.go",
+      "sha256": "08dd08fb93ebad0d495252c1e7c47faf7b0c2f883042300f727c2b59355ecd12",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s50/generated.go",
+      "sha256": "c0044ef99c57252ffdbb8e8df32a870b1811c4e9c6937ed12d6504e7d09c9656",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s51/generated.go",
+      "sha256": "0349d11c6ae1559cdd0bb4fbd74a9fa6bb9646f4b5295c09f7a9e2924410ff6b",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s52/generated.go",
+      "sha256": "171f06bf4edb6e91f6227b91c6313b259213b4d17dfe7c1c1eb20587d1eb6b17",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s53/generated.go",
+      "sha256": "6bffa81bd33284ae9008537a6ecdce21b884a1f83dee787769c424ed167da977",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s54/generated.go",
+      "sha256": "86c01cbd4c1efa143594072903bc0046c7e5951692aeec206a5598199fb35745",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s55/generated.go",
+      "sha256": "bb70138242fd22ee9a83386510e352f0c551eeae6d537c7054b048730d1eebd9",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s56/generated.go",
+      "sha256": "566e239735905a228aad1598cc04200277b0cf1535f738e0ecf6ff1fe9c3cd85",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s57/generated.go",
+      "sha256": "d95396930933432fda67edb21b12e85435c22daf5359d0635f782ea9c302ecc8",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s58/generated.go",
+      "sha256": "e188999739b8c096751a9a76c82c757412009d266265aec134459cff88df8771",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s59/generated.go",
+      "sha256": "57068527da48b84483344153010e361fcb348812bcfff8dda9afc7e4820752f5",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s60/generated.go",
+      "sha256": "975d0dfef8b1aaf2cf1031da42b1bdbeb6068fdd0511542fadab2244c8bc7dca",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s61/generated.go",
+      "sha256": "10c76a8bfdc69eebe42456a002c71b2772a8b80beb92ec342af3e77aa34c74a0",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s62/generated.go",
+      "sha256": "cb8285d7f831e46a49bf2181a47767ddce1bd649b07a8cfd9bcb74b6a0ab1e73",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s63/generated.go",
+      "sha256": "4796af9474e77c78ad881d18e3c7950c3a5bcd55d370cd826cea80e8804eff56",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s64/generated.go",
+      "sha256": "fc74948b4cef8f89c9f94f29b87d501b54c6fe1f2b3fcaf1ae36477cb3ee781d",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s65/generated.go",
+      "sha256": "80e027358d46089db54902e71cdfcc9d70790100dfddf8940802cd1ab330c811",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s66/generated.go",
+      "sha256": "66c5c51884f3e611677389ef19542320be1fac5d3d91f61fef6c2e70b863948e",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/internal/s67/generated.go",
+      "sha256": "9f8d39fbd37e9031e4f069ffe2f8ba540e7a157a865b4e4708b95b028e8c8791",
+      "role": "source"
+    },
+    {
+      "path": "s1ap/runtime/aper/aligned_bitstring_test.go",
+      "sha256": "f4d56f043ee4cd81c6246384a212ecf123b5bc8c7a788b3a36d1e8858a7407b3",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/allocation.go",
+      "sha256": "b2ab267ecc021306adde342960637526420b83bc03247b0ba336da1d96784121",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/aper.go",
+      "sha256": "66b3514c51e995c583dfab05442ea5765624044843f20f56f2d1a88ce344f87f",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/big_width_test.go",
+      "sha256": "2011ec5a9baf9e1d25fc4cdf32e3c35e995120361ee546d98feb1fab62d94ce8",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/bitbuffer.go",
+      "sha256": "9371334931e0a626e7b01b479f3fbf9f0164b9945f170271cd6325fd9c07ce9c",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/bitbuffer_arithmetic_test.go",
+      "sha256": "e6f58b292aee14e44f510d3149708a5af04a461b6321115479ddb447481e5f6e",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/carrier_order_test.go",
+      "sha256": "390a2a1ec640becf207bf06ac3876e52d6fc1257c95bb03229b6d28439546b81",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/charstring.go",
+      "sha256": "e145da835379fe1dd0324699f89ddea044c73152dc1f9322564bfbd7201e5cb3",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/charstring_ported_test.go",
+      "sha256": "b889210905ff2c63dbd7588bfddab194a75ea8e8a969fdfdd4eb25651c76d331",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/choice_extension.go",
+      "sha256": "4126cf84d56cfaf313d42adc58cdabb45f1ce7d5e6ca143becae245e92bc2b1b",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/complete_encoding_test.go",
+      "sha256": "e68b63aba441c02da82ebc846dbe399601039b7aa4f0599680433de4f5e170c1",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/decode_error.go",
+      "sha256": "a75ed76d1252260fc49175962c36eb7c943b114d7e322ad036625da1656046f7",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/decode_limits.go",
+      "sha256": "0e33694470863dec3c27a7cee369e86f739977c7d897f7bfb3e8abc3bd3ff64b",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/decode_limits_test.go",
+      "sha256": "4017ad6dcad3c8b29a3b5d5c752671c876e559198af583a252267d29db16c058",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/edited_copy_test.go",
+      "sha256": "0e73d57d9076a02d38a2c0783ceabb932592f6ace30ad7ceefaceae8587ca6ef",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/errors.go",
+      "sha256": "8e646d5548090d1cb383feee1fbe5d0498215ba59d64a883e1bd9356388e9bb7",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/extension_additions.go",
+      "sha256": "2c79e87586f4c234a7ce335a0092072513d1dad8036ef8946e2906e0a87b7199",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/extension_additions_test.go",
+      "sha256": "f30d8558332b6a78990ecd1345d6c9e8f2495a638af36b2b9d17677cffa9d52f",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/finish_allocation_test.go",
+      "sha256": "766f81f8b10d65150d0b0190d10c76157b4230a3fc86f9f799d4ae902d0e827d",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/fragment.go",
+      "sha256": "9ac2dc2c3ee6cba7cc8749ca8670f68d17639c8cf1f1e929f6ea93c23c8f18ad",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/fragment_test.go",
+      "sha256": "41bb08a74613521b13e7af15d41cf4b5fc7a0253e18cdbf128e93187908340b1",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/generated_helpers_test.go",
+      "sha256": "d4fd7abd92d80ee37bb4fb63c1ec5fbe5f9f428e77facc4e08419bd6a9280355",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/guard_census_test.go",
+      "sha256": "3719fa10e7782250aa99ac10a72b560bbf7ffdd368cc4e4cdef2f1d561f5a333",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/image_encode_budget_test.go",
+      "sha256": "1000ab456cbbf6ff1958de6307ac9d4990b11f754fcfbd89ade0e8a22d93252b",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/indexed_observation_test.go",
+      "sha256": "49d4dc31dd954018bd84793dccff019031d954047a058a865904fdeb7e879028",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/integer_big.go",
+      "sha256": "b01449b18ce8308e81aa1f4953a58580757f020fdc78267d322e3173ea80db0b",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/integer_big_test.go",
+      "sha256": "8eb0c7eaaf209413cbc876a1eb87f0c2346f6c96ec6945d48e519439f13c7c2e",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/integer_budget_test.go",
+      "sha256": "c8e59d74e6a859aa15ec31af7b44da90e9812ba59fbfdcd9ab6833d1c844f1a7",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/integer_contents.go",
+      "sha256": "1899e1c3e32a3cc96a3dada95d9d44dd3888435248c4b0b8ee2e9ae3f2fdf33e",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/integer_int64_boundary_test.go",
+      "sha256": "47eb95bc47a4d6064cfb8877f5070b858db79d57f16db6a62a8c58f6db3ccfca",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/integer_set.go",
+      "sha256": "3f3100f9d89c7d963e7ded06c2f59a7686e5e3ce37da865391ec1e5c7679e4ad",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/integer_set_ported_test.go",
+      "sha256": "48bbc9f5c64530b331fe8613970e6437ae40b2efd67694c0610244bf7659a8ce",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/integer_uint64.go",
+      "sha256": "eb044ed173b536c719094d70c7153019358f2111f9f0aa189393ff0dad982296",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/limits.go",
+      "sha256": "658f505984f2353278c1e8e3458d08bc4d0a904ff224323bf8eb2213c42eca2d",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/limits_operation_test.go",
+      "sha256": "f49438cdc4f45569b1847916b4be68339e076b300cf8a7aef21fca43e90a7b4b",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/location.go",
+      "sha256": "df1bd145ffb61014394b024999f3fe1c781240c9b5bdc567d9c5c96debee8853",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/location_context_test.go",
+      "sha256": "ff800c553048e0316a246888c7a1fa7cd6f16f98d4b370578ca65d6d6dd243ae",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/lppa_closure_test.go",
+      "sha256": "34bf65f556b2017218eae0bc0a9953b2e9d21f32dee471df2a320e952c7433f2",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/minimal_integer_octets_test.go",
+      "sha256": "ee2d4c6fff605cf6a509b4ceb1d7acde4f83c68ce55ad81a65518b3dd24bc727",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/modes_test.go",
+      "sha256": "974ea0b0557ee7fc37775e8d18bcc5c04b5a1ba175c5dcfc2c2a7c758e638a1f",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/normally_small_length_test.go",
+      "sha256": "304979bcefe02fc72a070a117314eba416ff5434626f603991da9606370350cd",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/normally_small_nonnegative_test.go",
+      "sha256": "857d50aab77799da26dd0cebf135c919cbe23386296d711af7d520e0655b7797",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/observation_location_test.go",
+      "sha256": "946823ec05d70fe92bd463b211a8f00e987bbcc2ec72edd295fb362cddcae61a",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/oid.go",
+      "sha256": "9292a52cdcac17c41547b5ee4a78b5a9fb3801cbc2d307fb8e082c91f33e252f",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/opaque.go",
+      "sha256": "4fe02ffcb7d67966cf8b9e77e85b482919f4249fc64dbb5bc543060699d0c0a9",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/opaque_build_output_test.go",
+      "sha256": "2d1905e73615c17a4788c96f5a55a1e95c2acf8596f4831f7a9fc2566ea83e4b",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/opaque_location_test.go",
+      "sha256": "930ced875a5402ef96aeaa1b19890447372567913528ad7a71d0c9196ffc0609",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/operation_budget.go",
+      "sha256": "a0ac71955989427dbfa28e2e65de73acc1564062f80b59df134cbcf213338a4a",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/operation_error.go",
+      "sha256": "0d919dcf10231e3558fead726623c65c334572d99874b2465f291dcd482ac737",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/options.go",
+      "sha256": "854fc0a6bcc374ae277466bae710aca8abaf28f72746443a8be8b4159d3af076",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/options_api.go",
+      "sha256": "d5eafe6ae527529a123548e7af0e0e03c5ff39a0d58493dbcb19eae0339088b2",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/owned_fragments.go",
+      "sha256": "6155fae9f2c7f03da9ace340c9db1e6146d9662c5d013383a3ffb21fe447ae5c",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/owned_fragments_test.go",
+      "sha256": "80a0329f79d3c275a1de883b918b4446c8edb786277dd981a51c444009a588d2",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/owned_reader_writes_test.go",
+      "sha256": "99479d35d3e35599e4c75f690189ece7718cad6ba60648d4dfc2246e9acc13dd",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/owned_value_storage_test.go",
+      "sha256": "5334c96b388b0bc9f0ad687dbe555ff48b3cf941363a4887c055072543ebaab4",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/owned_views_test.go",
+      "sha256": "7d6c12e2accf81163d894d6b1d36bca3da8463f630ae01b9502c1568fcd93192",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/padding_preserve_test.go",
+      "sha256": "42182aaf274815e5bb9636503a758ac78fb51297a933cf5ee1d32fd8904f5c6f",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/padding_public_test.go",
+      "sha256": "b93f49d97a0ce523b445c520f3231bf5a01295ef8badd058de99964223488c96",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/padding_reservation_test.go",
+      "sha256": "9fa1844fbe6dbaf0737fbea4eb37a72072235f68b4df465f835fee7888699f88",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/ported_guards_test.go",
+      "sha256": "0f8a9e12b4ef8584b6aa29f7113688713128a682c4f3dfeb1bc8fbf0a46aef11",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/primitives.go",
+      "sha256": "f42fa54683203fc9871f0264b3f691e854edaf4cac48ed11e736163d532a1d39",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/range_error.go",
+      "sha256": "fa0bf4ae597dfba2077e3c23de527b296edf63c5c905463419d01b2d995ab021",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/read_work.go",
+      "sha256": "b5b0eb05fa276e75209059dcbcf293c73be51e7d7f050ea24916ab5608cf4528",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/readbytes_fast_test.go",
+      "sha256": "0750e40a0207b993b96d0949275e6819651882579f35bafb97c459ade8c4ac57",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/received_budget_regression_test.go",
+      "sha256": "80bfd2f7af66630b613b31c1a2de6d9210c6493cd46680384d53c176b985a780",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/replay.go",
+      "sha256": "c5c658f329e69e78b8ac86d64918a2769e9f7a2a4a98c5c9d2973abc107e0147",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/replay_copy_test.go",
+      "sha256": "2fc3d4029854b3184bb8d24fb27d95f37282c199546b705f5fae324ca62c216d",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/replay_cost_test.go",
+      "sha256": "1f638269201a641718cd486482f79171397fcc522cbd19b33e2e7ebf28057551",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/replay_limits.go",
+      "sha256": "7ab05c06ebead76bf8f785f375d1c2b8d4cee5e238cf29dc8893af0e20049200",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/replay_test.go",
+      "sha256": "f0ec747462410ff14e635cca33d4ae58306b063e293f897466eade1369a42b4d",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/s1ap_closure_test.go",
+      "sha256": "71789c297e99b045347241ef476fc0e72c693dba885f0af24244d36f124498bc",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/s1ap_strict_fields_test.go",
+      "sha256": "8686a8c0d4349f8d07d3a8bbaceca6f6af98213bf98f72d8808fd347aee6bb15",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/sequence_extension.go",
+      "sha256": "837c940be0b40b0c0f2eb5db2e910de01fbe530c564bbad80f9b9d99bc5b60d7",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/sequence_extension_ownership_test.go",
+      "sha256": "ac2f894974bc3d78e575a3bf2488fdb527161fe2fa598aba5d8e298a5d805593",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/source_rule.go",
+      "sha256": "833375d3c0781e392bfcf69755b7e0cdc768a79c454f6da0d254484c5e3aa2c0",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/strict_checks_test.go",
+      "sha256": "10746c625b53ad3723f93839783429760c0b64c03dffe3dfbbb443726da06f5f",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/strict_padding_test.go",
+      "sha256": "a04e9b921895de6beca2a90b3508c01c2c55da816dc4d0552876f78e8cb6b9ca",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/strict_regression_test.go",
+      "sha256": "e50faa92dc7397500ff842e9799253132af33d9b9f538d88f6abc80a537f93e6",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/terminal_padding.go",
+      "sha256": "84e0ec5471cf0d61744aba870d481a9715a6de0605c0f55dd96ced476e2bdf2f",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/terminal_padding_tolerance_test.go",
+      "sha256": "8327546795d35fadb73cfce8d53a81138767e496afec8ce89f8e2c44e17275d3",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/terminal_padding_type.go",
+      "sha256": "2d7f8719d8bb063b69a731e0d505de76e51843a14c53b514780ca5a614cc8c87",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/test_helpers_test.go",
+      "sha256": "7a7666d1838f3ea673f7c3affa3ebb27515a7938d7b3cc58f5c18bbc7ffacaa3",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/tolerance.go",
+      "sha256": "9618a4775647cb227923194a93d8ba862522ff77d0bb69f079a720a5a2e2f277",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/typed_api_test.go",
+      "sha256": "000b747fad6c337c045a0cef95aaafec73d33301941c0ae8dc9951f546bc32fb",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/unmapped_padding_test.go",
+      "sha256": "8c21763cc731cb91aee92b59b658cc097e195f60b0466963877b71771170870a",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/aper/wire_span.go",
+      "sha256": "6251f033c08158fb616db6ada9894e10139f4035a2816b26cd470855883fdf35",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/decode_path.go",
+      "sha256": "43d326b5db0486ace9bf4408cb138fb61d175ec7ef40bec0bf7dea55ab501a46",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/decode_path_test.go",
+      "sha256": "f038471186809e690df6676f0e839950ffd29a514a5ce05b1cfa369cb7dd9261",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/guard_census_test.go",
+      "sha256": "31d36e8e6c681bce64157bde1252b2732f1a024beed88a6e11efc982e954ddab",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/integer_value.go",
+      "sha256": "84921133b5fbea23202a8ce9eea4bcf608f36355fa4633b04cd0b2ab7f6064a2",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/integer_value_test.go",
+      "sha256": "f5a5859b1c0130ca5c783468102616f7b0292007560156ff638bba1036b36c81",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/interfaces_test.go",
+      "sha256": "ac58fcf8b70227d297dd947cea1990603aa62835929b10fbaa1c319fd3d39c27",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/oid.go",
+      "sha256": "d866b09d9423db8b7f4cc60311d6bc5d2fe79a4c924e582f8335384451dbd4e9",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/oid_limits_test.go",
+      "sha256": "ae6e0df4d5af10c20f5c84bfaf9cf7c6bcfc6d01a81fcd5638953d942a847973",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/per_choice.go",
+      "sha256": "9260ee4e78ea482caf527ffd4c54f184c02069358c228331aa89b091031274ef",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/time.go",
+      "sha256": "ab2a31686c11021396a15c6a779c29388d64b70c98bc117ec72095997a054922",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/time_test.go",
+      "sha256": "cc7953635d9fd912e6867f5fc9e6d905eb890307dbe83846c4a76f98bfeadbde",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/types.go",
+      "sha256": "6a0f3f16c4ef9502eed0ef232118b163373357dda00ccccc6c253cd4f6ccbce0",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/types_test.go",
+      "sha256": "5375d0cd368c75f014a292ed7803bbc17983bf70bd5cdd1a2cb4e91aad01f642",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/runtime/value_guards_test.go",
+      "sha256": "594bd370b3617566bf676193c72af6a266acc39d1221791f05a59036f478e4c8",
+      "role": "runtime"
+    },
+    {
+      "path": "s1ap/selected_union_test.go",
+      "sha256": "fb1e2e59b122b79fd4f2b520adc02b72383ce09f10da82933c3ed5c48a5f1fca",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_bound_tables_test.go",
+      "sha256": "81c937b21318a36ed25523c60f893c324ec4476f81e3a9091745a5c91bf63edf",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_builder_reservations_test.go",
+      "sha256": "ea5b0d0e890ecceb1079d1b468e229f7a4cee422102846329b5a99ddd34d59ca",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_consistency_test.go",
+      "sha256": "56779fc9a88aaf9f993fed571ff72608feb761a2eb67d60e6a06b2e140c59c25",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_envelope_consistency_test.go",
+      "sha256": "fbf83edfe6be93f9b3aff95aeced1b1b46a1c3bb8af86cc737c55762006f0e0a",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_fresh_construction_test.go",
+      "sha256": "2e7324234202e0c329aeb083cc9cbef3fbde2271df94409858d9cd895a387110",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_known_choices_test.go",
+      "sha256": "fe79e04d61fe88cbbef4876c78815077500107260023624a14dbdd6b6b7571c5",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_malformed_test.go",
+      "sha256": "3a4fb9c228d1ec96a22877d8a3e809e1951b10ff6b2bb5e3b3e6419ad7ce0422",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_nested_without_replay_test.go",
+      "sha256": "9b98ac5b174762517c8d8f81aad7d56be54976e47b567a11dc877eba81b8d6e1",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_opaque_reader_test.go",
+      "sha256": "a4e86e55e1f6d33cb31cdcffc443cc93e0afa20dbc979a231a50f97ff607bcb4",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_payload_test.go",
+      "sha256": "ba3811d3b1e3408238e3a9f81273a7f549bf670f58674c0fc807eddc0444e68d",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_private_limits_test.go",
+      "sha256": "13c22fb7420d66b2d0a961a08ae3e96a255a6cae4684804b7142f21d915abcd0",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_received_budget_test.go",
+      "sha256": "cc1bf9db3342402d02429767ecd45633c005419b94336d98f339b32b44fbd3c4",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_receiver_mode_test.go",
+      "sha256": "22a877823ade9dfe0c583449653607e543c1a52ab765f54882bb45c0320dbb5f",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_replay_allocations_test.go",
+      "sha256": "0c6cbe880df8d77bc318ddf4d99258848700f7709bb0aef12418d8d67e528c02",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_replay_context_test.go",
+      "sha256": "1c198d1dd76db149d0b596196c344eb83f7a7d0d6a110c8eaa9a27f4b319591d",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_replay_semantics_test.go",
+      "sha256": "fd20526e1aca1ee455aecec27579bb82a4817fef81232fdec97965598fb7e082",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_replay_test.go",
+      "sha256": "64f79c1925473fed837f4e6f4346df80d2298e62000ed96a14f8cf6adaa6700a",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_s1ap_strict_source_test.go",
+      "sha256": "7ed2505bc538a9a133a35fc83d3eef7475dd02ab9abc03fd6af3b62bdbfc1abd",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_strict_padding_test.go",
+      "sha256": "11c62136808daba2f49725d2a6fab2d34d1389792d534e4aad322d3cdec6ffbb",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_table_limits_test.go",
+      "sha256": "ecb22452b311faf1a40459c367488f4b8d68998c79a31c4469dd471491bf095c",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_validation_test.go",
+      "sha256": "e8d6a3c0ebe6c23a1ec837e2f8bd5e4286343516fd2a68ffca7b536a22e66f48",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/typed_without_replay_census_test.go",
+      "sha256": "adfcabfca4977c6782efdc3904c570ea80eb7580eb7a3a3d85e930c31afd9663",
+      "role": "test"
+    },
+    {
+      "path": "s1ap/validation_edge_cases_test.go",
+      "sha256": "145d92d75707eeb10210ef4fafbf8d975efd34e3cb2f5f12cc5004b76d08a95f",
+      "role": "test"
+    }
+  ]
+}

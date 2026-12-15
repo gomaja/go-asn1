@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func uEContextReleasefreshMust(value s19.UEContextRelease, err error) s19.UEContextRelease {
+func uEContextReleasefreshMust(value s15.UEContextRelease, err error) s15.UEContextRelease {
 	if err != nil {
 		panic(err)
 	}

@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 )
 
-func conditionalHandoverCancelIEFieldfreshMust(value s14.ConditionalHandoverCancelIEField, err error) s14.ConditionalHandoverCancelIEField {
+func conditionalHandoverCancelIEFieldfreshMust(value s10.ConditionalHandoverCancelIEField, err error) s10.ConditionalHandoverCancelIEField {
 	if err != nil {
 		panic(err)
 	}

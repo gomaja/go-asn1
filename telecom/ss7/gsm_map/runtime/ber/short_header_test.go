@@ -1,11 +1,12 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/short_header_test.go; SHA-256 e8fe444087e28aff07e59e3c9f66cf1a98a0fc061d3bb76f41b3312b319cda64.
+// Runtime source: runtime/ber/short_header_test.go; SHA-256 81b22354fbe54566cb8e7563715a789d2b6c2edf726fc092be793e065cf65ee7.
 package ber
 
 import (
 	"bytes"
 	"errors"
+	"math"
 	"testing"
 
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime/tag"
@@ -88,8 +89,6 @@ func TestShortTLVCapacityErrorsAndFallbacks(t *testing.T) {
 		want  []byte
 	}{
 		{"high tag", tag.Tag{Class: tag.ClassContextSpecific, Number: 31}, []byte{0xa5}, []byte{0x9f, 0x1f, 1, 0xa5}},
-		{"negative tag", tag.Tag{Number: -1}, []byte{0xa5}, []byte{0xff, 1, 0xa5}},
-		{"nonstandard class", tag.Tag{Class: 4, Number: 4}, []byte{0xa5}, []byte{4, 1, 0xa5}},
 		{"long length", wireTag, bytes.Repeat([]byte{0xa5}, 128), append([]byte{4, 0x81, 0x80}, bytes.Repeat([]byte{0xa5}, 128)...)},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -130,5 +129,83 @@ func TestShortImplicitTagUsesOneOwnedAllocation(t *testing.T) {
 		if !bytes.Equal(retained, test.want) {
 			t.Fatal("retagged output retains caller storage")
 		}
+	}
+}
+
+func TestInvalidTagEncoding(t *testing.T) {
+	for _, invalid := range []tag.Tag{{Number: -1}, {Class: 4, Number: 4}, {Class: 255, Number: 128}} {
+		check := func(name string) func([]byte, error) {
+			return func(wire []byte, err error) {
+				t.Helper()
+				if wire != nil || !errors.Is(err, ErrInvalidValue) {
+					t.Errorf("%s with %v: got %x, %v, want no output and ErrInvalidValue", name, invalid, wire, err)
+				}
+			}
+		}
+		child := []byte{4, 1, 0xa5}
+		check("TLV")(EncodeTLV(invalid, []byte{0xa5}))
+		check("long TLV")(EncodeTLV(invalid, make([]byte, 128)))
+		check("constructed")(EncodeConstructed(invalid, child))
+		check("indefinite")(EncodeConstructedIndefinite(invalid, child))
+		check("explicit")(EncodeExplicitTagWithClass(invalid.Class, invalid.Number, child))
+		check("implicit")(EncodeImplicitTagWithClass(invalid.Class, invalid.Number, child))
+		check("linear begin")(EncodeLinear(func(e *LinearEncoder) error {
+			return e.End(e.Begin(invalid))
+		}))
+		check("linear override")(EncodeLinear(func(e *LinearEncoder) error {
+			e.OverrideNextTag(invalid, true)
+			return e.End(e.Begin(tag.Tag{Number: tag.TagSequence}))
+		}))
+		check("linear overridden begin")(EncodeLinear(func(e *LinearEncoder) error {
+			e.OverrideNextTag(tag.Tag{Class: tag.ClassApplication}, false)
+			return e.End(e.Begin(invalid))
+		}))
+		check("linear nested override")(EncodeLinear(func(e *LinearEncoder) error {
+			e.OverrideNextTag(tag.Tag{Class: tag.ClassApplication}, false)
+			e.OverrideNextTag(invalid, false)
+			e.Append(child)
+			return nil
+		}))
+		check("linear append")(EncodeLinear(func(e *LinearEncoder) error {
+			e.OverrideNextTag(invalid, false)
+			e.Append(child)
+			return nil
+		}))
+	}
+}
+
+func TestNegativeLength(t *testing.T) {
+	for _, n := range []int{-1, -5, math.MinInt} {
+		if got, err := EncodeLengthChecked(n); got != nil || !errors.Is(err, ErrInvalidValue) {
+			t.Errorf("EncodeLengthChecked(%d) = %x, %v", n, got, err)
+		}
+		if got := EncodeLength(n); got != nil {
+			t.Errorf("EncodeLength(%d) = %x", n, got)
+		}
+	}
+}
+
+func TestLongHeaderAllocations(t *testing.T) {
+	var identifier, length []byte
+	maxTag := tag.Tag{Class: tag.ClassPrivate, Number: math.MaxInt}
+	allocs := testing.AllocsPerRun(1000, func() {
+		var err error
+		identifier, err = maxTag.Encode()
+		if err != nil {
+			t.Fatal(err)
+		}
+		length, err = EncodeLengthChecked(math.MaxInt)
+		if err != nil {
+			t.Fatal(err)
+		}
+	})
+	if allocs > 2 {
+		t.Errorf("maximum tag and length took %.0f allocations, want at most two", allocs)
+	}
+	if got, n, err := DecodeTag(identifier); err != nil || got != maxTag || n != len(identifier) {
+		t.Fatalf("maximum tag %x: %v, %d, %v", identifier, got, n, err)
+	}
+	if got, indef, n, err := DecodeLength(length); err != nil || indef || got != math.MaxInt || n != len(length) {
+		t.Fatalf("maximum length %x: %d, %t, %d, %v", length, got, indef, n, err)
 	}
 }

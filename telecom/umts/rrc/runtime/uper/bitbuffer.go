@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/bitbuffer.go; SHA-256 884f6d5e2f2e2e89df052b78f8ef11e8c027ccb54a29db1a51a962e48855f9b2.
+// Runtime source: runtime/uper/bitbuffer.go; SHA-256 bc571d3031f0d4b1c7d8c13c390d3c0ab23a96d189103bd5cd6928d41821ed2e.
 package uper
 
 import (
@@ -125,10 +125,7 @@ const DefaultMaxZeroWidthCharacters = 1 << 20
 // the outermost input, whose end alone can cut an extension addition short
 // under TruncatedExtensionTolerance.
 func (bb *BitBuffer) SetDecodeOptions(options DecodeOptions) error {
-	if err := validateContainedBitsPolicy(options.ContainedBitsTolerance); err != nil {
-		return err
-	}
-	limits, err := effectiveDecodeLimits(options.Limits)
+	limits, err := validateDecodeOptions(options)
 	if err != nil {
 		*bb.decodeBudget() = DecodeBudget{limits: DefaultDecodeLimits(), err: err}
 		return err
@@ -146,11 +143,6 @@ func (bb *BitBuffer) SetDecodeOptions(options DecodeOptions) error {
 	}
 	return nil
 }
-
-// SetDecodeOptionsAligned starts a top-level APER decode with options.
-// Generated APER decoders decode contained values eagerly and accept only the
-// final padding of X.691 (02/2021) 11.1.3.1, so TrailingBitsTolerance and a
-// ContainedDecoding other than Eager are rejected rather than ignored.
 
 // InheritDecodeOptions starts a contained decode with the parent's receiver
 // options, shared resource budget, field path and pending records. For an

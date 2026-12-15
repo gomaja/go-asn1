@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/truncated_test.go; SHA-256 7e94df02685fece51359fee9bc601a7dff7619841cbfe5f05542b000793cb401.
+// Runtime source: runtime/uper/truncated_test.go; SHA-256 7f6f2b6c9d5ac4a30751e4827b47896189177b3f68a324943b8c61759e8dd363.
 package uper
 
 import (
@@ -342,16 +342,16 @@ func TestTruncatedExtensionInvalidDeterminantIsAnError(t *testing.T) {
 	if err := bb.SetDecodeOptions(DecodeOptions{TruncatedExtensionTolerance: &ToleranceLog{}}); err != nil {
 		t.Fatal(err)
 	}
-	if missing, cut := openTypeCut(*bb, false); cut || missing != 0 {
+	if missing, cut := openTypeCut(*bb); cut || missing != 0 {
 		t.Fatalf("non-minimal determinant read as a cut: %d %v", missing, cut)
 	}
 	// A first fragment of 16K octets followed by a cut determinant.
 	data := make([]byte, 1+16384)
 	data[0] = 0xc1
-	if missing, cut := openTypeCut(*NewBitBufferFromBytes(data), false); !cut || missing != -1 {
+	if missing, cut := openTypeCut(*NewBitBufferFromBytes(data)); !cut || missing != -1 {
 		t.Fatalf("cut after a full fragment = %d %v", missing, cut)
 	}
-	if missing, cut := openTypeCut(*NewBitBufferFromBytes(data[:100]), false); !cut || missing != 8*(16384-99) {
+	if missing, cut := openTypeCut(*NewBitBufferFromBytes(data[:100])); !cut || missing != 8*(16384-99) {
 		t.Fatalf("cut inside a fragment = %d %v", missing, cut)
 	}
 }

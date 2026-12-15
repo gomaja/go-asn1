@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/replay.go; SHA-256 dacef469b92a821be334d91b58c11f779c7d4af0d18ee0473712582ac7d21b50.
+// Runtime source: runtime/aper/replay.go; SHA-256 2bb6bf3b84a56ef8d6c5374939b7ffed81e53a23cf5c11d930cc61ce5dbd1c6b.
 package aper
 
 import (
@@ -619,12 +619,12 @@ func (o *semanticArena) buffer(data []byte, parent *BitBuffer) *BitBuffer {
 		bb = &o.buffers[o.nextBuffer]
 		o.nextBuffer++
 	} else {
-		if NewBudgetBuffer(&o.budget).ChargeAllocation(1, 64) != nil {
+		if ChargeValue(NewBudgetBuffer(&o.budget), BitBuffer{}) != nil {
 			return &BitBuffer{budget: &o.budget}
 		}
 		bb = new(BitBuffer)
 	}
-	*bb = BitBuffer{sourceReader: true, data: data, budget: &o.budget}
+	*bb = BitBuffer{sourceReader: true, ownedInput: parent == nil && sameInput(data, o.original) || parent != nil && parent.ownsInput(), data: data, budget: &o.budget}
 	if len(data) > int(^uint(0)>>1)/8 {
 		bb.invalidLength = true
 	} else {
@@ -647,7 +647,9 @@ func SemanticCaptureFor(state DecodeState) SemanticCapture {
 	}
 	return SemanticCapture{owner: state.settings.owner}
 }
-func (bb *BitBuffer) ownsInput() bool { return bb.budget != nil && bb.budget.owner != nil }
+func (bb *BitBuffer) ownsInput() bool {
+	return bb.sourceReader && bb.ownedInput && bb.budget != nil && bb.budget.owner != nil
+}
 
 // OwnInt64 supplies mutable source scalar storage from the decode's owner.
 // After its small inline capacity, each additional scalar has its own storage.

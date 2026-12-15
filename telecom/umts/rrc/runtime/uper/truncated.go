@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/truncated.go; SHA-256 176ee4ee7ef247c4f3980d689ceda29ec0ccbb177c27a1cdae5b63b4dede2536.
+// Runtime source: runtime/uper/truncated.go; SHA-256 0f907094bdcc56cd300f93a98fb9dc08f30b2ecbc5e081d33a84858342b974df.
 package uper
 
 import (
@@ -29,7 +29,6 @@ type ExtensionAdditions struct {
 	// length, bitmap that of the first bitmap bit and end the position after
 	// the last one.
 	start, root, bitmap, end int
-	aligned                  bool
 	present                  []bool
 	cut                      *truncatedExtension
 	recovered                bool
@@ -50,14 +49,8 @@ func BeginExtensionAdditions(bb *BitBuffer) ExtensionAdditions {
 // DecodeBitmap reads the extension bitmap that follows the root components
 // (X.691 (02/2021) 19.8), as DecodeExtensionBitmap does.
 func (a *ExtensionAdditions) DecodeBitmap(bb *BitBuffer) (int64, []bool, error) {
-	return a.decodeBitmap(bb, DecodeExtensionBitmap, false)
-}
-
-// DecodeBitmapAligned is the APER form of DecodeBitmap.
-
-func (a *ExtensionAdditions) decodeBitmap(bb *BitBuffer, decode func(*BitBuffer) (int64, []bool, error), aligned bool) (int64, []bool, error) {
-	a.root, a.aligned = bb.bitPos, false
-	count, present, err := decode(bb)
+	a.root = bb.bitPos
+	count, present, err := DecodeExtensionBitmap(bb)
 	a.end, a.present = bb.bitPos, present
 	if err == nil && len(present) <= a.end {
 		a.bitmap = a.end - len(present)
@@ -91,7 +84,7 @@ func (a *ExtensionAdditions) receive(bb *BitBuffer, index int64) bool {
 	if index < 0 || index >= int64(len(a.present)) || bb.invalidLength || bb.bitLen%8 != 0 || bb.bitLen/8 != len(bb.data) {
 		return true
 	}
-	missing, cut := openTypeCut(*bb, a.aligned)
+	missing, cut := openTypeCut(*bb)
 	if !cut {
 		return true
 	}
@@ -194,14 +187,14 @@ func copyBits(to, from *BitBuffer, count int) error {
 
 // openTypeCut reports whether the open type at the read position of reader,
 // a copy of the decoding buffer, runs past the end of its input: the walk of
-// its length determinants and fragments is the one DecodeOpenType and
-// DecodeOpenTypeAligned make (X.691 (02/2021) 11.2.1, 11.9.3.8), with the
+// its length determinants and fragments follows DecodeOpenType
+// (X.691 (02/2021) 11.2.1, 11.9.3.8), with the
 // contents skipped. missing is the number of bits the cut fragment lacks, or
 // -1 when the input ends inside a length determinant. Any other error is left
 // for the read itself to report.
-func openTypeCut(reader BitBuffer, aligned bool) (missing int, cut bool) {
+func openTypeCut(reader BitBuffer) (missing int, cut bool) {
 	missing = -1
-	_, err := decodeLengthFragmentsBounded(&reader, false, math.MaxInt64, func(_ int64, length int64) error {
+	_, err := decodeLengthFragmentsBounded(&reader, math.MaxInt64, func(_ int64, length int64) error {
 		if length < 0 || length > int64(math.MaxInt/8) {
 			return ErrInvalidValue
 		}
@@ -304,8 +297,7 @@ func AppendTruncatedExtension(bb *BitBuffer, final FinalPadding) {
 
 // AppendExtensionRecovery replays bounded-addition recovery for the value
 // whose encoder began at start. Comparing its exact span prevents a changed
-// length from matching only a suffix of the old typed encoding. APER also
-// requires the same starting alignment (X.691 (02/2021) 11.1.4, 11.2.2).
+// length from matching only a suffix of the old typed encoding.
 // An outer-input cut is handled separately by AppendTruncatedExtension.
 func AppendExtensionRecovery(bb *BitBuffer, final FinalPadding, start int) {
 	if !final.Recovered() || final.Truncated() {

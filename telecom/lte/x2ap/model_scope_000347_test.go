@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
 )
 
-func eNDCCellActivationResponsefreshMust(value s18.ENDCCellActivationResponse, err error) s18.ENDCCellActivationResponse {
+func eNDCCellActivationResponsefreshMust(value s14.ENDCCellActivationResponse, err error) s14.ENDCCellActivationResponse {
 	if err != nil {
 		panic(err)
 	}

@@ -1,6 +1,6 @@
 // Code generated from LPP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/integer_twos.go; SHA-256 6e5c3fd2ef86e2f8e7d0c00ff2ad112c105dfc6877dbbf983c13f349d167ffc5.
+// Runtime source: runtime/uper/integer_twos.go; SHA-256 885be33c82a333d866fdea334a494def3c122740002fe7918983d0c9b97f5e99.
 package uper
 
 import (
@@ -13,7 +13,7 @@ import (
 // outside the generated int64 API without truncating its diagnostic.
 // X.691 (02/2021) §11.8 requires minimal two's-complement contents.
 func decodeBigTwosComplement(bb *BitBuffer) (*big.Int, error) {
-	data, err := decodeLengthDelimitedOctets(bb, false)
+	data, err := decodeLengthDelimitedOctets(bb)
 	if err != nil {
 		return nil, err
 	}

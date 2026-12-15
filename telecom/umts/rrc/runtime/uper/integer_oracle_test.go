@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/integer_oracle_test.go; SHA-256 cad034605608af583a57433551ffe756adf2349a4fde8661bb676e37e4ccc947.
+// Runtime source: runtime/uper/integer_oracle_test.go; SHA-256 7798bf5ec9632895cfb808929e2b3e085d9c357213b2c83860575228cbebc315.
 package uper
 
 import (
@@ -14,7 +14,7 @@ func encodeBigTwosComplement(bb *BitBuffer, value *big.Int, aligned bool) error 
 	if err != nil {
 		return err
 	}
-	return encodeLengthDelimitedOctets(bb, data, false)
+	return encodeLengthDelimitedOctets(bb, data)
 }
 
 func encodeTestIntegerBig(bb *BitBuffer, value *big.Int, lower, upper *int64, extensible bool) error {

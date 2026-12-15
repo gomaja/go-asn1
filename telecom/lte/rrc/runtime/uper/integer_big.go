@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/integer_big.go; SHA-256 a06c610856f8d5a16ef86fbb7626d44c9a6fe221dd78749736b3287c8feabb95.
+// Runtime source: runtime/uper/integer_big.go; SHA-256 9ab57836154a916c36651fbfe09385c275c1015ed114beb42e23811f1e38f1b0.
 package uper
 
 import (
@@ -12,27 +12,15 @@ import (
 // EncodeIntegerBig encodes an arbitrary-width INTEGER using unaligned PER.
 // See ITU-T X.691 (02/2021), clauses 11.4, 11.7-11.9, and 13.
 func EncodeIntegerBig(bb *BitBuffer, value *big.Int, lower, upper *int64, extensible bool) error {
-	return encodeIntegerBig(bb, value, lower, upper, extensible, false)
+	return encodeIntegerBigBounds(bb, value, bigIntFromInt64Pointer(lower), bigIntFromInt64Pointer(upper), extensible)
 }
 
 // DecodeIntegerBig decodes an arbitrary-width INTEGER using unaligned PER.
 func DecodeIntegerBig(bb *BitBuffer, lower, upper *int64, extensible bool) (*big.Int, error) {
-	return decodeIntegerBig(bb, lower, upper, extensible, false)
+	return decodeIntegerBigBounds(bb, bigIntFromInt64Pointer(lower), bigIntFromInt64Pointer(upper), extensible)
 }
 
-// EncodeIntegerBigUint64RootAligned is the APER form of EncodeIntegerBigUint64Root.
-
-// DecodeIntegerBigUint64RootAligned is the APER form of DecodeIntegerBigUint64Root.
-
-func encodeIntegerBig(bb *BitBuffer, value *big.Int, lower, upper *int64, extensible, aligned bool) error {
-	return encodeIntegerBigBounds(bb, value, bigIntFromInt64Pointer(lower), bigIntFromInt64Pointer(upper), extensible, false)
-}
-
-func decodeIntegerBig(bb *BitBuffer, lower, upper *int64, extensible, aligned bool) (*big.Int, error) {
-	return decodeIntegerBigBounds(bb, bigIntFromInt64Pointer(lower), bigIntFromInt64Pointer(upper), extensible, false)
-}
-
-func encodeIntegerBigBounds(bb *BitBuffer, value, lower, upper *big.Int, extensible, aligned bool) error {
+func encodeIntegerBigBounds(bb *BitBuffer, value, lower, upper *big.Int, extensible bool) error {
 	if value == nil {
 		return fmt.Errorf("%w: INTEGER value is nil", ErrInvalidValue)
 	}
@@ -45,26 +33,26 @@ func encodeIntegerBigBounds(bb *BitBuffer, value, lower, upper *big.Int, extensi
 			return err
 		}
 		if !inRoot {
-			return encodeBigTwosComplement(bb, value, false)
+			return encodeBigTwosComplement(bb, value)
 		}
 	}
 	if lower != nil && upper != nil {
-		return encodeConstrainedBig(bb, value, lower, upper, false)
+		return encodeConstrainedBig(bb, value, lower, upper)
 	}
 	if lower != nil {
 		if value.Cmp(lower) < 0 {
 			return fmt.Errorf("%w: %s below lower bound %s", ErrConstraintViolation, value, lower)
 		}
 		offset := new(big.Int).Sub(new(big.Int).Set(value), lower)
-		return encodeLengthDelimitedOctets(bb, minimalBigUnsignedBytes(offset), false)
+		return encodeLengthDelimitedOctets(bb, minimalBigUnsignedBytes(offset))
 	}
 	if upper != nil && value.Cmp(upper) > 0 {
 		return fmt.Errorf("%w: %s above upper bound %s", ErrConstraintViolation, value, upper)
 	}
-	return encodeBigTwosComplement(bb, value, false)
+	return encodeBigTwosComplement(bb, value)
 }
 
-func decodeIntegerBigBounds(bb *BitBuffer, lower, upper *big.Int, extensible, aligned bool) (*big.Int, error) {
+func decodeIntegerBigBounds(bb *BitBuffer, lower, upper *big.Int, extensible bool) (*big.Int, error) {
 	if lower != nil && upper != nil && lower.Cmp(upper) > 0 {
 		return nil, fmt.Errorf("%w: invalid INTEGER range [%s..%s]", ErrInvalidValue, lower, upper)
 	}
@@ -74,7 +62,7 @@ func decodeIntegerBigBounds(bb *BitBuffer, lower, upper *big.Int, extensible, al
 			return nil, err
 		}
 		if outside {
-			value, err := decodeBigTwosComplement(bb, false)
+			value, err := decodeBigTwosComplement(bb)
 			if err == nil {
 				err = rejectRootValueInExtension(value, integerBigInRootBounds(value, lower, upper))
 			}
@@ -82,10 +70,10 @@ func decodeIntegerBigBounds(bb *BitBuffer, lower, upper *big.Int, extensible, al
 		}
 	}
 	if lower != nil && upper != nil {
-		return decodeConstrainedBig(bb, lower, upper, false)
+		return decodeConstrainedBig(bb, lower, upper)
 	}
 	if lower != nil {
-		data, err := decodeLengthDelimitedOctets(bb, false)
+		data, err := decodeLengthDelimitedOctets(bb)
 		if err != nil {
 			return nil, err
 		}
@@ -95,7 +83,7 @@ func decodeIntegerBigBounds(bb *BitBuffer, lower, upper *big.Int, extensible, al
 		value := new(big.Int).SetBytes(data)
 		return value.Add(value, lower), nil
 	}
-	value, err := decodeBigTwosComplement(bb, false)
+	value, err := decodeBigTwosComplement(bb)
 	if err != nil {
 		return nil, err
 	}
@@ -119,7 +107,7 @@ func integerBigInRootBounds(value, lower, upper *big.Int) bool {
 	return upper == nil || value.Cmp(upper) <= 0
 }
 
-func encodeConstrainedBig(bb *BitBuffer, value, lower, upper *big.Int, aligned bool) error {
+func encodeConstrainedBig(bb *BitBuffer, value, lower, upper *big.Int) error {
 	rangeValue := new(big.Int).Sub(new(big.Int).Set(upper), lower)
 	if rangeValue.Sign() < 0 {
 		return fmt.Errorf("%w: invalid INTEGER range [%s..%s]", ErrInvalidValue, lower, upper)
@@ -137,7 +125,7 @@ func encodeConstrainedBig(bb *BitBuffer, value, lower, upper *big.Int, aligned b
 
 }
 
-func decodeConstrainedBig(bb *BitBuffer, lower, upper *big.Int, aligned bool) (*big.Int, error) {
+func decodeConstrainedBig(bb *BitBuffer, lower, upper *big.Int) (*big.Int, error) {
 	rangeValue := new(big.Int).Sub(new(big.Int).Set(upper), lower)
 	if rangeValue.Sign() < 0 {
 		return nil, fmt.Errorf("%w: invalid INTEGER range [%s..%s]", ErrInvalidValue, lower, upper)
@@ -197,16 +185,16 @@ func readBigBits(bb *BitBuffer, bitCount int) (*big.Int, error) {
 	return value, nil
 }
 
-func encodeBigTwosComplement(bb *BitBuffer, value *big.Int, aligned bool) error {
+func encodeBigTwosComplement(bb *BitBuffer, value *big.Int) error {
 	data, err := minimalBigTwosComplement(value)
 	if err != nil {
 		return err
 	}
-	return encodeLengthDelimitedOctets(bb, data, false)
+	return encodeLengthDelimitedOctets(bb, data)
 }
 
-func decodeBigTwosComplement(bb *BitBuffer, aligned bool) (*big.Int, error) {
-	data, err := decodeLengthDelimitedOctets(bb, false)
+func decodeBigTwosComplement(bb *BitBuffer) (*big.Int, error) {
+	data, err := decodeLengthDelimitedOctets(bb)
 	if err != nil {
 		return nil, err
 	}

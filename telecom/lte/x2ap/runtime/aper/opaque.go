@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/opaque.go; SHA-256 9d228f2aaa2f01d1238a82f07dd4ce54984f26dddf67cb3dfc6c40b05a36f92d.
+// Runtime source: runtime/aper/opaque.go; SHA-256 75cc671819d591105bf016d2ae1eee6b3cf8a3dadaca860afd7acad591a47bb1.
 package aper
 
 import (
@@ -239,7 +239,7 @@ func (v OpaqueOpenType) ChildDecodeBuffer() *BitBuffer {
 	if err := ChargeValue(v.parent, BitBuffer{}); err != nil {
 		return NewNestedDecodeBuffer(nil, v.parent)
 	}
-	child := NewOwnedNestedDecodeBuffer(v.bytes, v.parent)
+	child := NewNestedDecodeBuffer(v.bytes, v.parent)
 	if v.hasPayloadBase {
 		budget := child.decodeBudget()
 		if budget.origin == nil {
@@ -305,14 +305,12 @@ func newOpaqueOpenTypeWithSettings(data []byte, options decodeSettings) (OpaqueO
 	if err := parent.setDecodeSettingsAligned(options); err != nil {
 		return OpaqueOpenType{}, err
 	}
-	// Public standalone contents share counters, but are not part of the
-	// operation's original image. They always need their own storage.
-	parent.ownedInput = false
+	// The public budget cursor remains on the supplied data. Standalone
+	// contents have separate storage so writing that cursor cannot edit them.
 	if err := parent.ChargeAllocation(uint64(len(data)), 1); err != nil {
 		return OpaqueOpenType{}, err
 	}
 	value := NewOpaqueOpenType(data)
-	parent.data = value.bytes
 	value.parent = parent
 	// The standalone selected value starts at bit zero of this complete input
 	// (X.691 (02/2021) §11.2.1), rather than an unmapped scratch buffer.
