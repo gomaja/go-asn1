@@ -4,41 +4,40 @@ package x2ap
 
 import (
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s02 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s02"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s01 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s01"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
-	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
-	s16 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s16"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	runtime "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 func TestIEExtensionAndPrivateSelectors(t *testing.T) {
-	field := errorIndicationIEFieldapiMust(s11.ErrorIndicationIEs().Cause().New(apiCause()))
+	field := errorIndicationIEFieldapiMust(s08.ErrorIndicationIEs().Cause().New(apiCause()))
 	field.Id = 17
 	bb := aper.NewBitBuffer()
-	apiRefused(t, s11.X2apInternalErrorIndicationIEFieldMarshalAPERTo(&field, bb))
+	apiRefused(t, s08.X2apInternalErrorIndicationIEFieldMarshalAPERTo(&field, bb))
 	if bb.BitPos() != 0 {
 		t.Fatal("emitted IE bits")
 	}
-	body := s19.ErrorIndication{ProtocolIEs: s11.ErrorIndicationIEContainer{field}}
-	r, err := s19.ValidateErrorIndication(&body)
+	body := s15.ErrorIndication{ProtocolIEs: s08.ErrorIndicationIEContainer{field}}
+	r, err := s15.ValidateErrorIndication(&body)
 	if err != nil {
 		t.Fatal(err)
 	}
 	apiHas(t, r, s00.ValueIDMismatch)
-	extension := traceActivationExtIEsExtFieldapiMust(s16.TraceActivationExtIEs().TraceCollectionEntityURI().New("https://example.invalid/trace"))
+	extension := traceActivationExtIEsExtFieldapiMust(s11.TraceActivationExtIEs().TraceCollectionEntityURI().New("https://example.invalid/trace"))
 	extension.Id++
 	bb = aper.NewBitBuffer()
-	apiRefused(t, s16.X2apInternalTraceActivationExtIEsExtFieldMarshalAPERTo(&extension, bb))
+	apiRefused(t, s11.X2apInternalTraceActivationExtIEsExtFieldMarshalAPERTo(&extension, bb))
 	if bb.BitPos() != 0 {
 		t.Fatal("emitted extension bits")
 	}
-	trace := s16.TraceActivation{IEExtensions: s16.TraceActivationExtIEsExtContainer{extension}}
-	r = s12.ValidationReport{Complete: true}
-	s16.X2apInternalWalkValidationTraceActivation(&trace, &r, "TraceActivation", false)
+	trace := s11.TraceActivation{IEExtensions: s11.TraceActivationExtIEsExtContainer{extension}}
+	r = s08.ValidationReport{Complete: true}
+	s11.X2apInternalWalkValidationTraceActivation(&trace, &r, "TraceActivation", false)
 	apiHas(t, r, s00.ValueIDMismatch)
 	for _, id := range []s00.PrivateIEID{privateIEIDapiMust(s00.NewPrivateIEIDLocal(1)), privateIEIDapiMust(s00.NewPrivateIEIDGlobal(runtime.MustObjectIdentifier("1.2.3")))} {
 		private := privateMessageIEsValuePrivateIEFieldapiMust(s00.PrivateMessageIEs().NewOpaque(id, s00.CriticalityIgnore, []byte{0}))
@@ -53,13 +52,13 @@ func TestIEExtensionAndPrivateSelectors(t *testing.T) {
 		if bb.BitPos() != 0 {
 			t.Fatal("emitted private IE bits")
 		}
-		message := s19.PrivateMessage{PrivateIEs: s00.PrivateMessageIEsValuePrivateIEContainer{private}}
-		r, err = s19.ValidatePrivateMessage(&message)
+		message := s15.PrivateMessage{PrivateIEs: s00.PrivateMessageIEsValuePrivateIEContainer{private}}
+		r, err = s15.ValidatePrivateMessage(&message)
 		if err != nil {
 			t.Fatal(err)
 		}
 		apiHas(t, r, s00.ValueIDMismatch)
-		if _, err := s19.NewPrivateMessage(message.PrivateIEs); err == nil {
+		if _, err := s15.NewPrivateMessage(message.PrivateIEs); err == nil {
 			t.Fatal("private builder accepted mismatch")
 		}
 		if _, err := private.Id.UnmarshalAPER(original); err != nil {
@@ -70,10 +69,10 @@ func TestIEExtensionAndPrivateSelectors(t *testing.T) {
 		}
 	}
 	// Empty-table opaque values retain their selector just as typed values do.
-	opaque := criticalityDiagnosticsExtIEsExtFieldapiMust(s06.CriticalityDiagnosticsExtIEs().NewOpaque(65532, s00.CriticalityIgnore, []byte{0}))
+	opaque := criticalityDiagnosticsExtIEsExtFieldapiMust(s04.CriticalityDiagnosticsExtIEs().NewOpaque(65532, s00.CriticalityIgnore, []byte{0}))
 	opaque.Id--
 	bb = aper.NewBitBuffer()
-	apiRefused(t, s02.X2apInternalCriticalityDiagnosticsExtIEsExtFieldMarshalAPERTo(&opaque, bb))
+	apiRefused(t, s01.X2apInternalCriticalityDiagnosticsExtIEsExtFieldMarshalAPERTo(&opaque, bb))
 	if bb.BitPos() != 0 {
 		t.Fatal("emitted opaque extension bits")
 	}

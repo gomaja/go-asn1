@@ -6,7 +6,7 @@ import (
 	bytes "bytes"
 	hex "encoding/hex"
 	errors "errors"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	reflect "reflect"
 	testing "testing"
@@ -23,7 +23,7 @@ func TestRecordedTerminalPaddingTwoOccurrences(t *testing.T) {
 	wire[prefix-1] = 13
 	wire[len(wire)-1] |= 1
 	wire[len(wire)-6] |= 1
-	var value s19.X2APPDU
+	var value s15.X2APPDU
 	report, err := value.UnmarshalAPER(wire, aper.WithNonzeroTerminalPadding())
 	if err != nil || len(report.Observations) != 2 || len(report.Deviations) != 0 {
 		t.Fatalf("two occurrences: wire=%x report=%+v error=%v", wire, report, err)
@@ -39,7 +39,7 @@ func TestRecordedTerminalPaddingTwoOccurrences(t *testing.T) {
 	if err != nil || !bytes.Equal(replay, wire) {
 		t.Fatalf("two-value replay=%x %v", replay, err)
 	}
-	var limited s19.X2APPDU
+	var limited s15.X2APPDU
 	report, err = limited.UnmarshalAPER(wire, aper.WithNonzeroTerminalPadding(), aper.WithLimits(aper.Limits{MaxReports: 1}))
 	if !errors.Is(err, aper.ErrLimit) || len(report.Observations) != 1 || limited.InitiatingMessage != nil {
 		t.Fatalf("report limit: %+v %v", report, err)

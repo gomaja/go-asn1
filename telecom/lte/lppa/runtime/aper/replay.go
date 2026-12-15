@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/replay.go; SHA-256 078c81db71fcacc076c3a9e3f05ccbda6e82aae1bcc22b8467c8aed79754382d.
+// Runtime source: runtime/aper/replay.go; SHA-256 2794c09fa410ea127f2e0815bc2cd430218c4e16f1ded7efec4be1bb5d7b2bb0.
 package aper
 
 import (
@@ -659,7 +659,7 @@ func (o *semanticArena) buffer(data []byte, parent *BitBuffer) *BitBuffer {
 		}
 		bb = new(BitBuffer)
 	}
-	*bb = BitBuffer{data: data, budget: &o.budget}
+	*bb = BitBuffer{sourceReader: true, ownedInput: parent == nil && sameInput(data, o.original) || parent != nil && parent.ownsInput(), data: data, budget: &o.budget}
 	if len(data) > int(^uint(0)>>1)/8 {
 		bb.invalidLength = true
 	} else {
@@ -682,7 +682,9 @@ func SemanticCaptureFor(options DecodeState) SemanticCapture {
 	}
 	return SemanticCapture{owner: decodeOwner(options)}
 }
-func (bb *BitBuffer) ownsInput() bool { return bb.budget != nil && bb.budget.owner != nil }
+func (bb *BitBuffer) ownsInput() bool {
+	return bb.sourceReader && bb.ownedInput && bb.budget != nil && bb.budget.owner != nil
+}
 
 // OwnInt64 supplies mutable source scalar storage from the decode's owner.
 // After its small inline capacity, each additional scalar has its own storage.

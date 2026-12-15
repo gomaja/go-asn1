@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/linear_encoder_test.go; SHA-256 a9985a22952bedba258348f5ab377987b934ab94e09b83ec7d5886db5706e87d.
+// Runtime source: runtime/ber/linear_encoder_test.go; SHA-256 149a2febba62ed3b364aa4b80d5661cea9315be95e050f515d5925e9233fecce.
 package ber
 
 import (
@@ -33,11 +33,11 @@ func TestLinearEncoderPoolKeepsReturnedBytes(t *testing.T) {
 func TestReleaseOversizedLinearEncoderClearsState(t *testing.T) {
 	encoder := acquireLinearEncoder()
 	encoder.Append(bytes.Repeat([]byte{0xaa}, 70<<10))
-	encoder.sortElements = append(encoder.sortElements, linearSortElement{wire: []byte{1}})
+	encoder.sortElements = append(encoder.sortElements, derElement{encoded: []byte{1}})
 	encoder.OverrideNextTag(tag.Tag{Class: tag.ClassContextSpecific, Number: 7}, false)
 	releaseLinearEncoder(encoder)
 	if cap(encoder.raw) > len(encoder.inlineRaw) || len(encoder.raw) != 0 ||
-		len(encoder.sortElements) != 0 || encoder.inlineSortItems[0].wire != nil ||
+		len(encoder.sortElements) != 0 || encoder.inlineSortItems[0].encoded != nil ||
 		encoder.hasNextTag || encoder.nextTag != (tag.Tag{}) {
 		t.Fatal("released oversized builder retains state")
 	}

@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func sCGFailureInformationReportfreshMust(value s19.SCGFailureInformationReport, err error) s19.SCGFailureInformationReport {
+func sCGFailureInformationReportfreshMust(value s15.SCGFailureInformationReport, err error) s15.SCGFailureInformationReport {
 	if err != nil {
 		panic(err)
 	}

@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func cPCCancelfreshMust(value s19.CPCCancel, err error) s19.CPCCancel {
+func cPCCancelfreshMust(value s15.CPCCancel, err error) s15.CPCCancel {
 	if err != nil {
 		panic(err)
 	}

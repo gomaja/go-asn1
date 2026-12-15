@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/bitbuffer.go; SHA-256 956a57a79b9e786ebe916ed89357bcf887cdc452b226099fd8ec1c1cee48e687.
+// Runtime source: runtime/aper/bitbuffer.go; SHA-256 29a1327cfe8cbb999d4a00371bec10ac6dff582eccad531911d8b07d12b614b2.
 package aper
 
 import (
@@ -16,6 +16,7 @@ type BitBuffer struct {
 	sourceReader   bool // cursor belongs to received input, never an internal writer
 	invalidLength  bool // input octets cannot be represented as an int bit length
 	nested         bool // positions are relative to a bounded open value
+	ownedInput     bool // this reader borrows the operation owner's immutable image
 	zeroWidthLimit uint32
 	budget         *DecodeBudget // shared by every buffer in this decode
 	trace          *decodeTrace  // non-nil only for terminal-padding observations
@@ -62,6 +63,9 @@ func (bb *BitBuffer) zeroWidthCharacterLimit() int64 {
 func (bb *BitBuffer) setDecodeSettings(options decodeSettings) error {
 	if options.operation != nil {
 		bb.budget = options.operation
+		if owner := bb.budget.owner; bb.sourceReader && !bb.ownedInput && owner != nil {
+			bb.ownedInput = sameInput(bb.data, owner.original)
+		}
 		if bb.budget.nonzeroTerminalPadding {
 			if err := bb.startPaddingTrace(); err != nil {
 				return err
@@ -87,13 +91,18 @@ func (bb *BitBuffer) setDecodeSettings(options decodeSettings) error {
 	if options.hasOperationLimits {
 		effective, err := effectiveLimits(options.operationLimits)
 		if err != nil {
+			bb.budget.err = err
 			return err
 		}
 		bb.budget.operational = effective
+		if uint64(len(bb.data)) > effective.MaxInputBytes {
+			return bb.resourceError("input bytes exceeded")
+		}
 		bb.budget.limits = decodeLimits{MaxDepth: int(effective.MaxDepth), MaxElements: int(effective.MaxElements), MaxOpenTypeDepth: int(effective.MaxDepth), MaxWork: int(effective.MaxWork)}
 	}
 	if options.owner != nil {
 		bb.budget.origin = &options.owner.origin
+		bb.ownedInput = bb.sourceReader && sameInput(bb.data, options.owner.original)
 	}
 	bb.zeroWidthLimit = options.MaxZeroWidthCharacters
 	bb.budget.publish()
@@ -188,6 +197,9 @@ func StartDecode(data []byte, options ...DecodeOption) ([]byte, DecodeState) {
 
 // WriteBit writes a single bit (0 or 1).
 func (bb *BitBuffer) WriteBit(bit uint8) error {
+	if err := bb.prepareInputWrite(); err != nil {
+		return err
+	}
 	if bb.bitPos < 0 {
 		return fmt.Errorf("%w: negative PER bit position %d", ErrInvalidValue, bb.bitPos)
 	}
@@ -305,6 +317,9 @@ func (bb *BitBuffer) ReadBits(n int) (uint64, error) {
 
 // WriteBytes writes raw bytes (8*len bits).
 func (bb *BitBuffer) WriteBytes(data []byte) error {
+	if err := bb.prepareInputWrite(); err != nil {
+		return err
+	}
 	if len(data) != 0 && bb.bitPos >= 0 && bb.bitPos%8 == 0 {
 		if len(data) > (math.MaxInt-bb.bitPos)/8 {
 			return ErrInvalidValue
@@ -317,18 +332,26 @@ func (bb *BitBuffer) WriteBytes(data []byte) error {
 			if err := bb.ChargeWork(uint64(len(data)) * 8); err != nil {
 				return err
 			}
-			if err := bb.ChargeAllocation(uint64(len(data)), 1); err != nil {
-				return err
-			}
 		}
 		if start > len(bb.data) {
-			bb.data = append(bb.data, make([]byte, start-len(bb.data))...)
+			if err := bb.ChargeAllocation(uint64(start-len(bb.data)), 1); err != nil {
+				return err
+			}
+			next, err := AppendValues(bb, bb.data, make([]byte, start-len(bb.data))...)
+			if err != nil {
+				return err
+			}
+			bb.data = next
 		}
 		overlap := min(len(data), len(bb.data)-start)
 		for i := range overlap {
 			bb.data[start+i] |= data[i]
 		}
-		bb.data = append(bb.data, data[overlap:]...)
+		next, err := AppendValues(bb, bb.data, data[overlap:]...)
+		if err != nil {
+			return err
+		}
+		bb.data = next
 		bb.bitPos += len(data) * 8
 		return nil
 	}
@@ -379,8 +402,13 @@ func (bb *BitBuffer) ReadBytes(n int) ([]byte, error) {
 	return result, nil
 }
 
-// Bytes returns the underlying byte slice, with the last byte zero-padded.
+// Bytes returns the writer's storage or a copy of borrowed input, joining
+// any fragments. A failed reservation returns nil and latches the budget error.
 func (bb *BitBuffer) Bytes() []byte {
+	if bb.sourceReader && (bb.nested || bb.ownsInput()) {
+		data, _ := bb.copyInputOctets()
+		return data
+	}
 	return bb.data
 }
 
@@ -393,7 +421,7 @@ func (bb *BitBuffer) CompleteBytes() []byte {
 		}
 		return []byte{0}
 	}
-	return bb.data
+	return bb.Bytes()
 }
 
 // CompletePadding carries terminal-padding state for a complete PER encoding.
@@ -666,4 +694,35 @@ func octetsForBitLength(bitLen int) (int, error) {
 func (bb *BitBuffer) InheritDecodeOptions(parent *BitBuffer) {
 	bb.trace = parent.trace
 	bb.budget = parent.decodeBudget()
+}
+
+func sameInput(data, original []byte) bool {
+	return len(data) == len(original) && (len(data) == 0 || &data[0] == &original[0])
+}
+
+// Input readers may borrow immutable original spans. Byte views copy on demand,
+// and the first writer operation gives the cursor independent writable storage.
+func (bb *BitBuffer) copyInputOctets() ([]byte, error) {
+	if bb.invalidLength || bb.bitLen < 0 || bb.bitLen%8 != 0 {
+		return nil, ErrInvalidValue
+	}
+	octets := bb.bitLen / 8
+	if err := bb.ChargeAllocation(uint64(octets), 1); err != nil {
+		return nil, err
+	}
+	out := make([]byte, octets)
+	bb.copyOctets(out, 0)
+	return out, nil
+}
+func (bb *BitBuffer) prepareInputWrite() error {
+	if !bb.sourceReader || !(bb.nested || bb.ownsInput()) {
+		return nil
+	}
+	data, err := bb.copyInputOctets()
+	if err != nil {
+		return err
+	}
+	bb.data = data
+	bb.sourceReader = false
+	return nil
 }

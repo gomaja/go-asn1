@@ -3,11 +3,11 @@
 package x2ap
 
 import (
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 )
 
-func (c ErrorIndicationIEFieldValueCodec) encodeChanged(value s11.ErrorIndicationIEField, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
+func (c ErrorIndicationIEFieldValueCodec) encodeChanged(value s08.ErrorIndicationIEField, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
 	budget := plan.EncodingBudget()
 	aper.NewBudgetBuffer(&budget).SetReplayPlan(&plan)
 	out, err := c.encode(value, fresh, &budget)

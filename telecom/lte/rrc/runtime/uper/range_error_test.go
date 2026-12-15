@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/range_error_test.go; SHA-256 c59d8ea85c93985f2269dad7d2b89fb38193d6560f3372d5043b748531670ef3.
+// Runtime source: runtime/uper/range_error_test.go; SHA-256 fc419cf3c567c248f4fe623eaafd500736800d51b6b41bb6bbc35cfde8c66876.
 package uper
 
 import (
@@ -56,7 +56,7 @@ func TestCollectionRootErrorReportsSizeBounds(t *testing.T) {
 		if err := EncodeUnconstrainedLength(bb, 2); err != nil {
 			t.Fatal(err)
 		}
-		_, err := DecodeCollection(NewBitBufferFromBytes(bb.Bytes()), tc.size, false, func(int64, int64) error { return nil })
+		_, err := DecodeCollection(NewBitBufferFromBytes(bb.Bytes()), tc.size, func(int64, int64) error { return nil })
 		if !errors.Is(err, ErrConstraintViolation) || !strings.HasSuffix(err.Error(), ": "+tc.want) {
 			t.Fatalf("error = %v, want %q", err, tc.want)
 		}
@@ -79,11 +79,11 @@ func TestLengthDiagnosticsReportRejectedValueAndBound(t *testing.T) {
 		text string
 	}{
 		{"fragmented total above SIZE upper bound", func() error {
-			_, err := DecodeCollection(NewBitBufferFromBytes([]byte{0xc4, 0x01}), SizeConstraint{Upper: 65536, HasUpper: true}, false, ignore)
+			_, err := DecodeCollection(NewBitBufferFromBytes([]byte{0xc4, 0x01}), SizeConstraint{Upper: 65536, HasUpper: true}, ignore)
 			return err
 		}, ErrConstraintViolation, "fragmented length 65537 exceeds upper bound 65536"},
 		{"extension length inside root", func() error {
-			_, err := DecodeCollection(NewBitBufferFromBytes([]byte{0x81, 0x00}), SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true, Extensible: true}, false, ignore)
+			_, err := DecodeCollection(NewBitBufferFromBytes([]byte{0x81, 0x00}), SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true, Extensible: true}, ignore)
 			return err
 		}, ErrInvalidValue, "extension collection length 2 is inside the root SIZE(1..4, ...)"},
 

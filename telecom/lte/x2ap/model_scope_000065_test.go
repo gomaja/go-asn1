@@ -5,8 +5,8 @@ package x2ap
 import (
 	bytes "bytes"
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
@@ -18,14 +18,14 @@ func TestReceivedFieldsPreserveSiblingFraming(t *testing.T) {
 	field := []byte{255, 252, 64, 193}
 	field = append(field, payload[:16384]...)
 	field = append(field, 1, payload[16384])
-	cause := errorIndicationIEFieldapiMust(s11.ErrorIndicationIEs().Cause().New(apiCause()))
+	cause := errorIndicationIEFieldapiMust(s08.ErrorIndicationIEs().Cause().New(apiCause()))
 	bb := aper.NewBitBuffer()
-	if err := s11.X2apInternalErrorIndicationIEFieldMarshalAPERTo(&cause, bb); err != nil {
+	if err := s08.X2apInternalErrorIndicationIEFieldMarshalAPERTo(&cause, bb); err != nil {
 		t.Fatal(err)
 	}
 	wire := append([]byte{0, 0, 2}, field...)
 	wire = append(wire, bb.CompleteBytes()...)
-	var body s19.ErrorIndication
+	var body s15.ErrorIndication
 	if _, err := body.UnmarshalAPER(wire); err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +45,7 @@ func TestReceivedFieldsPreserveSiblingFraming(t *testing.T) {
 	if !bytes.Equal(listByteapiMust(body.MarshalAPER()), wire) {
 		t.Fatal("unchanged field fragments did not replay")
 	}
-	replacement := errorIndicationIEFieldapiMust(s11.ErrorIndicationIEs().Cause().New(causeapiMust(s00.NewCauseMisc(s00.CauseMisc(3)))))
+	replacement := errorIndicationIEFieldapiMust(s08.ErrorIndicationIEs().Cause().New(causeapiMust(s00.NewCauseMisc(s00.CauseMisc(3)))))
 	body.ProtocolIEs[1] = replacement
 	edited := listByteapiMust(body.MarshalAPER())
 	if bytes.Equal(edited, wire) || !bytes.Equal(edited[3:3+len(field)], field) {

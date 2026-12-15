@@ -5,7 +5,7 @@ package x2ap
 import (
 	bytes "bytes"
 	errors "errors"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	runtime "runtime"
 	testing "testing"
@@ -13,12 +13,12 @@ import (
 
 func TestFreshSequenceImageChecksBudgetBeforeCopy(t *testing.T) {
 	payload := bytes.Repeat([]byte{0xab}, 65540)
-	initial := s06.CriticalityDiagnostics{}
+	initial := s04.CriticalityDiagnostics{}
 	if err := initial.SetExtension(0, payload); err != nil {
 		t.Fatal(err)
 	}
 	wire := listByteapiMust(initial.MarshalAPER())
-	var value s06.CriticalityDiagnostics
+	var value s04.CriticalityDiagnostics
 	if _, err := value.UnmarshalAPER(wire); err != nil {
 		t.Fatal(err)
 	}

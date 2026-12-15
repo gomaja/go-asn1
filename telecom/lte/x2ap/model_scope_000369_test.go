@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func gNBStatusIndicationfreshMust(value s19.GNBStatusIndication, err error) s19.GNBStatusIndication {
+func gNBStatusIndicationfreshMust(value s15.GNBStatusIndication, err error) s15.GNBStatusIndication {
 	if err != nil {
 		panic(err)
 	}

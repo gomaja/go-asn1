@@ -5,23 +5,23 @@ package x2ap
 import (
 	bytes "bytes"
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 func TestTypedReplayFreshAndPayloadOwnership(t *testing.T) {
-	cd := s06.CriticalityDiagnostics{}
+	cd := s04.CriticalityDiagnostics{}
 	if err := cd.SetExtension(2, []byte{0}); err != nil {
 		t.Fatal(err)
 	}
-	*s06.X2apInternalCriticalityDiagnosticsFieldExtCount(&cd) = 7
-	field := errorIndicationIEFieldapiMust(s11.ErrorIndicationIEs().CriticalityDiagnostics().New(cd))
-	body := errorIndicationapiMust(s19.NewErrorIndication(s11.ErrorIndicationIEContainer{field}))
+	*s04.X2apInternalCriticalityDiagnosticsFieldExtCount(&cd) = 7
+	field := errorIndicationIEFieldapiMust(s08.ErrorIndicationIEs().CriticalityDiagnostics().New(cd))
+	body := errorIndicationapiMust(s15.NewErrorIndication(s08.ErrorIndicationIEContainer{field}))
 	wire := listByteapiMust(body.MarshalAPER())
-	var received s19.ErrorIndication
+	var received s15.ErrorIndication
 	if _, err := received.UnmarshalAPER(wire); err != nil {
 		t.Fatal(err)
 	}
@@ -37,7 +37,7 @@ func TestTypedReplayFreshAndPayloadOwnership(t *testing.T) {
 	if !bytes.Equal(listByteapiMust(received.MarshalAPER()), wire) {
 		t.Fatal("fresh encode mutated replay")
 	}
-	known, ok := s11.ErrorIndicationIEs().CriticalityDiagnostics().Get(&received.ProtocolIEs[0])
+	known, ok := s08.ErrorIndicationIEs().CriticalityDiagnostics().Get(&received.ProtocolIEs[0])
 	if !ok || known == nil {
 		t.Fatal("known IE lost its type")
 	}

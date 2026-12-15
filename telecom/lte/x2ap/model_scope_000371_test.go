@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 )
 
-func deactivateTraceIEFieldfreshMust(value s11.DeactivateTraceIEField, err error) s11.DeactivateTraceIEField {
+func deactivateTraceIEFieldfreshMust(value s08.DeactivateTraceIEField, err error) s08.DeactivateTraceIEField {
 	if err != nil {
 		panic(err)
 	}

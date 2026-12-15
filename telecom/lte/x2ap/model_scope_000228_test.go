@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func resourceStatusUpdatefreshMust(value s19.ResourceStatusUpdate, err error) s19.ResourceStatusUpdate {
+func resourceStatusUpdatefreshMust(value s15.ResourceStatusUpdate, err error) s15.ResourceStatusUpdate {
 	if err != nil {
 		panic(err)
 	}

@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/integer_int64_boundary_test.go; SHA-256 c42e831504cf6cf152e232eaea00e9e8c3df1c64514c2f029e686411b9aa0961.
+// Runtime source: runtime/uper/integer_int64_boundary_test.go; SHA-256 1ea32dcfa8b65f8d3ec1d52b109c00d7c6e81b03a8e6391db4754c7692829c6b.
 package uper
 
 import (
@@ -116,7 +116,7 @@ func FuzzUnconstrainedInt64MatchesBigInteger(f *testing.F) {
 	f.Fuzz(func(t *testing.T, wire []byte) {
 		for _, aligned := range []bool{false} {
 			_ = aligned
-			bigValue, bigErr := decodeBigTwosComplement(NewBitBufferFromBytes(wire), aligned)
+			bigValue, bigErr := decodeBigTwosComplement(NewBitBufferFromBytes(wire))
 			if bigErr != nil {
 				continue
 			}

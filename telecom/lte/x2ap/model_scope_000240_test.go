@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s17 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s17"
+	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
 )
 
-func cellActivationRequestIEFieldfreshMust(value s17.CellActivationRequestIEField, err error) s17.CellActivationRequestIEField {
+func cellActivationRequestIEFieldfreshMust(value s13.CellActivationRequestIEField, err error) s13.CellActivationRequestIEField {
 	if err != nil {
 		panic(err)
 	}

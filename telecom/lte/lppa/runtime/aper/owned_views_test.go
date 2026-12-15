@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/owned_views_test.go; SHA-256 8cc8ea83fdb8fb026db8d8ea0569fbac25af1739bb865060cd526a93b724c383.
+// Runtime source: runtime/aper/owned_views_test.go; SHA-256 3745c09a686713f5fc76bb7a05d8d526b0bd3913f0e774d1d8dfca835a0e93b1.
 package aper
 
 import (
@@ -98,5 +98,17 @@ func TestDetachedOpaqueUsesTheEncodingOperation(t *testing.T) {
 	}
 	if EncodeWithoutReplay() || !EncodeWithoutReplay(WithoutReplay()) {
 		t.Fatal("fresh encoding option lost")
+	}
+}
+
+func TestRemoveSequenceExtensionRejectsShortContents(t *testing.T) {
+	for _, index := range []uint64{0, 1} {
+		count := int64(1)
+		present := []bool{true, true}
+		data := [][]byte{{1}}
+		var origins []OpaqueOrigin
+		if err := RemoveSequenceExtension(&count, &present, &data, &origins, index); err != ErrInvalidValue || !present[0] || !present[1] || len(data[0]) != 1 {
+			t.Fatalf("removing %d with incomplete extension storage: %v", index, err)
+		}
 	}
 }

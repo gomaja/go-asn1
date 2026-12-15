@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/aper.go; SHA-256 acb402e609f3648415ee296cb660b5563c246c181ca7149cb870fea36fd59183.
+// Runtime source: runtime/aper/aper.go; SHA-256 00e1e4e15e14733e4668f322b5c7b965ec00a2cc4e572ea68d7b437a66e8413e.
 package aper
 
 import (
@@ -211,24 +211,18 @@ func DecodeSemiConstrainedWholeNumberAligned(bb *BitBuffer, lb int64) (result0 i
 	sourceStart := bb.BitPos()
 	defer bb.locateDecodeFailure(sourceStart, "§11.7.4", &result1)
 
-	length, err := DecodeUnconstrainedLengthAligned(bb)
-	if err != nil {
-		return 0, err
-	}
-	if length == 0 {
-		return 0, fmt.Errorf("%w: zero-length semi-constrained INTEGER", ErrInvalidValue)
-	}
-	if length < 0 || length > 8 {
-		return 0, bb.resourceError("non-negative integer representation maximum is 8 octets")
-	}
-	var data []byte
-	data, err = bb.ReadBytes(int(length))
+	data, err := decodeIntegerContentsAligned(bb)
 	if err != nil {
 		return 0, err
 	}
 	// ITU-T X.691 (02/2021) §§11.3.6, 11.7.4 require minimum octets.
 	if err := validateMinimalUnsigned(data); err != nil {
 		return 0, err
+	}
+	// X.691 (02/2021) §§11.3.6, 11.7.4: inspect minimal contents
+	// before applying the operational uint64/int64 carrier boundaries.
+	if len(data) > 8 {
+		return 0, bb.resourceError("non-negative integer representation maximum is 8 octets")
 	}
 	var val uint64
 	for _, b := range data {
@@ -237,7 +231,11 @@ func DecodeSemiConstrainedWholeNumberAligned(bb *BitBuffer, lb int64) (result0 i
 		}
 		val = (val << 8) | uint64(b)
 	}
-	return addNonNegativeOffset(lb, val)
+	value, err := addNonNegativeOffset(lb, val)
+	if err != nil {
+		return 0, bb.resourceError("semi-constrained INTEGER exceeds int64 representation")
+	}
+	return value, nil
 }
 
 // EncodeUnconstrainedWholeNumberAligned encodes a signed integer with no bounds (APER).

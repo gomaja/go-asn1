@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/decoder.go; SHA-256 c0a0d7125b2dc00453b8eb5d229455f9ddeca51a39865b4a7bc073fd727d0a3f.
+// Runtime source: runtime/ber/decoder.go; SHA-256 5dfe6653380e9a64ffe945d5e40484d28484488c65880faf50b8317fcc259dc3.
 package ber
 
 import (
@@ -341,7 +341,7 @@ func validateDERTLV(data []byte, depth, maxDepth, baseOffset int) (int, error) {
 	}
 	// X.690 (02/2021) 8.1.2.2 and 8.1.2.4 require the shortest
 	// identifier representation for the decoded tag number.
-	if canonical := t.Encode(); !bytes.Equal(data[:tagLen], canonical) {
+	if canonical, err := t.Encode(); err != nil || !bytes.Equal(data[:tagLen], canonical) {
 		return 0, fmt.Errorf("%w: identifier is not encoded in its shortest form", ErrInvalidTag)
 	}
 	length, indefinite, lenLen, err := DecodeLength(data[tagLen:])
@@ -354,9 +354,9 @@ func validateDERTLV(data []byte, depth, maxDepth, baseOffset int) (int, error) {
 	if indefinite {
 		return 0, ErrIndefiniteLength
 	}
-	// X.690 (02/2021) 10.1 requires DER lengths to use the minimum
-	// number of octets.
-	if canonical := EncodeLength(length); !bytes.Equal(data[tagLen:tagLen+lenLen], canonical) {
+	// X.690 (02/2021) §10.1 requires the shortest definite length.
+	var canonical [9]byte
+	if n := encodeLengthFixed(&canonical, length); !bytes.Equal(data[tagLen:tagLen+lenLen], canonical[:n]) {
 		return 0, fmt.Errorf("%w: DER length is not encoded in its shortest form", ErrInvalidLength)
 	}
 

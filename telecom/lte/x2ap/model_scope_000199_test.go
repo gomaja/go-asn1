@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 )
 
-func uEContextReleaseIEFieldfreshMust(value s12.UEContextReleaseIEField, err error) s12.UEContextReleaseIEField {
+func uEContextReleaseIEFieldfreshMust(value s08.UEContextReleaseIEField, err error) s08.UEContextReleaseIEField {
 	if err != nil {
 		panic(err)
 	}

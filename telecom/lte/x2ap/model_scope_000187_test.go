@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
 )
 
-func handoverRequestIEFieldfreshMust(value s18.HandoverRequestIEField, err error) s18.HandoverRequestIEField {
+func handoverRequestIEFieldfreshMust(value s13.HandoverRequestIEField, err error) s13.HandoverRequestIEField {
 	if err != nil {
 		panic(err)
 	}

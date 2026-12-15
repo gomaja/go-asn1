@@ -1,13 +1,12 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/generated_context.go; SHA-256 27ac36107ed16900feba2aa2cd194b9119db4a3a0228cfe318b20fdc02f73d1c.
+// Runtime source: runtime/ber/generated_context.go; SHA-256 74c248434b26b7fc3d0a043fe586f8fc1e737f3628c5240405283c9da7a98af5.
 package ber
 
 import (
 	"bytes"
 	"fmt"
 	"reflect"
-	"strings"
 	"unsafe"
 
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime/tag"
@@ -62,7 +61,7 @@ func (option diagnosticChildOption) applyDecode(config *decodeConfig) error {
 		if option.element < 0 {
 			return fmt.Errorf("%w: invalid BER constraint path component", ErrInvalidValue)
 		}
-	} else if option.component == "" || strings.Contains(option.component, ".") {
+	} else if !validConstraintPathComponent(option.component) {
 		return fmt.Errorf("%w: invalid BER constraint path component", ErrInvalidValue)
 	}
 	resolved.hasPath = true
@@ -118,7 +117,7 @@ func ChildDecodeContext(options []DecodeOption, component string) DecodeOption {
 		if context, ok := options[0].(*generatedDecodeOption); ok && context != nil {
 			config, err := decodeOptions(options)
 			if err == nil {
-				child := &generatedDecodeOption{source: context.source, config: config, parent: context, component: component, pending: context.pending, validated: component != "" && !strings.Contains(component, ".")}
+				child := &generatedDecodeOption{source: context.source, config: config, parent: context, component: component, pending: context.pending, validated: validConstraintPathComponent(component)}
 				child.config.collectionSizeChecked = false
 				if len(options) > 1 {
 					child.pathOptions = options
@@ -184,7 +183,7 @@ func (option *generatedDecodeOption) validate() error {
 	if option == nil || option.source == nil || option.source.owned == nil {
 		return fmt.Errorf("%w: invalid generated BER decode context", ErrInvalidValue)
 	}
-	if option.parent != nil && (!option.isElement && (option.component == "" || strings.Contains(option.component, ".")) || option.isElement && option.element < 0) {
+	if option.parent != nil && (!option.isElement && !validConstraintPathComponent(option.component) || option.isElement && option.element < 0) {
 		return fmt.Errorf("%w: invalid BER constraint path component", ErrInvalidValue)
 	}
 	return nil

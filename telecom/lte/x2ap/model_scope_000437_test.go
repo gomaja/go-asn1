@@ -4,17 +4,17 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
+	s09 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s09"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 // x2APMessagesemanticEditRestore is the concrete semanticEditRestore[X2APMessage].
-func x2APMessagesemanticEditRestore(t *testing.T, c s13.X2APMessageValueCodec, initial s13.X2APMessage, edit, restore func(*s13.X2APMessage)) {
+func x2APMessagesemanticEditRestore(t *testing.T, c s09.X2APMessageValueCodec, initial s09.X2APMessage, edit, restore func(*s09.X2APMessage)) {
 	t.Helper()
-	encoder := *s13.X2apInternalX2APMessageValueCodecFieldEncode(&c)
+	encoder := *s09.X2apInternalX2APMessageValueCodecFieldEncode(&c)
 	calls := 0
-	*s13.X2apInternalX2APMessageValueCodecFieldEncode(&c) = func(v s13.X2APMessage, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+	*s09.X2apInternalX2APMessageValueCodecFieldEncode(&c) = func(v s09.X2APMessage, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
 		calls++
 		return encoder(v, fresh, budget)
 	}

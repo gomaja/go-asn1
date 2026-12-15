@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func dataForwardingAddressIndicationfreshMust(value s19.DataForwardingAddressIndication, err error) s19.DataForwardingAddressIndication {
+func dataForwardingAddressIndicationfreshMust(value s15.DataForwardingAddressIndication, err error) s15.DataForwardingAddressIndication {
 	if err != nil {
 		panic(err)
 	}

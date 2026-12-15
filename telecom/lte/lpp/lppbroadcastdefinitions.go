@@ -662,7 +662,7 @@ func (v *OTDOAUEAssistedR15) MarshalUPERTo(bb *uper.BitBuffer) error {
 	if err := v.OtdoaReferenceCellInfoR15.MarshalUPERTo(bb); err != nil {
 		return fmt.Errorf("encoding otdoa-ReferenceCellInfo-r15: %w", err)
 	}
-	if err := uper.EncodeCollection(bb, int64(len(v.OtdoaNeighbourCellInfoR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 3, HasUpper: true}, false, func(fragmentOffset_otdoaneighbourcellinfor15, fragmentLength_otdoaneighbourcellinfor15 int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.OtdoaNeighbourCellInfoR15)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 3, HasUpper: true}, func(fragmentOffset_otdoaneighbourcellinfor15, fragmentLength_otdoaneighbourcellinfor15 int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_otdoaneighbourcellinfor15 < 0 || fragmentOffset_otdoaneighbourcellinfor15 > int64(len(v.OtdoaNeighbourCellInfoR15)) || fragmentLength_otdoaneighbourcellinfor15 < 0 || fragmentLength_otdoaneighbourcellinfor15 > int64(len(v.OtdoaNeighbourCellInfoR15[fragmentOffset_otdoaneighbourcellinfor15:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -758,7 +758,7 @@ func (v *OTDOAUEAssistedR15) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	bb.LeaveComponent(toleranceMark_otdoareferencecellinfor15)
 	toleranceMark_otdoaneighbourcellinfor15 := bb.EnterComponent("OtdoaNeighbourCellInfoR15")
 	v.OtdoaNeighbourCellInfoR15 = make(OTDOANeighbourCellInfoList, 0)
-	_, errCollection_otdoaneighbourcellinfor15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 3, HasUpper: true}, false, func(fragmentOffset_otdoaneighbourcellinfor15, fragmentLength_otdoaneighbourcellinfor15 int64) error {
+	_, errCollection_otdoaneighbourcellinfor15 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 3, HasUpper: true}, func(fragmentOffset_otdoaneighbourcellinfor15, fragmentLength_otdoaneighbourcellinfor15 int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_4: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1129
 		if fragmentOffset_otdoaneighbourcellinfor15 < 0 || fragmentLength_otdoaneighbourcellinfor15 < 0 || fragmentLength_otdoaneighbourcellinfor15 > int64(^uint(0)>>1) || fragmentOffset_otdoaneighbourcellinfor15 > int64(^uint(0)>>1)-fragmentLength_otdoaneighbourcellinfor15 {
 			return fmt.Errorf("collection fragment count out of range")
@@ -845,7 +845,7 @@ func (v *NRUEBTRPLocationDataR16) MarshalUPERTo(bb *uper.BitBuffer) error {
 	if err := uper.EncodeBoolean(bb, v.NrDlPrsBeamInfoR16 != nil); err != nil {
 		return err
 	}
-	if err := uper.EncodeCollection(bb, int64(len(v.NrTrpLocationInfoR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_nrtrplocationinfor16, fragmentLength_nrtrplocationinfor16 int64) error {
+	if err := uper.EncodeCollection(bb, int64(len(v.NrTrpLocationInfoR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_nrtrplocationinfor16, fragmentLength_nrtrplocationinfor16 int64) error {
 		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 		if fragmentOffset_nrtrplocationinfor16 < 0 || fragmentOffset_nrtrplocationinfor16 > int64(len(v.NrTrpLocationInfoR16)) || fragmentLength_nrtrplocationinfor16 < 0 || fragmentLength_nrtrplocationinfor16 > int64(len(v.NrTrpLocationInfoR16[fragmentOffset_nrtrplocationinfor16:])) {
 			return fmt.Errorf("collection fragment outside value")
@@ -860,7 +860,7 @@ func (v *NRUEBTRPLocationDataR16) MarshalUPERTo(bb *uper.BitBuffer) error {
 		return fmt.Errorf("encoding nr-trp-LocationInfo-r16: %w", err)
 	}
 	if v.NrDlPrsBeamInfoR16 != nil {
-		if err := uper.EncodeCollection(bb, int64(len(v.NrDlPrsBeamInfoR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_nrdlprsbeaminfor16, fragmentLength_nrdlprsbeaminfor16 int64) error {
+		if err := uper.EncodeCollection(bb, int64(len(v.NrDlPrsBeamInfoR16)), uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_nrdlprsbeaminfor16, fragmentLength_nrdlprsbeaminfor16 int64) error {
 			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
 			if fragmentOffset_nrdlprsbeaminfor16 < 0 || fragmentOffset_nrdlprsbeaminfor16 > int64(len(v.NrDlPrsBeamInfoR16)) || fragmentLength_nrdlprsbeaminfor16 < 0 || fragmentLength_nrdlprsbeaminfor16 > int64(len(v.NrDlPrsBeamInfoR16[fragmentOffset_nrdlprsbeaminfor16:])) {
 				return fmt.Errorf("collection fragment outside value")
@@ -957,7 +957,7 @@ func (v *NRUEBTRPLocationDataR16) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	}
 	toleranceMark_nrtrplocationinfor16 := bb.EnterComponent("NrTrpLocationInfoR16")
 	v.NrTrpLocationInfoR16 = make(NRTRPLocationInfoR16, 0)
-	_, errCollection_nrtrplocationinfor16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_nrtrplocationinfor16, fragmentLength_nrtrplocationinfor16 int64) error {
+	_, errCollection_nrtrplocationinfor16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_nrtrplocationinfor16, fragmentLength_nrtrplocationinfor16 int64) error {
 		// arithmetic pattern UPER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1083
 		if fragmentOffset_nrtrplocationinfor16 < 0 || fragmentLength_nrtrplocationinfor16 < 0 || fragmentLength_nrtrplocationinfor16 > int64(^uint(0)>>1) || fragmentOffset_nrtrplocationinfor16 > int64(^uint(0)>>1)-fragmentLength_nrtrplocationinfor16 {
 			return fmt.Errorf("collection fragment count out of range")
@@ -980,7 +980,7 @@ func (v *NRUEBTRPLocationDataR16) UnmarshalUPERFrom(bb *uper.BitBuffer) error {
 	if opt_nrdlprsbeaminfor16 {
 		toleranceMark_nrdlprsbeaminfor16 := bb.EnterComponent("NrDlPrsBeamInfoR16")
 		tmp_nrdlprsbeaminfor16 := make(NRDLPRSBeamInfoR16, 0)
-		_, errCollection_nrdlprsbeaminfor16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, false, func(fragmentOffset_nrdlprsbeaminfor16, fragmentLength_nrdlprsbeaminfor16 int64) error {
+		_, errCollection_nrdlprsbeaminfor16 := uper.DecodeCollection(bb, uper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, func(fragmentOffset_nrdlprsbeaminfor16, fragmentLength_nrdlprsbeaminfor16 int64) error {
 			// arithmetic pattern UPER_FRAGMENT_LOOP_4: nonnegative fragment offset and length fit host int; gen/codegen_uper.go:1129
 			if fragmentOffset_nrdlprsbeaminfor16 < 0 || fragmentLength_nrdlprsbeaminfor16 < 0 || fragmentLength_nrdlprsbeaminfor16 > int64(^uint(0)>>1) || fragmentOffset_nrdlprsbeaminfor16 > int64(^uint(0)>>1)-fragmentLength_nrdlprsbeaminfor16 {
 				return fmt.Errorf("collection fragment count out of range")

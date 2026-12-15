@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 )
 
-func eNBENDCX2RemovalReqIEFieldapiMust(v s06.ENBENDCX2RemovalReqIEField, err error) s06.ENBENDCX2RemovalReqIEField {
+func eNBENDCX2RemovalReqIEFieldapiMust(v s04.ENBENDCX2RemovalReqIEField, err error) s04.ENBENDCX2RemovalReqIEField {
 	if err != nil {
 		panic(err)
 	}

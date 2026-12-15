@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/der_set_order_test.go; SHA-256 c28328bc6a8a8fc4ba803fba698eaee25aee9c8c3337f22160bebe545b50e7ce.
+// Runtime source: runtime/ber/der_set_order_test.go; SHA-256 f5127bb1f7de53b40f75625b38db77569b9bc62da9dd0ee97ef358619569a4dd.
 package ber
 
 import (
@@ -174,5 +174,56 @@ func TestDERSetOfPaddedComparison(t *testing.T) {
 		if got := compareDEROctetStrings(tc.left, tc.right); got != tc.want {
 			t.Errorf("compare(%x,%x)=%d; want %d", tc.left, tc.right, got, tc.want)
 		}
+	}
+}
+
+func TestDERSetComponentTags(t *testing.T) {
+	// X.680 (02/2021) §27.3 and X.690 (02/2021) §§10.3, 11.6.
+	for _, tc := range []struct {
+		name, children, want string
+		setOf                bool
+	}{
+		{"duplicate primitive", "020102020101", "", false},
+		{"duplicate constructed", "a300a300", "", false},
+		{"same tag different form", "8300a300", "", false},
+		{"separated duplicates", "9f1f0082009f1f00", "", false},
+		{"distinct tags", "830043008100", "3106430081008300", false},
+		{"SET OF repeated tags", "020102020101020101", "3109020101020101020102", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			children, err := hex.DecodeString(tc.children)
+			if err != nil {
+				t.Fatal(err)
+			}
+			direct := EncodeDERSet
+			if tc.setOf {
+				direct = EncodeDERSetOf
+			}
+			linear := func(contents []byte) ([]byte, error) {
+				return EncodeLinear(func(e *LinearEncoder) error {
+					begin := e.BeginDERSet
+					if tc.setOf {
+						begin = e.BeginDERSetOf
+					}
+					frame := begin(tag.Tag{Number: tag.TagSet})
+					e.Append(contents)
+					return e.End(frame)
+				})
+			}
+			for name, encode := range map[string]func([]byte) ([]byte, error){"direct": direct, "linear": linear} {
+				got, err := encode(children)
+				if tc.want == "" {
+					if got != nil || !errors.Is(err, ErrInvalidValue) {
+						t.Errorf("%s accepted duplicate tag or returned wrong error: %x, %v", name, got, err)
+					}
+					continue
+				}
+				if err != nil || hex.EncodeToString(got) != tc.want {
+					t.Errorf("%s: got %x, %v, want %s", name, got, err, tc.want)
+				} else if err := ValidateDEREncodedElement(got); err != nil {
+					t.Errorf("%s: invalid DER: %v", name, err)
+				}
+			}
+		})
 	}
 }

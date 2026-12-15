@@ -18,3 +18,6 @@
 # OS
 .DS_Store
 Thumbs.db
+
+# Compiler publication lock files
+.asn1c-output-*.lock

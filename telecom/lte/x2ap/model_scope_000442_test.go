@@ -4,17 +4,17 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
+	s02 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s02"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 // eRABUsageReportItemsemanticEditRestore is the concrete semanticEditRestore[ERABUsageReportItem].
-func eRABUsageReportItemsemanticEditRestore(t *testing.T, c s04.ERABUsageReportItemValueCodec, initial s04.ERABUsageReportItem, edit, restore func(*s04.ERABUsageReportItem)) {
+func eRABUsageReportItemsemanticEditRestore(t *testing.T, c s02.ERABUsageReportItemValueCodec, initial s02.ERABUsageReportItem, edit, restore func(*s02.ERABUsageReportItem)) {
 	t.Helper()
-	encoder := *s04.X2apInternalERABUsageReportItemValueCodecFieldEncode(&c)
+	encoder := *s02.X2apInternalERABUsageReportItemValueCodecFieldEncode(&c)
 	calls := 0
-	*s04.X2apInternalERABUsageReportItemValueCodecFieldEncode(&c) = func(v s04.ERABUsageReportItem, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+	*s02.X2apInternalERABUsageReportItemValueCodecFieldEncode(&c) = func(v s02.ERABUsageReportItem, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
 		calls++
 		return encoder(v, fresh, budget)
 	}

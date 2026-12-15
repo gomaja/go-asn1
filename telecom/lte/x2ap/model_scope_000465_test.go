@@ -3,11 +3,11 @@
 package x2ap
 
 import (
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 )
 
-func (c ERABsAdmittedItemExtIEsExtFieldValueCodec) encodeUnplanned(value s06.ERABsAdmittedItemExtIEsExtField, fresh bool, budget aper.DecodeBudget) ([]byte, error) {
+func (c ERABsAdmittedItemExtIEsExtFieldValueCodec) encodeUnplanned(value s04.ERABsAdmittedItemExtIEsExtField, fresh bool, budget aper.DecodeBudget) ([]byte, error) {
 	out, err := c.encode(value, fresh, &budget)
 	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
 		err = failure

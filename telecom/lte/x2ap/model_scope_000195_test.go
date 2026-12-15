@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 )
 
-func handoverPreparationFailurefreshMust(value s14.HandoverPreparationFailure, err error) s14.HandoverPreparationFailure {
+func handoverPreparationFailurefreshMust(value s10.HandoverPreparationFailure, err error) s10.HandoverPreparationFailure {
 	if err != nil {
 		panic(err)
 	}

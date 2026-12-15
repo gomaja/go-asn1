@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/constraints.go; SHA-256 a53cecd63c1fc9370cfc98fa618a9f92f9bc94b994c6cbb62389143b748f58e1.
+// Runtime source: runtime/ber/constraints.go; SHA-256 86dc04ed959c6b1fa00986b5a35176c0a160952a36b34d35eb1ed41cb5e9580f.
 package ber
 
 import (
@@ -743,9 +743,15 @@ func validConstraintPathComponent(component string) bool {
 	if component == "" {
 		return false
 	}
-	if !strings.Contains(component, ".") {
-		return true
+	for i := 0; i < len(component); i++ {
+		if component[i] == '.' {
+			return validDottedConstraintPathComponent(component)
+		}
 	}
+	return true
+}
+
+func validDottedConstraintPathComponent(component string) bool {
 	return component == "encoding.single-ASN1-type" || component == "encoding.octet-aligned" || component == "encoding.arbitrary"
 }
 

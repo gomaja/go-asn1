@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/triage_extension_recovery_test.go; SHA-256 204925137ecc472e638b4c7bfe35d6f8551294cb4f279aca44ca0abb31ab5489.
+// Runtime source: runtime/uper/triage_extension_recovery_test.go; SHA-256 fc41497de33e4a1da0aae4c97f75d824495a19b326ee0c0a9711ac9ac87f0cc3.
 package uper
 
 import (
@@ -23,7 +23,7 @@ func TestKnownExtensionRecovery(t *testing.T) {
 				t.Fatal(err)
 			}
 			mark := parent.EnterComponent("Holder")
-			a := ExtensionAdditions{aligned: aligned, present: []bool{true, true}}
+			a := ExtensionAdditions{present: []bool{true, true}}
 			decoded, padding, err := decodeKnownAddition(&a, parent, 0, []byte{0x80}, func(child *BitBuffer) error {
 				if _, err := child.ReadBits(3); err != nil {
 					return err

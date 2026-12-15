@@ -4,12 +4,12 @@ package x2ap
 
 import (
 	fmt "fmt"
-	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
+	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 )
 
 // New validates the source value and constructs a value without received replay state.
-func (c ERABsToBeSetupItemIEFieldValueCodec) New(value s10.ERABsToBeSetupItemIEField) (ERABsToBeSetupItemIEFieldAPERValue, error) {
+func (c ERABsToBeSetupItemIEFieldValueCodec) New(value s07.ERABsToBeSetupItemIEField) (ERABsToBeSetupItemIEFieldAPERValue, error) {
 	if c.encode == nil {
 		return ERABsToBeSetupItemIEFieldAPERValue{}, aper.OperationError(fmt.Errorf("%w: unbound value codec", aper.ErrInvalidValue), "Value.New")
 	}

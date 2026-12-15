@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/fragment.go; SHA-256 75b7bc0a9cf0d40dea0604af376c689c0c286eda7be0bb4e544ac3ad92472828.
+// Runtime source: runtime/aper/fragment.go; SHA-256 4d1f372afc28a67f7cfd1b2d5cf778238dcf62a61aa65b86fd813ede934a8947.
 package aper
 
 import (
@@ -374,7 +374,10 @@ func decodeLengthDelimitedOctetsObserved(bb *BitBuffer, aligned bool, maximum in
 		if offset == 0 {
 			result = fragment
 		} else {
-			result = append(result, fragment...)
+			result, err = AppendValues(bb, result, fragment...)
+			if err != nil {
+				return err
+			}
 		}
 		return nil
 	})

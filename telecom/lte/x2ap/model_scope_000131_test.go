@@ -4,21 +4,21 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 func TestUnknownAdditionRestoreReplaysOriginalBitmap(t *testing.T) {
-	value := s06.CriticalityDiagnostics{}
+	value := s04.CriticalityDiagnostics{}
 	if err := value.SetExtension(0, []byte{0x80}); err != nil {
 		t.Fatal(err)
 	}
-	*s06.X2apInternalCriticalityDiagnosticsFieldExtCount(&value) = 3
-	*s06.X2apInternalCriticalityDiagnosticsFieldExtPresent(&value) = append(*s06.X2apInternalCriticalityDiagnosticsFieldExtPresent(&value), false, false, false)
-	*s06.X2apInternalCriticalityDiagnosticsFieldExtData(&value) = append(*s06.X2apInternalCriticalityDiagnosticsFieldExtData(&value), nil, nil, nil)
+	*s04.X2apInternalCriticalityDiagnosticsFieldExtCount(&value) = 3
+	*s04.X2apInternalCriticalityDiagnosticsFieldExtPresent(&value) = append(*s04.X2apInternalCriticalityDiagnosticsFieldExtPresent(&value), false, false, false)
+	*s04.X2apInternalCriticalityDiagnosticsFieldExtData(&value) = append(*s04.X2apInternalCriticalityDiagnosticsFieldExtData(&value), nil, nil, nil)
 	wire := listByteapiMust(value.MarshalAPER())
-	var decoded s06.CriticalityDiagnostics
+	var decoded s04.CriticalityDiagnostics
 	if _, err := decoded.UnmarshalAPER(wire); err != nil {
 		t.Fatal(err)
 	}

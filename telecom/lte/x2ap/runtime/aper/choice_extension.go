@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/choice_extension.go; SHA-256 0be0e758997105646fccd4cfdac6692081f111eee7e49859d86292b431440dfc.
+// Runtime source: runtime/aper/choice_extension.go; SHA-256 f820f8b3d17d971f1ca4b27d6c1b4af71d5acda0fac52e31304bc9c4395aca7d.
 package aper
 
 import (
@@ -60,7 +60,11 @@ func DecodeChoiceExtensionAligned(bb *BitBuffer, index int64) (result0 ChoiceExt
 	origin := raw.CaptureOrigin()
 	origin.SourceVersion = "V19.1.0"
 	origin.Location.Path = "UnknownExtension"
-	return ChoiceExtension{index: index, contents: raw.bytes, image: raw.image, origin: origin, contentLocation: raw.CaptureContentLocation()}, nil
+	location := raw.CaptureContentLocation()
+	if err := bb.decodeBudget().err; err != nil {
+		return ChoiceExtension{}, err
+	}
+	return ChoiceExtension{index: index, contents: raw.bytes, image: raw.image, origin: origin, contentLocation: location}, nil
 }
 
 // Index returns the extension alternative index; the zero value returns zero.

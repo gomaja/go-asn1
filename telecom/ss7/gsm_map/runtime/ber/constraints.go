@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/constraints.go; SHA-256 f11a4e229a5845a5f60caef0b99d500ba338faac34e8df27de28341a0abca357.
+// Runtime source: runtime/ber/constraints.go; SHA-256 d63d00a571ec3a527bb21cdbd3340b848b95ba438a886223adbae859903a0a7f.
 package ber
 
 import (
@@ -557,7 +557,7 @@ func encodeOptions(options []EncodeOption) (encodeConfig, error) {
 		case generatedEncodeMarker:
 			// The generated call marker does not change encoding policy.
 		case constraintPathOption:
-			if value == "" || strings.Contains(string(value), ".") {
+			if !validConstraintPathComponent(string(value)) {
 				return config, fmt.Errorf("%w: invalid BER constraint path component", ErrInvalidValue)
 			}
 			config.collectionSizeChecked = false
@@ -803,9 +803,21 @@ func generatedConstraintPath(context *generatedDecodeOption) string {
 	return context.path
 }
 
+func validConstraintPathComponent(component string) bool {
+	if component == "" {
+		return false
+	}
+	for i := 0; i < len(component); i++ {
+		if component[i] == '.' {
+			return false
+		}
+	}
+	return true
+}
+
 func (option constraintPathOption) applyDecode(config *decodeConfig) error {
 	config.collectionSizeChecked = false
-	if strings.Contains(string(option), ".") || option == "" {
+	if !validConstraintPathComponent(string(option)) {
 		return fmt.Errorf("%w: invalid BER constraint path component", ErrInvalidValue)
 	}
 	config.hasPath = true
@@ -814,7 +826,7 @@ func (option constraintPathOption) applyDecode(config *decodeConfig) error {
 
 func (option constraintPathOption) applyEncode(config *encodeConfig) error {
 	config.collectionSizeChecked = false
-	if strings.Contains(string(option), ".") || option == "" {
+	if !validConstraintPathComponent(string(option)) {
 		return fmt.Errorf("%w: invalid BER constraint path component", ErrInvalidValue)
 	}
 	config.hasPath = true
@@ -827,7 +839,7 @@ func ChildDecodeOptions(options []DecodeOption, component string) []DecodeOption
 		if context, ok := options[0].(*generatedDecodeOption); ok && context != nil {
 			storage := new(generatedDecodeContextStorage)
 			child := &storage.context
-			*child = generatedDecodeOption{source: context.source, config: context.config, parent: context, component: component, validated: context.validated && component != "" && !strings.Contains(component, ".")}
+			*child = generatedDecodeOption{source: context.source, config: context.config, parent: context, component: component, validated: context.validated && validConstraintPathComponent(component)}
 			child.config.collectionSizeChecked = false
 			child.config.hasPath = true
 			storage.options[0] = child

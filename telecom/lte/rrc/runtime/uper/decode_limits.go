@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/decode_limits.go; SHA-256 9df0f140d022dd7b504a728fb7bb387186426b9e49a4d02a8d47d7428a369c43.
+// Runtime source: runtime/uper/decode_limits.go; SHA-256 53d1b637be1b2b60ed473220455c32eeb19df526b47b99c4d0b9fc9c8d636af4.
 package uper
 
 import "fmt"
@@ -73,10 +73,26 @@ func effectiveDecodeLimits(raw DecodeLimits) (DecodeLimits, error) {
 	return limits, nil
 }
 
-// ValidateDecodeOptions rejects malformed PER limits before reading input.
+// ValidateDecodeOptions checks receiver policies and limits before reading input.
 func ValidateDecodeOptions(options DecodeOptions) error {
-	_, err := effectiveDecodeLimits(options.Limits)
+	_, err := validateDecodeOptions(options)
 	return err
+}
+
+func validateDecodeOptions(options DecodeOptions) (DecodeLimits, error) {
+	if options.MaxZeroWidthCharacters != 0 {
+		return DecodeLimits{}, fmt.Errorf("%w: LTE does not support MaxZeroWidthCharacters", ErrInvalidValue)
+	}
+	switch mode := options.ContainedDecoding; mode {
+	case Eager:
+	case DeferOnError, DeferAll:
+		if options.Deferrals == nil {
+			return DecodeLimits{}, fmt.Errorf("%w: ContainedDecoding %v requires DecodeOptions.Deferrals", ErrInvalidValue, mode)
+		}
+	default:
+		return DecodeLimits{}, fmt.Errorf("%w: unknown %v", ErrInvalidValue, mode)
+	}
+	return effectiveDecodeLimits(options.Limits)
 }
 
 func (budget *DecodeBudget) publish() {

@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/sequence_extension.go; SHA-256 342f220a1a8318c55df47a3c6d74bd58f76b4475fce416a6c4271c34171b06af.
+// Runtime source: runtime/aper/sequence_extension.go; SHA-256 15fc8d27de8d5c4354fa62343bee4e51a12f4fd09b61f9ac644d0603999bb0d7.
 package aper
 
 import (
@@ -134,7 +134,7 @@ func SetSequenceExtension(count *int64, present *[]bool, data *[][]byte, origins
 
 // RemoveSequenceExtension drops an addition and recomputes the bitmap tail.
 func RemoveSequenceExtension(count *int64, present *[]bool, data *[][]byte, origins *[]OpaqueOrigin, index uint64) error {
-	if count == nil || present == nil || data == nil || origins == nil || index >= uint64(len(*present)) || index >= uint64(len(*data)) || !(*present)[index] {
+	if count == nil || present == nil || data == nil || origins == nil || index >= uint64(len(*present)) || len(*data) < len(*present) || !(*present)[index] {
 		return ErrInvalidValue
 	}
 	(*present)[index] = false

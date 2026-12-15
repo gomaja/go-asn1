@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
 )
 
-func enGNBENDCConfigUpdateIEFieldapiMust(v s18.EnGNBENDCConfigUpdateIEField, err error) s18.EnGNBENDCConfigUpdateIEField {
+func enGNBENDCConfigUpdateIEFieldapiMust(v s13.EnGNBENDCConfigUpdateIEField, err error) s13.EnGNBENDCConfigUpdateIEField {
 	if err != nil {
 		panic(err)
 	}

@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func sCGFailureTransferfreshMust(value s19.SCGFailureTransfer, err error) s19.SCGFailureTransfer {
+func sCGFailureTransferfreshMust(value s15.SCGFailureTransfer, err error) s15.SCGFailureTransfer {
 	if err != nil {
 		panic(err)
 	}

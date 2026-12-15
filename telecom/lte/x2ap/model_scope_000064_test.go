@@ -5,8 +5,8 @@ package x2ap
 import (
 	fmt "fmt"
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
@@ -14,13 +14,13 @@ import (
 func TestValidationGrowthIsLinear(t *testing.T) {
 	var previous float64
 	for _, size := range []int{1024, 2048, 4096} {
-		fields := make(s11.ErrorIndicationIEContainer, size)
+		fields := make(s08.ErrorIndicationIEContainer, size)
 		for i := range fields {
-			fields[i] = errorIndicationIEFieldapiMust(s11.ErrorIndicationIEs().NewOpaque(s00.ProtocolIEID(1000+i), s00.CriticalityIgnore, []byte{0}))
+			fields[i] = errorIndicationIEFieldapiMust(s08.ErrorIndicationIEs().NewOpaque(s00.ProtocolIEID(1000+i), s00.CriticalityIgnore, []byte{0}))
 		}
-		body := s19.ErrorIndication{ProtocolIEs: fields}
+		body := s15.ErrorIndication{ProtocolIEs: fields}
 		allocations := testing.AllocsPerRun(3, func() {
-			report, err := s19.ValidateErrorIndication(&body, aper.WithValidationLimits(aper.Limits{MaxReports: uint64(size)}))
+			report, err := s15.ValidateErrorIndication(&body, aper.WithValidationLimits(aper.Limits{MaxReports: uint64(size)}))
 			if err != nil || len(report.Issues) != size {
 				panic(fmt.Sprintf("validation rows=%d want=%d err=%v", len(report.Issues), size, err))
 			}

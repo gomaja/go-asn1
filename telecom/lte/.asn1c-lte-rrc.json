@@ -1,0 +1,341 @@
+{
+  "version": 1,
+  "generator": "lte-rrc",
+  "files": [
+    {
+      "path": "rrc/asn1_wire_vectors_test.go",
+      "sha256": "263790d16e2747057992052ff20e687d7acb12ac43100c3f48d2899bdf6b6803",
+      "role": "test"
+    },
+    {
+      "path": "rrc/doc.go",
+      "sha256": "7a56380ab4686f0e08c547918dad39c2207537d457e528ce365bfd483447bbd9",
+      "role": "source"
+    },
+    {
+      "path": "rrc/eutrainternodedefinitions.go",
+      "sha256": "b50a6cfb74cc045e8af422f7865b2f102b556315da25380c48555c8655a3a198",
+      "role": "source"
+    },
+    {
+      "path": "rrc/eutrarrcdefinitions.go",
+      "sha256": "680894da04a6aaae933844d903d7b9ea782d511f15922926021b4527e2f0e170",
+      "role": "source"
+    },
+    {
+      "path": "rrc/eutrasidelinkpreconf.go",
+      "sha256": "5e1f3ff78c92e8bb12669b3dbe1f3a66b4d7392b8430513e3dce6e212754ac4a",
+      "role": "source"
+    },
+    {
+      "path": "rrc/eutrauevariables.go",
+      "sha256": "3ea1691217f37534f2060f59f3a2a2d8c459435db17beb5ed4bff5bbd59f79c8",
+      "role": "source"
+    },
+    {
+      "path": "rrc/nbiotinternodedefinitions.go",
+      "sha256": "776fec09e3d92916fe546fa55b5790c66191611929729a27fdd10d4a9ffdb408",
+      "role": "source"
+    },
+    {
+      "path": "rrc/nbiotrrcdefinitions.go",
+      "sha256": "47d7aadd66b0c879f08a442473eca4d69769e9bc21b9dd50f428585eaf703bca",
+      "role": "source"
+    },
+    {
+      "path": "rrc/nbiotuevariables.go",
+      "sha256": "d1cb920ed1eaf3608d39321c063b2ee9ee8eb3d88aa31a4b1269df3b2bacdbbc",
+      "role": "source"
+    },
+    {
+      "path": "rrc/pc5rrcdefinitions.go",
+      "sha256": "115ffaa510c38da43c18d2111083edcd787e87e18297424ddd5981765dfd634c",
+      "role": "source"
+    },
+    {
+      "path": "rrc/per_helpers.go",
+      "sha256": "c0b1973f6c1a7c3d5dc142431caf9299c531ddbe537debbdbacacc429596c528",
+      "role": "source"
+    },
+    {
+      "path": "rrc/runtime/decode_path.go",
+      "sha256": "56e78289b1b0596de55cff931ffe2909fc258bec5da8bf4f1a6bce14da3cf4e0",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/decode_path_test.go",
+      "sha256": "ddc3c602899fab26be8d43a0a751c136bd94a7252beccdb0b139e6eaf1a4e18b",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/per_choice.go",
+      "sha256": "28d0efcc1eee74daaad43e376d3303a329afd6c1054ac4d7cbbf4704274f1eab",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/types.go",
+      "sha256": "13807f71e31937008a23c06ed4a450b4d1291d6d8d2c544de39b09a0ef760dd3",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/types_test.go",
+      "sha256": "41f240250f083b588549a52df36ea3540cb7ccba014cb7c6937962939e3549c8",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/big_width_test.go",
+      "sha256": "ee67026715f6399c6e7bcc3f296cff832fd41d16bf9ce267c2a0ffd1bf35e2bd",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/bitbuffer.go",
+      "sha256": "68103127f81ab28b31ae442997c19b65bc85310cbde810000d4cd5180edd191a",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/bitbuffer_arithmetic_test.go",
+      "sha256": "08734f20c10ca96fb6fba3a76b1fda203a1cd4ffdbea02c28d45cc6230d21ed3",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/bitbuffer_bounds_test.go",
+      "sha256": "149ec00a4f867a348a0097c0cb5ae2ca7864df33747bb5a971bc1a9f15e858e1",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/complete_encoding_test.go",
+      "sha256": "72585f0072cbfa9f21980e0e66e84efd9318b282ffa177c45c90007aa131fb2a",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/contained.go",
+      "sha256": "e201d49f400b3935bd4d5737c3c53e68f6a1c8bab2594cb8419469abc516a4a8",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/contained_test.go",
+      "sha256": "9e8c2e59b068cf5a64d547b2ca6a656cf2a059062fe8488cd3e7b69d2ac84d48",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/decode_limits.go",
+      "sha256": "c5df4342022efb3cc7610d3c100a2cf615c4713ca0eb45258c92d9467a1ca2c4",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/decode_limits_test.go",
+      "sha256": "c472af991fc61dc64d6ff233b4926e050ec529e6afc2e7dd0ff5fe6f9784a848",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/deferral_record_test.go",
+      "sha256": "7c4e52482472a0f4b2af7ef231fad49da9de0e1debb9d8fd777f7faeef4e4cc7",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/deferred_guarantees_test.go",
+      "sha256": "a4aaca7e75fa16e9c2fce2f8d324357f7c813d2c49db1a67c285802afa6d1000",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/edited_padding_test.go",
+      "sha256": "d8f1fbab43662a9abe2dee1ad269dfe40ff9ab77167e6f2fbed6dc5b8492bfda",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/empty_encoding_tolerance_test.go",
+      "sha256": "cb2f067a967f38e8e4eb83618f8646db8705397c6e32ee79fe4b1598ffd54624",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/errors.go",
+      "sha256": "e9b2ee940794ee0b6547a2aea5a97885246465d7a78968467b5c3b24bd8a5578",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/explicit_default.go",
+      "sha256": "8f480a6bf9a1308929a3a4f5eadd641971195c0f3cfeffa569201e5a3cf63ba1",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/explicit_default_test.go",
+      "sha256": "32811344fa53e4f6add34032685fe0beffc5490cf792a580035b7c6caa7b544b",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/fragment.go",
+      "sha256": "4a82589ece6da9259be9cd39c33c43a44639914acd50c352d028e1de980373c0",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/fragment_test.go",
+      "sha256": "58fe59255df8f603d9ed7808e3fbd41f4941174093c311b56e2f70d87d024049",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/hardening_test.go",
+      "sha256": "5df8f0d10312f87b589809336011791fc896652d3c2f9e6fe4fdcd601af865d5",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/incomplete_input_spans_test.go",
+      "sha256": "2152e13d333ea4103eee78f33d9bac3b27a485cfdd964fd31c08d948cb467d00",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/inline_bitmap.go",
+      "sha256": "3496b532657fa685e1d7f7d100b8ef2cfd4f2ace912ebd61d21254c097a6d4a1",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/inline_bitmap_test.go",
+      "sha256": "848d86fc103f58fb8489437b2422eaa069dceefab36ede104d5ba752f0dc74db",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/integer_big.go",
+      "sha256": "4ffbc4c6328f5664e5401b45858888e3e4656dfca3d6edf84fcea9e5272a7e14",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/integer_big_test.go",
+      "sha256": "6eae8741729b08159f6662a2abd69797d60e88a7276730e5b02f7e1392c1b141",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/integer_extension_root_test.go",
+      "sha256": "a4cbad7e3f4c8df1a87e6de88aa7d4e899e0368306a50d16dcc3d421b3cf58ef",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/integer_int64_boundary_test.go",
+      "sha256": "62db004e3d89ff33956e73813a894a04e672fd4e9d1fa31770b52a8352669d55",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/integer_set_test.go",
+      "sha256": "926365735ce9a1fea85a46fd284b7855e0be84169051e3fdda01d6d5cedcc48f",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/minimal_integer_octets_test.go",
+      "sha256": "6738d8a4f9ad482bc47eab2c465e20d3b75b2c59860c3e7a5f73888d93f48076",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/named_bits.go",
+      "sha256": "1c5dc01a3429e741ea73aa51d7c0856fbd604adc770b49261e343db5e7c4732f",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/named_bits_test.go",
+      "sha256": "d3757b78febb476c3af382754b5bb9902c3961cfcb7a7eb56031da00ea8a9ae3",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/normally_small_length_test.go",
+      "sha256": "1d0c7b91ab75a2a35640cd691549da746adb5f44ba6255d4ad404ae76fae06da",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/normally_small_nonnegative_test.go",
+      "sha256": "1263068ace10ceeac3204bc0ecbc787731c27e6b02a2746d0f60ef8493034f20",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/owned_guards_test.go",
+      "sha256": "f3c7ef4ff904386055f212b0c77d4b4383cfab4303644d7be5030dbc62c5b096",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/padding_preserve_test.go",
+      "sha256": "c0a2ba45564ebb12a455cae2a5b8a12537fda9a5cde44d1423dcfce1271ae68f",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/padding_public_test.go",
+      "sha256": "eed0123791a57122255a842431093d6344e72f185dee0032518d201ec7d690ac",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/padding_records.go",
+      "sha256": "a7bfb71ee5d2972006026a01ba416608355d0af023b4117dd83b6c1dc1c16686",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/padding_records_test.go",
+      "sha256": "06aefb186d2f46e2fc37e79ea7e6b737356531abc7ead824cf1743bc35b625af",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/present_empty_test.go",
+      "sha256": "60845adf79fad2a6bade88422b4eb8f4a097e8f385d5e74876fa9d8a31b90862",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/range_error.go",
+      "sha256": "025bc13d7f90af66505a5e648d8a582e82e885dfca981088f91f1477636adb1d",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/range_error_test.go",
+      "sha256": "d49d28e92fcb7a0905f1d809d1e052daa512fc2ba0b0ad53a90b9799651f2ab7",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/readbytes_fast_test.go",
+      "sha256": "f38af3a3a421d8e0c8e709c4aa086825a3ff4d831ea03bde2436292c03b1042a",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/recovery_budget.go",
+      "sha256": "6db76bd84b4ada13cb2727de934e80cd4745ec04e8293a901b120532fa5483bb",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/recovery_budget_test.go",
+      "sha256": "f2869e082764b482042ba8bf1718f799ac5cc11b0e5438715e955b57569e4715",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/recovery_cost_test.go",
+      "sha256": "dc20ad88a213d8f15086a1c259ff896668314a144a7faa1788ac1de2b51fc3c1",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/tolerance.go",
+      "sha256": "9763e64304fd285b00a7c8662b941a8eb625f05d4244db2c67ed5027f3de9254",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/tolerance_test.go",
+      "sha256": "e5d5a59242b282cd41cfaf188db825421d9772e16bf9c09296c5fa0f64204f10",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/triage_extension_recovery_test.go",
+      "sha256": "d8c5e6949797cb1aa04142fe00b44855b1ed04884ebb57f2c4b58d4ef97d3c01",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/truncated.go",
+      "sha256": "833c6aabf4153dfd8ab02f402adb5628f3878eb1cdf04951074736af5481f84f",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/truncated_test.go",
+      "sha256": "0c0183d460f1c122566db8774d2189211420edceb1b9253fcd75f1d6ef96fe13",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/uper.go",
+      "sha256": "118ea5041f14a6485bfa1a5b933191718c180369409ebcc91958243767d44846",
+      "role": "runtime"
+    },
+    {
+      "path": "rrc/runtime/uper/uper_test.go",
+      "sha256": "aa31c358b93f670e82241398a8cefb88abe7773520f180a1ab06ade60cf42e85",
+      "role": "runtime"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/recovery_cost_test.go; SHA-256 49d142f4854f8b60fe0e70b04b364a3fe5a65aec2978d24ae9d4ac28cc358692.
+// Runtime source: runtime/uper/recovery_cost_test.go; SHA-256 8f2268086021f2a326fed731763b435797666b29066c8567837d991d4b147a0a.
 package uper
 
 import (
@@ -25,7 +25,7 @@ func TestRecoveryProvenanceLinearCost(t *testing.T) {
 				retained := 0
 				for i := range values {
 					a := BeginExtensionAdditions(parent)
-					a.aligned, a.recovered = aligned, true
+					a.recovered = true
 					if _, err := parent.ReadBits(16); err != nil {
 						t.Fatal(err)
 					}

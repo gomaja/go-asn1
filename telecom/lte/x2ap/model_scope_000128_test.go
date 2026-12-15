@@ -4,13 +4,13 @@ package x2ap
 
 import (
 	bytes "bytes"
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 	testing "testing"
 )
 
 func TestUnchangedLargeValueCopiesOnlyItsResult(t *testing.T) {
 	wire := replayListWire(t, 128)
-	var value s14.CriticalityDiagnosticsIEListComplete
+	var value s10.CriticalityDiagnosticsIEListComplete
 	if _, err := value.UnmarshalAPER(wire); err != nil {
 		t.Fatal(err)
 	}

@@ -1,13 +1,11 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/linear_encoder.go; SHA-256 62fafabeb884efbd8b2fe4b7544ca29650a6f49916480455ba27c16483917d11.
+// Runtime source: runtime/ber/linear_encoder.go; SHA-256 78c9f10e7e831982b6b3a84e68d908b2d2401a818ea197448f33312c3d9aa08e.
 package ber
 
 import (
-	"cmp"
 	"fmt"
 	"math"
-	"slices"
 	"sync"
 
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime/tag"
@@ -22,11 +20,6 @@ type linearSortFrame struct {
 	position int
 	final    int
 	setOf    bool
-}
-
-type linearSortElement struct {
-	tag  tag.Tag
-	wire []byte
 }
 
 // LinearFrame identifies one constructed TLV in a LinearEncoder.
@@ -49,7 +42,7 @@ type LinearEncoder struct {
 	raw              []byte
 	insertions       []linearInsertion
 	sortFrames       []linearSortFrame
-	sortElements     []linearSortElement
+	sortElements     []derElement
 	usedSize         int
 	depth            int
 	err              error
@@ -59,7 +52,7 @@ type LinearEncoder struct {
 	inlineRaw        [2048]byte
 	inlineInsertions [1024]linearInsertion
 	inlineSortFrames [128]linearSortFrame
-	inlineSortItems  [16]linearSortElement
+	inlineSortItems  [16]derElement
 }
 
 var linearEncoderPool = sync.Pool{New: func() any { return new(LinearEncoder) }}
@@ -116,6 +109,13 @@ func EncodeLinear(appendValue func(*LinearEncoder) error) ([]byte, error) {
 // (ITU-T X.690 (02/2021) §8.14.2). A received indefinite tagged collection
 // keeps that length form when its enclosing value is edited.
 func (e *LinearEncoder) OverrideNextTag(t tag.Tag, indefinite bool) {
+	if e.err != nil {
+		return
+	}
+	if err := t.Valid(); err != nil {
+		e.err = fmt.Errorf("%w: %w", ErrInvalidValue, err)
+		return
+	}
 	// Nested IMPLICIT tags replace the same outer identifier. The first
 	// override comes from the outermost assignment and must prevail.
 	// ITU-T X.690 (02/2021) §8.14.4.
@@ -150,22 +150,36 @@ func (e *LinearEncoder) BeginDERSetOf(t tag.Tag) LinearFrame {
 
 func (e *LinearEncoder) beginSorted(t tag.Tag, setOf bool) LinearFrame {
 	frame := e.Begin(t)
+	if e.err != nil {
+		return frame
+	}
 	e.sortFrames = append(e.sortFrames, linearSortFrame{position: frame.lengthAt - frame.tagSize, setOf: setOf})
 	return frame
 }
 
 // Begin starts a constructed TLV. Calls to End must be nested in reverse order.
 func (e *LinearEncoder) Begin(t tag.Tag) LinearFrame {
+	if e.err != nil {
+		return LinearFrame{}
+	}
 	e.init()
 	indefinite := false
 	if e.hasNextTag {
+		if err := t.Valid(); err != nil {
+			e.err = fmt.Errorf("%w: %w", ErrInvalidValue, err)
+			return LinearFrame{}
+		}
 		t = e.nextTag
 		indefinite = e.nextIndefinite
 		e.hasNextTag = false
 		e.nextIndefinite = false
 	}
 	t.Constructed = true
-	tagBytes := t.Encode()
+	tagBytes, err := encodeTag(t)
+	if err != nil {
+		e.err = err
+		return LinearFrame{}
+	}
 	e.raw = append(e.raw, tagBytes...)
 	frame := LinearFrame{lengthAt: len(e.raw), tagSize: len(tagBytes), startSize: e.usedSize, insertionIndex: len(e.insertions), indefinite: indefinite}
 	e.insertions = append(e.insertions, linearInsertion{position: frame.lengthAt})
@@ -177,6 +191,9 @@ func (e *LinearEncoder) Begin(t tag.Tag) LinearFrame {
 
 // Append writes already-encoded octets into the current TLV.
 func (e *LinearEncoder) Append(encoded []byte) {
+	if e.err != nil {
+		return
+	}
 	e.init()
 	if e.hasNextTag {
 		// An unchanged received child can finish without calling Begin. Retag
@@ -191,10 +208,14 @@ func (e *LinearEncoder) Append(encoded []byte) {
 		indefinite := e.nextIndefinite
 		e.hasNextTag = false
 		e.nextIndefinite = false
-		identifier := t.Encode()
+		identifier, err := encodeTag(t)
+		if err != nil {
+			e.err = err
+			return
+		}
 		e.Append(identifier)
 		if indefinite {
-			e.Append([]byte{0x80})
+			e.Append(EncodeIndefiniteLength())
 			e.Append(content)
 			e.Append([]byte{0, 0})
 			return
@@ -210,9 +231,6 @@ func (e *LinearEncoder) Append(encoded []byte) {
 			}
 		}
 		e.Append(encoded[oldIdentifierLength:])
-		return
-	}
-	if e.err != nil {
 		return
 	}
 	if len(encoded) > math.MaxInt-e.usedSize {
@@ -379,31 +397,26 @@ func (e *LinearEncoder) sortDERFrames(result []byte) error {
 			if err != nil || length <= 0 || length > len(content)-offset {
 				return fmt.Errorf("%w: invalid DER SET element", ErrInvalidValue)
 			}
-			e.sortElements = append(e.sortElements, linearSortElement{tag: t, wire: content[offset : offset+length]})
+			e.sortElements = append(e.sortElements, derElement{tag: t, encoded: content[offset : offset+length]})
 			offset += length
 		}
 		if len(e.sortElements) < 2 {
 			continue
 		}
 		if e.sortFrames[i].setOf {
-			slices.SortStableFunc(e.sortElements, func(a, b linearSortElement) int { return compareDEROctetStrings(a.wire, b.wire) })
-		} else {
-			slices.SortStableFunc(e.sortElements, func(a, b linearSortElement) int {
-				if a.tag.Class != b.tag.Class {
-					return cmp.Compare(a.tag.Class, b.tag.Class)
-				}
-				return cmp.Compare(a.tag.Number, b.tag.Number)
-			})
+			sortDERSetOf(e.sortElements)
+		} else if err := sortDERSet(e.sortElements); err != nil {
+			return err
 		}
 		if scratch == nil {
 			scratch = make([]byte, len(result))
 		}
 		offset := 0
 		for _, element := range e.sortElements {
-			if len(element.wire) > len(content)-offset {
+			if len(element.encoded) > len(content)-offset {
 				return fmt.Errorf("%w: invalid DER SET element range", ErrInvalidValue)
 			}
-			offset += copy(scratch[offset:], element.wire)
+			offset += copy(scratch[offset:], element.encoded)
 		}
 		copy(content, scratch[:offset])
 	}

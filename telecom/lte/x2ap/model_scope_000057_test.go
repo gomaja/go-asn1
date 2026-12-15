@@ -4,11 +4,11 @@ package x2ap
 
 import (
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 	testing "testing"
 )
 
-func apiHas(t *testing.T, r s12.ValidationReport, code s00.ValidationCode) {
+func apiHas(t *testing.T, r s08.ValidationReport, code s00.ValidationCode) {
 	t.Helper()
 	for _, issue := range r.Issues {
 		if issue.Code == code {

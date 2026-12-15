@@ -1,12 +1,13 @@
 // Code generated from LPP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/fragment_test.go; SHA-256 664b032e2da97482fb24e5d706f9f9359a4bac3037d132fb6f3eafc0f954c29b.
+// Runtime source: runtime/uper/fragment_test.go; SHA-256 5035c287bd7f74d4d948e076c9a871d9a469838d708aa22d6438d361ce85c65d.
 package uper
 
 import (
 	"bytes"
 	"errors"
 	"math"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -18,7 +19,7 @@ func TestBitLengthValidationDoesNotOverflow(t *testing.T) {
 	}
 	before := append([]byte(nil), bb.Bytes()...)
 	beforeBits := bb.BitsWritten()
-	if err := encodeLengthDelimitedBits(bb, nil, math.MaxInt, false); !errors.Is(err, ErrInvalidValue) {
+	if err := encodeLengthDelimitedBits(bb, nil, math.MaxInt); !errors.Is(err, ErrInvalidValue) {
 		t.Fatalf("encode error = %v, want ErrInvalidValue", err)
 	}
 	if !bytes.Equal(bb.Bytes(), before) || bb.BitsWritten() != beforeBits {
@@ -90,55 +91,108 @@ func TestFragmentedLengthRejectsMalformedDeterminants(t *testing.T) {
 	}
 }
 
-// X.691 (02/2021) 30.5.2: B2 = 8 bits per character.
-
 func TestFragmentedCollectionCallbacksInterleavePayload(t *testing.T) {
 	const count = perFragmentUnit + 1
-	for _, aligned := range []bool{false} {
-		bb := NewBitBuffer()
-		if err := EncodeCollection(bb, count, SizeConstraint{}, aligned, func(offset, length int64) error {
-			for index := int64(0); index < length; index++ {
-				if err := EncodeBoolean(bb, (offset+index)%2 != 0); err != nil {
-					return err
-				}
+	bb := NewBitBuffer()
+	if err := EncodeCollection(bb, count, SizeConstraint{}, func(offset, length int64) error {
+		for index := int64(0); index < length; index++ {
+			if err := EncodeBoolean(bb, (offset+index)%2 != 0); err != nil {
+				return err
 			}
-			return nil
-		}); err != nil {
-			t.Fatal(err)
 		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
 
-		wire := bb.Bytes()
-		if wire[0] != 0xc1 {
-			t.Fatalf("aligned=%v first determinant = %02x, want c1", aligned, wire[0])
-		}
-		terminalOffset := 1 + perFragmentUnit/8
-		if wire[terminalOffset] != 1 {
-			t.Fatalf("aligned=%v terminal determinant = %02x, want 01", aligned, wire[terminalOffset])
-		}
+	wire := bb.Bytes()
+	if wire[0] != 0xc1 {
+		t.Fatalf("first determinant = %02x, want c1", wire[0])
+	}
+	terminalOffset := 1 + perFragmentUnit/8
+	if wire[terminalOffset] != 1 {
+		t.Fatalf("terminal determinant = %02x, want 01", wire[terminalOffset])
+	}
 
-		reader := NewBitBufferFromBytes(wire)
-		var decoded int64
-		total, err := DecodeCollection(reader, SizeConstraint{}, aligned, func(offset, length int64) error {
-			if offset != decoded {
-				return errors.New("non-contiguous collection callback")
-			}
-			for index := int64(0); index < length; index++ {
-				value, err := DecodeBoolean(reader)
-				if err != nil {
-					return err
-				}
-				if value != ((offset+index)%2 != 0) {
-					return errors.New("collection element mismatch")
-				}
-			}
-			decoded += length
-			return nil
-		})
-		if err != nil {
-			t.Fatal(err)
+	reader := NewBitBufferFromBytes(wire)
+	var decoded int64
+	total, err := DecodeCollection(reader, SizeConstraint{}, func(offset, length int64) error {
+		if offset != decoded {
+			return errors.New("non-contiguous collection callback")
 		}
-		if total != count || decoded != count {
-			t.Fatalf("aligned=%v decoded = %d/%d, want %d", aligned, total, decoded, count)
+		for index := int64(0); index < length; index++ {
+			value, err := DecodeBoolean(reader)
+			if err != nil {
+				return err
+			}
+			if value != ((offset+index)%2 != 0) {
+				return errors.New("collection element mismatch")
+			}
 		}
+		decoded += length
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if total != count || decoded != count {
+		t.Fatalf("decoded = %d/%d, want %d", total, decoded, count)
+	}
+}
+
+func TestInvalidConstraintsFailBeforeIO(t *testing.T) {
+	lower, upper := int64(4), int64(2)
+	reader := NewBitBufferFromBytes([]byte{0x80, 0x80, 0x00})
+	writer := NewBitBuffer()
+	if _, err := DecodeInteger(reader, &lower, &upper, true); !errors.Is(err, ErrInvalidValue) {
+		t.Errorf("reversed extensible INTEGER: %v", err)
+	}
+	if err := EncodeInteger(writer, 1, &lower, &upper, true); !errors.Is(err, ErrInvalidValue) {
+		t.Errorf("reversed extensible INTEGER: %v", err)
+	}
+	if _, err := DecodeOctetStringExt(reader, 0, 0, false, true); !errors.Is(err, ErrInvalidValue) {
+		t.Errorf("extension without SIZE: %v", err)
+	}
+	if err := EncodeBitStringExt(writer, nil, 0, 0, 0, false, true); !errors.Is(err, ErrInvalidValue) {
+		t.Errorf("extension without SIZE: %v", err)
+	}
+	if reader.BitPos() != 0 || writer.BitsWritten() != 0 {
+		t.Fatalf("invalid constraints read %d and wrote %d bits", reader.BitPos(), writer.BitsWritten())
+	}
+}
+
+// X.691 (02/2021) §§11.9.3.8, 11.9.4. The length starts immediately
+// after the three-bit prefix. An exact fragment needs a final zero length.
+func TestCollectionFragmentsAtBitOffset(t *testing.T) {
+	writer := NewBitBuffer()
+	if err := writer.WriteBits(5, 3); err != nil {
+		t.Fatal(err)
+	}
+	want := [][2]int64{{0, perFragmentUnit}, {perFragmentUnit, 0}}
+	var calls [][2]int64
+	record := func(offset, length int64) error {
+		calls = append(calls, [2]int64{offset, length})
+		return nil
+	}
+	if err := EncodeCollection(writer, perFragmentUnit, SizeConstraint{}, record); err != nil {
+		t.Fatal(err)
+	}
+	if writer.BitsWritten() != 19 || !bytes.Equal(writer.Bytes(), []byte{0xb8, 0x20, 0}) {
+		t.Fatalf("fragment wire %x (%d bits)", writer.Bytes(), writer.BitsWritten())
+	}
+	if !slices.Equal(calls, want) {
+		t.Fatalf("encode calls %v", calls)
+	}
+	reader, err := NewBitBufferFromBits(writer.Bytes(), 19)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := reader.ReadBits(3); err != nil {
+		t.Fatal(err)
+	}
+	calls = nil
+	total, err := DecodeCollection(reader, SizeConstraint{}, record)
+	if err != nil || total != perFragmentUnit || reader.BitsRemaining() != 0 || !slices.Equal(calls, want) {
+		t.Fatalf("decode total=%d remaining=%d calls=%v err=%v", total, reader.BitsRemaining(), calls, err)
 	}
 }

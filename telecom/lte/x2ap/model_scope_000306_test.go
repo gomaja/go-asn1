@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 )
 
-func sgNBModificationConfirmIEFieldfreshMust(value s15.SgNBModificationConfirmIEField, err error) s15.SgNBModificationConfirmIEField {
+func sgNBModificationConfirmIEFieldfreshMust(value s10.SgNBModificationConfirmIEField, err error) s10.SgNBModificationConfirmIEField {
 	if err != nil {
 		panic(err)
 	}

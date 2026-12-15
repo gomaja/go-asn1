@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func x2RemovalRequestfreshMust(value s19.X2RemovalRequest, err error) s19.X2RemovalRequest {
+func x2RemovalRequestfreshMust(value s15.X2RemovalRequest, err error) s15.X2RemovalRequest {
 	if err != nil {
 		panic(err)
 	}

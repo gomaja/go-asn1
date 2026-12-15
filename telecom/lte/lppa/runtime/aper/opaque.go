@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/opaque.go; SHA-256 180ad611f83b3a8a7e566883f9832005f33a4dddb5e9e11e417dd83b446447e9.
+// Runtime source: runtime/aper/opaque.go; SHA-256 33a18ceec9fbe2b3053af32f92394908a89ea80e3bd2076a93ec388b77fb3a7f.
 package aper
 
 import (
@@ -51,7 +51,7 @@ type wireSegment struct {
 }
 
 func originalContiguousRange(bb *BitBuffer, start, end uint64) (BitSpan, bool) {
-	if bb == nil || end < start {
+	if bb == nil || !bb.sourceReader || end < start {
 		return BitSpan{}, false
 	}
 	var base uint64
@@ -101,7 +101,7 @@ func (bb *BitBuffer) ownedInputBase() (uint64, bool) {
 }
 
 func originalRange(bb *BitBuffer, start, end uint64) ([]BitSpan, bool) {
-	if bb == nil || end < start {
+	if bb == nil || !bb.sourceReader || end < start {
 		return nil, false
 	}
 	budget := bb.decodeBudget()
@@ -241,6 +241,19 @@ func (v OpaqueOpenType) Origin() OpaqueOrigin {
 func (v OpaqueOpenType) ContentLocation() Location {
 	if v.image.Present() {
 		return v.image.contentLocation(v.parent)
+	}
+	if v.hasPayloadBase {
+		high, width := bits.Mul64(uint64(len(v.bytes)), 8)
+		end, carry := bits.Add64(v.payloadBase, width, 0)
+		if high != 0 || carry != 0 {
+			return Location{}
+		}
+		if v.parent != nil {
+			if err := v.parent.ChargeAllocation(1, 16); err != nil {
+				return Location{}
+			}
+		}
+		return Location{Spans: []BitSpan{{Start: v.payloadBase, End: end}}, HasWireLocation: true}
 	}
 	if len(v.payloadSegments) == 0 {
 		return Location{}
@@ -468,10 +481,10 @@ func DecodeOpaqueOpenTypeAligned(bb *BitBuffer, reason OpaqueReason, rule Source
 	if !mapValid {
 		payloadSegments = nil
 	}
-	if err := bb.ChargeAllocation(uint64(len(data)), 1); err != nil {
+	if err := bb.decodeBudget().err; err != nil {
 		return OpaqueOpenType{}, err
 	}
-	return OpaqueOpenType{bytes: append([]byte(nil), data...), parent: bb, payloadBase: payloadBase, hasPayloadBase: hasPayloadBase, payloadSegments: payloadSegments, origin: OpaqueOrigin{
+	return OpaqueOpenType{bytes: data, parent: bb, payloadBase: payloadBase, hasPayloadBase: hasPayloadBase, payloadSegments: payloadSegments, origin: OpaqueOrigin{
 		Reason: reason, Rule: rule, Location: location, HasWireLocation: location.HasWireLocation, SourceVersion: rule.Edition,
 	}}, nil
 }

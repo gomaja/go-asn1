@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
+	s09 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s09"
 )
 
-func x2APMessageAPERValueapiMust(v s13.X2APMessageAPERValue, err error) s13.X2APMessageAPERValue {
+func x2APMessageAPERValueapiMust(v s09.X2APMessageAPERValue, err error) s09.X2APMessageAPERValue {
 	if err != nil {
 		panic(err)
 	}

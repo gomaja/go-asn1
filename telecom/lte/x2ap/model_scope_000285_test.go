@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func retrieveUEContextRequestfreshMust(value s19.RetrieveUEContextRequest, err error) s19.RetrieveUEContextRequest {
+func retrieveUEContextRequestfreshMust(value s15.RetrieveUEContextRequest, err error) s15.RetrieveUEContextRequest {
 	if err != nil {
 		panic(err)
 	}

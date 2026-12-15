@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/integer_extension_root_test.go; SHA-256 2a7ca10e607a76fe8a273683952a659d8a64ad23e2a96ff52b3171a2676ba917.
+// Runtime source: runtime/uper/integer_extension_root_test.go; SHA-256 4f70e2486b57f66469ee4e81a26abaab92986036dcd5187f3345c4914f171cb8.
 package uper
 
 import (
@@ -20,7 +20,7 @@ func extensionForm(t *testing.T, value *big.Int, aligned bool) []byte {
 	if err := bb.WriteBit(1); err != nil {
 		t.Fatal(err)
 	}
-	if err := encodeBigTwosComplement(bb, value, aligned); err != nil {
+	if err := encodeBigTwosComplement(bb, value); err != nil {
 		t.Fatal(err)
 	}
 	return bb.CompleteBytes()
@@ -204,7 +204,7 @@ func TestIntegerUpperBoundOnlyRejectsValueAboveBound(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			if err := encodeBigTwosComplement(bb, big.NewInt(52), aligned); err != nil {
+			if err := encodeBigTwosComplement(bb, big.NewInt(52)); err != nil {
 				t.Fatal(err)
 			}
 			decode, encode := DecodeInteger, EncodeInteger

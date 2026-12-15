@@ -5,9 +5,9 @@ package x2ap
 import (
 	bytes "bytes"
 	s00 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s00"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
@@ -24,22 +24,22 @@ func TestEditedLeafIEAndListWorkGrowsLinearly(t *testing.T) {
 			var previousAllocations float64
 			var previousWork, previousBytes uint64
 			for _, n := range []int{8, 16, 32, 64, 128} {
-				var fields s11.ErrorIndicationIEContainer
+				var fields s08.ErrorIndicationIEContainer
 				if lists {
-					diagnostics := s06.CriticalityDiagnostics{IEsCriticalityDiagnostics: make(s06.CriticalityDiagnosticsIEList, n)}
-					fields = s11.ErrorIndicationIEContainer{errorIndicationIEFieldapiMust(s11.ErrorIndicationIEs().CriticalityDiagnostics().New(diagnostics))}
+					diagnostics := s04.CriticalityDiagnostics{IEsCriticalityDiagnostics: make(s04.CriticalityDiagnosticsIEList, n)}
+					fields = s08.ErrorIndicationIEContainer{errorIndicationIEFieldapiMust(s08.ErrorIndicationIEs().CriticalityDiagnostics().New(diagnostics))}
 				} else {
-					fields = make(s11.ErrorIndicationIEContainer, n)
+					fields = make(s08.ErrorIndicationIEContainer, n)
 					for i := range fields {
-						fields[i] = errorIndicationIEFieldapiMust(s11.ErrorIndicationIEs().Cause().New(apiCause()))
+						fields[i] = errorIndicationIEFieldapiMust(s08.ErrorIndicationIEs().Cause().New(apiCause()))
 					}
 				}
-				body := s19.ErrorIndication{ProtocolIEs: fields}
-				original := s19.X2APPDU{Choice: s00.X2APPDUChoiceInitiatingMessage, InitiatingMessage: &s19.InitiatingMessage{ProcedureCode: s00.IdErrorIndication, Criticality: s00.CriticalityIgnore, Value: s19.X2apInternalConstructT15InitiatingValueF4codeF19bodyErrorIndication(s00.IdErrorIndication, &body)}}
+				body := s15.ErrorIndication{ProtocolIEs: fields}
+				original := s15.X2APPDU{Choice: s00.X2APPDUChoiceInitiatingMessage, InitiatingMessage: &s15.InitiatingMessage{ProcedureCode: s00.IdErrorIndication, Criticality: s00.CriticalityIgnore, Value: s15.X2apInternalConstructT15InitiatingValueF4codeF19bodyErrorIndication(s00.IdErrorIndication, &body)}}
 				wire := listByteapiMust(original.MarshalAPER())
 				var usage aper.DecodeUsage
 				allocations := testing.AllocsPerRun(10, func() {
-					var value s19.X2APPDU
+					var value s15.X2APPDU
 					if _, err := value.UnmarshalAPER(wire); err != nil {
 						panic(err)
 					}
@@ -59,7 +59,7 @@ func TestEditedLeafIEAndListWorkGrowsLinearly(t *testing.T) {
 					if err != nil {
 						panic(err)
 					}
-					budgeted, err := s19.X2apInternalX2APPDUMarshalAPERBudget(&value, &budget, false)
+					budgeted, err := s15.X2apInternalX2APPDUMarshalAPERBudget(&value, &budget, false)
 					if err != nil || !bytes.Equal(out, budgeted) {
 						panic("budgeted encoding differs from public encoding")
 					}

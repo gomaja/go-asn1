@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/choice_extension.go; SHA-256 8686fec5f85db4f95054a111d77d1bb00104e825c72dbfe03c676b0f6b570a5d.
+// Runtime source: runtime/aper/choice_extension.go; SHA-256 ba000b62581be5d392771a7d82ff14fa68ff92a8b82462c7375e75a1001c00c4.
 package aper
 
 import (
@@ -10,10 +10,11 @@ import (
 // ChoiceExtension owns an unknown CHOICE alternative. X.691 (02/2021) §23
 // encodes the extension index and its complete open-type contents.
 type ChoiceExtension struct {
-	image    WireSpan
-	index    int64
-	contents []byte
-	origin   OpaqueOrigin
+	image           WireSpan
+	index           int64
+	contents        []byte
+	origin          OpaqueOrigin
+	contentLocation Location
 }
 
 // NewChoiceExtension validates a caller-supplied alternative index and owns
@@ -65,10 +66,14 @@ func DecodeChoiceExtensionAligned(bb *BitBuffer, index, knownAlternatives int64)
 	}
 	origin := raw.Origin()
 	origin.SourceVersion = "V19.0.0"
-	if raw.image.Present() {
-		return ChoiceExtension{index: index, image: raw.image, origin: origin}, nil
+	var location Location
+	if !raw.image.Present() {
+		location = raw.ContentLocation()
 	}
-	return ChoiceExtension{index: index, contents: raw.Bytes(), origin: origin}, nil
+	if err := bb.decodeBudget().err; err != nil {
+		return ChoiceExtension{}, err
+	}
+	return ChoiceExtension{index: index, image: raw.image, contents: raw.bytes, origin: origin, contentLocation: location}, nil
 }
 
 // Index returns the extension alternative index; the zero value returns zero.
@@ -111,12 +116,21 @@ func (v ChoiceExtension) ChildDecodeBuffer(parent *BitBuffer) *BitBuffer {
 		return v.image.decodeBuffer(parent)
 	}
 	if parent == nil {
-		return NewBitBufferFromBytes(append([]byte(nil), v.contents...))
+		child := NewBitBufferFromBytes(append([]byte(nil), v.contents...))
+		child.nested = true
+		if err := child.MapOriginalLocation(child.data, v.contentLocation); err != nil {
+			child.decodeBudget().err = err
+		}
+		return child
 	}
 	if err := ChargeValue(parent, BitBuffer{}); err != nil {
 		return NewNestedDecodeBuffer(nil, parent)
 	}
-	return NewNestedDecodeBuffer(v.contents, parent)
+	child := NewNestedDecodeBuffer(v.contents, parent)
+	if err := child.MapOriginalLocation(v.contents, v.contentLocation); err != nil {
+		child.decodeBudget().err = err
+	}
+	return child
 }
 
 // ContentLength returns the number of content octets without making a copy.

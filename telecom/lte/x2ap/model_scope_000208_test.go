@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
 )
 
-func resetResponsefreshMust(value s18.ResetResponse, err error) s18.ResetResponse {
+func resetResponsefreshMust(value s14.ResetResponse, err error) s14.ResetResponse {
 	if err != nil {
 		panic(err)
 	}

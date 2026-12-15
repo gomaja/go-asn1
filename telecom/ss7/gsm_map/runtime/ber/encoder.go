@@ -1,45 +1,55 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/encoder.go; SHA-256 5bdb4a1ff5fc2e4891423ca7a20df895543fd37d4ed0d52604495231616349b1.
+// Runtime source: runtime/ber/encoder.go; SHA-256 2f8ed27b9afd02efca64b5c2d1bd01e4efbfc2a828921d998edd687e4e6d07ad.
 package ber
 
 import (
+	"cmp"
 	"encoding/binary"
 	"fmt"
 	"math"
 	"math/big"
 	mathbits "math/bits"
-	"sort"
+	"slices"
 	"unicode/utf8"
 
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime"
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime/tag"
 )
 
-// EncodeLength serializes a BER/DER length field.
-// For DER, this always uses the shortest definite form.
+// EncodeLength returns the shortest definite length, or nil for negative
+// input. Use EncodeLengthChecked to retain the error.
 func EncodeLength(length int) []byte {
+	encoded, err := EncodeLengthChecked(length)
+	if err != nil {
+		return nil
+	}
+	return encoded
+}
+
+// EncodeLengthChecked encodes a definite length per ITU-T X.690 (02/2021)
+// §§8.1.3.4–8.1.3.5, 10.1.
+func EncodeLengthChecked(length int) ([]byte, error) {
 	if length < 0 {
-		// Indefinite length: 0x80 (BER only, not DER).
-		return []byte{0x80}
+		return nil, fmt.Errorf("%w: negative definite length %d", ErrInvalidValue, length)
 	}
-	if length < 128 {
-		return []byte{byte(length)}
+	var buf [9]byte
+	n := encodeLengthFixed(&buf, length)
+	return append([]byte(nil), buf[:n]...), nil
+}
+
+// EncodeIndefiniteLength returns the BER indefinite length octet for
+// constructed values (ITU-T X.690 (02/2021) §8.1.3.6).
+func EncodeIndefiniteLength() []byte {
+	return []byte{0x80}
+}
+
+func encodeTag(t tag.Tag) ([]byte, error) {
+	identifier, err := t.Encode()
+	if err != nil {
+		return nil, fmt.Errorf("%w: %w", ErrInvalidValue, err)
 	}
-	// Long form: first byte = 0x80 | number of subsequent length bytes.
-	var buf []byte
-	n := length
-	for n > 0 {
-		buf = append([]byte{byte(n & 0xFF)}, buf...)
-		n >>= 8
-	}
-	// A host int needs at most eight octets. Keep the length-of-length
-	// octet constant so its byte width is independent of the input value.
-	lengthPrefixes := [...]byte{0x80, 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88}
-	if len(buf) >= len(lengthPrefixes) {
-		panic("BER length exceeds host int width")
-	}
-	return append([]byte{lengthPrefixes[len(buf)]}, buf...)
+	return identifier, nil
 }
 
 // checkedBERCapacity rejects an output length that cannot be represented by
@@ -81,15 +91,19 @@ func encodeTLVWithLimit(t tag.Tag, value []byte, limit int) ([]byte, error) {
 		copy(result[2:], value)
 		return result, nil
 	}
-	tagBytes := t.Encode()
-	lenBytes := EncodeLength(len(value))
-	capacity, err := checkedBERCapacity(limit, len(tagBytes), len(lenBytes), len(value))
+	tagBytes, err := encodeTag(t)
+	if err != nil {
+		return nil, err
+	}
+	var length [9]byte
+	n := encodeLengthFixed(&length, len(value))
+	capacity, err := checkedBERCapacity(limit, len(tagBytes), n, len(value))
 	if err != nil {
 		return nil, err
 	}
 	result := make([]byte, 0, capacity)
 	result = append(result, tagBytes...)
-	result = append(result, lenBytes...)
+	result = append(result, length[:n]...)
 	result = append(result, value...)
 	return result, nil
 }
@@ -591,14 +605,17 @@ func EncodeConstructedIndefinite(t tag.Tag, children []byte) ([]byte, error) {
 
 func encodeConstructedIndefiniteWithLimit(t tag.Tag, children []byte, limit int) ([]byte, error) {
 	t.Constructed = true
-	tagBytes := t.Encode()
+	tagBytes, err := encodeTag(t)
+	if err != nil {
+		return nil, err
+	}
 	capacity, err := checkedBERCapacity(limit, len(tagBytes), 1, len(children), 2)
 	if err != nil {
 		return nil, err
 	}
 	result := make([]byte, 0, capacity)
 	result = append(result, tagBytes...)
-	result = append(result, 0x80) // indefinite length
+	result = append(result, EncodeIndefiniteLength()...)
 	result = append(result, children...)
 	result = append(result, 0x00, 0x00) // end-of-contents
 	return result, nil
@@ -620,12 +637,9 @@ func EncodeDERSet(children []byte) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	sort.SliceStable(elements, func(left, right int) bool {
-		if elements[left].tag.Class != elements[right].tag.Class {
-			return elements[left].tag.Class < elements[right].tag.Class
-		}
-		return elements[left].tag.Number < elements[right].tag.Number
-	})
+	if err := sortDERSet(elements); err != nil {
+		return nil, err
+	}
 	joined, err := joinDERElements(elements)
 	if err != nil {
 		return nil, err
@@ -640,9 +654,7 @@ func EncodeDERSetOf(children []byte) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	sort.SliceStable(elements, func(left, right int) bool {
-		return compareDEROctetStrings(elements[left].encoded, elements[right].encoded) < 0
-	})
+	sortDERSetOf(elements)
 	joined, err := joinDERElements(elements)
 	if err != nil {
 		return nil, err
@@ -653,6 +665,29 @@ func EncodeDERSetOf(children []byte) ([]byte, error) {
 type derElement struct {
 	tag     tag.Tag
 	encoded []byte
+}
+
+// X.680 (02/2021) §27.3 requires distinct component tags. X.690
+// (02/2021) §10.3 orders them by class and number, regardless of form.
+func sortDERSet(elements []derElement) error {
+	slices.SortStableFunc(elements, func(a, b derElement) int {
+		if a.tag.Class != b.tag.Class {
+			return cmp.Compare(a.tag.Class, b.tag.Class)
+		}
+		return cmp.Compare(a.tag.Number, b.tag.Number)
+	})
+	for i := 1; i < len(elements); i++ {
+		if elements[i-1].tag.Equal(elements[i].tag) {
+			return fmt.Errorf("%w: duplicate DER SET component tag [%s %d]", ErrInvalidValue, elements[i].tag.Class, elements[i].tag.Number)
+		}
+	}
+	return nil
+}
+
+func sortDERSetOf(elements []derElement) {
+	slices.SortStableFunc(elements, func(a, b derElement) int {
+		return compareDEROctetStrings(a.encoded, b.encoded)
+	})
 }
 
 func splitDERElements(children []byte) ([]derElement, error) {
@@ -716,8 +751,9 @@ func EncodeImplicitTag(tagNum int, content []byte) ([]byte, error) {
 // EncodeImplicitTagWithClass replaces the outer tag while preserving the
 // encoded value's primitive or constructed form and original length encoding.
 func EncodeImplicitTagWithClass(tagClass tag.Class, tagNum int, content []byte) ([]byte, error) {
-	if tagClass > tag.ClassPrivate || tagNum < 0 {
-		return nil, fmt.Errorf("%w: invalid implicit tag class %d number %d", ErrInvalidTag, tagClass, tagNum)
+	outer, err := tag.New(tagClass, tagNum, false)
+	if err != nil {
+		return nil, fmt.Errorf("%w: %w: invalid implicit tag class %d number %d", ErrInvalidValue, ErrInvalidTag, tagClass, tagNum)
 	}
 	decodedTag, tagLength, err := DecodeTag(content)
 	if err != nil {
@@ -744,7 +780,11 @@ func EncodeImplicitTagWithClass(tagClass tag.Class, tagNum int, content []byte) 
 		}
 		replacement = short[:]
 	} else {
-		replacement = tag.Tag{Class: tagClass, Number: tagNum, Constructed: decodedTag.Constructed}.Encode()
+		outer.Constructed = decodedTag.Constructed
+		replacement, err = encodeTag(outer)
+		if err != nil {
+			return nil, err
+		}
 	}
 	capacity, err := retagCapacity(len(replacement), len(content), tagLength)
 	if err != nil {

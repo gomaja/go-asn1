@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 )
 
-func eNDCResourceStatusFailureIEFieldfreshMust(value s06.ENDCResourceStatusFailureIEField, err error) s06.ENDCResourceStatusFailureIEField {
+func eNDCResourceStatusFailureIEFieldfreshMust(value s04.ENDCResourceStatusFailureIEField, err error) s04.ENDCResourceStatusFailureIEField {
 	if err != nil {
 		panic(err)
 	}

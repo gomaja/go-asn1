@@ -296,6 +296,174 @@ func X2apInternalASSecurityInformationExtIEsValuecompareX2APProtocolExtensionCon
 	}
 	s.End(f, aper.Snapshot{}, false)
 }
+func X2apInternalActivatedCellListItemExtIEsValuecaptureX2APProtocolExtensionContainer(v *ActivatedCellListItemExtIEsExtContainer, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalActivatedCellListItemExtIEsValuecaptureX2APProtocolExtensionField(&(*v)[i], s)
+		}
+		s.End(f, nil, false)
+	}
+	s.End(f, nil, false)
+}
+func X2apInternalActivatedCellListItemExtIEsValuecompareX2APProtocolExtensionContainer(v *ActivatedCellListItemExtIEsExtContainer, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalActivatedCellListItemExtIEsValuecompareX2APProtocolExtensionField(&(*v)[i], s)
+		}
+		s.End(f, aper.Snapshot{}, false)
+	}
+	s.End(f, aper.Snapshot{}, false)
+}
+func X2apInternalActivatedNRCellListItemExtIEsValuecaptureX2APProtocolExtensionContainer(v *ActivatedNRCellListItemExtIEsExtContainer, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalActivatedNRCellListItemExtIEsValuecaptureX2APProtocolExtensionField(&(*v)[i], s)
+		}
+		s.End(f, nil, false)
+	}
+	s.End(f, nil, false)
+}
+func X2apInternalActivatedNRCellListItemExtIEsValuecompareX2APProtocolExtensionContainer(v *ActivatedNRCellListItemExtIEsExtContainer, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalActivatedNRCellListItemExtIEsValuecompareX2APProtocolExtensionField(&(*v)[i], s)
+		}
+		s.End(f, aper.Snapshot{}, false)
+	}
+	s.End(f, aper.Snapshot{}, false)
+}
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValuecaptureX2APProtocolExtensionContainer(v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtContainer, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValuecaptureX2APProtocolExtensionField(&(*v)[i], s)
+		}
+		s.End(f, nil, false)
+	}
+	s.End(f, nil, false)
+}
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValuecompareX2APProtocolExtensionContainer(v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtContainer, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValuecompareX2APProtocolExtensionField(&(*v)[i], s)
+		}
+		s.End(f, aper.Snapshot{}, false)
+	}
+	s.End(f, aper.Snapshot{}, false)
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValuecaptureX2APProtocolExtensionContainer(v *AdditionalMeasurementTimingConfigurationItemExtIEsExtContainer, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValuecaptureX2APProtocolExtensionField(&(*v)[i], s)
+		}
+		s.End(f, nil, false)
+	}
+	s.End(f, nil, false)
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValuecompareX2APProtocolExtensionContainer(v *AdditionalMeasurementTimingConfigurationItemExtIEsExtContainer, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValuecompareX2APProtocolExtensionField(&(*v)[i], s)
+		}
+		s.End(f, aper.Snapshot{}, false)
+	}
+	s.End(f, aper.Snapshot{}, false)
+}
 func X2apInternalPrivateMessageIEsValuecaptureX2APPrivateIEContainer(v *PrivateMessageIEsValuePrivateIEContainer, s *aper.SemanticCapture) {
 	f := s.Begin()
 	if s.Failed() {
@@ -801,6 +969,242 @@ func X2apInternalASSecurityInformationExtIEsExtFieldUnmarshalAPERFrom(v *ASSecur
 	raw = raw.WithPath("ProtocolExtensionField.ExtensionValue")
 	paddingMark := bb.EnterComponent("ExtensionValue")
 	value, err := X2apInternalASSecurityInformationExtIEsValueDecode(zero, v.Id, raw)
+	bb.LeaveComponent(paddingMark)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "ExtensionValue")
+	}
+	v.ExtensionValue = value
+	v.stream = bb.CaptureWireSpan(replayStart)
+
+	return nil
+}
+
+// AdditionalMeasurementTimingConfigurationItemExtIEsExtField is ProtocolExtensionField {{Additional-Measurement-Timing-Configuration-Item-ExtIEs}} of TS 36.423 §9.3.8: an extension field.
+type AdditionalMeasurementTimingConfigurationItemExtIEsExtField struct {
+	Id             ProtocolIEID
+	Criticality    Criticality
+	ExtensionValue AdditionalMeasurementTimingConfigurationItemExtIEsValue
+	replay         aper.Snapshot
+	stream         aper.WireSpan
+	withoutReplay  bool
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v AdditionalMeasurementTimingConfigurationItemExtIEsExtField) WithoutReplay() AdditionalMeasurementTimingConfigurationItemExtIEsExtField {
+	v.withoutReplay = true
+	v.stream = aper.WireSpan{}
+	return v
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v *AdditionalMeasurementTimingConfigurationItemExtIEsExtField) ReceivedForm() aper.ReceivedForm {
+	if v == nil || v.withoutReplay {
+		return aper.ReceivedForm{}
+	}
+	location := v.stream.ContentLocation()
+	location.Path = "ProtocolExtensionField"
+	return aper.NewReceivedSpanForm(v.stream.Present(), v.stream, location, nil)
+}
+
+// MarshalAPERTo encodes the field into the enclosing APER buffer.
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsExtFieldMarshalAPERTo(v *AdditionalMeasurementTimingConfigurationItemExtIEsExtField, bb *aper.BitBuffer, fresh ...bool) error {
+	if v != nil && v.withoutReplay {
+		fresh = []bool{true}
+	}
+	if len(fresh) > 0 && fresh[0] {
+		previous := bb.SuspendReplayPlan()
+		defer bb.RestoreReplayPlan(previous)
+	}
+	if v !=
+		nil && bb.
+		ReplayPlan() != nil && bb.ReplayPlan().Unchanged(v.replay) && !v.withoutReplay {
+		if ok, err := v.stream.ReplayTo(bb); ok || err !=
+			nil {
+			return err
+		}
+	}
+
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolExtensionField")
+	}
+	// TS 36.423 V19.1.0 §9.3.8 binds the table-selected value to @id.
+	if !X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueMatchesID(v.ExtensionValue, v.Id, bb.Budget()) {
+		return runtime.WrapDecodePath(fmt.Errorf("%w: field id %d does not match its value selector", aper.ErrInvalidValue, v.Id), "ProtocolExtensionField.Id")
+	}
+	data, err := X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueEncodeFresh(v.ExtensionValue, len(fresh) != 0 && fresh[0],
+
+		bb.Budget())
+	if err != nil {
+		return err
+	}
+	if err := bb.ChargeWork(uint64(len(data))); err != nil {
+		return err
+	}
+	if err := aper.EncodeIntegerAligned(bb, int64(v.Id), X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false); err != nil {
+		return fmt.Errorf("encoding id: %w", err)
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.Criticality), 3, false); err != nil {
+		return fmt.Errorf("encoding criticality: %w", err)
+	}
+	if err := aper.EncodeOpenTypeAligned(bb, data); err != nil {
+		return fmt.Errorf("encoding extensionValue: %w", err)
+	}
+	return nil
+}
+
+// UnmarshalAPERFrom decodes the field from the enclosing APER buffer.
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsExtFieldUnmarshalAPERFrom(v *AdditionalMeasurementTimingConfigurationItemExtIEsExtField, bb *aper.BitBuffer) error {
+	replayStart := bb.BitPos()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolExtensionField")
+	}
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+	*v = AdditionalMeasurementTimingConfigurationItemExtIEsExtField{}
+	id, err := aper.DecodeIntegerAligned(bb, X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Id")
+	}
+	v.Id = ProtocolIEID(id)
+	criticality, err := aper.DecodeEnumeratedAligned(bb, 3, false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Criticality")
+	}
+	v.Criticality = Criticality(criticality)
+	var zero AdditionalMeasurementTimingConfigurationItemExtIEsValue
+	raw, err := aper.DecodeOpaqueOpenTypeAligned(bb, X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueReason(zero, v.Id), X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueRule(zero))
+	if err != nil {
+		return runtime.WrapDecodePath(err, "ExtensionValue")
+	}
+	raw = raw.WithPath("ProtocolExtensionField.ExtensionValue")
+	paddingMark := bb.EnterComponent("ExtensionValue")
+	value, err := X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueDecode(zero, v.Id, raw)
+	bb.LeaveComponent(paddingMark)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "ExtensionValue")
+	}
+	v.ExtensionValue = value
+	v.stream = bb.CaptureWireSpan(replayStart)
+
+	return nil
+}
+
+// AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField is ProtocolExtensionField {{AdditionalListofForwardingGTPTunnelEndpoint-Item-ExtIEs}} of TS 36.423 §9.3.8: an extension field.
+type AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField struct {
+	Id             ProtocolIEID
+	Criticality    Criticality
+	ExtensionValue AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue
+	replay         aper.Snapshot
+	stream         aper.WireSpan
+	withoutReplay  bool
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField) WithoutReplay() AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField {
+	v.withoutReplay = true
+	v.stream = aper.WireSpan{}
+	return v
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField) ReceivedForm() aper.ReceivedForm {
+	if v == nil || v.withoutReplay {
+		return aper.ReceivedForm{}
+	}
+	location := v.stream.ContentLocation()
+	location.Path = "ProtocolExtensionField"
+	return aper.NewReceivedSpanForm(v.stream.Present(), v.stream, location, nil)
+}
+
+// MarshalAPERTo encodes the field into the enclosing APER buffer.
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtFieldMarshalAPERTo(v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField, bb *aper.BitBuffer, fresh ...bool) error {
+	if v != nil && v.withoutReplay {
+		fresh = []bool{true}
+	}
+	if len(fresh) > 0 && fresh[0] {
+		previous := bb.SuspendReplayPlan()
+		defer bb.RestoreReplayPlan(previous)
+	}
+	if v !=
+		nil && bb.
+		ReplayPlan() != nil && bb.ReplayPlan().Unchanged(v.replay) && !v.withoutReplay {
+		if ok, err := v.stream.ReplayTo(bb); ok || err !=
+			nil {
+			return err
+		}
+	}
+
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolExtensionField")
+	}
+	// TS 36.423 V19.1.0 §9.3.8 binds the table-selected value to @id.
+	if !X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueMatchesID(v.ExtensionValue, v.Id, bb.Budget()) {
+		return runtime.WrapDecodePath(fmt.Errorf("%w: field id %d does not match its value selector", aper.ErrInvalidValue, v.Id), "ProtocolExtensionField.Id")
+	}
+	data, err := X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueEncodeFresh(v.ExtensionValue, len(fresh) != 0 && fresh[0],
+
+		bb.Budget())
+	if err != nil {
+		return err
+	}
+	if err := bb.ChargeWork(uint64(len(data))); err != nil {
+		return err
+	}
+	if err := aper.EncodeIntegerAligned(bb, int64(v.Id), X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false); err != nil {
+		return fmt.Errorf("encoding id: %w", err)
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.Criticality), 3, false); err != nil {
+		return fmt.Errorf("encoding criticality: %w", err)
+	}
+	if err := aper.EncodeOpenTypeAligned(bb, data); err != nil {
+		return fmt.Errorf("encoding extensionValue: %w", err)
+	}
+	return nil
+}
+
+// UnmarshalAPERFrom decodes the field from the enclosing APER buffer.
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtFieldUnmarshalAPERFrom(v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField, bb *aper.BitBuffer) error {
+	replayStart := bb.BitPos()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolExtensionField")
+	}
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+	*v = AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField{}
+	id, err := aper.DecodeIntegerAligned(bb, X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Id")
+	}
+	v.Id = ProtocolIEID(id)
+	criticality, err := aper.DecodeEnumeratedAligned(bb, 3, false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Criticality")
+	}
+	v.Criticality = Criticality(criticality)
+	var zero AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue
+	raw, err := aper.DecodeOpaqueOpenTypeAligned(bb, X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueReason(zero, v.Id), X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueRule(zero))
+	if err != nil {
+		return runtime.WrapDecodePath(err, "ExtensionValue")
+	}
+	raw = raw.WithPath("ProtocolExtensionField.ExtensionValue")
+	paddingMark := bb.EnterComponent("ExtensionValue")
+	value, err := X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueDecode(zero, v.Id, raw)
 	bb.LeaveComponent(paddingMark)
 	if err != nil {
 		return runtime.WrapDecodePath(err, "ExtensionValue")
@@ -3977,6 +4381,242 @@ func X2apInternalServiceTypeValueCodecEncodeChanged(c ServiceTypeValueCodec, val
 		err = failure
 	}
 	return out, aper.OperationError(err, c.path)
+}
+
+// ActivatedCellListItemExtIEsExtField is ProtocolExtensionField {{ActivatedCellList-Item-ExtIEs}} of TS 36.423 §9.3.8: an extension field.
+type ActivatedCellListItemExtIEsExtField struct {
+	Id             ProtocolIEID
+	Criticality    Criticality
+	ExtensionValue ActivatedCellListItemExtIEsValue
+	replay         aper.Snapshot
+	stream         aper.WireSpan
+	withoutReplay  bool
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v ActivatedCellListItemExtIEsExtField) WithoutReplay() ActivatedCellListItemExtIEsExtField {
+	v.withoutReplay = true
+	v.stream = aper.WireSpan{}
+	return v
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v *ActivatedCellListItemExtIEsExtField) ReceivedForm() aper.ReceivedForm {
+	if v == nil || v.withoutReplay {
+		return aper.ReceivedForm{}
+	}
+	location := v.stream.ContentLocation()
+	location.Path = "ProtocolExtensionField"
+	return aper.NewReceivedSpanForm(v.stream.Present(), v.stream, location, nil)
+}
+
+// MarshalAPERTo encodes the field into the enclosing APER buffer.
+func X2apInternalActivatedCellListItemExtIEsExtFieldMarshalAPERTo(v *ActivatedCellListItemExtIEsExtField, bb *aper.BitBuffer, fresh ...bool) error {
+	if v != nil && v.withoutReplay {
+		fresh = []bool{true}
+	}
+	if len(fresh) > 0 && fresh[0] {
+		previous := bb.SuspendReplayPlan()
+		defer bb.RestoreReplayPlan(previous)
+	}
+	if v !=
+		nil && bb.
+		ReplayPlan() != nil && bb.ReplayPlan().Unchanged(v.replay) && !v.withoutReplay {
+		if ok, err := v.stream.ReplayTo(bb); ok || err !=
+			nil {
+			return err
+		}
+	}
+
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolExtensionField")
+	}
+	// TS 36.423 V19.1.0 §9.3.8 binds the table-selected value to @id.
+	if !X2apInternalActivatedCellListItemExtIEsValueMatchesID(v.ExtensionValue, v.Id, bb.Budget()) {
+		return runtime.WrapDecodePath(fmt.Errorf("%w: field id %d does not match its value selector", aper.ErrInvalidValue, v.Id), "ProtocolExtensionField.Id")
+	}
+	data, err := X2apInternalActivatedCellListItemExtIEsValueEncodeFresh(v.ExtensionValue, len(fresh) != 0 && fresh[0],
+
+		bb.Budget())
+	if err != nil {
+		return err
+	}
+	if err := bb.ChargeWork(uint64(len(data))); err != nil {
+		return err
+	}
+	if err := aper.EncodeIntegerAligned(bb, int64(v.Id), X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false); err != nil {
+		return fmt.Errorf("encoding id: %w", err)
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.Criticality), 3, false); err != nil {
+		return fmt.Errorf("encoding criticality: %w", err)
+	}
+	if err := aper.EncodeOpenTypeAligned(bb, data); err != nil {
+		return fmt.Errorf("encoding extensionValue: %w", err)
+	}
+	return nil
+}
+
+// UnmarshalAPERFrom decodes the field from the enclosing APER buffer.
+func X2apInternalActivatedCellListItemExtIEsExtFieldUnmarshalAPERFrom(v *ActivatedCellListItemExtIEsExtField, bb *aper.BitBuffer) error {
+	replayStart := bb.BitPos()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolExtensionField")
+	}
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+	*v = ActivatedCellListItemExtIEsExtField{}
+	id, err := aper.DecodeIntegerAligned(bb, X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Id")
+	}
+	v.Id = ProtocolIEID(id)
+	criticality, err := aper.DecodeEnumeratedAligned(bb, 3, false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Criticality")
+	}
+	v.Criticality = Criticality(criticality)
+	var zero ActivatedCellListItemExtIEsValue
+	raw, err := aper.DecodeOpaqueOpenTypeAligned(bb, X2apInternalActivatedCellListItemExtIEsValueReason(zero, v.Id), X2apInternalActivatedCellListItemExtIEsValueRule(zero))
+	if err != nil {
+		return runtime.WrapDecodePath(err, "ExtensionValue")
+	}
+	raw = raw.WithPath("ProtocolExtensionField.ExtensionValue")
+	paddingMark := bb.EnterComponent("ExtensionValue")
+	value, err := X2apInternalActivatedCellListItemExtIEsValueDecode(zero, v.Id, raw)
+	bb.LeaveComponent(paddingMark)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "ExtensionValue")
+	}
+	v.ExtensionValue = value
+	v.stream = bb.CaptureWireSpan(replayStart)
+
+	return nil
+}
+
+// ActivatedNRCellListItemExtIEsExtField is ProtocolExtensionField {{ActivatedNRCellList-Item-ExtIEs}} of TS 36.423 §9.3.8: an extension field.
+type ActivatedNRCellListItemExtIEsExtField struct {
+	Id             ProtocolIEID
+	Criticality    Criticality
+	ExtensionValue ActivatedNRCellListItemExtIEsValue
+	replay         aper.Snapshot
+	stream         aper.WireSpan
+	withoutReplay  bool
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v ActivatedNRCellListItemExtIEsExtField) WithoutReplay() ActivatedNRCellListItemExtIEsExtField {
+	v.withoutReplay = true
+	v.stream = aper.WireSpan{}
+	return v
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v *ActivatedNRCellListItemExtIEsExtField) ReceivedForm() aper.ReceivedForm {
+	if v == nil || v.withoutReplay {
+		return aper.ReceivedForm{}
+	}
+	location := v.stream.ContentLocation()
+	location.Path = "ProtocolExtensionField"
+	return aper.NewReceivedSpanForm(v.stream.Present(), v.stream, location, nil)
+}
+
+// MarshalAPERTo encodes the field into the enclosing APER buffer.
+func X2apInternalActivatedNRCellListItemExtIEsExtFieldMarshalAPERTo(v *ActivatedNRCellListItemExtIEsExtField, bb *aper.BitBuffer, fresh ...bool) error {
+	if v != nil && v.withoutReplay {
+		fresh = []bool{true}
+	}
+	if len(fresh) > 0 && fresh[0] {
+		previous := bb.SuspendReplayPlan()
+		defer bb.RestoreReplayPlan(previous)
+	}
+	if v !=
+		nil && bb.
+		ReplayPlan() != nil && bb.ReplayPlan().Unchanged(v.replay) && !v.withoutReplay {
+		if ok, err := v.stream.ReplayTo(bb); ok || err !=
+			nil {
+			return err
+		}
+	}
+
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolExtensionField")
+	}
+	// TS 36.423 V19.1.0 §9.3.8 binds the table-selected value to @id.
+	if !X2apInternalActivatedNRCellListItemExtIEsValueMatchesID(v.ExtensionValue, v.Id, bb.Budget()) {
+		return runtime.WrapDecodePath(fmt.Errorf("%w: field id %d does not match its value selector", aper.ErrInvalidValue, v.Id), "ProtocolExtensionField.Id")
+	}
+	data, err := X2apInternalActivatedNRCellListItemExtIEsValueEncodeFresh(v.ExtensionValue, len(fresh) != 0 && fresh[0],
+
+		bb.Budget())
+	if err != nil {
+		return err
+	}
+	if err := bb.ChargeWork(uint64(len(data))); err != nil {
+		return err
+	}
+	if err := aper.EncodeIntegerAligned(bb, int64(v.Id), X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false); err != nil {
+		return fmt.Errorf("encoding id: %w", err)
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.Criticality), 3, false); err != nil {
+		return fmt.Errorf("encoding criticality: %w", err)
+	}
+	if err := aper.EncodeOpenTypeAligned(bb, data); err != nil {
+		return fmt.Errorf("encoding extensionValue: %w", err)
+	}
+	return nil
+}
+
+// UnmarshalAPERFrom decodes the field from the enclosing APER buffer.
+func X2apInternalActivatedNRCellListItemExtIEsExtFieldUnmarshalAPERFrom(v *ActivatedNRCellListItemExtIEsExtField, bb *aper.BitBuffer) error {
+	replayStart := bb.BitPos()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolExtensionField")
+	}
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+	*v = ActivatedNRCellListItemExtIEsExtField{}
+	id, err := aper.DecodeIntegerAligned(bb, X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Id")
+	}
+	v.Id = ProtocolIEID(id)
+	criticality, err := aper.DecodeEnumeratedAligned(bb, 3, false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Criticality")
+	}
+	v.Criticality = Criticality(criticality)
+	var zero ActivatedNRCellListItemExtIEsValue
+	raw, err := aper.DecodeOpaqueOpenTypeAligned(bb, X2apInternalActivatedNRCellListItemExtIEsValueReason(zero, v.Id), X2apInternalActivatedNRCellListItemExtIEsValueRule(zero))
+	if err != nil {
+		return runtime.WrapDecodePath(err, "ExtensionValue")
+	}
+	raw = raw.WithPath("ProtocolExtensionField.ExtensionValue")
+	paddingMark := bb.EnterComponent("ExtensionValue")
+	value, err := X2apInternalActivatedNRCellListItemExtIEsValueDecode(zero, v.Id, raw)
+	bb.LeaveComponent(paddingMark)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "ExtensionValue")
+	}
+	v.ExtensionValue = value
+	v.stream = bb.CaptureWireSpan(replayStart)
+
+	return nil
 }
 
 // ABSInformationValueCodec is the concrete ValueCodec[ABSInformation].
@@ -23876,8 +24516,20 @@ type ABSInformationTDDExtIEsExtContainer []ABSInformationTDDExtIEsExtField
 // ABSStatusExtIEsExtContainer is ProtocolExtensionContainer {{ABS-Status-ExtIEs}} of TS 36.423 §9.3.8: a list of ABSStatusExtIEsExtField values.
 type ABSStatusExtIEsExtContainer []ABSStatusExtIEsExtField
 
+// AdditionalMeasurementTimingConfigurationItemExtIEsExtContainer is ProtocolExtensionContainer {{Additional-Measurement-Timing-Configuration-Item-ExtIEs}} of TS 36.423 §9.3.8: a list of AdditionalMeasurementTimingConfigurationItemExtIEsExtField values.
+type AdditionalMeasurementTimingConfigurationItemExtIEsExtContainer []AdditionalMeasurementTimingConfigurationItemExtIEsExtField
+
+// AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtContainer is ProtocolExtensionContainer {{AdditionalListofForwardingGTPTunnelEndpoint-Item-ExtIEs}} of TS 36.423 §9.3.8: a list of AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField values.
+type AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtContainer []AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField
+
 // ASSecurityInformationExtIEsExtContainer is ProtocolExtensionContainer {{AS-SecurityInformation-ExtIEs}} of TS 36.423 §9.3.8: a list of ASSecurityInformationExtIEsExtField values.
 type ASSecurityInformationExtIEsExtContainer []ASSecurityInformationExtIEsExtField
+
+// ActivatedCellListItemExtIEsExtContainer is ProtocolExtensionContainer {{ActivatedCellList-Item-ExtIEs}} of TS 36.423 §9.3.8: a list of ActivatedCellListItemExtIEsExtField values.
+type ActivatedCellListItemExtIEsExtContainer []ActivatedCellListItemExtIEsExtField
+
+// ActivatedNRCellListItemExtIEsExtContainer is ProtocolExtensionContainer {{ActivatedNRCellList-Item-ExtIEs}} of TS 36.423 §9.3.8: a list of ActivatedNRCellListItemExtIEsExtField values.
+type ActivatedNRCellListItemExtIEsExtContainer []ActivatedNRCellListItemExtIEsExtField
 
 // privateMessageIEsValueprotocolPrivateValue is the concrete protocolPrivateValue[PrivateMessageIEsValue].
 type X2apInternalPrivateMessageIEsValueprotocolPrivateValue interface {
@@ -24035,6 +24687,154 @@ func X2apInternalASSecurityInformationExtIEsValuecompareX2APProtocolExtensionFie
 	X2apInternalCompareX2APProtocolIEID(&v.Id, s)
 	X2apInternalCompareX2APCriticality(&v.Criticality, s)
 	*s = X2apInternalASSecurityInformationExtIEsValueCompareSemantics(v.ExtensionValue, *s)
+	s.End(f, v.replay, v.withoutReplay)
+}
+
+// activatedCellListItemExtIEsValueprotocolOpenValue is the concrete protocolOpenValue[ActivatedCellListItemExtIEsValue].
+type X2apInternalActivatedCellListItemExtIEsValueprotocolOpenValue interface {
+	captureSemantics(aper.SemanticCapture) ActivatedCellListItemExtIEsValue
+	compareSemantics(aper.SemanticComparison) aper.SemanticComparison
+	decode(ProtocolIEID, aper.OpaqueOpenType) (ActivatedCellListItemExtIEsValue, error)
+	encode() ([]byte, error)
+	encodeFresh(bool, *aper.DecodeBudget) ([]byte, error)
+	matchesID(ProtocolIEID, *aper.DecodeBudget) bool
+	reason(ProtocolIEID) aper.OpaqueReason
+	rule() aper.SourceRule
+}
+
+func X2apInternalActivatedCellListItemExtIEsValuecaptureX2APProtocolExtensionField(v *ActivatedCellListItemExtIEsExtField, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	X2apInternalCaptureX2APProtocolIEID(&v.Id, s)
+	X2apInternalCaptureX2APCriticality(&v.Criticality, s)
+	v.ExtensionValue = X2apInternalActivatedCellListItemExtIEsValueCaptureSemantics(v.ExtensionValue, *s)
+	s.End(f, &v.replay, v.withoutReplay)
+}
+func X2apInternalActivatedCellListItemExtIEsValuecompareX2APProtocolExtensionField(v *ActivatedCellListItemExtIEsExtField, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	X2apInternalCompareX2APProtocolIEID(&v.Id, s)
+	X2apInternalCompareX2APCriticality(&v.Criticality, s)
+	*s = X2apInternalActivatedCellListItemExtIEsValueCompareSemantics(v.ExtensionValue, *s)
+	s.End(f, v.replay, v.withoutReplay)
+}
+
+// activatedNRCellListItemExtIEsValueprotocolOpenValue is the concrete protocolOpenValue[ActivatedNRCellListItemExtIEsValue].
+type X2apInternalActivatedNRCellListItemExtIEsValueprotocolOpenValue interface {
+	captureSemantics(aper.SemanticCapture) ActivatedNRCellListItemExtIEsValue
+	compareSemantics(aper.SemanticComparison) aper.SemanticComparison
+	decode(ProtocolIEID, aper.OpaqueOpenType) (ActivatedNRCellListItemExtIEsValue, error)
+	encode() ([]byte, error)
+	encodeFresh(bool, *aper.DecodeBudget) ([]byte, error)
+	matchesID(ProtocolIEID, *aper.DecodeBudget) bool
+	reason(ProtocolIEID) aper.OpaqueReason
+	rule() aper.SourceRule
+}
+
+func X2apInternalActivatedNRCellListItemExtIEsValuecaptureX2APProtocolExtensionField(v *ActivatedNRCellListItemExtIEsExtField, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	X2apInternalCaptureX2APProtocolIEID(&v.Id, s)
+	X2apInternalCaptureX2APCriticality(&v.Criticality, s)
+	v.ExtensionValue = X2apInternalActivatedNRCellListItemExtIEsValueCaptureSemantics(v.ExtensionValue, *s)
+	s.End(f, &v.replay, v.withoutReplay)
+}
+func X2apInternalActivatedNRCellListItemExtIEsValuecompareX2APProtocolExtensionField(v *ActivatedNRCellListItemExtIEsExtField, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	X2apInternalCompareX2APProtocolIEID(&v.Id, s)
+	X2apInternalCompareX2APCriticality(&v.Criticality, s)
+	*s = X2apInternalActivatedNRCellListItemExtIEsValueCompareSemantics(v.ExtensionValue, *s)
+	s.End(f, v.replay, v.withoutReplay)
+}
+
+// additionalListofForwardingGTPTunnelEndpointItemExtIEsValueprotocolOpenValue is the concrete protocolOpenValue[AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue].
+type X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueprotocolOpenValue interface {
+	captureSemantics(aper.SemanticCapture) AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue
+	compareSemantics(aper.SemanticComparison) aper.SemanticComparison
+	decode(ProtocolIEID, aper.OpaqueOpenType) (AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue, error)
+	encode() ([]byte, error)
+	encodeFresh(bool, *aper.DecodeBudget) ([]byte, error)
+	matchesID(ProtocolIEID, *aper.DecodeBudget) bool
+	reason(ProtocolIEID) aper.OpaqueReason
+	rule() aper.SourceRule
+}
+
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValuecaptureX2APProtocolExtensionField(v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	X2apInternalCaptureX2APProtocolIEID(&v.Id, s)
+	X2apInternalCaptureX2APCriticality(&v.Criticality, s)
+	v.ExtensionValue = X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueCaptureSemantics(v.ExtensionValue, *s)
+	s.End(f, &v.replay, v.withoutReplay)
+}
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValuecompareX2APProtocolExtensionField(v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsExtField, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	X2apInternalCompareX2APProtocolIEID(&v.Id, s)
+	X2apInternalCompareX2APCriticality(&v.Criticality, s)
+	*s = X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueCompareSemantics(v.ExtensionValue, *s)
+	s.End(f, v.replay, v.withoutReplay)
+}
+
+// additionalMeasurementTimingConfigurationItemExtIEsValueprotocolOpenValue is the concrete protocolOpenValue[AdditionalMeasurementTimingConfigurationItemExtIEsValue].
+type X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueprotocolOpenValue interface {
+	captureSemantics(aper.SemanticCapture) AdditionalMeasurementTimingConfigurationItemExtIEsValue
+	compareSemantics(aper.SemanticComparison) aper.SemanticComparison
+	decode(ProtocolIEID, aper.OpaqueOpenType) (AdditionalMeasurementTimingConfigurationItemExtIEsValue, error)
+	encode() ([]byte, error)
+	encodeFresh(bool, *aper.DecodeBudget) ([]byte, error)
+	matchesID(ProtocolIEID, *aper.DecodeBudget) bool
+	reason(ProtocolIEID) aper.OpaqueReason
+	rule() aper.SourceRule
+}
+
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValuecaptureX2APProtocolExtensionField(v *AdditionalMeasurementTimingConfigurationItemExtIEsExtField, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	X2apInternalCaptureX2APProtocolIEID(&v.Id, s)
+	X2apInternalCaptureX2APCriticality(&v.Criticality, s)
+	v.ExtensionValue = X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueCaptureSemantics(v.ExtensionValue, *s)
+	s.End(f, &v.replay, v.withoutReplay)
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValuecompareX2APProtocolExtensionField(v *AdditionalMeasurementTimingConfigurationItemExtIEsExtField, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	X2apInternalCompareX2APProtocolIEID(&v.Id, s)
+	X2apInternalCompareX2APCriticality(&v.Criticality, s)
+	*s = X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueCompareSemantics(v.ExtensionValue, *s)
 	s.End(f, v.replay, v.withoutReplay)
 }
 func X2apInternalPrivateMessageIEsValuecaptureX2APPrivateIEField(v *PrivateMessageIEsValuePrivateIEField, s *aper.SemanticCapture) {
@@ -30310,6 +31110,490 @@ func X2apInternalASSecurityInformationExtIEsIEFieldUnmarshalAPERFrom(v *ASSecuri
 // ASSecurityInformationExtIEsIEContainer uses the ProtocolIE-Container shape for object set AS-SecurityInformation-ExtIEs of TS 36.423: a list of ASSecurityInformationExtIEsIEField values.
 type ASSecurityInformationExtIEsIEContainer []ASSecurityInformationExtIEsIEField
 
+// ActivatedCellListItemExtIEsIEField uses the ProtocolIE-Field shape for object set ActivatedCellList-Item-ExtIEs of TS 36.423.
+type ActivatedCellListItemExtIEsIEField struct {
+	Id            ProtocolIEID
+	Criticality   Criticality
+	Value         ActivatedCellListItemExtIEsValue
+	replay        aper.Snapshot
+	stream        aper.WireSpan
+	withoutReplay bool
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v ActivatedCellListItemExtIEsIEField) WithoutReplay() ActivatedCellListItemExtIEsIEField {
+	v.withoutReplay = true
+	v.stream = aper.WireSpan{}
+	return v
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v *ActivatedCellListItemExtIEsIEField) ReceivedForm() aper.ReceivedForm {
+	if v == nil || v.withoutReplay {
+		return aper.ReceivedForm{}
+	}
+	location := v.stream.ContentLocation()
+	location.Path = "ProtocolIEField"
+	return aper.NewReceivedSpanForm(v.stream.Present(), v.stream, location, nil)
+}
+
+// MarshalAPERTo encodes the field into the enclosing APER buffer.
+func X2apInternalActivatedCellListItemExtIEsIEFieldMarshalAPERTo(v *ActivatedCellListItemExtIEsIEField, bb *aper.BitBuffer, fresh ...bool) error {
+	if v != nil && v.withoutReplay {
+		fresh = []bool{true}
+	}
+	if len(fresh) > 0 && fresh[0] {
+		previous := bb.SuspendReplayPlan()
+		defer bb.RestoreReplayPlan(previous)
+	}
+	if v !=
+		nil && bb.
+		ReplayPlan() != nil && bb.ReplayPlan().Unchanged(v.replay) && !v.withoutReplay {
+		if ok, err := v.stream.ReplayTo(bb); ok || err !=
+			nil {
+			return err
+		}
+	}
+
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolIEField")
+	}
+	// TS 36.423 V19.1.0 §9.3.8 binds the table-selected value to @id.
+	if !X2apInternalActivatedCellListItemExtIEsValueMatchesID(v.Value, v.Id, bb.Budget()) {
+		return runtime.WrapDecodePath(fmt.Errorf("%w: field id %d does not match its value selector", aper.ErrInvalidValue, v.Id), "ProtocolIEField.Id")
+	}
+	data, err := X2apInternalActivatedCellListItemExtIEsValueEncodeFresh(v.Value, len(fresh) != 0 && fresh[0],
+
+		bb.Budget())
+	if err != nil {
+		return err
+	}
+	if err := bb.ChargeWork(uint64(len(data))); err != nil {
+		return err
+	}
+	if err := aper.EncodeIntegerAligned(bb, int64(v.Id), X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false); err != nil {
+		return fmt.Errorf("encoding id: %w", err)
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.Criticality), 3, false); err != nil {
+		return fmt.Errorf("encoding criticality: %w", err)
+	}
+	if err := aper.EncodeOpenTypeAligned(bb, data); err != nil {
+		return fmt.Errorf("encoding value: %w", err)
+	}
+	return nil
+}
+
+// UnmarshalAPERFrom decodes the field from the enclosing APER buffer.
+func X2apInternalActivatedCellListItemExtIEsIEFieldUnmarshalAPERFrom(v *ActivatedCellListItemExtIEsIEField, bb *aper.BitBuffer) error {
+	replayStart := bb.BitPos()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolIEField")
+	}
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+	*v = ActivatedCellListItemExtIEsIEField{}
+	id, err := aper.DecodeIntegerAligned(bb, X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Id")
+	}
+	v.Id = ProtocolIEID(id)
+	criticality, err := aper.DecodeEnumeratedAligned(bb, 3, false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Criticality")
+	}
+	v.Criticality = Criticality(criticality)
+	var zero ActivatedCellListItemExtIEsValue
+	raw, err := aper.DecodeOpaqueOpenTypeAligned(bb, X2apInternalActivatedCellListItemExtIEsValueReason(zero, v.Id), X2apInternalActivatedCellListItemExtIEsValueRule(zero))
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Value")
+	}
+	raw = raw.WithPath("ProtocolIEField.Value")
+	paddingMark := bb.EnterComponent("Value")
+	value, err := X2apInternalActivatedCellListItemExtIEsValueDecode(zero, v.Id, raw)
+	bb.LeaveComponent(paddingMark)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Value")
+	}
+	v.Value = value
+	v.stream = bb.CaptureWireSpan(replayStart)
+
+	return nil
+}
+
+// ActivatedCellListItemExtIEsIEContainer uses the ProtocolIE-Container shape for object set ActivatedCellList-Item-ExtIEs of TS 36.423: a list of ActivatedCellListItemExtIEsIEField values.
+type ActivatedCellListItemExtIEsIEContainer []ActivatedCellListItemExtIEsIEField
+
+// ActivatedNRCellListItemExtIEsIEField uses the ProtocolIE-Field shape for object set ActivatedNRCellList-Item-ExtIEs of TS 36.423.
+type ActivatedNRCellListItemExtIEsIEField struct {
+	Id            ProtocolIEID
+	Criticality   Criticality
+	Value         ActivatedNRCellListItemExtIEsValue
+	replay        aper.Snapshot
+	stream        aper.WireSpan
+	withoutReplay bool
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v ActivatedNRCellListItemExtIEsIEField) WithoutReplay() ActivatedNRCellListItemExtIEsIEField {
+	v.withoutReplay = true
+	v.stream = aper.WireSpan{}
+	return v
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v *ActivatedNRCellListItemExtIEsIEField) ReceivedForm() aper.ReceivedForm {
+	if v == nil || v.withoutReplay {
+		return aper.ReceivedForm{}
+	}
+	location := v.stream.ContentLocation()
+	location.Path = "ProtocolIEField"
+	return aper.NewReceivedSpanForm(v.stream.Present(), v.stream, location, nil)
+}
+
+// MarshalAPERTo encodes the field into the enclosing APER buffer.
+func X2apInternalActivatedNRCellListItemExtIEsIEFieldMarshalAPERTo(v *ActivatedNRCellListItemExtIEsIEField, bb *aper.BitBuffer, fresh ...bool) error {
+	if v != nil && v.withoutReplay {
+		fresh = []bool{true}
+	}
+	if len(fresh) > 0 && fresh[0] {
+		previous := bb.SuspendReplayPlan()
+		defer bb.RestoreReplayPlan(previous)
+	}
+	if v !=
+		nil && bb.
+		ReplayPlan() != nil && bb.ReplayPlan().Unchanged(v.replay) && !v.withoutReplay {
+		if ok, err := v.stream.ReplayTo(bb); ok || err !=
+			nil {
+			return err
+		}
+	}
+
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolIEField")
+	}
+	// TS 36.423 V19.1.0 §9.3.8 binds the table-selected value to @id.
+	if !X2apInternalActivatedNRCellListItemExtIEsValueMatchesID(v.Value, v.Id, bb.Budget()) {
+		return runtime.WrapDecodePath(fmt.Errorf("%w: field id %d does not match its value selector", aper.ErrInvalidValue, v.Id), "ProtocolIEField.Id")
+	}
+	data, err := X2apInternalActivatedNRCellListItemExtIEsValueEncodeFresh(v.Value, len(fresh) != 0 && fresh[0],
+
+		bb.Budget())
+	if err != nil {
+		return err
+	}
+	if err := bb.ChargeWork(uint64(len(data))); err != nil {
+		return err
+	}
+	if err := aper.EncodeIntegerAligned(bb, int64(v.Id), X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false); err != nil {
+		return fmt.Errorf("encoding id: %w", err)
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.Criticality), 3, false); err != nil {
+		return fmt.Errorf("encoding criticality: %w", err)
+	}
+	if err := aper.EncodeOpenTypeAligned(bb, data); err != nil {
+		return fmt.Errorf("encoding value: %w", err)
+	}
+	return nil
+}
+
+// UnmarshalAPERFrom decodes the field from the enclosing APER buffer.
+func X2apInternalActivatedNRCellListItemExtIEsIEFieldUnmarshalAPERFrom(v *ActivatedNRCellListItemExtIEsIEField, bb *aper.BitBuffer) error {
+	replayStart := bb.BitPos()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolIEField")
+	}
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+	*v = ActivatedNRCellListItemExtIEsIEField{}
+	id, err := aper.DecodeIntegerAligned(bb, X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Id")
+	}
+	v.Id = ProtocolIEID(id)
+	criticality, err := aper.DecodeEnumeratedAligned(bb, 3, false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Criticality")
+	}
+	v.Criticality = Criticality(criticality)
+	var zero ActivatedNRCellListItemExtIEsValue
+	raw, err := aper.DecodeOpaqueOpenTypeAligned(bb, X2apInternalActivatedNRCellListItemExtIEsValueReason(zero, v.Id), X2apInternalActivatedNRCellListItemExtIEsValueRule(zero))
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Value")
+	}
+	raw = raw.WithPath("ProtocolIEField.Value")
+	paddingMark := bb.EnterComponent("Value")
+	value, err := X2apInternalActivatedNRCellListItemExtIEsValueDecode(zero, v.Id, raw)
+	bb.LeaveComponent(paddingMark)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Value")
+	}
+	v.Value = value
+	v.stream = bb.CaptureWireSpan(replayStart)
+
+	return nil
+}
+
+// ActivatedNRCellListItemExtIEsIEContainer uses the ProtocolIE-Container shape for object set ActivatedNRCellList-Item-ExtIEs of TS 36.423: a list of ActivatedNRCellListItemExtIEsIEField values.
+type ActivatedNRCellListItemExtIEsIEContainer []ActivatedNRCellListItemExtIEsIEField
+
+// AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEField uses the ProtocolIE-Field shape for object set AdditionalListofForwardingGTPTunnelEndpoint-Item-ExtIEs of TS 36.423.
+type AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEField struct {
+	Id            ProtocolIEID
+	Criticality   Criticality
+	Value         AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue
+	replay        aper.Snapshot
+	stream        aper.WireSpan
+	withoutReplay bool
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEField) WithoutReplay() AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEField {
+	v.withoutReplay = true
+	v.stream = aper.WireSpan{}
+	return v
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEField) ReceivedForm() aper.ReceivedForm {
+	if v == nil || v.withoutReplay {
+		return aper.ReceivedForm{}
+	}
+	location := v.stream.ContentLocation()
+	location.Path = "ProtocolIEField"
+	return aper.NewReceivedSpanForm(v.stream.Present(), v.stream, location, nil)
+}
+
+// MarshalAPERTo encodes the field into the enclosing APER buffer.
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEFieldMarshalAPERTo(v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEField, bb *aper.BitBuffer, fresh ...bool) error {
+	if v != nil && v.withoutReplay {
+		fresh = []bool{true}
+	}
+	if len(fresh) > 0 && fresh[0] {
+		previous := bb.SuspendReplayPlan()
+		defer bb.RestoreReplayPlan(previous)
+	}
+	if v !=
+		nil && bb.
+		ReplayPlan() != nil && bb.ReplayPlan().Unchanged(v.replay) && !v.withoutReplay {
+		if ok, err := v.stream.ReplayTo(bb); ok || err !=
+			nil {
+			return err
+		}
+	}
+
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolIEField")
+	}
+	// TS 36.423 V19.1.0 §9.3.8 binds the table-selected value to @id.
+	if !X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueMatchesID(v.Value, v.Id, bb.Budget()) {
+		return runtime.WrapDecodePath(fmt.Errorf("%w: field id %d does not match its value selector", aper.ErrInvalidValue, v.Id), "ProtocolIEField.Id")
+	}
+	data, err := X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueEncodeFresh(v.Value, len(fresh) != 0 && fresh[0],
+
+		bb.Budget())
+	if err != nil {
+		return err
+	}
+	if err := bb.ChargeWork(uint64(len(data))); err != nil {
+		return err
+	}
+	if err := aper.EncodeIntegerAligned(bb, int64(v.Id), X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false); err != nil {
+		return fmt.Errorf("encoding id: %w", err)
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.Criticality), 3, false); err != nil {
+		return fmt.Errorf("encoding criticality: %w", err)
+	}
+	if err := aper.EncodeOpenTypeAligned(bb, data); err != nil {
+		return fmt.Errorf("encoding value: %w", err)
+	}
+	return nil
+}
+
+// UnmarshalAPERFrom decodes the field from the enclosing APER buffer.
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEFieldUnmarshalAPERFrom(v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEField, bb *aper.BitBuffer) error {
+	replayStart := bb.BitPos()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolIEField")
+	}
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+	*v = AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEField{}
+	id, err := aper.DecodeIntegerAligned(bb, X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Id")
+	}
+	v.Id = ProtocolIEID(id)
+	criticality, err := aper.DecodeEnumeratedAligned(bb, 3, false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Criticality")
+	}
+	v.Criticality = Criticality(criticality)
+	var zero AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue
+	raw, err := aper.DecodeOpaqueOpenTypeAligned(bb, X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueReason(zero, v.Id), X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueRule(zero))
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Value")
+	}
+	raw = raw.WithPath("ProtocolIEField.Value")
+	paddingMark := bb.EnterComponent("Value")
+	value, err := X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueDecode(zero, v.Id, raw)
+	bb.LeaveComponent(paddingMark)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Value")
+	}
+	v.Value = value
+	v.stream = bb.CaptureWireSpan(replayStart)
+
+	return nil
+}
+
+// AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEContainer uses the ProtocolIE-Container shape for object set AdditionalListofForwardingGTPTunnelEndpoint-Item-ExtIEs of TS 36.423: a list of AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEField values.
+type AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEContainer []AdditionalListofForwardingGTPTunnelEndpointItemExtIEsIEField
+
+// AdditionalMeasurementTimingConfigurationItemExtIEsIEField uses the ProtocolIE-Field shape for object set Additional-Measurement-Timing-Configuration-Item-ExtIEs of TS 36.423.
+type AdditionalMeasurementTimingConfigurationItemExtIEsIEField struct {
+	Id            ProtocolIEID
+	Criticality   Criticality
+	Value         AdditionalMeasurementTimingConfigurationItemExtIEsValue
+	replay        aper.Snapshot
+	stream        aper.WireSpan
+	withoutReplay bool
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v AdditionalMeasurementTimingConfigurationItemExtIEsIEField) WithoutReplay() AdditionalMeasurementTimingConfigurationItemExtIEsIEField {
+	v.withoutReplay = true
+	v.stream = aper.WireSpan{}
+	return v
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v *AdditionalMeasurementTimingConfigurationItemExtIEsIEField) ReceivedForm() aper.ReceivedForm {
+	if v == nil || v.withoutReplay {
+		return aper.ReceivedForm{}
+	}
+	location := v.stream.ContentLocation()
+	location.Path = "ProtocolIEField"
+	return aper.NewReceivedSpanForm(v.stream.Present(), v.stream, location, nil)
+}
+
+// MarshalAPERTo encodes the field into the enclosing APER buffer.
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsIEFieldMarshalAPERTo(v *AdditionalMeasurementTimingConfigurationItemExtIEsIEField, bb *aper.BitBuffer, fresh ...bool) error {
+	if v != nil && v.withoutReplay {
+		fresh = []bool{true}
+	}
+	if len(fresh) > 0 && fresh[0] {
+		previous := bb.SuspendReplayPlan()
+		defer bb.RestoreReplayPlan(previous)
+	}
+	if v !=
+		nil && bb.
+		ReplayPlan() != nil && bb.ReplayPlan().Unchanged(v.replay) && !v.withoutReplay {
+		if ok, err := v.stream.ReplayTo(bb); ok || err !=
+			nil {
+			return err
+		}
+	}
+
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolIEField")
+	}
+	// TS 36.423 V19.1.0 §9.3.8 binds the table-selected value to @id.
+	if !X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueMatchesID(v.Value, v.Id, bb.Budget()) {
+		return runtime.WrapDecodePath(fmt.Errorf("%w: field id %d does not match its value selector", aper.ErrInvalidValue, v.Id), "ProtocolIEField.Id")
+	}
+	data, err := X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueEncodeFresh(v.Value, len(fresh) != 0 && fresh[0],
+
+		bb.Budget())
+	if err != nil {
+		return err
+	}
+	if err := bb.ChargeWork(uint64(len(data))); err != nil {
+		return err
+	}
+	if err := aper.EncodeIntegerAligned(bb, int64(v.Id), X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false); err != nil {
+		return fmt.Errorf("encoding id: %w", err)
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.Criticality), 3, false); err != nil {
+		return fmt.Errorf("encoding criticality: %w", err)
+	}
+	if err := aper.EncodeOpenTypeAligned(bb, data); err != nil {
+		return fmt.Errorf("encoding value: %w", err)
+	}
+	return nil
+}
+
+// UnmarshalAPERFrom decodes the field from the enclosing APER buffer.
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsIEFieldUnmarshalAPERFrom(v *AdditionalMeasurementTimingConfigurationItemExtIEsIEField, bb *aper.BitBuffer) error {
+	replayStart := bb.BitPos()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolIEField")
+	}
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+	*v = AdditionalMeasurementTimingConfigurationItemExtIEsIEField{}
+	id, err := aper.DecodeIntegerAligned(bb, X2apInternalInt64Ptr(0), X2apInternalInt64Ptr(65535), false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Id")
+	}
+	v.Id = ProtocolIEID(id)
+	criticality, err := aper.DecodeEnumeratedAligned(bb, 3, false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Criticality")
+	}
+	v.Criticality = Criticality(criticality)
+	var zero AdditionalMeasurementTimingConfigurationItemExtIEsValue
+	raw, err := aper.DecodeOpaqueOpenTypeAligned(bb, X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueReason(zero, v.Id), X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueRule(zero))
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Value")
+	}
+	raw = raw.WithPath("ProtocolIEField.Value")
+	paddingMark := bb.EnterComponent("Value")
+	value, err := X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueDecode(zero, v.Id, raw)
+	bb.LeaveComponent(paddingMark)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Value")
+	}
+	v.Value = value
+	v.stream = bb.CaptureWireSpan(replayStart)
+
+	return nil
+}
+
+// AdditionalMeasurementTimingConfigurationItemExtIEsIEContainer uses the ProtocolIE-Container shape for object set Additional-Measurement-Timing-Configuration-Item-ExtIEs of TS 36.423: a list of AdditionalMeasurementTimingConfigurationItemExtIEsIEField values.
+type AdditionalMeasurementTimingConfigurationItemExtIEsIEContainer []AdditionalMeasurementTimingConfigurationItemExtIEsIEField
+
 // PayloadLimits bound a single call across a foreign byte boundary.
 // Zero fields select finite defaults; the foreign callback applies its own
 // schema and work/depth accounting.
@@ -30931,6 +32215,82 @@ func X2apInternalASSecurityInformationExtIEsValueCompareSemantics(v ASSecurityIn
 	X2apInternalCompareX2APASSecurityInformationExtIEsValue(&v, &s)
 	return s
 }
+func X2apInternalCaptureX2APActivatedCellListItemExtIEsValue(v *ActivatedCellListItemExtIEsValue, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	if !v.isOpaque {
+		s.Open(v.received)
+	}
+	X2apInternalCaptureX2APProtocolIEID(&v.id, s)
+	if v.isOpaque {
+		s.Opaque(v.opaque)
+	}
+	s.Bool(v.isOpaque)
+	s.End(f, &v.replay, false)
+}
+func X2apInternalActivatedCellListItemExtIEsValueCaptureSemantics(v ActivatedCellListItemExtIEsValue, s aper.SemanticCapture) ActivatedCellListItemExtIEsValue {
+	X2apInternalCaptureX2APActivatedCellListItemExtIEsValue(&v, &s)
+	return v
+}
+func X2apInternalCompareX2APActivatedCellListItemExtIEsValue(v *ActivatedCellListItemExtIEsValue, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	if !v.isOpaque {
+		s.Open(v.received)
+	}
+	X2apInternalCompareX2APProtocolIEID(&v.id, s)
+	if v.isOpaque {
+		s.Opaque(v.opaque)
+	}
+	s.Bool(v.isOpaque)
+	s.End(f, v.replay, false)
+}
+func X2apInternalActivatedCellListItemExtIEsValueCompareSemantics(v ActivatedCellListItemExtIEsValue, s aper.SemanticComparison) aper.SemanticComparison {
+	X2apInternalCompareX2APActivatedCellListItemExtIEsValue(&v, &s)
+	return s
+}
+func X2apInternalCaptureX2APActivatedNRCellListItemExtIEsValue(v *ActivatedNRCellListItemExtIEsValue, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	if !v.isOpaque {
+		s.Open(v.received)
+	}
+	X2apInternalCaptureX2APProtocolIEID(&v.id, s)
+	if v.isOpaque {
+		s.Opaque(v.opaque)
+	}
+	s.Bool(v.isOpaque)
+	s.End(f, &v.replay, false)
+}
+func X2apInternalActivatedNRCellListItemExtIEsValueCaptureSemantics(v ActivatedNRCellListItemExtIEsValue, s aper.SemanticCapture) ActivatedNRCellListItemExtIEsValue {
+	X2apInternalCaptureX2APActivatedNRCellListItemExtIEsValue(&v, &s)
+	return v
+}
+func X2apInternalCompareX2APActivatedNRCellListItemExtIEsValue(v *ActivatedNRCellListItemExtIEsValue, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	if !v.isOpaque {
+		s.Open(v.received)
+	}
+	X2apInternalCompareX2APProtocolIEID(&v.id, s)
+	if v.isOpaque {
+		s.Opaque(v.opaque)
+	}
+	s.Bool(v.isOpaque)
+	s.End(f, v.replay, false)
+}
+func X2apInternalActivatedNRCellListItemExtIEsValueCompareSemantics(v ActivatedNRCellListItemExtIEsValue, s aper.SemanticComparison) aper.SemanticComparison {
+	X2apInternalCompareX2APActivatedNRCellListItemExtIEsValue(&v, &s)
+	return s
+}
 func X2apInternalCaptureX2APActivationID(v *ActivationID, s *aper.SemanticCapture) {
 	f := s.Begin()
 	if s.Failed() {
@@ -30962,6 +32322,82 @@ func X2apInternalCompareX2APAdditionLocationInformation(v *AdditionLocationInfor
 	}
 	s.Int(int64((*v)))
 	s.End(f, aper.Snapshot{}, false)
+}
+func X2apInternalCaptureX2APAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue(v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	if !v.isOpaque {
+		s.Open(v.received)
+	}
+	X2apInternalCaptureX2APProtocolIEID(&v.id, s)
+	if v.isOpaque {
+		s.Opaque(v.opaque)
+	}
+	s.Bool(v.isOpaque)
+	s.End(f, &v.replay, false)
+}
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueCaptureSemantics(v AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue, s aper.SemanticCapture) AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue {
+	X2apInternalCaptureX2APAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue(&v, &s)
+	return v
+}
+func X2apInternalCompareX2APAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue(v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	if !v.isOpaque {
+		s.Open(v.received)
+	}
+	X2apInternalCompareX2APProtocolIEID(&v.id, s)
+	if v.isOpaque {
+		s.Opaque(v.opaque)
+	}
+	s.Bool(v.isOpaque)
+	s.End(f, v.replay, false)
+}
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueCompareSemantics(v AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue, s aper.SemanticComparison) aper.SemanticComparison {
+	X2apInternalCompareX2APAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue(&v, &s)
+	return s
+}
+func X2apInternalCaptureX2APAdditionalMeasurementTimingConfigurationItemExtIEsValue(v *AdditionalMeasurementTimingConfigurationItemExtIEsValue, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	if !v.isOpaque {
+		s.Open(v.received)
+	}
+	X2apInternalCaptureX2APProtocolIEID(&v.id, s)
+	if v.isOpaque {
+		s.Opaque(v.opaque)
+	}
+	s.Bool(v.isOpaque)
+	s.End(f, &v.replay, false)
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueCaptureSemantics(v AdditionalMeasurementTimingConfigurationItemExtIEsValue, s aper.SemanticCapture) AdditionalMeasurementTimingConfigurationItemExtIEsValue {
+	X2apInternalCaptureX2APAdditionalMeasurementTimingConfigurationItemExtIEsValue(&v, &s)
+	return v
+}
+func X2apInternalCompareX2APAdditionalMeasurementTimingConfigurationItemExtIEsValue(v *AdditionalMeasurementTimingConfigurationItemExtIEsValue, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	if !v.isOpaque {
+		s.Open(v.received)
+	}
+	X2apInternalCompareX2APProtocolIEID(&v.id, s)
+	if v.isOpaque {
+		s.Opaque(v.opaque)
+	}
+	s.Bool(v.isOpaque)
+	s.End(f, v.replay, false)
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueCompareSemantics(v AdditionalMeasurementTimingConfigurationItemExtIEsValue, s aper.SemanticComparison) aper.SemanticComparison {
+	X2apInternalCompareX2APAdditionalMeasurementTimingConfigurationItemExtIEsValue(&v, &s)
+	return s
 }
 func X2apInternalCaptureX2APAdditionalPLMNsItem(v *AdditionalPLMNsItem, s *aper.SemanticCapture) {
 	f := s.Begin()
@@ -36323,39 +37759,7 @@ func X2apInternalCompareX2APWidebandCQICodeword1(v *WidebandCQICodeword1, s *ape
 	}
 	s.End(f, v.replay, v.withoutReplay)
 }
-
-type ABSStatusExtIEsValue struct {
-	id       ProtocolIEID
-	received aper.WireSpan
-	replay   aper.Snapshot
-	opaque   aper.OpaqueOpenType
-	isOpaque bool
-}
-
-func X2apInternalABSStatusExtIEsValueMatchesID(v ABSStatusExtIEsValue, id ProtocolIEID, _ *aper.DecodeBudget) bool {
-	if v.id != id {
-		return false
-	}
-	if v.isOpaque {
-		return true
-	}
-	switch id {
-	default:
-		return false
-	}
-}
-
-// Opaque returns the retained opaque open value of ABSStatusExtIEsValue and reports whether the opaque alternative is selected.
-func (v *ABSStatusExtIEsValue) Opaque() (aper.OpaqueOpenType, bool) {
-	if v == nil || !v.isOpaque {
-		return aper.OpaqueOpenType{}, false
-	}
-	return v.opaque, true
-}
-func X2apInternalABSStatusExtIEsValueRule(internalReceiver ABSStatusExtIEsValue) aper.SourceRule {
-	return aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.5", Assignment: aper.SourceAssignment{Module: "X2AP-IEs", Assignment: "ABS-Status-ExtIEs"}}
-}
-func X2apInternalABSStatusExtIEsValueReason(internalReceiver ABSStatusExtIEsValue, id ProtocolIEID) aper.OpaqueReason {
+func X2apInternalNonMemberReason(id ProtocolIEID) aper.OpaqueReason {
 	switch id {
 	case ProtocolIEID(0):
 		return aper.NotInTable
@@ -37233,6 +38637,44 @@ func X2apInternalABSStatusExtIEsValueReason(internalReceiver ABSStatusExtIEsValu
 		return aper.NotInTable
 	default:
 		return aper.UnknownSelector
+	}
+}
+
+type ABSStatusExtIEsValue struct {
+	id       ProtocolIEID
+	received aper.WireSpan
+	replay   aper.Snapshot
+	opaque   aper.OpaqueOpenType
+	isOpaque bool
+}
+
+func X2apInternalABSStatusExtIEsValueMatchesID(v ABSStatusExtIEsValue, id ProtocolIEID, _ *aper.DecodeBudget) bool {
+	if v.id != id {
+		return false
+	}
+	if v.isOpaque {
+		return true
+	}
+	switch id {
+	default:
+		return false
+	}
+}
+
+// Opaque returns the retained opaque open value of ABSStatusExtIEsValue and reports whether the opaque alternative is selected.
+func (v *ABSStatusExtIEsValue) Opaque() (aper.OpaqueOpenType, bool) {
+	if v == nil || !v.isOpaque {
+		return aper.OpaqueOpenType{}, false
+	}
+	return v.opaque, true
+}
+func X2apInternalABSStatusExtIEsValueRule(internalReceiver ABSStatusExtIEsValue) aper.SourceRule {
+	return aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.5", Assignment: aper.SourceAssignment{Module: "X2AP-IEs", Assignment: "ABS-Status-ExtIEs"}}
+}
+func X2apInternalABSStatusExtIEsValueReason(internalReceiver ABSStatusExtIEsValue, id ProtocolIEID) aper.OpaqueReason {
+	switch id {
+	default:
+		return X2apInternalNonMemberReason(id)
 	}
 }
 func X2apInternalABSStatusExtIEsValueDecode(v ABSStatusExtIEsValue, id ProtocolIEID, raw aper.OpaqueOpenType) (ABSStatusExtIEsValue, error) {
@@ -37298,882 +38740,8 @@ func X2apInternalABSInformationFDDExtIEsValueRule(internalReceiver ABSInformatio
 }
 func X2apInternalABSInformationFDDExtIEsValueReason(internalReceiver ABSInformationFDDExtIEsValue, id ProtocolIEID) aper.OpaqueReason {
 	switch id {
-	case ProtocolIEID(0):
-		return aper.NotInTable
-	case ProtocolIEID(1):
-		return aper.NotInTable
-	case ProtocolIEID(2):
-		return aper.NotInTable
-	case ProtocolIEID(3):
-		return aper.NotInTable
-	case ProtocolIEID(4):
-		return aper.NotInTable
-	case ProtocolIEID(5):
-		return aper.NotInTable
-	case ProtocolIEID(6):
-		return aper.NotInTable
-	case ProtocolIEID(7):
-		return aper.NotInTable
-	case ProtocolIEID(9):
-		return aper.NotInTable
-	case ProtocolIEID(10):
-		return aper.NotInTable
-	case ProtocolIEID(11):
-		return aper.NotInTable
-	case ProtocolIEID(12):
-		return aper.NotInTable
-	case ProtocolIEID(13):
-		return aper.NotInTable
-	case ProtocolIEID(14):
-		return aper.NotInTable
-	case ProtocolIEID(15):
-		return aper.NotInTable
-	case ProtocolIEID(17):
-		return aper.NotInTable
-	case ProtocolIEID(18):
-		return aper.NotInTable
-	case ProtocolIEID(19):
-		return aper.NotInTable
-	case ProtocolIEID(20):
-		return aper.NotInTable
-	case ProtocolIEID(21):
-		return aper.NotInTable
-	case ProtocolIEID(22):
-		return aper.NotInTable
-	case ProtocolIEID(23):
-		return aper.NotInTable
-	case ProtocolIEID(24):
-		return aper.NotInTable
-	case ProtocolIEID(25):
-		return aper.NotInTable
-	case ProtocolIEID(26):
-		return aper.NotInTable
-	case ProtocolIEID(27):
-		return aper.NotInTable
-	case ProtocolIEID(28):
-		return aper.NotInTable
-	case ProtocolIEID(29):
-		return aper.NotInTable
-	case ProtocolIEID(30):
-		return aper.NotInTable
-	case ProtocolIEID(31):
-		return aper.NotInTable
-	case ProtocolIEID(32):
-		return aper.NotInTable
-	case ProtocolIEID(33):
-		return aper.NotInTable
-	case ProtocolIEID(34):
-		return aper.NotInTable
-	case ProtocolIEID(35):
-		return aper.NotInTable
-	case ProtocolIEID(36):
-		return aper.NotInTable
-	case ProtocolIEID(38):
-		return aper.NotInTable
-	case ProtocolIEID(39):
-		return aper.NotInTable
-	case ProtocolIEID(40):
-		return aper.NotInTable
-	case ProtocolIEID(41):
-		return aper.NotInTable
-	case ProtocolIEID(42):
-		return aper.NotInTable
-	case ProtocolIEID(43):
-		return aper.NotInTable
-	case ProtocolIEID(44):
-		return aper.NotInTable
-	case ProtocolIEID(45):
-		return aper.NotInTable
-	case ProtocolIEID(46):
-		return aper.NotInTable
-	case ProtocolIEID(47):
-		return aper.NotInTable
-	case ProtocolIEID(48):
-		return aper.NotInTable
-	case ProtocolIEID(49):
-		return aper.NotInTable
-	case ProtocolIEID(50):
-		return aper.NotInTable
-	case ProtocolIEID(51):
-		return aper.NotInTable
-	case ProtocolIEID(52):
-		return aper.NotInTable
-	case ProtocolIEID(53):
-		return aper.NotInTable
-	case ProtocolIEID(54):
-		return aper.NotInTable
-	case ProtocolIEID(55):
-		return aper.NotInTable
-	case ProtocolIEID(56):
-		return aper.NotInTable
-	case ProtocolIEID(57):
-		return aper.NotInTable
-	case ProtocolIEID(58):
-		return aper.NotInTable
-	case ProtocolIEID(59):
-		return aper.NotInTable
-	case ProtocolIEID(60):
-		return aper.NotInTable
-	case ProtocolIEID(61):
-		return aper.NotInTable
-	case ProtocolIEID(62):
-		return aper.NotInTable
-	case ProtocolIEID(63):
-		return aper.NotInTable
-	case ProtocolIEID(64):
-		return aper.NotInTable
-	case ProtocolIEID(65):
-		return aper.NotInTable
-	case ProtocolIEID(66):
-		return aper.NotInTable
-	case ProtocolIEID(67):
-		return aper.NotInTable
-	case ProtocolIEID(68):
-		return aper.NotInTable
-	case ProtocolIEID(69):
-		return aper.NotInTable
-	case ProtocolIEID(70):
-		return aper.NotInTable
-	case ProtocolIEID(71):
-		return aper.NotInTable
-	case ProtocolIEID(72):
-		return aper.NotInTable
-	case ProtocolIEID(74):
-		return aper.NotInTable
-	case ProtocolIEID(75):
-		return aper.NotInTable
-	case ProtocolIEID(76):
-		return aper.NotInTable
-	case ProtocolIEID(77):
-		return aper.NotInTable
-	case ProtocolIEID(78):
-		return aper.NotInTable
-	case ProtocolIEID(79):
-		return aper.NotInTable
-	case ProtocolIEID(80):
-		return aper.NotInTable
-	case ProtocolIEID(81):
-		return aper.NotInTable
-	case ProtocolIEID(82):
-		return aper.NotInTable
-	case ProtocolIEID(83):
-		return aper.NotInTable
-	case ProtocolIEID(84):
-		return aper.NotInTable
-	case ProtocolIEID(85):
-		return aper.NotInTable
-	case ProtocolIEID(86):
-		return aper.NotInTable
-	case ProtocolIEID(87):
-		return aper.NotInTable
-	case ProtocolIEID(88):
-		return aper.NotInTable
-	case ProtocolIEID(89):
-		return aper.NotInTable
-	case ProtocolIEID(90):
-		return aper.NotInTable
-	case ProtocolIEID(91):
-		return aper.NotInTable
-	case ProtocolIEID(92):
-		return aper.NotInTable
-	case ProtocolIEID(93):
-		return aper.NotInTable
-	case ProtocolIEID(94):
-		return aper.NotInTable
-	case ProtocolIEID(95):
-		return aper.NotInTable
-	case ProtocolIEID(96):
-		return aper.NotInTable
-	case ProtocolIEID(97):
-		return aper.NotInTable
-	case ProtocolIEID(98):
-		return aper.NotInTable
-	case ProtocolIEID(99):
-		return aper.NotInTable
-	case ProtocolIEID(100):
-		return aper.NotInTable
-	case ProtocolIEID(101):
-		return aper.NotInTable
-	case ProtocolIEID(102):
-		return aper.NotInTable
-	case ProtocolIEID(103):
-		return aper.NotInTable
-	case ProtocolIEID(104):
-		return aper.NotInTable
-	case ProtocolIEID(105):
-		return aper.NotInTable
-	case ProtocolIEID(106):
-		return aper.NotInTable
-	case ProtocolIEID(107):
-		return aper.NotInTable
-	case ProtocolIEID(108):
-		return aper.NotInTable
-	case ProtocolIEID(109):
-		return aper.NotInTable
-	case ProtocolIEID(110):
-		return aper.NotInTable
-	case ProtocolIEID(111):
-		return aper.NotInTable
-	case ProtocolIEID(112):
-		return aper.NotInTable
-	case ProtocolIEID(113):
-		return aper.NotInTable
-	case ProtocolIEID(114):
-		return aper.NotInTable
-	case ProtocolIEID(115):
-		return aper.NotInTable
-	case ProtocolIEID(116):
-		return aper.NotInTable
-	case ProtocolIEID(117):
-		return aper.NotInTable
-	case ProtocolIEID(118):
-		return aper.NotInTable
-	case ProtocolIEID(119):
-		return aper.NotInTable
-	case ProtocolIEID(120):
-		return aper.NotInTable
-	case ProtocolIEID(121):
-		return aper.NotInTable
-	case ProtocolIEID(122):
-		return aper.NotInTable
-	case ProtocolIEID(123):
-		return aper.NotInTable
-	case ProtocolIEID(124):
-		return aper.NotInTable
-	case ProtocolIEID(125):
-		return aper.NotInTable
-	case ProtocolIEID(126):
-		return aper.NotInTable
-	case ProtocolIEID(127):
-		return aper.NotInTable
-	case ProtocolIEID(128):
-		return aper.NotInTable
-	case ProtocolIEID(129):
-		return aper.NotInTable
-	case ProtocolIEID(130):
-		return aper.NotInTable
-	case ProtocolIEID(131):
-		return aper.NotInTable
-	case ProtocolIEID(132):
-		return aper.NotInTable
-	case ProtocolIEID(133):
-		return aper.NotInTable
-	case ProtocolIEID(134):
-		return aper.NotInTable
-	case ProtocolIEID(135):
-		return aper.NotInTable
-	case ProtocolIEID(136):
-		return aper.NotInTable
-	case ProtocolIEID(137):
-		return aper.NotInTable
-	case ProtocolIEID(138):
-		return aper.NotInTable
-	case ProtocolIEID(139):
-		return aper.NotInTable
-	case ProtocolIEID(140):
-		return aper.NotInTable
-	case ProtocolIEID(141):
-		return aper.NotInTable
-	case ProtocolIEID(142):
-		return aper.NotInTable
-	case ProtocolIEID(143):
-		return aper.NotInTable
-	case ProtocolIEID(145):
-		return aper.NotInTable
-	case ProtocolIEID(146):
-		return aper.NotInTable
-	case ProtocolIEID(147):
-		return aper.NotInTable
-	case ProtocolIEID(148):
-		return aper.NotInTable
-	case ProtocolIEID(149):
-		return aper.NotInTable
-	case ProtocolIEID(150):
-		return aper.NotInTable
-	case ProtocolIEID(151):
-		return aper.NotInTable
-	case ProtocolIEID(152):
-		return aper.NotInTable
-	case ProtocolIEID(153):
-		return aper.NotInTable
-	case ProtocolIEID(154):
-		return aper.NotInTable
-	case ProtocolIEID(155):
-		return aper.NotInTable
-	case ProtocolIEID(156):
-		return aper.NotInTable
-	case ProtocolIEID(157):
-		return aper.NotInTable
-	case ProtocolIEID(158):
-		return aper.NotInTable
-	case ProtocolIEID(159):
-		return aper.NotInTable
-	case ProtocolIEID(160):
-		return aper.NotInTable
-	case ProtocolIEID(161):
-		return aper.NotInTable
-	case ProtocolIEID(162):
-		return aper.NotInTable
-	case ProtocolIEID(163):
-		return aper.NotInTable
-	case ProtocolIEID(164):
-		return aper.NotInTable
-	case ProtocolIEID(165):
-		return aper.NotInTable
-	case ProtocolIEID(166):
-		return aper.NotInTable
-	case ProtocolIEID(167):
-		return aper.NotInTable
-	case ProtocolIEID(168):
-		return aper.NotInTable
-	case ProtocolIEID(169):
-		return aper.NotInTable
-	case ProtocolIEID(170):
-		return aper.NotInTable
-	case ProtocolIEID(171):
-		return aper.NotInTable
-	case ProtocolIEID(172):
-		return aper.NotInTable
-	case ProtocolIEID(173):
-		return aper.NotInTable
-	case ProtocolIEID(174):
-		return aper.NotInTable
-	case ProtocolIEID(175):
-		return aper.NotInTable
-	case ProtocolIEID(176):
-		return aper.NotInTable
-	case ProtocolIEID(177):
-		return aper.NotInTable
-	case ProtocolIEID(178):
-		return aper.NotInTable
-	case ProtocolIEID(179):
-		return aper.NotInTable
-	case ProtocolIEID(180):
-		return aper.NotInTable
-	case ProtocolIEID(181):
-		return aper.NotInTable
-	case ProtocolIEID(182):
-		return aper.NotInTable
-	case ProtocolIEID(183):
-		return aper.NotInTable
-	case ProtocolIEID(184):
-		return aper.NotInTable
-	case ProtocolIEID(185):
-		return aper.NotInTable
-	case ProtocolIEID(193):
-		return aper.NotInTable
-	case ProtocolIEID(194):
-		return aper.NotInTable
-	case ProtocolIEID(195):
-		return aper.NotInTable
-	case ProtocolIEID(196):
-		return aper.NotInTable
-	case ProtocolIEID(197):
-		return aper.NotInTable
-	case ProtocolIEID(198):
-		return aper.NotInTable
-	case ProtocolIEID(199):
-		return aper.NotInTable
-	case ProtocolIEID(200):
-		return aper.NotInTable
-	case ProtocolIEID(201):
-		return aper.NotInTable
-	case ProtocolIEID(202):
-		return aper.NotInTable
-	case ProtocolIEID(203):
-		return aper.NotInTable
-	case ProtocolIEID(204):
-		return aper.NotInTable
-	case ProtocolIEID(205):
-		return aper.NotInTable
-	case ProtocolIEID(206):
-		return aper.NotInTable
-	case ProtocolIEID(207):
-		return aper.NotInTable
-	case ProtocolIEID(208):
-		return aper.NotInTable
-	case ProtocolIEID(209):
-		return aper.NotInTable
-	case ProtocolIEID(210):
-		return aper.NotInTable
-	case ProtocolIEID(211):
-		return aper.NotInTable
-	case ProtocolIEID(212):
-		return aper.NotInTable
-	case ProtocolIEID(213):
-		return aper.NotInTable
-	case ProtocolIEID(214):
-		return aper.NotInTable
-	case ProtocolIEID(215):
-		return aper.NotInTable
-	case ProtocolIEID(216):
-		return aper.NotInTable
-	case ProtocolIEID(217):
-		return aper.NotInTable
-	case ProtocolIEID(218):
-		return aper.NotInTable
-	case ProtocolIEID(219):
-		return aper.NotInTable
-	case ProtocolIEID(220):
-		return aper.NotInTable
-	case ProtocolIEID(221):
-		return aper.NotInTable
-	case ProtocolIEID(222):
-		return aper.NotInTable
-	case ProtocolIEID(223):
-		return aper.NotInTable
-	case ProtocolIEID(224):
-		return aper.NotInTable
-	case ProtocolIEID(225):
-		return aper.NotInTable
-	case ProtocolIEID(226):
-		return aper.NotInTable
-	case ProtocolIEID(227):
-		return aper.NotInTable
-	case ProtocolIEID(228):
-		return aper.NotInTable
-	case ProtocolIEID(229):
-		return aper.NotInTable
-	case ProtocolIEID(230):
-		return aper.NotInTable
-	case ProtocolIEID(231):
-		return aper.NotInTable
-	case ProtocolIEID(232):
-		return aper.NotInTable
-	case ProtocolIEID(233):
-		return aper.NotInTable
-	case ProtocolIEID(234):
-		return aper.NotInTable
-	case ProtocolIEID(235):
-		return aper.NotInTable
-	case ProtocolIEID(236):
-		return aper.NotInTable
-	case ProtocolIEID(239):
-		return aper.NotInTable
-	case ProtocolIEID(240):
-		return aper.NotInTable
-	case ProtocolIEID(241):
-		return aper.NotInTable
-	case ProtocolIEID(242):
-		return aper.NotInTable
-	case ProtocolIEID(243):
-		return aper.NotInTable
-	case ProtocolIEID(244):
-		return aper.NotInTable
-	case ProtocolIEID(245):
-		return aper.NotInTable
-	case ProtocolIEID(246):
-		return aper.NotInTable
-	case ProtocolIEID(247):
-		return aper.NotInTable
-	case ProtocolIEID(248):
-		return aper.NotInTable
-	case ProtocolIEID(249):
-		return aper.NotInTable
-	case ProtocolIEID(250):
-		return aper.NotInTable
-	case ProtocolIEID(251):
-		return aper.NotInTable
-	case ProtocolIEID(252):
-		return aper.NotInTable
-	case ProtocolIEID(253):
-		return aper.NotInTable
-	case ProtocolIEID(254):
-		return aper.NotInTable
-	case ProtocolIEID(256):
-		return aper.NotInTable
-	case ProtocolIEID(257):
-		return aper.NotInTable
-	case ProtocolIEID(258):
-		return aper.NotInTable
-	case ProtocolIEID(259):
-		return aper.NotInTable
-	case ProtocolIEID(260):
-		return aper.NotInTable
-	case ProtocolIEID(261):
-		return aper.NotInTable
-	case ProtocolIEID(262):
-		return aper.NotInTable
-	case ProtocolIEID(263):
-		return aper.NotInTable
-	case ProtocolIEID(264):
-		return aper.NotInTable
-	case ProtocolIEID(265):
-		return aper.NotInTable
-	case ProtocolIEID(266):
-		return aper.NotInTable
-	case ProtocolIEID(267):
-		return aper.NotInTable
-	case ProtocolIEID(268):
-		return aper.NotInTable
-	case ProtocolIEID(269):
-		return aper.NotInTable
-	case ProtocolIEID(270):
-		return aper.NotInTable
-	case ProtocolIEID(271):
-		return aper.NotInTable
-	case ProtocolIEID(272):
-		return aper.NotInTable
-	case ProtocolIEID(273):
-		return aper.NotInTable
-	case ProtocolIEID(274):
-		return aper.NotInTable
-	case ProtocolIEID(275):
-		return aper.NotInTable
-	case ProtocolIEID(276):
-		return aper.NotInTable
-	case ProtocolIEID(277):
-		return aper.NotInTable
-	case ProtocolIEID(278):
-		return aper.NotInTable
-	case ProtocolIEID(279):
-		return aper.NotInTable
-	case ProtocolIEID(280):
-		return aper.NotInTable
-	case ProtocolIEID(281):
-		return aper.NotInTable
-	case ProtocolIEID(282):
-		return aper.NotInTable
-	case ProtocolIEID(283):
-		return aper.NotInTable
-	case ProtocolIEID(284):
-		return aper.NotInTable
-	case ProtocolIEID(285):
-		return aper.NotInTable
-	case ProtocolIEID(286):
-		return aper.NotInTable
-	case ProtocolIEID(287):
-		return aper.NotInTable
-	case ProtocolIEID(288):
-		return aper.NotInTable
-	case ProtocolIEID(289):
-		return aper.NotInTable
-	case ProtocolIEID(290):
-		return aper.NotInTable
-	case ProtocolIEID(291):
-		return aper.NotInTable
-	case ProtocolIEID(292):
-		return aper.NotInTable
-	case ProtocolIEID(293):
-		return aper.NotInTable
-	case ProtocolIEID(294):
-		return aper.NotInTable
-	case ProtocolIEID(295):
-		return aper.NotInTable
-	case ProtocolIEID(296):
-		return aper.NotInTable
-	case ProtocolIEID(297):
-		return aper.NotInTable
-	case ProtocolIEID(298):
-		return aper.NotInTable
-	case ProtocolIEID(299):
-		return aper.NotInTable
-	case ProtocolIEID(300):
-		return aper.NotInTable
-	case ProtocolIEID(301):
-		return aper.NotInTable
-	case ProtocolIEID(302):
-		return aper.NotInTable
-	case ProtocolIEID(303):
-		return aper.NotInTable
-	case ProtocolIEID(304):
-		return aper.NotInTable
-	case ProtocolIEID(305):
-		return aper.NotInTable
-	case ProtocolIEID(306):
-		return aper.NotInTable
-	case ProtocolIEID(307):
-		return aper.NotInTable
-	case ProtocolIEID(308):
-		return aper.NotInTable
-	case ProtocolIEID(309):
-		return aper.NotInTable
-	case ProtocolIEID(310):
-		return aper.NotInTable
-	case ProtocolIEID(311):
-		return aper.NotInTable
-	case ProtocolIEID(312):
-		return aper.NotInTable
-	case ProtocolIEID(313):
-		return aper.NotInTable
-	case ProtocolIEID(314):
-		return aper.NotInTable
-	case ProtocolIEID(315):
-		return aper.NotInTable
-	case ProtocolIEID(316):
-		return aper.NotInTable
-	case ProtocolIEID(317):
-		return aper.NotInTable
-	case ProtocolIEID(318):
-		return aper.NotInTable
-	case ProtocolIEID(319):
-		return aper.NotInTable
-	case ProtocolIEID(320):
-		return aper.NotInTable
-	case ProtocolIEID(321):
-		return aper.NotInTable
-	case ProtocolIEID(322):
-		return aper.NotInTable
-	case ProtocolIEID(323):
-		return aper.NotInTable
-	case ProtocolIEID(324):
-		return aper.NotInTable
-	case ProtocolIEID(325):
-		return aper.NotInTable
-	case ProtocolIEID(326):
-		return aper.NotInTable
-	case ProtocolIEID(327):
-		return aper.NotInTable
-	case ProtocolIEID(328):
-		return aper.NotInTable
-	case ProtocolIEID(329):
-		return aper.NotInTable
-	case ProtocolIEID(330):
-		return aper.NotInTable
-	case ProtocolIEID(331):
-		return aper.NotInTable
-	case ProtocolIEID(332):
-		return aper.NotInTable
-	case ProtocolIEID(333):
-		return aper.NotInTable
-	case ProtocolIEID(334):
-		return aper.NotInTable
-	case ProtocolIEID(335):
-		return aper.NotInTable
-	case ProtocolIEID(336):
-		return aper.NotInTable
-	case ProtocolIEID(337):
-		return aper.NotInTable
-	case ProtocolIEID(338):
-		return aper.NotInTable
-	case ProtocolIEID(339):
-		return aper.NotInTable
-	case ProtocolIEID(340):
-		return aper.NotInTable
-	case ProtocolIEID(341):
-		return aper.NotInTable
-	case ProtocolIEID(342):
-		return aper.NotInTable
-	case ProtocolIEID(343):
-		return aper.NotInTable
-	case ProtocolIEID(344):
-		return aper.NotInTable
-	case ProtocolIEID(345):
-		return aper.NotInTable
-	case ProtocolIEID(346):
-		return aper.NotInTable
-	case ProtocolIEID(347):
-		return aper.NotInTable
-	case ProtocolIEID(348):
-		return aper.NotInTable
-	case ProtocolIEID(350):
-		return aper.NotInTable
-	case ProtocolIEID(351):
-		return aper.NotInTable
-	case ProtocolIEID(352):
-		return aper.NotInTable
-	case ProtocolIEID(353):
-		return aper.NotInTable
-	case ProtocolIEID(354):
-		return aper.NotInTable
-	case ProtocolIEID(355):
-		return aper.NotInTable
-	case ProtocolIEID(356):
-		return aper.NotInTable
-	case ProtocolIEID(357):
-		return aper.NotInTable
-	case ProtocolIEID(358):
-		return aper.NotInTable
-	case ProtocolIEID(359):
-		return aper.NotInTable
-	case ProtocolIEID(360):
-		return aper.NotInTable
-	case ProtocolIEID(361):
-		return aper.NotInTable
-	case ProtocolIEID(362):
-		return aper.NotInTable
-	case ProtocolIEID(363):
-		return aper.NotInTable
-	case ProtocolIEID(364):
-		return aper.NotInTable
-	case ProtocolIEID(365):
-		return aper.NotInTable
-	case ProtocolIEID(366):
-		return aper.NotInTable
-	case ProtocolIEID(367):
-		return aper.NotInTable
-	case ProtocolIEID(368):
-		return aper.NotInTable
-	case ProtocolIEID(369):
-		return aper.NotInTable
-	case ProtocolIEID(370):
-		return aper.NotInTable
-	case ProtocolIEID(371):
-		return aper.NotInTable
-	case ProtocolIEID(372):
-		return aper.NotInTable
-	case ProtocolIEID(373):
-		return aper.NotInTable
-	case ProtocolIEID(374):
-		return aper.NotInTable
-	case ProtocolIEID(375):
-		return aper.NotInTable
-	case ProtocolIEID(376):
-		return aper.NotInTable
-	case ProtocolIEID(377):
-		return aper.NotInTable
-	case ProtocolIEID(378):
-		return aper.NotInTable
-	case ProtocolIEID(379):
-		return aper.NotInTable
-	case ProtocolIEID(380):
-		return aper.NotInTable
-	case ProtocolIEID(381):
-		return aper.NotInTable
-	case ProtocolIEID(382):
-		return aper.NotInTable
-	case ProtocolIEID(383):
-		return aper.NotInTable
-	case ProtocolIEID(384):
-		return aper.NotInTable
-	case ProtocolIEID(385):
-		return aper.NotInTable
-	case ProtocolIEID(386):
-		return aper.NotInTable
-	case ProtocolIEID(387):
-		return aper.NotInTable
-	case ProtocolIEID(388):
-		return aper.NotInTable
-	case ProtocolIEID(389):
-		return aper.NotInTable
-	case ProtocolIEID(390):
-		return aper.NotInTable
-	case ProtocolIEID(391):
-		return aper.NotInTable
-	case ProtocolIEID(392):
-		return aper.NotInTable
-	case ProtocolIEID(393):
-		return aper.NotInTable
-	case ProtocolIEID(394):
-		return aper.NotInTable
-	case ProtocolIEID(395):
-		return aper.NotInTable
-	case ProtocolIEID(396):
-		return aper.NotInTable
-	case ProtocolIEID(397):
-		return aper.NotInTable
-	case ProtocolIEID(399):
-		return aper.NotInTable
-	case ProtocolIEID(400):
-		return aper.NotInTable
-	case ProtocolIEID(401):
-		return aper.NotInTable
-	case ProtocolIEID(402):
-		return aper.NotInTable
-	case ProtocolIEID(403):
-		return aper.NotInTable
-	case ProtocolIEID(404):
-		return aper.NotInTable
-	case ProtocolIEID(405):
-		return aper.NotInTable
-	case ProtocolIEID(406):
-		return aper.NotInTable
-	case ProtocolIEID(407):
-		return aper.NotInTable
-	case ProtocolIEID(408):
-		return aper.NotInTable
-	case ProtocolIEID(409):
-		return aper.NotInTable
-	case ProtocolIEID(410):
-		return aper.NotInTable
-	case ProtocolIEID(411):
-		return aper.NotInTable
-	case ProtocolIEID(412):
-		return aper.NotInTable
-	case ProtocolIEID(413):
-		return aper.NotInTable
-	case ProtocolIEID(414):
-		return aper.NotInTable
-	case ProtocolIEID(415):
-		return aper.NotInTable
-	case ProtocolIEID(416):
-		return aper.NotInTable
-	case ProtocolIEID(417):
-		return aper.NotInTable
-	case ProtocolIEID(418):
-		return aper.NotInTable
-	case ProtocolIEID(419):
-		return aper.NotInTable
-	case ProtocolIEID(420):
-		return aper.NotInTable
-	case ProtocolIEID(421):
-		return aper.NotInTable
-	case ProtocolIEID(422):
-		return aper.NotInTable
-	case ProtocolIEID(423):
-		return aper.NotInTable
-	case ProtocolIEID(424):
-		return aper.NotInTable
-	case ProtocolIEID(425):
-		return aper.NotInTable
-	case ProtocolIEID(426):
-		return aper.NotInTable
-	case ProtocolIEID(427):
-		return aper.NotInTable
-	case ProtocolIEID(428):
-		return aper.NotInTable
-	case ProtocolIEID(429):
-		return aper.NotInTable
-	case ProtocolIEID(430):
-		return aper.NotInTable
-	case ProtocolIEID(431):
-		return aper.NotInTable
-	case ProtocolIEID(432):
-		return aper.NotInTable
-	case ProtocolIEID(433):
-		return aper.NotInTable
-	case ProtocolIEID(434):
-		return aper.NotInTable
-	case ProtocolIEID(435):
-		return aper.NotInTable
-	case ProtocolIEID(436):
-		return aper.NotInTable
-	case ProtocolIEID(437):
-		return aper.NotInTable
-	case ProtocolIEID(438):
-		return aper.NotInTable
-	case ProtocolIEID(439):
-		return aper.NotInTable
-	case ProtocolIEID(440):
-		return aper.NotInTable
-	case ProtocolIEID(441):
-		return aper.NotInTable
-	case ProtocolIEID(442):
-		return aper.NotInTable
-	case ProtocolIEID(443):
-		return aper.NotInTable
-	case ProtocolIEID(444):
-		return aper.NotInTable
-	case ProtocolIEID(445):
-		return aper.NotInTable
-	case ProtocolIEID(446):
-		return aper.NotInTable
-	case ProtocolIEID(447):
-		return aper.NotInTable
-	case ProtocolIEID(448):
-		return aper.NotInTable
-	case ProtocolIEID(449):
-		return aper.NotInTable
-	case ProtocolIEID(450):
-		return aper.NotInTable
-	case ProtocolIEID(451):
-		return aper.NotInTable
-	case ProtocolIEID(452):
-		return aper.NotInTable
-	case ProtocolIEID(453):
-		return aper.NotInTable
 	default:
-		return aper.UnknownSelector
+		return X2apInternalNonMemberReason(id)
 	}
 }
 func X2apInternalABSInformationFDDExtIEsValueDecode(v ABSInformationFDDExtIEsValue, id ProtocolIEID, raw aper.OpaqueOpenType) (ABSInformationFDDExtIEsValue, error) {
@@ -38239,882 +38807,8 @@ func X2apInternalABSInformationTDDExtIEsValueRule(internalReceiver ABSInformatio
 }
 func X2apInternalABSInformationTDDExtIEsValueReason(internalReceiver ABSInformationTDDExtIEsValue, id ProtocolIEID) aper.OpaqueReason {
 	switch id {
-	case ProtocolIEID(0):
-		return aper.NotInTable
-	case ProtocolIEID(1):
-		return aper.NotInTable
-	case ProtocolIEID(2):
-		return aper.NotInTable
-	case ProtocolIEID(3):
-		return aper.NotInTable
-	case ProtocolIEID(4):
-		return aper.NotInTable
-	case ProtocolIEID(5):
-		return aper.NotInTable
-	case ProtocolIEID(6):
-		return aper.NotInTable
-	case ProtocolIEID(7):
-		return aper.NotInTable
-	case ProtocolIEID(9):
-		return aper.NotInTable
-	case ProtocolIEID(10):
-		return aper.NotInTable
-	case ProtocolIEID(11):
-		return aper.NotInTable
-	case ProtocolIEID(12):
-		return aper.NotInTable
-	case ProtocolIEID(13):
-		return aper.NotInTable
-	case ProtocolIEID(14):
-		return aper.NotInTable
-	case ProtocolIEID(15):
-		return aper.NotInTable
-	case ProtocolIEID(17):
-		return aper.NotInTable
-	case ProtocolIEID(18):
-		return aper.NotInTable
-	case ProtocolIEID(19):
-		return aper.NotInTable
-	case ProtocolIEID(20):
-		return aper.NotInTable
-	case ProtocolIEID(21):
-		return aper.NotInTable
-	case ProtocolIEID(22):
-		return aper.NotInTable
-	case ProtocolIEID(23):
-		return aper.NotInTable
-	case ProtocolIEID(24):
-		return aper.NotInTable
-	case ProtocolIEID(25):
-		return aper.NotInTable
-	case ProtocolIEID(26):
-		return aper.NotInTable
-	case ProtocolIEID(27):
-		return aper.NotInTable
-	case ProtocolIEID(28):
-		return aper.NotInTable
-	case ProtocolIEID(29):
-		return aper.NotInTable
-	case ProtocolIEID(30):
-		return aper.NotInTable
-	case ProtocolIEID(31):
-		return aper.NotInTable
-	case ProtocolIEID(32):
-		return aper.NotInTable
-	case ProtocolIEID(33):
-		return aper.NotInTable
-	case ProtocolIEID(34):
-		return aper.NotInTable
-	case ProtocolIEID(35):
-		return aper.NotInTable
-	case ProtocolIEID(36):
-		return aper.NotInTable
-	case ProtocolIEID(38):
-		return aper.NotInTable
-	case ProtocolIEID(39):
-		return aper.NotInTable
-	case ProtocolIEID(40):
-		return aper.NotInTable
-	case ProtocolIEID(41):
-		return aper.NotInTable
-	case ProtocolIEID(42):
-		return aper.NotInTable
-	case ProtocolIEID(43):
-		return aper.NotInTable
-	case ProtocolIEID(44):
-		return aper.NotInTable
-	case ProtocolIEID(45):
-		return aper.NotInTable
-	case ProtocolIEID(46):
-		return aper.NotInTable
-	case ProtocolIEID(47):
-		return aper.NotInTable
-	case ProtocolIEID(48):
-		return aper.NotInTable
-	case ProtocolIEID(49):
-		return aper.NotInTable
-	case ProtocolIEID(50):
-		return aper.NotInTable
-	case ProtocolIEID(51):
-		return aper.NotInTable
-	case ProtocolIEID(52):
-		return aper.NotInTable
-	case ProtocolIEID(53):
-		return aper.NotInTable
-	case ProtocolIEID(54):
-		return aper.NotInTable
-	case ProtocolIEID(55):
-		return aper.NotInTable
-	case ProtocolIEID(56):
-		return aper.NotInTable
-	case ProtocolIEID(57):
-		return aper.NotInTable
-	case ProtocolIEID(58):
-		return aper.NotInTable
-	case ProtocolIEID(59):
-		return aper.NotInTable
-	case ProtocolIEID(60):
-		return aper.NotInTable
-	case ProtocolIEID(61):
-		return aper.NotInTable
-	case ProtocolIEID(62):
-		return aper.NotInTable
-	case ProtocolIEID(63):
-		return aper.NotInTable
-	case ProtocolIEID(64):
-		return aper.NotInTable
-	case ProtocolIEID(65):
-		return aper.NotInTable
-	case ProtocolIEID(66):
-		return aper.NotInTable
-	case ProtocolIEID(67):
-		return aper.NotInTable
-	case ProtocolIEID(68):
-		return aper.NotInTable
-	case ProtocolIEID(69):
-		return aper.NotInTable
-	case ProtocolIEID(70):
-		return aper.NotInTable
-	case ProtocolIEID(71):
-		return aper.NotInTable
-	case ProtocolIEID(72):
-		return aper.NotInTable
-	case ProtocolIEID(74):
-		return aper.NotInTable
-	case ProtocolIEID(75):
-		return aper.NotInTable
-	case ProtocolIEID(76):
-		return aper.NotInTable
-	case ProtocolIEID(77):
-		return aper.NotInTable
-	case ProtocolIEID(78):
-		return aper.NotInTable
-	case ProtocolIEID(79):
-		return aper.NotInTable
-	case ProtocolIEID(80):
-		return aper.NotInTable
-	case ProtocolIEID(81):
-		return aper.NotInTable
-	case ProtocolIEID(82):
-		return aper.NotInTable
-	case ProtocolIEID(83):
-		return aper.NotInTable
-	case ProtocolIEID(84):
-		return aper.NotInTable
-	case ProtocolIEID(85):
-		return aper.NotInTable
-	case ProtocolIEID(86):
-		return aper.NotInTable
-	case ProtocolIEID(87):
-		return aper.NotInTable
-	case ProtocolIEID(88):
-		return aper.NotInTable
-	case ProtocolIEID(89):
-		return aper.NotInTable
-	case ProtocolIEID(90):
-		return aper.NotInTable
-	case ProtocolIEID(91):
-		return aper.NotInTable
-	case ProtocolIEID(92):
-		return aper.NotInTable
-	case ProtocolIEID(93):
-		return aper.NotInTable
-	case ProtocolIEID(94):
-		return aper.NotInTable
-	case ProtocolIEID(95):
-		return aper.NotInTable
-	case ProtocolIEID(96):
-		return aper.NotInTable
-	case ProtocolIEID(97):
-		return aper.NotInTable
-	case ProtocolIEID(98):
-		return aper.NotInTable
-	case ProtocolIEID(99):
-		return aper.NotInTable
-	case ProtocolIEID(100):
-		return aper.NotInTable
-	case ProtocolIEID(101):
-		return aper.NotInTable
-	case ProtocolIEID(102):
-		return aper.NotInTable
-	case ProtocolIEID(103):
-		return aper.NotInTable
-	case ProtocolIEID(104):
-		return aper.NotInTable
-	case ProtocolIEID(105):
-		return aper.NotInTable
-	case ProtocolIEID(106):
-		return aper.NotInTable
-	case ProtocolIEID(107):
-		return aper.NotInTable
-	case ProtocolIEID(108):
-		return aper.NotInTable
-	case ProtocolIEID(109):
-		return aper.NotInTable
-	case ProtocolIEID(110):
-		return aper.NotInTable
-	case ProtocolIEID(111):
-		return aper.NotInTable
-	case ProtocolIEID(112):
-		return aper.NotInTable
-	case ProtocolIEID(113):
-		return aper.NotInTable
-	case ProtocolIEID(114):
-		return aper.NotInTable
-	case ProtocolIEID(115):
-		return aper.NotInTable
-	case ProtocolIEID(116):
-		return aper.NotInTable
-	case ProtocolIEID(117):
-		return aper.NotInTable
-	case ProtocolIEID(118):
-		return aper.NotInTable
-	case ProtocolIEID(119):
-		return aper.NotInTable
-	case ProtocolIEID(120):
-		return aper.NotInTable
-	case ProtocolIEID(121):
-		return aper.NotInTable
-	case ProtocolIEID(122):
-		return aper.NotInTable
-	case ProtocolIEID(123):
-		return aper.NotInTable
-	case ProtocolIEID(124):
-		return aper.NotInTable
-	case ProtocolIEID(125):
-		return aper.NotInTable
-	case ProtocolIEID(126):
-		return aper.NotInTable
-	case ProtocolIEID(127):
-		return aper.NotInTable
-	case ProtocolIEID(128):
-		return aper.NotInTable
-	case ProtocolIEID(129):
-		return aper.NotInTable
-	case ProtocolIEID(130):
-		return aper.NotInTable
-	case ProtocolIEID(131):
-		return aper.NotInTable
-	case ProtocolIEID(132):
-		return aper.NotInTable
-	case ProtocolIEID(133):
-		return aper.NotInTable
-	case ProtocolIEID(134):
-		return aper.NotInTable
-	case ProtocolIEID(135):
-		return aper.NotInTable
-	case ProtocolIEID(136):
-		return aper.NotInTable
-	case ProtocolIEID(137):
-		return aper.NotInTable
-	case ProtocolIEID(138):
-		return aper.NotInTable
-	case ProtocolIEID(139):
-		return aper.NotInTable
-	case ProtocolIEID(140):
-		return aper.NotInTable
-	case ProtocolIEID(141):
-		return aper.NotInTable
-	case ProtocolIEID(142):
-		return aper.NotInTable
-	case ProtocolIEID(143):
-		return aper.NotInTable
-	case ProtocolIEID(145):
-		return aper.NotInTable
-	case ProtocolIEID(146):
-		return aper.NotInTable
-	case ProtocolIEID(147):
-		return aper.NotInTable
-	case ProtocolIEID(148):
-		return aper.NotInTable
-	case ProtocolIEID(149):
-		return aper.NotInTable
-	case ProtocolIEID(150):
-		return aper.NotInTable
-	case ProtocolIEID(151):
-		return aper.NotInTable
-	case ProtocolIEID(152):
-		return aper.NotInTable
-	case ProtocolIEID(153):
-		return aper.NotInTable
-	case ProtocolIEID(154):
-		return aper.NotInTable
-	case ProtocolIEID(155):
-		return aper.NotInTable
-	case ProtocolIEID(156):
-		return aper.NotInTable
-	case ProtocolIEID(157):
-		return aper.NotInTable
-	case ProtocolIEID(158):
-		return aper.NotInTable
-	case ProtocolIEID(159):
-		return aper.NotInTable
-	case ProtocolIEID(160):
-		return aper.NotInTable
-	case ProtocolIEID(161):
-		return aper.NotInTable
-	case ProtocolIEID(162):
-		return aper.NotInTable
-	case ProtocolIEID(163):
-		return aper.NotInTable
-	case ProtocolIEID(164):
-		return aper.NotInTable
-	case ProtocolIEID(165):
-		return aper.NotInTable
-	case ProtocolIEID(166):
-		return aper.NotInTable
-	case ProtocolIEID(167):
-		return aper.NotInTable
-	case ProtocolIEID(168):
-		return aper.NotInTable
-	case ProtocolIEID(169):
-		return aper.NotInTable
-	case ProtocolIEID(170):
-		return aper.NotInTable
-	case ProtocolIEID(171):
-		return aper.NotInTable
-	case ProtocolIEID(172):
-		return aper.NotInTable
-	case ProtocolIEID(173):
-		return aper.NotInTable
-	case ProtocolIEID(174):
-		return aper.NotInTable
-	case ProtocolIEID(175):
-		return aper.NotInTable
-	case ProtocolIEID(176):
-		return aper.NotInTable
-	case ProtocolIEID(177):
-		return aper.NotInTable
-	case ProtocolIEID(178):
-		return aper.NotInTable
-	case ProtocolIEID(179):
-		return aper.NotInTable
-	case ProtocolIEID(180):
-		return aper.NotInTable
-	case ProtocolIEID(181):
-		return aper.NotInTable
-	case ProtocolIEID(182):
-		return aper.NotInTable
-	case ProtocolIEID(183):
-		return aper.NotInTable
-	case ProtocolIEID(184):
-		return aper.NotInTable
-	case ProtocolIEID(185):
-		return aper.NotInTable
-	case ProtocolIEID(193):
-		return aper.NotInTable
-	case ProtocolIEID(194):
-		return aper.NotInTable
-	case ProtocolIEID(195):
-		return aper.NotInTable
-	case ProtocolIEID(196):
-		return aper.NotInTable
-	case ProtocolIEID(197):
-		return aper.NotInTable
-	case ProtocolIEID(198):
-		return aper.NotInTable
-	case ProtocolIEID(199):
-		return aper.NotInTable
-	case ProtocolIEID(200):
-		return aper.NotInTable
-	case ProtocolIEID(201):
-		return aper.NotInTable
-	case ProtocolIEID(202):
-		return aper.NotInTable
-	case ProtocolIEID(203):
-		return aper.NotInTable
-	case ProtocolIEID(204):
-		return aper.NotInTable
-	case ProtocolIEID(205):
-		return aper.NotInTable
-	case ProtocolIEID(206):
-		return aper.NotInTable
-	case ProtocolIEID(207):
-		return aper.NotInTable
-	case ProtocolIEID(208):
-		return aper.NotInTable
-	case ProtocolIEID(209):
-		return aper.NotInTable
-	case ProtocolIEID(210):
-		return aper.NotInTable
-	case ProtocolIEID(211):
-		return aper.NotInTable
-	case ProtocolIEID(212):
-		return aper.NotInTable
-	case ProtocolIEID(213):
-		return aper.NotInTable
-	case ProtocolIEID(214):
-		return aper.NotInTable
-	case ProtocolIEID(215):
-		return aper.NotInTable
-	case ProtocolIEID(216):
-		return aper.NotInTable
-	case ProtocolIEID(217):
-		return aper.NotInTable
-	case ProtocolIEID(218):
-		return aper.NotInTable
-	case ProtocolIEID(219):
-		return aper.NotInTable
-	case ProtocolIEID(220):
-		return aper.NotInTable
-	case ProtocolIEID(221):
-		return aper.NotInTable
-	case ProtocolIEID(222):
-		return aper.NotInTable
-	case ProtocolIEID(223):
-		return aper.NotInTable
-	case ProtocolIEID(224):
-		return aper.NotInTable
-	case ProtocolIEID(225):
-		return aper.NotInTable
-	case ProtocolIEID(226):
-		return aper.NotInTable
-	case ProtocolIEID(227):
-		return aper.NotInTable
-	case ProtocolIEID(228):
-		return aper.NotInTable
-	case ProtocolIEID(229):
-		return aper.NotInTable
-	case ProtocolIEID(230):
-		return aper.NotInTable
-	case ProtocolIEID(231):
-		return aper.NotInTable
-	case ProtocolIEID(232):
-		return aper.NotInTable
-	case ProtocolIEID(233):
-		return aper.NotInTable
-	case ProtocolIEID(234):
-		return aper.NotInTable
-	case ProtocolIEID(235):
-		return aper.NotInTable
-	case ProtocolIEID(236):
-		return aper.NotInTable
-	case ProtocolIEID(239):
-		return aper.NotInTable
-	case ProtocolIEID(240):
-		return aper.NotInTable
-	case ProtocolIEID(241):
-		return aper.NotInTable
-	case ProtocolIEID(242):
-		return aper.NotInTable
-	case ProtocolIEID(243):
-		return aper.NotInTable
-	case ProtocolIEID(244):
-		return aper.NotInTable
-	case ProtocolIEID(245):
-		return aper.NotInTable
-	case ProtocolIEID(246):
-		return aper.NotInTable
-	case ProtocolIEID(247):
-		return aper.NotInTable
-	case ProtocolIEID(248):
-		return aper.NotInTable
-	case ProtocolIEID(249):
-		return aper.NotInTable
-	case ProtocolIEID(250):
-		return aper.NotInTable
-	case ProtocolIEID(251):
-		return aper.NotInTable
-	case ProtocolIEID(252):
-		return aper.NotInTable
-	case ProtocolIEID(253):
-		return aper.NotInTable
-	case ProtocolIEID(254):
-		return aper.NotInTable
-	case ProtocolIEID(256):
-		return aper.NotInTable
-	case ProtocolIEID(257):
-		return aper.NotInTable
-	case ProtocolIEID(258):
-		return aper.NotInTable
-	case ProtocolIEID(259):
-		return aper.NotInTable
-	case ProtocolIEID(260):
-		return aper.NotInTable
-	case ProtocolIEID(261):
-		return aper.NotInTable
-	case ProtocolIEID(262):
-		return aper.NotInTable
-	case ProtocolIEID(263):
-		return aper.NotInTable
-	case ProtocolIEID(264):
-		return aper.NotInTable
-	case ProtocolIEID(265):
-		return aper.NotInTable
-	case ProtocolIEID(266):
-		return aper.NotInTable
-	case ProtocolIEID(267):
-		return aper.NotInTable
-	case ProtocolIEID(268):
-		return aper.NotInTable
-	case ProtocolIEID(269):
-		return aper.NotInTable
-	case ProtocolIEID(270):
-		return aper.NotInTable
-	case ProtocolIEID(271):
-		return aper.NotInTable
-	case ProtocolIEID(272):
-		return aper.NotInTable
-	case ProtocolIEID(273):
-		return aper.NotInTable
-	case ProtocolIEID(274):
-		return aper.NotInTable
-	case ProtocolIEID(275):
-		return aper.NotInTable
-	case ProtocolIEID(276):
-		return aper.NotInTable
-	case ProtocolIEID(277):
-		return aper.NotInTable
-	case ProtocolIEID(278):
-		return aper.NotInTable
-	case ProtocolIEID(279):
-		return aper.NotInTable
-	case ProtocolIEID(280):
-		return aper.NotInTable
-	case ProtocolIEID(281):
-		return aper.NotInTable
-	case ProtocolIEID(282):
-		return aper.NotInTable
-	case ProtocolIEID(283):
-		return aper.NotInTable
-	case ProtocolIEID(284):
-		return aper.NotInTable
-	case ProtocolIEID(285):
-		return aper.NotInTable
-	case ProtocolIEID(286):
-		return aper.NotInTable
-	case ProtocolIEID(287):
-		return aper.NotInTable
-	case ProtocolIEID(288):
-		return aper.NotInTable
-	case ProtocolIEID(289):
-		return aper.NotInTable
-	case ProtocolIEID(290):
-		return aper.NotInTable
-	case ProtocolIEID(291):
-		return aper.NotInTable
-	case ProtocolIEID(292):
-		return aper.NotInTable
-	case ProtocolIEID(293):
-		return aper.NotInTable
-	case ProtocolIEID(294):
-		return aper.NotInTable
-	case ProtocolIEID(295):
-		return aper.NotInTable
-	case ProtocolIEID(296):
-		return aper.NotInTable
-	case ProtocolIEID(297):
-		return aper.NotInTable
-	case ProtocolIEID(298):
-		return aper.NotInTable
-	case ProtocolIEID(299):
-		return aper.NotInTable
-	case ProtocolIEID(300):
-		return aper.NotInTable
-	case ProtocolIEID(301):
-		return aper.NotInTable
-	case ProtocolIEID(302):
-		return aper.NotInTable
-	case ProtocolIEID(303):
-		return aper.NotInTable
-	case ProtocolIEID(304):
-		return aper.NotInTable
-	case ProtocolIEID(305):
-		return aper.NotInTable
-	case ProtocolIEID(306):
-		return aper.NotInTable
-	case ProtocolIEID(307):
-		return aper.NotInTable
-	case ProtocolIEID(308):
-		return aper.NotInTable
-	case ProtocolIEID(309):
-		return aper.NotInTable
-	case ProtocolIEID(310):
-		return aper.NotInTable
-	case ProtocolIEID(311):
-		return aper.NotInTable
-	case ProtocolIEID(312):
-		return aper.NotInTable
-	case ProtocolIEID(313):
-		return aper.NotInTable
-	case ProtocolIEID(314):
-		return aper.NotInTable
-	case ProtocolIEID(315):
-		return aper.NotInTable
-	case ProtocolIEID(316):
-		return aper.NotInTable
-	case ProtocolIEID(317):
-		return aper.NotInTable
-	case ProtocolIEID(318):
-		return aper.NotInTable
-	case ProtocolIEID(319):
-		return aper.NotInTable
-	case ProtocolIEID(320):
-		return aper.NotInTable
-	case ProtocolIEID(321):
-		return aper.NotInTable
-	case ProtocolIEID(322):
-		return aper.NotInTable
-	case ProtocolIEID(323):
-		return aper.NotInTable
-	case ProtocolIEID(324):
-		return aper.NotInTable
-	case ProtocolIEID(325):
-		return aper.NotInTable
-	case ProtocolIEID(326):
-		return aper.NotInTable
-	case ProtocolIEID(327):
-		return aper.NotInTable
-	case ProtocolIEID(328):
-		return aper.NotInTable
-	case ProtocolIEID(329):
-		return aper.NotInTable
-	case ProtocolIEID(330):
-		return aper.NotInTable
-	case ProtocolIEID(331):
-		return aper.NotInTable
-	case ProtocolIEID(332):
-		return aper.NotInTable
-	case ProtocolIEID(333):
-		return aper.NotInTable
-	case ProtocolIEID(334):
-		return aper.NotInTable
-	case ProtocolIEID(335):
-		return aper.NotInTable
-	case ProtocolIEID(336):
-		return aper.NotInTable
-	case ProtocolIEID(337):
-		return aper.NotInTable
-	case ProtocolIEID(338):
-		return aper.NotInTable
-	case ProtocolIEID(339):
-		return aper.NotInTable
-	case ProtocolIEID(340):
-		return aper.NotInTable
-	case ProtocolIEID(341):
-		return aper.NotInTable
-	case ProtocolIEID(342):
-		return aper.NotInTable
-	case ProtocolIEID(343):
-		return aper.NotInTable
-	case ProtocolIEID(344):
-		return aper.NotInTable
-	case ProtocolIEID(345):
-		return aper.NotInTable
-	case ProtocolIEID(346):
-		return aper.NotInTable
-	case ProtocolIEID(347):
-		return aper.NotInTable
-	case ProtocolIEID(348):
-		return aper.NotInTable
-	case ProtocolIEID(350):
-		return aper.NotInTable
-	case ProtocolIEID(351):
-		return aper.NotInTable
-	case ProtocolIEID(352):
-		return aper.NotInTable
-	case ProtocolIEID(353):
-		return aper.NotInTable
-	case ProtocolIEID(354):
-		return aper.NotInTable
-	case ProtocolIEID(355):
-		return aper.NotInTable
-	case ProtocolIEID(356):
-		return aper.NotInTable
-	case ProtocolIEID(357):
-		return aper.NotInTable
-	case ProtocolIEID(358):
-		return aper.NotInTable
-	case ProtocolIEID(359):
-		return aper.NotInTable
-	case ProtocolIEID(360):
-		return aper.NotInTable
-	case ProtocolIEID(361):
-		return aper.NotInTable
-	case ProtocolIEID(362):
-		return aper.NotInTable
-	case ProtocolIEID(363):
-		return aper.NotInTable
-	case ProtocolIEID(364):
-		return aper.NotInTable
-	case ProtocolIEID(365):
-		return aper.NotInTable
-	case ProtocolIEID(366):
-		return aper.NotInTable
-	case ProtocolIEID(367):
-		return aper.NotInTable
-	case ProtocolIEID(368):
-		return aper.NotInTable
-	case ProtocolIEID(369):
-		return aper.NotInTable
-	case ProtocolIEID(370):
-		return aper.NotInTable
-	case ProtocolIEID(371):
-		return aper.NotInTable
-	case ProtocolIEID(372):
-		return aper.NotInTable
-	case ProtocolIEID(373):
-		return aper.NotInTable
-	case ProtocolIEID(374):
-		return aper.NotInTable
-	case ProtocolIEID(375):
-		return aper.NotInTable
-	case ProtocolIEID(376):
-		return aper.NotInTable
-	case ProtocolIEID(377):
-		return aper.NotInTable
-	case ProtocolIEID(378):
-		return aper.NotInTable
-	case ProtocolIEID(379):
-		return aper.NotInTable
-	case ProtocolIEID(380):
-		return aper.NotInTable
-	case ProtocolIEID(381):
-		return aper.NotInTable
-	case ProtocolIEID(382):
-		return aper.NotInTable
-	case ProtocolIEID(383):
-		return aper.NotInTable
-	case ProtocolIEID(384):
-		return aper.NotInTable
-	case ProtocolIEID(385):
-		return aper.NotInTable
-	case ProtocolIEID(386):
-		return aper.NotInTable
-	case ProtocolIEID(387):
-		return aper.NotInTable
-	case ProtocolIEID(388):
-		return aper.NotInTable
-	case ProtocolIEID(389):
-		return aper.NotInTable
-	case ProtocolIEID(390):
-		return aper.NotInTable
-	case ProtocolIEID(391):
-		return aper.NotInTable
-	case ProtocolIEID(392):
-		return aper.NotInTable
-	case ProtocolIEID(393):
-		return aper.NotInTable
-	case ProtocolIEID(394):
-		return aper.NotInTable
-	case ProtocolIEID(395):
-		return aper.NotInTable
-	case ProtocolIEID(396):
-		return aper.NotInTable
-	case ProtocolIEID(397):
-		return aper.NotInTable
-	case ProtocolIEID(399):
-		return aper.NotInTable
-	case ProtocolIEID(400):
-		return aper.NotInTable
-	case ProtocolIEID(401):
-		return aper.NotInTable
-	case ProtocolIEID(402):
-		return aper.NotInTable
-	case ProtocolIEID(403):
-		return aper.NotInTable
-	case ProtocolIEID(404):
-		return aper.NotInTable
-	case ProtocolIEID(405):
-		return aper.NotInTable
-	case ProtocolIEID(406):
-		return aper.NotInTable
-	case ProtocolIEID(407):
-		return aper.NotInTable
-	case ProtocolIEID(408):
-		return aper.NotInTable
-	case ProtocolIEID(409):
-		return aper.NotInTable
-	case ProtocolIEID(410):
-		return aper.NotInTable
-	case ProtocolIEID(411):
-		return aper.NotInTable
-	case ProtocolIEID(412):
-		return aper.NotInTable
-	case ProtocolIEID(413):
-		return aper.NotInTable
-	case ProtocolIEID(414):
-		return aper.NotInTable
-	case ProtocolIEID(415):
-		return aper.NotInTable
-	case ProtocolIEID(416):
-		return aper.NotInTable
-	case ProtocolIEID(417):
-		return aper.NotInTable
-	case ProtocolIEID(418):
-		return aper.NotInTable
-	case ProtocolIEID(419):
-		return aper.NotInTable
-	case ProtocolIEID(420):
-		return aper.NotInTable
-	case ProtocolIEID(421):
-		return aper.NotInTable
-	case ProtocolIEID(422):
-		return aper.NotInTable
-	case ProtocolIEID(423):
-		return aper.NotInTable
-	case ProtocolIEID(424):
-		return aper.NotInTable
-	case ProtocolIEID(425):
-		return aper.NotInTable
-	case ProtocolIEID(426):
-		return aper.NotInTable
-	case ProtocolIEID(427):
-		return aper.NotInTable
-	case ProtocolIEID(428):
-		return aper.NotInTable
-	case ProtocolIEID(429):
-		return aper.NotInTable
-	case ProtocolIEID(430):
-		return aper.NotInTable
-	case ProtocolIEID(431):
-		return aper.NotInTable
-	case ProtocolIEID(432):
-		return aper.NotInTable
-	case ProtocolIEID(433):
-		return aper.NotInTable
-	case ProtocolIEID(434):
-		return aper.NotInTable
-	case ProtocolIEID(435):
-		return aper.NotInTable
-	case ProtocolIEID(436):
-		return aper.NotInTable
-	case ProtocolIEID(437):
-		return aper.NotInTable
-	case ProtocolIEID(438):
-		return aper.NotInTable
-	case ProtocolIEID(439):
-		return aper.NotInTable
-	case ProtocolIEID(440):
-		return aper.NotInTable
-	case ProtocolIEID(441):
-		return aper.NotInTable
-	case ProtocolIEID(442):
-		return aper.NotInTable
-	case ProtocolIEID(443):
-		return aper.NotInTable
-	case ProtocolIEID(444):
-		return aper.NotInTable
-	case ProtocolIEID(445):
-		return aper.NotInTable
-	case ProtocolIEID(446):
-		return aper.NotInTable
-	case ProtocolIEID(447):
-		return aper.NotInTable
-	case ProtocolIEID(448):
-		return aper.NotInTable
-	case ProtocolIEID(449):
-		return aper.NotInTable
-	case ProtocolIEID(450):
-		return aper.NotInTable
-	case ProtocolIEID(451):
-		return aper.NotInTable
-	case ProtocolIEID(452):
-		return aper.NotInTable
-	case ProtocolIEID(453):
-		return aper.NotInTable
 	default:
-		return aper.UnknownSelector
+		return X2apInternalNonMemberReason(id)
 	}
 }
 func X2apInternalABSInformationTDDExtIEsValueDecode(v ABSInformationTDDExtIEsValue, id ProtocolIEID, raw aper.OpaqueOpenType) (ABSInformationTDDExtIEsValue, error) {
@@ -39180,882 +38874,8 @@ func X2apInternalASSecurityInformationExtIEsValueRule(internalReceiver ASSecurit
 }
 func X2apInternalASSecurityInformationExtIEsValueReason(internalReceiver ASSecurityInformationExtIEsValue, id ProtocolIEID) aper.OpaqueReason {
 	switch id {
-	case ProtocolIEID(0):
-		return aper.NotInTable
-	case ProtocolIEID(1):
-		return aper.NotInTable
-	case ProtocolIEID(2):
-		return aper.NotInTable
-	case ProtocolIEID(3):
-		return aper.NotInTable
-	case ProtocolIEID(4):
-		return aper.NotInTable
-	case ProtocolIEID(5):
-		return aper.NotInTable
-	case ProtocolIEID(6):
-		return aper.NotInTable
-	case ProtocolIEID(7):
-		return aper.NotInTable
-	case ProtocolIEID(9):
-		return aper.NotInTable
-	case ProtocolIEID(10):
-		return aper.NotInTable
-	case ProtocolIEID(11):
-		return aper.NotInTable
-	case ProtocolIEID(12):
-		return aper.NotInTable
-	case ProtocolIEID(13):
-		return aper.NotInTable
-	case ProtocolIEID(14):
-		return aper.NotInTable
-	case ProtocolIEID(15):
-		return aper.NotInTable
-	case ProtocolIEID(17):
-		return aper.NotInTable
-	case ProtocolIEID(18):
-		return aper.NotInTable
-	case ProtocolIEID(19):
-		return aper.NotInTable
-	case ProtocolIEID(20):
-		return aper.NotInTable
-	case ProtocolIEID(21):
-		return aper.NotInTable
-	case ProtocolIEID(22):
-		return aper.NotInTable
-	case ProtocolIEID(23):
-		return aper.NotInTable
-	case ProtocolIEID(24):
-		return aper.NotInTable
-	case ProtocolIEID(25):
-		return aper.NotInTable
-	case ProtocolIEID(26):
-		return aper.NotInTable
-	case ProtocolIEID(27):
-		return aper.NotInTable
-	case ProtocolIEID(28):
-		return aper.NotInTable
-	case ProtocolIEID(29):
-		return aper.NotInTable
-	case ProtocolIEID(30):
-		return aper.NotInTable
-	case ProtocolIEID(31):
-		return aper.NotInTable
-	case ProtocolIEID(32):
-		return aper.NotInTable
-	case ProtocolIEID(33):
-		return aper.NotInTable
-	case ProtocolIEID(34):
-		return aper.NotInTable
-	case ProtocolIEID(35):
-		return aper.NotInTable
-	case ProtocolIEID(36):
-		return aper.NotInTable
-	case ProtocolIEID(38):
-		return aper.NotInTable
-	case ProtocolIEID(39):
-		return aper.NotInTable
-	case ProtocolIEID(40):
-		return aper.NotInTable
-	case ProtocolIEID(41):
-		return aper.NotInTable
-	case ProtocolIEID(42):
-		return aper.NotInTable
-	case ProtocolIEID(43):
-		return aper.NotInTable
-	case ProtocolIEID(44):
-		return aper.NotInTable
-	case ProtocolIEID(45):
-		return aper.NotInTable
-	case ProtocolIEID(46):
-		return aper.NotInTable
-	case ProtocolIEID(47):
-		return aper.NotInTable
-	case ProtocolIEID(48):
-		return aper.NotInTable
-	case ProtocolIEID(49):
-		return aper.NotInTable
-	case ProtocolIEID(50):
-		return aper.NotInTable
-	case ProtocolIEID(51):
-		return aper.NotInTable
-	case ProtocolIEID(52):
-		return aper.NotInTable
-	case ProtocolIEID(53):
-		return aper.NotInTable
-	case ProtocolIEID(54):
-		return aper.NotInTable
-	case ProtocolIEID(55):
-		return aper.NotInTable
-	case ProtocolIEID(56):
-		return aper.NotInTable
-	case ProtocolIEID(57):
-		return aper.NotInTable
-	case ProtocolIEID(58):
-		return aper.NotInTable
-	case ProtocolIEID(59):
-		return aper.NotInTable
-	case ProtocolIEID(60):
-		return aper.NotInTable
-	case ProtocolIEID(61):
-		return aper.NotInTable
-	case ProtocolIEID(62):
-		return aper.NotInTable
-	case ProtocolIEID(63):
-		return aper.NotInTable
-	case ProtocolIEID(64):
-		return aper.NotInTable
-	case ProtocolIEID(65):
-		return aper.NotInTable
-	case ProtocolIEID(66):
-		return aper.NotInTable
-	case ProtocolIEID(67):
-		return aper.NotInTable
-	case ProtocolIEID(68):
-		return aper.NotInTable
-	case ProtocolIEID(69):
-		return aper.NotInTable
-	case ProtocolIEID(70):
-		return aper.NotInTable
-	case ProtocolIEID(71):
-		return aper.NotInTable
-	case ProtocolIEID(72):
-		return aper.NotInTable
-	case ProtocolIEID(74):
-		return aper.NotInTable
-	case ProtocolIEID(75):
-		return aper.NotInTable
-	case ProtocolIEID(76):
-		return aper.NotInTable
-	case ProtocolIEID(77):
-		return aper.NotInTable
-	case ProtocolIEID(78):
-		return aper.NotInTable
-	case ProtocolIEID(79):
-		return aper.NotInTable
-	case ProtocolIEID(80):
-		return aper.NotInTable
-	case ProtocolIEID(81):
-		return aper.NotInTable
-	case ProtocolIEID(82):
-		return aper.NotInTable
-	case ProtocolIEID(83):
-		return aper.NotInTable
-	case ProtocolIEID(84):
-		return aper.NotInTable
-	case ProtocolIEID(85):
-		return aper.NotInTable
-	case ProtocolIEID(86):
-		return aper.NotInTable
-	case ProtocolIEID(87):
-		return aper.NotInTable
-	case ProtocolIEID(88):
-		return aper.NotInTable
-	case ProtocolIEID(89):
-		return aper.NotInTable
-	case ProtocolIEID(90):
-		return aper.NotInTable
-	case ProtocolIEID(91):
-		return aper.NotInTable
-	case ProtocolIEID(92):
-		return aper.NotInTable
-	case ProtocolIEID(93):
-		return aper.NotInTable
-	case ProtocolIEID(94):
-		return aper.NotInTable
-	case ProtocolIEID(95):
-		return aper.NotInTable
-	case ProtocolIEID(96):
-		return aper.NotInTable
-	case ProtocolIEID(97):
-		return aper.NotInTable
-	case ProtocolIEID(98):
-		return aper.NotInTable
-	case ProtocolIEID(99):
-		return aper.NotInTable
-	case ProtocolIEID(100):
-		return aper.NotInTable
-	case ProtocolIEID(101):
-		return aper.NotInTable
-	case ProtocolIEID(102):
-		return aper.NotInTable
-	case ProtocolIEID(103):
-		return aper.NotInTable
-	case ProtocolIEID(104):
-		return aper.NotInTable
-	case ProtocolIEID(105):
-		return aper.NotInTable
-	case ProtocolIEID(106):
-		return aper.NotInTable
-	case ProtocolIEID(107):
-		return aper.NotInTable
-	case ProtocolIEID(108):
-		return aper.NotInTable
-	case ProtocolIEID(109):
-		return aper.NotInTable
-	case ProtocolIEID(110):
-		return aper.NotInTable
-	case ProtocolIEID(111):
-		return aper.NotInTable
-	case ProtocolIEID(112):
-		return aper.NotInTable
-	case ProtocolIEID(113):
-		return aper.NotInTable
-	case ProtocolIEID(114):
-		return aper.NotInTable
-	case ProtocolIEID(115):
-		return aper.NotInTable
-	case ProtocolIEID(116):
-		return aper.NotInTable
-	case ProtocolIEID(117):
-		return aper.NotInTable
-	case ProtocolIEID(118):
-		return aper.NotInTable
-	case ProtocolIEID(119):
-		return aper.NotInTable
-	case ProtocolIEID(120):
-		return aper.NotInTable
-	case ProtocolIEID(121):
-		return aper.NotInTable
-	case ProtocolIEID(122):
-		return aper.NotInTable
-	case ProtocolIEID(123):
-		return aper.NotInTable
-	case ProtocolIEID(124):
-		return aper.NotInTable
-	case ProtocolIEID(125):
-		return aper.NotInTable
-	case ProtocolIEID(126):
-		return aper.NotInTable
-	case ProtocolIEID(127):
-		return aper.NotInTable
-	case ProtocolIEID(128):
-		return aper.NotInTable
-	case ProtocolIEID(129):
-		return aper.NotInTable
-	case ProtocolIEID(130):
-		return aper.NotInTable
-	case ProtocolIEID(131):
-		return aper.NotInTable
-	case ProtocolIEID(132):
-		return aper.NotInTable
-	case ProtocolIEID(133):
-		return aper.NotInTable
-	case ProtocolIEID(134):
-		return aper.NotInTable
-	case ProtocolIEID(135):
-		return aper.NotInTable
-	case ProtocolIEID(136):
-		return aper.NotInTable
-	case ProtocolIEID(137):
-		return aper.NotInTable
-	case ProtocolIEID(138):
-		return aper.NotInTable
-	case ProtocolIEID(139):
-		return aper.NotInTable
-	case ProtocolIEID(140):
-		return aper.NotInTable
-	case ProtocolIEID(141):
-		return aper.NotInTable
-	case ProtocolIEID(142):
-		return aper.NotInTable
-	case ProtocolIEID(143):
-		return aper.NotInTable
-	case ProtocolIEID(145):
-		return aper.NotInTable
-	case ProtocolIEID(146):
-		return aper.NotInTable
-	case ProtocolIEID(147):
-		return aper.NotInTable
-	case ProtocolIEID(148):
-		return aper.NotInTable
-	case ProtocolIEID(149):
-		return aper.NotInTable
-	case ProtocolIEID(150):
-		return aper.NotInTable
-	case ProtocolIEID(151):
-		return aper.NotInTable
-	case ProtocolIEID(152):
-		return aper.NotInTable
-	case ProtocolIEID(153):
-		return aper.NotInTable
-	case ProtocolIEID(154):
-		return aper.NotInTable
-	case ProtocolIEID(155):
-		return aper.NotInTable
-	case ProtocolIEID(156):
-		return aper.NotInTable
-	case ProtocolIEID(157):
-		return aper.NotInTable
-	case ProtocolIEID(158):
-		return aper.NotInTable
-	case ProtocolIEID(159):
-		return aper.NotInTable
-	case ProtocolIEID(160):
-		return aper.NotInTable
-	case ProtocolIEID(161):
-		return aper.NotInTable
-	case ProtocolIEID(162):
-		return aper.NotInTable
-	case ProtocolIEID(163):
-		return aper.NotInTable
-	case ProtocolIEID(164):
-		return aper.NotInTable
-	case ProtocolIEID(165):
-		return aper.NotInTable
-	case ProtocolIEID(166):
-		return aper.NotInTable
-	case ProtocolIEID(167):
-		return aper.NotInTable
-	case ProtocolIEID(168):
-		return aper.NotInTable
-	case ProtocolIEID(169):
-		return aper.NotInTable
-	case ProtocolIEID(170):
-		return aper.NotInTable
-	case ProtocolIEID(171):
-		return aper.NotInTable
-	case ProtocolIEID(172):
-		return aper.NotInTable
-	case ProtocolIEID(173):
-		return aper.NotInTable
-	case ProtocolIEID(174):
-		return aper.NotInTable
-	case ProtocolIEID(175):
-		return aper.NotInTable
-	case ProtocolIEID(176):
-		return aper.NotInTable
-	case ProtocolIEID(177):
-		return aper.NotInTable
-	case ProtocolIEID(178):
-		return aper.NotInTable
-	case ProtocolIEID(179):
-		return aper.NotInTable
-	case ProtocolIEID(180):
-		return aper.NotInTable
-	case ProtocolIEID(181):
-		return aper.NotInTable
-	case ProtocolIEID(182):
-		return aper.NotInTable
-	case ProtocolIEID(183):
-		return aper.NotInTable
-	case ProtocolIEID(184):
-		return aper.NotInTable
-	case ProtocolIEID(185):
-		return aper.NotInTable
-	case ProtocolIEID(193):
-		return aper.NotInTable
-	case ProtocolIEID(194):
-		return aper.NotInTable
-	case ProtocolIEID(195):
-		return aper.NotInTable
-	case ProtocolIEID(196):
-		return aper.NotInTable
-	case ProtocolIEID(197):
-		return aper.NotInTable
-	case ProtocolIEID(198):
-		return aper.NotInTable
-	case ProtocolIEID(199):
-		return aper.NotInTable
-	case ProtocolIEID(200):
-		return aper.NotInTable
-	case ProtocolIEID(201):
-		return aper.NotInTable
-	case ProtocolIEID(202):
-		return aper.NotInTable
-	case ProtocolIEID(203):
-		return aper.NotInTable
-	case ProtocolIEID(204):
-		return aper.NotInTable
-	case ProtocolIEID(205):
-		return aper.NotInTable
-	case ProtocolIEID(206):
-		return aper.NotInTable
-	case ProtocolIEID(207):
-		return aper.NotInTable
-	case ProtocolIEID(208):
-		return aper.NotInTable
-	case ProtocolIEID(209):
-		return aper.NotInTable
-	case ProtocolIEID(210):
-		return aper.NotInTable
-	case ProtocolIEID(211):
-		return aper.NotInTable
-	case ProtocolIEID(212):
-		return aper.NotInTable
-	case ProtocolIEID(213):
-		return aper.NotInTable
-	case ProtocolIEID(214):
-		return aper.NotInTable
-	case ProtocolIEID(215):
-		return aper.NotInTable
-	case ProtocolIEID(216):
-		return aper.NotInTable
-	case ProtocolIEID(217):
-		return aper.NotInTable
-	case ProtocolIEID(218):
-		return aper.NotInTable
-	case ProtocolIEID(219):
-		return aper.NotInTable
-	case ProtocolIEID(220):
-		return aper.NotInTable
-	case ProtocolIEID(221):
-		return aper.NotInTable
-	case ProtocolIEID(222):
-		return aper.NotInTable
-	case ProtocolIEID(223):
-		return aper.NotInTable
-	case ProtocolIEID(224):
-		return aper.NotInTable
-	case ProtocolIEID(225):
-		return aper.NotInTable
-	case ProtocolIEID(226):
-		return aper.NotInTable
-	case ProtocolIEID(227):
-		return aper.NotInTable
-	case ProtocolIEID(228):
-		return aper.NotInTable
-	case ProtocolIEID(229):
-		return aper.NotInTable
-	case ProtocolIEID(230):
-		return aper.NotInTable
-	case ProtocolIEID(231):
-		return aper.NotInTable
-	case ProtocolIEID(232):
-		return aper.NotInTable
-	case ProtocolIEID(233):
-		return aper.NotInTable
-	case ProtocolIEID(234):
-		return aper.NotInTable
-	case ProtocolIEID(235):
-		return aper.NotInTable
-	case ProtocolIEID(236):
-		return aper.NotInTable
-	case ProtocolIEID(239):
-		return aper.NotInTable
-	case ProtocolIEID(240):
-		return aper.NotInTable
-	case ProtocolIEID(241):
-		return aper.NotInTable
-	case ProtocolIEID(242):
-		return aper.NotInTable
-	case ProtocolIEID(243):
-		return aper.NotInTable
-	case ProtocolIEID(244):
-		return aper.NotInTable
-	case ProtocolIEID(245):
-		return aper.NotInTable
-	case ProtocolIEID(246):
-		return aper.NotInTable
-	case ProtocolIEID(247):
-		return aper.NotInTable
-	case ProtocolIEID(248):
-		return aper.NotInTable
-	case ProtocolIEID(249):
-		return aper.NotInTable
-	case ProtocolIEID(250):
-		return aper.NotInTable
-	case ProtocolIEID(251):
-		return aper.NotInTable
-	case ProtocolIEID(252):
-		return aper.NotInTable
-	case ProtocolIEID(253):
-		return aper.NotInTable
-	case ProtocolIEID(254):
-		return aper.NotInTable
-	case ProtocolIEID(256):
-		return aper.NotInTable
-	case ProtocolIEID(257):
-		return aper.NotInTable
-	case ProtocolIEID(258):
-		return aper.NotInTable
-	case ProtocolIEID(259):
-		return aper.NotInTable
-	case ProtocolIEID(260):
-		return aper.NotInTable
-	case ProtocolIEID(261):
-		return aper.NotInTable
-	case ProtocolIEID(262):
-		return aper.NotInTable
-	case ProtocolIEID(263):
-		return aper.NotInTable
-	case ProtocolIEID(264):
-		return aper.NotInTable
-	case ProtocolIEID(265):
-		return aper.NotInTable
-	case ProtocolIEID(266):
-		return aper.NotInTable
-	case ProtocolIEID(267):
-		return aper.NotInTable
-	case ProtocolIEID(268):
-		return aper.NotInTable
-	case ProtocolIEID(269):
-		return aper.NotInTable
-	case ProtocolIEID(270):
-		return aper.NotInTable
-	case ProtocolIEID(271):
-		return aper.NotInTable
-	case ProtocolIEID(272):
-		return aper.NotInTable
-	case ProtocolIEID(273):
-		return aper.NotInTable
-	case ProtocolIEID(274):
-		return aper.NotInTable
-	case ProtocolIEID(275):
-		return aper.NotInTable
-	case ProtocolIEID(276):
-		return aper.NotInTable
-	case ProtocolIEID(277):
-		return aper.NotInTable
-	case ProtocolIEID(278):
-		return aper.NotInTable
-	case ProtocolIEID(279):
-		return aper.NotInTable
-	case ProtocolIEID(280):
-		return aper.NotInTable
-	case ProtocolIEID(281):
-		return aper.NotInTable
-	case ProtocolIEID(282):
-		return aper.NotInTable
-	case ProtocolIEID(283):
-		return aper.NotInTable
-	case ProtocolIEID(284):
-		return aper.NotInTable
-	case ProtocolIEID(285):
-		return aper.NotInTable
-	case ProtocolIEID(286):
-		return aper.NotInTable
-	case ProtocolIEID(287):
-		return aper.NotInTable
-	case ProtocolIEID(288):
-		return aper.NotInTable
-	case ProtocolIEID(289):
-		return aper.NotInTable
-	case ProtocolIEID(290):
-		return aper.NotInTable
-	case ProtocolIEID(291):
-		return aper.NotInTable
-	case ProtocolIEID(292):
-		return aper.NotInTable
-	case ProtocolIEID(293):
-		return aper.NotInTable
-	case ProtocolIEID(294):
-		return aper.NotInTable
-	case ProtocolIEID(295):
-		return aper.NotInTable
-	case ProtocolIEID(296):
-		return aper.NotInTable
-	case ProtocolIEID(297):
-		return aper.NotInTable
-	case ProtocolIEID(298):
-		return aper.NotInTable
-	case ProtocolIEID(299):
-		return aper.NotInTable
-	case ProtocolIEID(300):
-		return aper.NotInTable
-	case ProtocolIEID(301):
-		return aper.NotInTable
-	case ProtocolIEID(302):
-		return aper.NotInTable
-	case ProtocolIEID(303):
-		return aper.NotInTable
-	case ProtocolIEID(304):
-		return aper.NotInTable
-	case ProtocolIEID(305):
-		return aper.NotInTable
-	case ProtocolIEID(306):
-		return aper.NotInTable
-	case ProtocolIEID(307):
-		return aper.NotInTable
-	case ProtocolIEID(308):
-		return aper.NotInTable
-	case ProtocolIEID(309):
-		return aper.NotInTable
-	case ProtocolIEID(310):
-		return aper.NotInTable
-	case ProtocolIEID(311):
-		return aper.NotInTable
-	case ProtocolIEID(312):
-		return aper.NotInTable
-	case ProtocolIEID(313):
-		return aper.NotInTable
-	case ProtocolIEID(314):
-		return aper.NotInTable
-	case ProtocolIEID(315):
-		return aper.NotInTable
-	case ProtocolIEID(316):
-		return aper.NotInTable
-	case ProtocolIEID(317):
-		return aper.NotInTable
-	case ProtocolIEID(318):
-		return aper.NotInTable
-	case ProtocolIEID(319):
-		return aper.NotInTable
-	case ProtocolIEID(320):
-		return aper.NotInTable
-	case ProtocolIEID(321):
-		return aper.NotInTable
-	case ProtocolIEID(322):
-		return aper.NotInTable
-	case ProtocolIEID(323):
-		return aper.NotInTable
-	case ProtocolIEID(324):
-		return aper.NotInTable
-	case ProtocolIEID(325):
-		return aper.NotInTable
-	case ProtocolIEID(326):
-		return aper.NotInTable
-	case ProtocolIEID(327):
-		return aper.NotInTable
-	case ProtocolIEID(328):
-		return aper.NotInTable
-	case ProtocolIEID(329):
-		return aper.NotInTable
-	case ProtocolIEID(330):
-		return aper.NotInTable
-	case ProtocolIEID(331):
-		return aper.NotInTable
-	case ProtocolIEID(332):
-		return aper.NotInTable
-	case ProtocolIEID(333):
-		return aper.NotInTable
-	case ProtocolIEID(334):
-		return aper.NotInTable
-	case ProtocolIEID(335):
-		return aper.NotInTable
-	case ProtocolIEID(336):
-		return aper.NotInTable
-	case ProtocolIEID(337):
-		return aper.NotInTable
-	case ProtocolIEID(338):
-		return aper.NotInTable
-	case ProtocolIEID(339):
-		return aper.NotInTable
-	case ProtocolIEID(340):
-		return aper.NotInTable
-	case ProtocolIEID(341):
-		return aper.NotInTable
-	case ProtocolIEID(342):
-		return aper.NotInTable
-	case ProtocolIEID(343):
-		return aper.NotInTable
-	case ProtocolIEID(344):
-		return aper.NotInTable
-	case ProtocolIEID(345):
-		return aper.NotInTable
-	case ProtocolIEID(346):
-		return aper.NotInTable
-	case ProtocolIEID(347):
-		return aper.NotInTable
-	case ProtocolIEID(348):
-		return aper.NotInTable
-	case ProtocolIEID(350):
-		return aper.NotInTable
-	case ProtocolIEID(351):
-		return aper.NotInTable
-	case ProtocolIEID(352):
-		return aper.NotInTable
-	case ProtocolIEID(353):
-		return aper.NotInTable
-	case ProtocolIEID(354):
-		return aper.NotInTable
-	case ProtocolIEID(355):
-		return aper.NotInTable
-	case ProtocolIEID(356):
-		return aper.NotInTable
-	case ProtocolIEID(357):
-		return aper.NotInTable
-	case ProtocolIEID(358):
-		return aper.NotInTable
-	case ProtocolIEID(359):
-		return aper.NotInTable
-	case ProtocolIEID(360):
-		return aper.NotInTable
-	case ProtocolIEID(361):
-		return aper.NotInTable
-	case ProtocolIEID(362):
-		return aper.NotInTable
-	case ProtocolIEID(363):
-		return aper.NotInTable
-	case ProtocolIEID(364):
-		return aper.NotInTable
-	case ProtocolIEID(365):
-		return aper.NotInTable
-	case ProtocolIEID(366):
-		return aper.NotInTable
-	case ProtocolIEID(367):
-		return aper.NotInTable
-	case ProtocolIEID(368):
-		return aper.NotInTable
-	case ProtocolIEID(369):
-		return aper.NotInTable
-	case ProtocolIEID(370):
-		return aper.NotInTable
-	case ProtocolIEID(371):
-		return aper.NotInTable
-	case ProtocolIEID(372):
-		return aper.NotInTable
-	case ProtocolIEID(373):
-		return aper.NotInTable
-	case ProtocolIEID(374):
-		return aper.NotInTable
-	case ProtocolIEID(375):
-		return aper.NotInTable
-	case ProtocolIEID(376):
-		return aper.NotInTable
-	case ProtocolIEID(377):
-		return aper.NotInTable
-	case ProtocolIEID(378):
-		return aper.NotInTable
-	case ProtocolIEID(379):
-		return aper.NotInTable
-	case ProtocolIEID(380):
-		return aper.NotInTable
-	case ProtocolIEID(381):
-		return aper.NotInTable
-	case ProtocolIEID(382):
-		return aper.NotInTable
-	case ProtocolIEID(383):
-		return aper.NotInTable
-	case ProtocolIEID(384):
-		return aper.NotInTable
-	case ProtocolIEID(385):
-		return aper.NotInTable
-	case ProtocolIEID(386):
-		return aper.NotInTable
-	case ProtocolIEID(387):
-		return aper.NotInTable
-	case ProtocolIEID(388):
-		return aper.NotInTable
-	case ProtocolIEID(389):
-		return aper.NotInTable
-	case ProtocolIEID(390):
-		return aper.NotInTable
-	case ProtocolIEID(391):
-		return aper.NotInTable
-	case ProtocolIEID(392):
-		return aper.NotInTable
-	case ProtocolIEID(393):
-		return aper.NotInTable
-	case ProtocolIEID(394):
-		return aper.NotInTable
-	case ProtocolIEID(395):
-		return aper.NotInTable
-	case ProtocolIEID(396):
-		return aper.NotInTable
-	case ProtocolIEID(397):
-		return aper.NotInTable
-	case ProtocolIEID(399):
-		return aper.NotInTable
-	case ProtocolIEID(400):
-		return aper.NotInTable
-	case ProtocolIEID(401):
-		return aper.NotInTable
-	case ProtocolIEID(402):
-		return aper.NotInTable
-	case ProtocolIEID(403):
-		return aper.NotInTable
-	case ProtocolIEID(404):
-		return aper.NotInTable
-	case ProtocolIEID(405):
-		return aper.NotInTable
-	case ProtocolIEID(406):
-		return aper.NotInTable
-	case ProtocolIEID(407):
-		return aper.NotInTable
-	case ProtocolIEID(408):
-		return aper.NotInTable
-	case ProtocolIEID(409):
-		return aper.NotInTable
-	case ProtocolIEID(410):
-		return aper.NotInTable
-	case ProtocolIEID(411):
-		return aper.NotInTable
-	case ProtocolIEID(412):
-		return aper.NotInTable
-	case ProtocolIEID(413):
-		return aper.NotInTable
-	case ProtocolIEID(414):
-		return aper.NotInTable
-	case ProtocolIEID(415):
-		return aper.NotInTable
-	case ProtocolIEID(416):
-		return aper.NotInTable
-	case ProtocolIEID(417):
-		return aper.NotInTable
-	case ProtocolIEID(418):
-		return aper.NotInTable
-	case ProtocolIEID(419):
-		return aper.NotInTable
-	case ProtocolIEID(420):
-		return aper.NotInTable
-	case ProtocolIEID(421):
-		return aper.NotInTable
-	case ProtocolIEID(422):
-		return aper.NotInTable
-	case ProtocolIEID(423):
-		return aper.NotInTable
-	case ProtocolIEID(424):
-		return aper.NotInTable
-	case ProtocolIEID(425):
-		return aper.NotInTable
-	case ProtocolIEID(426):
-		return aper.NotInTable
-	case ProtocolIEID(427):
-		return aper.NotInTable
-	case ProtocolIEID(428):
-		return aper.NotInTable
-	case ProtocolIEID(429):
-		return aper.NotInTable
-	case ProtocolIEID(430):
-		return aper.NotInTable
-	case ProtocolIEID(431):
-		return aper.NotInTable
-	case ProtocolIEID(432):
-		return aper.NotInTable
-	case ProtocolIEID(433):
-		return aper.NotInTable
-	case ProtocolIEID(434):
-		return aper.NotInTable
-	case ProtocolIEID(435):
-		return aper.NotInTable
-	case ProtocolIEID(436):
-		return aper.NotInTable
-	case ProtocolIEID(437):
-		return aper.NotInTable
-	case ProtocolIEID(438):
-		return aper.NotInTable
-	case ProtocolIEID(439):
-		return aper.NotInTable
-	case ProtocolIEID(440):
-		return aper.NotInTable
-	case ProtocolIEID(441):
-		return aper.NotInTable
-	case ProtocolIEID(442):
-		return aper.NotInTable
-	case ProtocolIEID(443):
-		return aper.NotInTable
-	case ProtocolIEID(444):
-		return aper.NotInTable
-	case ProtocolIEID(445):
-		return aper.NotInTable
-	case ProtocolIEID(446):
-		return aper.NotInTable
-	case ProtocolIEID(447):
-		return aper.NotInTable
-	case ProtocolIEID(448):
-		return aper.NotInTable
-	case ProtocolIEID(449):
-		return aper.NotInTable
-	case ProtocolIEID(450):
-		return aper.NotInTable
-	case ProtocolIEID(451):
-		return aper.NotInTable
-	case ProtocolIEID(452):
-		return aper.NotInTable
-	case ProtocolIEID(453):
-		return aper.NotInTable
 	default:
-		return aper.UnknownSelector
+		return X2apInternalNonMemberReason(id)
 	}
 }
 func X2apInternalASSecurityInformationExtIEsValueDecode(v ASSecurityInformationExtIEsValue, id ProtocolIEID, raw aper.OpaqueOpenType) (ASSecurityInformationExtIEsValue, error) {
@@ -40085,6 +38905,274 @@ func X2apInternalASSecurityInformationExtIEsValueEncodeFresh(v ASSecurityInforma
 	switch v.id {
 	default:
 		return nil, fmt.Errorf("ASSecurityInformationExtIEsValue: id %d has no value", v.id)
+	}
+}
+
+type AdditionalMeasurementTimingConfigurationItemExtIEsValue struct {
+	id       ProtocolIEID
+	received aper.WireSpan
+	replay   aper.Snapshot
+	opaque   aper.OpaqueOpenType
+	isOpaque bool
+}
+
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueMatchesID(v AdditionalMeasurementTimingConfigurationItemExtIEsValue, id ProtocolIEID, _ *aper.DecodeBudget) bool {
+	if v.id != id {
+		return false
+	}
+	if v.isOpaque {
+		return true
+	}
+	switch id {
+	default:
+		return false
+	}
+}
+
+// Opaque returns the retained opaque open value of AdditionalMeasurementTimingConfigurationItemExtIEsValue and reports whether the opaque alternative is selected.
+func (v *AdditionalMeasurementTimingConfigurationItemExtIEsValue) Opaque() (aper.OpaqueOpenType, bool) {
+	if v == nil || !v.isOpaque {
+		return aper.OpaqueOpenType{}, false
+	}
+	return v.opaque, true
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueRule(internalReceiver AdditionalMeasurementTimingConfigurationItemExtIEsValue) aper.SourceRule {
+	return aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.5", Assignment: aper.SourceAssignment{Module: "X2AP-IEs", Assignment: "Additional-Measurement-Timing-Configuration-Item-ExtIEs"}}
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueReason(internalReceiver AdditionalMeasurementTimingConfigurationItemExtIEsValue, id ProtocolIEID) aper.OpaqueReason {
+	switch id {
+	default:
+		return X2apInternalNonMemberReason(id)
+	}
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueDecode(v AdditionalMeasurementTimingConfigurationItemExtIEsValue, id ProtocolIEID, raw aper.OpaqueOpenType) (AdditionalMeasurementTimingConfigurationItemExtIEsValue, error) {
+	out := AdditionalMeasurementTimingConfigurationItemExtIEsValue{id: id}
+	switch id {
+	default:
+		if err := raw.Observe(aper.UnknownIE); err != nil {
+			return out, err
+		}
+		out.opaque = raw.Detached()
+		out.isOpaque = true
+	}
+	return out, nil
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueEncode(v AdditionalMeasurementTimingConfigurationItemExtIEsValue) ([]byte, error) {
+	budget, err := aper.EncodeBudget()
+	if err != nil {
+		return nil, err
+	}
+	return X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueEncodeFresh(v, false, budget)
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationItemExtIEsValueEncodeFresh(v AdditionalMeasurementTimingConfigurationItemExtIEsValue, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+	_ = budget
+	if v.isOpaque {
+		return v.opaque.EncodeBytes(budget)
+	}
+	switch v.id {
+	default:
+		return nil, fmt.Errorf("AdditionalMeasurementTimingConfigurationItemExtIEsValue: id %d has no value", v.id)
+	}
+}
+
+type AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue struct {
+	id       ProtocolIEID
+	received aper.WireSpan
+	replay   aper.Snapshot
+	opaque   aper.OpaqueOpenType
+	isOpaque bool
+}
+
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueMatchesID(v AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue, id ProtocolIEID, _ *aper.DecodeBudget) bool {
+	if v.id != id {
+		return false
+	}
+	if v.isOpaque {
+		return true
+	}
+	switch id {
+	default:
+		return false
+	}
+}
+
+// Opaque returns the retained opaque open value of AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue and reports whether the opaque alternative is selected.
+func (v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue) Opaque() (aper.OpaqueOpenType, bool) {
+	if v == nil || !v.isOpaque {
+		return aper.OpaqueOpenType{}, false
+	}
+	return v.opaque, true
+}
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueRule(internalReceiver AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue) aper.SourceRule {
+	return aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.5", Assignment: aper.SourceAssignment{Module: "X2AP-IEs", Assignment: "AdditionalListofForwardingGTPTunnelEndpoint-Item-ExtIEs"}}
+}
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueReason(internalReceiver AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue, id ProtocolIEID) aper.OpaqueReason {
+	switch id {
+	default:
+		return X2apInternalNonMemberReason(id)
+	}
+}
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueDecode(v AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue, id ProtocolIEID, raw aper.OpaqueOpenType) (AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue, error) {
+	out := AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue{id: id}
+	switch id {
+	default:
+		if err := raw.Observe(aper.UnknownIE); err != nil {
+			return out, err
+		}
+		out.opaque = raw.Detached()
+		out.isOpaque = true
+	}
+	return out, nil
+}
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueEncode(v AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue) ([]byte, error) {
+	budget, err := aper.EncodeBudget()
+	if err != nil {
+		return nil, err
+	}
+	return X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueEncodeFresh(v, false, budget)
+}
+func X2apInternalAdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueEncodeFresh(v AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+	_ = budget
+	if v.isOpaque {
+		return v.opaque.EncodeBytes(budget)
+	}
+	switch v.id {
+	default:
+		return nil, fmt.Errorf("AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue: id %d has no value", v.id)
+	}
+}
+
+type ActivatedCellListItemExtIEsValue struct {
+	id       ProtocolIEID
+	received aper.WireSpan
+	replay   aper.Snapshot
+	opaque   aper.OpaqueOpenType
+	isOpaque bool
+}
+
+func X2apInternalActivatedCellListItemExtIEsValueMatchesID(v ActivatedCellListItemExtIEsValue, id ProtocolIEID, _ *aper.DecodeBudget) bool {
+	if v.id != id {
+		return false
+	}
+	if v.isOpaque {
+		return true
+	}
+	switch id {
+	default:
+		return false
+	}
+}
+
+// Opaque returns the retained opaque open value of ActivatedCellListItemExtIEsValue and reports whether the opaque alternative is selected.
+func (v *ActivatedCellListItemExtIEsValue) Opaque() (aper.OpaqueOpenType, bool) {
+	if v == nil || !v.isOpaque {
+		return aper.OpaqueOpenType{}, false
+	}
+	return v.opaque, true
+}
+func X2apInternalActivatedCellListItemExtIEsValueRule(internalReceiver ActivatedCellListItemExtIEsValue) aper.SourceRule {
+	return aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.4", Assignment: aper.SourceAssignment{Module: "X2AP-PDU-Contents", Assignment: "ActivatedCellList-Item-ExtIEs"}}
+}
+func X2apInternalActivatedCellListItemExtIEsValueReason(internalReceiver ActivatedCellListItemExtIEsValue, id ProtocolIEID) aper.OpaqueReason {
+	switch id {
+	default:
+		return X2apInternalNonMemberReason(id)
+	}
+}
+func X2apInternalActivatedCellListItemExtIEsValueDecode(v ActivatedCellListItemExtIEsValue, id ProtocolIEID, raw aper.OpaqueOpenType) (ActivatedCellListItemExtIEsValue, error) {
+	out := ActivatedCellListItemExtIEsValue{id: id}
+	switch id {
+	default:
+		if err := raw.Observe(aper.UnknownIE); err != nil {
+			return out, err
+		}
+		out.opaque = raw.Detached()
+		out.isOpaque = true
+	}
+	return out, nil
+}
+func X2apInternalActivatedCellListItemExtIEsValueEncode(v ActivatedCellListItemExtIEsValue) ([]byte, error) {
+	budget, err := aper.EncodeBudget()
+	if err != nil {
+		return nil, err
+	}
+	return X2apInternalActivatedCellListItemExtIEsValueEncodeFresh(v, false, budget)
+}
+func X2apInternalActivatedCellListItemExtIEsValueEncodeFresh(v ActivatedCellListItemExtIEsValue, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+	_ = budget
+	if v.isOpaque {
+		return v.opaque.EncodeBytes(budget)
+	}
+	switch v.id {
+	default:
+		return nil, fmt.Errorf("ActivatedCellListItemExtIEsValue: id %d has no value", v.id)
+	}
+}
+
+type ActivatedNRCellListItemExtIEsValue struct {
+	id       ProtocolIEID
+	received aper.WireSpan
+	replay   aper.Snapshot
+	opaque   aper.OpaqueOpenType
+	isOpaque bool
+}
+
+func X2apInternalActivatedNRCellListItemExtIEsValueMatchesID(v ActivatedNRCellListItemExtIEsValue, id ProtocolIEID, _ *aper.DecodeBudget) bool {
+	if v.id != id {
+		return false
+	}
+	if v.isOpaque {
+		return true
+	}
+	switch id {
+	default:
+		return false
+	}
+}
+
+// Opaque returns the retained opaque open value of ActivatedNRCellListItemExtIEsValue and reports whether the opaque alternative is selected.
+func (v *ActivatedNRCellListItemExtIEsValue) Opaque() (aper.OpaqueOpenType, bool) {
+	if v == nil || !v.isOpaque {
+		return aper.OpaqueOpenType{}, false
+	}
+	return v.opaque, true
+}
+func X2apInternalActivatedNRCellListItemExtIEsValueRule(internalReceiver ActivatedNRCellListItemExtIEsValue) aper.SourceRule {
+	return aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.4", Assignment: aper.SourceAssignment{Module: "X2AP-PDU-Contents", Assignment: "ActivatedNRCellList-Item-ExtIEs"}}
+}
+func X2apInternalActivatedNRCellListItemExtIEsValueReason(internalReceiver ActivatedNRCellListItemExtIEsValue, id ProtocolIEID) aper.OpaqueReason {
+	switch id {
+	default:
+		return X2apInternalNonMemberReason(id)
+	}
+}
+func X2apInternalActivatedNRCellListItemExtIEsValueDecode(v ActivatedNRCellListItemExtIEsValue, id ProtocolIEID, raw aper.OpaqueOpenType) (ActivatedNRCellListItemExtIEsValue, error) {
+	out := ActivatedNRCellListItemExtIEsValue{id: id}
+	switch id {
+	default:
+		if err := raw.Observe(aper.UnknownIE); err != nil {
+			return out, err
+		}
+		out.opaque = raw.Detached()
+		out.isOpaque = true
+	}
+	return out, nil
+}
+func X2apInternalActivatedNRCellListItemExtIEsValueEncode(v ActivatedNRCellListItemExtIEsValue) ([]byte, error) {
+	budget, err := aper.EncodeBudget()
+	if err != nil {
+		return nil, err
+	}
+	return X2apInternalActivatedNRCellListItemExtIEsValueEncodeFresh(v, false, budget)
+}
+func X2apInternalActivatedNRCellListItemExtIEsValueEncodeFresh(v ActivatedNRCellListItemExtIEsValue, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+	_ = budget
+	if v.isOpaque {
+		return v.opaque.EncodeBytes(budget)
+	}
+	switch v.id {
+	default:
+		return nil, fmt.Errorf("ActivatedNRCellListItemExtIEsValue: id %d has no value", v.id)
 	}
 }
 
@@ -45773,6 +44861,446 @@ func X2apInternalX2apAdoptedRule(code ValidationCode) aper.SourceRule {
 		clause = "§10.3.4.1"
 	}
 	return aper.SourceRule{Document: "3GPP TS 36.413", Edition: "V19.2.0", Clause: clause}
+}
+
+var X2apInternalKnownX2APIEIDs = map[ProtocolIEID]struct{}{
+	0:   {},
+	1:   {},
+	2:   {},
+	3:   {},
+	4:   {},
+	5:   {},
+	6:   {},
+	7:   {},
+	9:   {},
+	10:  {},
+	11:  {},
+	12:  {},
+	13:  {},
+	14:  {},
+	15:  {},
+	17:  {},
+	18:  {},
+	19:  {},
+	20:  {},
+	21:  {},
+	22:  {},
+	23:  {},
+	24:  {},
+	25:  {},
+	26:  {},
+	27:  {},
+	28:  {},
+	29:  {},
+	30:  {},
+	31:  {},
+	32:  {},
+	33:  {},
+	34:  {},
+	35:  {},
+	36:  {},
+	38:  {},
+	39:  {},
+	40:  {},
+	41:  {},
+	42:  {},
+	43:  {},
+	44:  {},
+	45:  {},
+	46:  {},
+	47:  {},
+	48:  {},
+	49:  {},
+	50:  {},
+	51:  {},
+	52:  {},
+	53:  {},
+	54:  {},
+	55:  {},
+	56:  {},
+	57:  {},
+	58:  {},
+	59:  {},
+	60:  {},
+	61:  {},
+	62:  {},
+	63:  {},
+	64:  {},
+	65:  {},
+	66:  {},
+	67:  {},
+	68:  {},
+	69:  {},
+	70:  {},
+	71:  {},
+	72:  {},
+	74:  {},
+	75:  {},
+	76:  {},
+	77:  {},
+	78:  {},
+	79:  {},
+	80:  {},
+	81:  {},
+	82:  {},
+	83:  {},
+	84:  {},
+	85:  {},
+	86:  {},
+	87:  {},
+	88:  {},
+	89:  {},
+	90:  {},
+	91:  {},
+	92:  {},
+	93:  {},
+	94:  {},
+	95:  {},
+	96:  {},
+	97:  {},
+	98:  {},
+	99:  {},
+	100: {},
+	101: {},
+	102: {},
+	103: {},
+	104: {},
+	105: {},
+	106: {},
+	107: {},
+	108: {},
+	109: {},
+	110: {},
+	111: {},
+	112: {},
+	113: {},
+	114: {},
+	115: {},
+	116: {},
+	117: {},
+	118: {},
+	119: {},
+	120: {},
+	121: {},
+	122: {},
+	123: {},
+	124: {},
+	125: {},
+	126: {},
+	127: {},
+	128: {},
+	129: {},
+	130: {},
+	131: {},
+	132: {},
+	133: {},
+	134: {},
+	135: {},
+	136: {},
+	137: {},
+	138: {},
+	139: {},
+	140: {},
+	141: {},
+	142: {},
+	143: {},
+	145: {},
+	146: {},
+	147: {},
+	148: {},
+	149: {},
+	150: {},
+	151: {},
+	152: {},
+	153: {},
+	154: {},
+	155: {},
+	156: {},
+	157: {},
+	158: {},
+	159: {},
+	160: {},
+	161: {},
+	162: {},
+	163: {},
+	164: {},
+	165: {},
+	166: {},
+	167: {},
+	168: {},
+	169: {},
+	170: {},
+	171: {},
+	172: {},
+	173: {},
+	174: {},
+	175: {},
+	176: {},
+	177: {},
+	178: {},
+	179: {},
+	180: {},
+	181: {},
+	182: {},
+	183: {},
+	184: {},
+	185: {},
+	193: {},
+	194: {},
+	195: {},
+	196: {},
+	197: {},
+	198: {},
+	199: {},
+	200: {},
+	201: {},
+	202: {},
+	203: {},
+	204: {},
+	205: {},
+	206: {},
+	207: {},
+	208: {},
+	209: {},
+	210: {},
+	211: {},
+	212: {},
+	213: {},
+	214: {},
+	215: {},
+	216: {},
+	217: {},
+	218: {},
+	219: {},
+	220: {},
+	221: {},
+	222: {},
+	223: {},
+	224: {},
+	225: {},
+	226: {},
+	227: {},
+	228: {},
+	229: {},
+	230: {},
+	231: {},
+	232: {},
+	233: {},
+	234: {},
+	235: {},
+	236: {},
+	239: {},
+	240: {},
+	241: {},
+	242: {},
+	243: {},
+	244: {},
+	245: {},
+	246: {},
+	247: {},
+	248: {},
+	249: {},
+	250: {},
+	251: {},
+	252: {},
+	253: {},
+	254: {},
+	256: {},
+	257: {},
+	258: {},
+	259: {},
+	260: {},
+	261: {},
+	262: {},
+	263: {},
+	264: {},
+	265: {},
+	266: {},
+	267: {},
+	268: {},
+	269: {},
+	270: {},
+	271: {},
+	272: {},
+	273: {},
+	274: {},
+	275: {},
+	276: {},
+	277: {},
+	278: {},
+	279: {},
+	280: {},
+	281: {},
+	282: {},
+	283: {},
+	284: {},
+	285: {},
+	286: {},
+	287: {},
+	288: {},
+	289: {},
+	290: {},
+	291: {},
+	292: {},
+	293: {},
+	294: {},
+	295: {},
+	296: {},
+	297: {},
+	298: {},
+	299: {},
+	300: {},
+	301: {},
+	302: {},
+	303: {},
+	304: {},
+	305: {},
+	306: {},
+	307: {},
+	308: {},
+	309: {},
+	310: {},
+	311: {},
+	312: {},
+	313: {},
+	314: {},
+	315: {},
+	316: {},
+	317: {},
+	318: {},
+	319: {},
+	320: {},
+	321: {},
+	322: {},
+	323: {},
+	324: {},
+	325: {},
+	326: {},
+	327: {},
+	328: {},
+	329: {},
+	330: {},
+	331: {},
+	332: {},
+	333: {},
+	334: {},
+	335: {},
+	336: {},
+	337: {},
+	338: {},
+	339: {},
+	340: {},
+	341: {},
+	342: {},
+	343: {},
+	344: {},
+	345: {},
+	346: {},
+	347: {},
+	348: {},
+	350: {},
+	351: {},
+	352: {},
+	353: {},
+	354: {},
+	355: {},
+	356: {},
+	357: {},
+	358: {},
+	359: {},
+	360: {},
+	361: {},
+	362: {},
+	363: {},
+	364: {},
+	365: {},
+	366: {},
+	367: {},
+	368: {},
+	369: {},
+	370: {},
+	371: {},
+	372: {},
+	373: {},
+	374: {},
+	375: {},
+	376: {},
+	377: {},
+	378: {},
+	379: {},
+	380: {},
+	381: {},
+	382: {},
+	383: {},
+	384: {},
+	385: {},
+	386: {},
+	387: {},
+	388: {},
+	389: {},
+	390: {},
+	391: {},
+	392: {},
+	393: {},
+	394: {},
+	395: {},
+	396: {},
+	397: {},
+	399: {},
+	400: {},
+	401: {},
+	402: {},
+	403: {},
+	404: {},
+	405: {},
+	406: {},
+	407: {},
+	408: {},
+	409: {},
+	410: {},
+	411: {},
+	412: {},
+	413: {},
+	414: {},
+	415: {},
+	416: {},
+	417: {},
+	418: {},
+	419: {},
+	420: {},
+	421: {},
+	422: {},
+	423: {},
+	424: {},
+	425: {},
+	426: {},
+	427: {},
+	428: {},
+	429: {},
+	430: {},
+	431: {},
+	432: {},
+	433: {},
+	434: {},
+	435: {},
+	436: {},
+	437: {},
+	438: {},
+	439: {},
+	440: {},
+	441: {},
+	442: {},
+	443: {},
+	444: {},
+	445: {},
+	446: {},
+	447: {},
+	448: {},
+	449: {},
+	450: {},
+	451: {},
+	452: {},
+	453: {},
 }
 
 // Ensure imports are used.
@@ -59559,6 +59087,9 @@ func X2apInternalConstructT31SCGConfigurationQueryValueCodecF4pathF6decodeF6enco
 func X2apInternalConstructT32ASSecurityInformationExtIEsValueF2idF6opaqueF8isOpaque(v0 ProtocolIEID, v1 aper.OpaqueOpenType, v2 bool) ASSecurityInformationExtIEsValue {
 	return ASSecurityInformationExtIEsValue{id: v0, opaque: v1, isOpaque: v2}
 }
+func X2apInternalConstructT32ActivatedCellListItemExtIEsValueF2idF6opaqueF8isOpaque(v0 ProtocolIEID, v1 aper.OpaqueOpenType, v2 bool) ActivatedCellListItemExtIEsValue {
+	return ActivatedCellListItemExtIEsValue{id: v0, opaque: v1, isOpaque: v2}
+}
 func X2apInternalConstructT32CellReportingIndicatorValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (CellReportingIndicator, error), v2 func(CellReportingIndicator, bool, *aper.DecodeBudget) ([]byte, error), v3 func(CellReportingIndicator, aper.DecodeState) (CellReportingIndicator, aper.Snapshot), v4 func(CellReportingIndicator, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 X2apInternalCodecContext) CellReportingIndicatorValueCodec {
 	return CellReportingIndicatorValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
 }
@@ -59591,6 +59122,9 @@ func X2apInternalConstructT33RegistrationRequestENDCValueCodecF4pathF6decodeF6en
 }
 func X2apInternalConstructT33SCGreconfigNotificationValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (SCGreconfigNotification, error), v2 func(SCGreconfigNotification, bool, *aper.DecodeBudget) ([]byte, error), v3 func(SCGreconfigNotification, aper.DecodeState) (SCGreconfigNotification, aper.Snapshot), v4 func(SCGreconfigNotification, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 X2apInternalCodecContext) SCGreconfigNotificationValueCodec {
 	return SCGreconfigNotificationValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
+}
+func X2apInternalConstructT34ActivatedNRCellListItemExtIEsValueF2idF6opaqueF8isOpaque(v0 ProtocolIEID, v1 aper.OpaqueOpenType, v2 bool) ActivatedNRCellListItemExtIEsValue {
+	return ActivatedNRCellListItemExtIEsValue{id: v0, opaque: v1, isOpaque: v2}
 }
 func X2apInternalConstructT34CHODCEarlyDataForwardingValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (CHODCEarlyDataForwarding, error), v2 func(CHODCEarlyDataForwarding, bool, *aper.DecodeBudget) ([]byte, error), v3 func(CHODCEarlyDataForwarding, aper.DecodeState) (CHODCEarlyDataForwarding, aper.Snapshot), v4 func(CHODCEarlyDataForwarding, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 X2apInternalCodecContext) CHODCEarlyDataForwardingValueCodec {
 	return CHODCEarlyDataForwardingValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
@@ -59718,6 +59252,12 @@ func X2apInternalConstructT47SgNBCoordinationAssistanceInformationValueCodecF4pa
 func X2apInternalConstructT48RequestedFastMCGRecoveryViaSRB3ReleaseValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (RequestedFastMCGRecoveryViaSRB3Release, error), v2 func(RequestedFastMCGRecoveryViaSRB3Release, bool, *aper.DecodeBudget) ([]byte, error), v3 func(RequestedFastMCGRecoveryViaSRB3Release, aper.DecodeState) (RequestedFastMCGRecoveryViaSRB3Release, aper.Snapshot), v4 func(RequestedFastMCGRecoveryViaSRB3Release, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 X2apInternalCodecContext) RequestedFastMCGRecoveryViaSRB3ReleaseValueCodec {
 	return RequestedFastMCGRecoveryViaSRB3ReleaseValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
 }
+func X2apInternalConstructT55AdditionalMeasurementTimingConfigurationItemExtIEsValueF2idF6opaqueF8isOpaque(v0 ProtocolIEID, v1 aper.OpaqueOpenType, v2 bool) AdditionalMeasurementTimingConfigurationItemExtIEsValue {
+	return AdditionalMeasurementTimingConfigurationItemExtIEsValue{id: v0, opaque: v1, isOpaque: v2}
+}
+func X2apInternalConstructT58AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValueF2idF6opaqueF8isOpaque(v0 ProtocolIEID, v1 aper.OpaqueOpenType, v2 bool) AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue {
+	return AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue{id: v0, opaque: v1, isOpaque: v2}
+}
 func X2apInternalConstructT6TypeIDF6source(v0 aper.SourceAssignment) TypeID {
 	return TypeID{source: v0}
 }
@@ -59736,6 +59276,22 @@ func (v *ABSStatusExtIEsValue) Selected() (any, bool) { return nil, false }
 
 // Selected returns the decoded value of the active alternative, as the matching As method returns it, or false when the value is opaque or empty.
 func (v *ASSecurityInformationExtIEsValue) Selected() (any, bool) { return nil, false }
+
+// Selected returns the decoded value of the active alternative, as the matching As method returns it, or false when the value is opaque or empty.
+func (v *ActivatedCellListItemExtIEsValue) Selected() (any, bool) { return nil, false }
+
+// Selected returns the decoded value of the active alternative, as the matching As method returns it, or false when the value is opaque or empty.
+func (v *ActivatedNRCellListItemExtIEsValue) Selected() (any, bool) { return nil, false }
+
+// Selected returns the decoded value of the active alternative, as the matching As method returns it, or false when the value is opaque or empty.
+func (v *AdditionalListofForwardingGTPTunnelEndpointItemExtIEsValue) Selected() (any, bool) {
+	return nil, false
+}
+
+// Selected returns the decoded value of the active alternative, as the matching As method returns it, or false when the value is opaque or empty.
+func (v *AdditionalMeasurementTimingConfigurationItemExtIEsValue) Selected() (any, bool) {
+	return nil, false
+}
 
 // Selected returns the decoded value of the active alternative, as the matching As method returns it, or false when the value is opaque or empty.
 func (v *PrivateMessageIEsValue) Selected() (any, bool) { return nil, false }

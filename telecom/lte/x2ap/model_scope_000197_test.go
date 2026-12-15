@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
+	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
 )
 
-func sNStatusTransferIEFieldfreshMust(value s15.SNStatusTransferIEField, err error) s15.SNStatusTransferIEField {
+func sNStatusTransferIEFieldfreshMust(value s11.SNStatusTransferIEField, err error) s11.SNStatusTransferIEField {
 	if err != nil {
 		panic(err)
 	}

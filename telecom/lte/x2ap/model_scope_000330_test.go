@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
 )
 
-func eNDCX2SetupRequestIEFieldfreshMust(value s18.ENDCX2SetupRequestIEField, err error) s18.ENDCX2SetupRequestIEField {
+func eNDCX2SetupRequestIEFieldfreshMust(value s13.ENDCX2SetupRequestIEField, err error) s13.ENDCX2SetupRequestIEField {
 	if err != nil {
 		panic(err)
 	}

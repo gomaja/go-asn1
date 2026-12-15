@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/decode_limits_test.go; SHA-256 e9816ca1e51473f1a3365b73f36df0aeda5b263b7cd7546cd811dc8a4ffb6794.
+// Runtime source: runtime/uper/decode_limits_test.go; SHA-256 ce3696cea28d02c12c7479afb21a34fd1540a011a0827e97d4580d57fd229bcd.
 package uper
 
 import (
@@ -133,7 +133,7 @@ func TestDecodeCollectionFragmentElementLimit(t *testing.T) {
 	for _, aligned := range []bool{false} {
 		_ = aligned
 		writer := NewBitBuffer()
-		if err := EncodeCollection(writer, count, SizeConstraint{}, aligned, func(_, n int64) error {
+		if err := EncodeCollection(writer, count, SizeConstraint{}, func(_, n int64) error {
 			for range n {
 				if err := writer.WriteBit(1); err != nil {
 					return err
@@ -152,7 +152,7 @@ func TestDecodeCollectionFragmentElementLimit(t *testing.T) {
 			if err := reader.SetDecodeOptions(DecodeOptions{Limits: DecodeLimits{MaxElements: limit}}); err != nil {
 				t.Fatal(err)
 			}
-			_, err := DecodeCollection(reader, SizeConstraint{}, aligned, func(_, n int64) error {
+			_, err := DecodeCollection(reader, SizeConstraint{}, func(_, n int64) error {
 				for range n {
 					if _, err := reader.ReadBit(); err != nil {
 						return err

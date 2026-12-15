@@ -1,0 +1,576 @@
+{
+  "version": 1,
+  "generator": "lppa",
+  "files": [
+    {
+      "path": "lppa/asn1_wire_vectors_test.go",
+      "sha256": "9e69f4a36e9540aacce42ca195e7badf7dbb285d2963190c75cc51ae4707ed8c",
+      "role": "test"
+    },
+    {
+      "path": "lppa/doc.go",
+      "sha256": "28aaf651a5b0df1367c632c91c022a25664372296bc73849e66f4d793e5e661e",
+      "role": "source"
+    },
+    {
+      "path": "lppa/facade.go",
+      "sha256": "283535848e66d374f62fe6e3f15400bc6eecc7d708ee827dafacfaecfc5e54f8",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s00/generated.go",
+      "sha256": "063c22e47ad83037dc0b5376ae06a44013cca0019e940f471721c1ac20235b9a",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s01/generated.go",
+      "sha256": "4a1f61273c442d0c7b0765c0520e82385c86a7628d7e4425775e1935f7a49bdd",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s02/generated.go",
+      "sha256": "4ab4a059d496da373e1f5c0bf6af00fa779d73775c45daeecc9d943f8c2d42ca",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s03/generated.go",
+      "sha256": "ccc09f16b3ef1955323c66d922294ac31a53af8cc0e5902853ceb85eae6124ab",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s04/generated.go",
+      "sha256": "0817428e5ad6fc472abc479bf7ee157057c02b73d928aad8576a504508040e04",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s05/generated.go",
+      "sha256": "82810b62f1d9aac540df081650401f46b499666474df83734e269483e27993ba",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s06/generated.go",
+      "sha256": "e187b3c13729ee0e0f013f043191e113d3d98c996d493a23a93a1abe2faace82",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s07/generated.go",
+      "sha256": "6831badfaeda26fb46dad7e8b46a78d0568a3d5568edd3b76e9aa73c902367e0",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s08/generated.go",
+      "sha256": "34f24a4e28261b50b419ff830d85d4481bb6e405badff6bedd6684d367c43f0d",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s09/generated.go",
+      "sha256": "c378f42418e9eadcf5447e3ef8b2bc6669ca69ae5df064ff181a60b5e9c0e45a",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s10/generated.go",
+      "sha256": "df06f7d269b21f78b03e01557a259938b2bb842bbe9289539162b6c6b5ddcc32",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s11/generated.go",
+      "sha256": "9ddbffc6456a50ea18377f83ae91d69315ed1bd23233feedfbefb6d9b2876dbb",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s12/generated.go",
+      "sha256": "a26a0aad15f4a2c1586aa25722ef9dab9bccb66d9e44a3e4c8ba96c6643aefc0",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s13/generated.go",
+      "sha256": "2356a68ee41b290dbfc393246830506fe41843002adb207bafb2173fbc1691f5",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s14/generated.go",
+      "sha256": "7a0c43e8b9d745a656ded3cebe318d60033b1a11fa0cf4d42101ec256f78b6a1",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s15/generated.go",
+      "sha256": "53ca952b8b07e8790f75c143d12f13800bcf4f7163d8b1c575ed980304e6529f",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s16/generated.go",
+      "sha256": "596fb73f4e730fcd2d10fa06729749a740101363ba083b98a6011907d66b142c",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s17/generated.go",
+      "sha256": "64747d5a6e5c669b36f9a23ecfd74322ac172e73c8b0433b2dc10a6b0a0ac3d2",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s18/generated.go",
+      "sha256": "a062deb07a09bc032fe3f170220a2f776704581722abe7426bc5097810033bf3",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s19/generated.go",
+      "sha256": "32ca4f5629cae814ac6e773a91f26f0b5ff6542f0903bcf5fc53cb6ddf595381",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s20/generated.go",
+      "sha256": "9daf533833b01452f5f33f90e52ee13d5ad46588d7c9d122d55c1253b202c7fb",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s21/generated.go",
+      "sha256": "1299369dee609b2b691938db88a0082d9f5bcce5d954d2e7feb75bf6bbe3fb09",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s22/generated.go",
+      "sha256": "5fca95f295a4e760ce24699054d8154f6eff0da5e881b625932c171be07bff82",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s23/generated.go",
+      "sha256": "03a3a840b09524b8d50f9999bcb4a32dba1def2a7c0537e42099b0bd412c7182",
+      "role": "source"
+    },
+    {
+      "path": "lppa/internal/s24/generated.go",
+      "sha256": "d955716a3223c8706e2abfd53e732d30833ff2c34af18003de1c61a3f77776b7",
+      "role": "source"
+    },
+    {
+      "path": "lppa/runtime/aper/aligned_bitstring_test.go",
+      "sha256": "62a4fda31518dec2e4bc89d216e34d658342cc475aeeb071f2e6e5cd98904e23",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/allocation.go",
+      "sha256": "db6698c9694ca06764c38c5f403c1e2f4002765e9ca31271e38245abf71db48f",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/aper.go",
+      "sha256": "3a8bcc451cccfa3a6b8e3ccf9005aa80e64bc8dd57d9c5a40157e0847f40ebb9",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/big_width_test.go",
+      "sha256": "bfa10bb7254caa81bedb72f998b7d7d23d3ec709f96235f131afb72fbfc03770",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/bitbuffer.go",
+      "sha256": "27944ccefed62af203b236046a72c5b37edd5631684fb313b4a7d21a565c71bb",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/bitbuffer_arithmetic_test.go",
+      "sha256": "cb80cad277791cab462996444b2ab0f1e5f599bfa55d7b8bc944f1c7e9fbef5f",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/carrier_order_test.go",
+      "sha256": "503264f0c1259a76e700268babc67dae1fa12a0125441af29fdac9ae831c4644",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/choice_extension.go",
+      "sha256": "1bd9ae4b1dc85fc30add9f4eb81ad6c9244a0d16023fdff65e6c900699f618d9",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/choice_observation_test.go",
+      "sha256": "7b64e743e712238045e676ee9e07720ab66a4c515824b51121e905aec209274e",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/complete_encoding_test.go",
+      "sha256": "7e0ffd5191ccab9e68558dc284a398b511b984ee75cde3c3793bf93a38c70179",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/decode_error.go",
+      "sha256": "cc23ce948423ad2daab5e214074befefc377a2b0d052862f0d3282a42872daaf",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/decode_limits.go",
+      "sha256": "8ac475830b908391c48e2bcaf09a8c6e06578c73f6f998ac311cd8f189198d06",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/decode_limits_test.go",
+      "sha256": "996f9c2b91923d21e890d25e2bd00568510289c2a92d563d6fff06c4d69a4df6",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/edited_copy_test.go",
+      "sha256": "27bc7a9b5e21a9a9e9fda5244cd7f2128f12847700b9a5c38ef8770a7c8965c3",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/errors.go",
+      "sha256": "5efc3b65b8962384a60cfce522f37ded6ed8b617116c2a50f559129bcb56cac1",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/extension_additions.go",
+      "sha256": "f8a2cfe123d42a6ffd17e151a26dfb3fc3590f43be20cc607ea66ea6a95b9986",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/extension_additions_test.go",
+      "sha256": "cbc07f9022160751e3913332a9ad6554451b970b6a147c33e47629445ea19361",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/fragment.go",
+      "sha256": "b53d5ca112443bc5abbaadf3716c98bcf293f9fea82ad3a049edc468cb63ed4c",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/fragment_test.go",
+      "sha256": "818e48e82799d18f7653dc8cbf734b3fddb809909452a04f57f7a5ca5c5bc248",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/guard_census_test.go",
+      "sha256": "bb1c1696a7496f0ea09b52da7d98ca88bf52bc02ea9ee3c4b3e1c1eeaac318e4",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/image_encode_budget_test.go",
+      "sha256": "8b44094c12164b71cbbb6661b811270b15e44bd87282e1ecaeec8a59b70c232b",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/indexed_observation_test.go",
+      "sha256": "6e5d2fbdb04a21882ea0e28a33c16ae8b93b7c0fcc25fed6d82b125b1bfabdd5",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/integer_big.go",
+      "sha256": "dddc12891b6cb98069c16e265f948ac04fe59976c7388ea48c9694f5c6b17513",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/integer_big_test.go",
+      "sha256": "cc53fa28db655f64ad13e97ff097d15bf3db30067286e2bf4c60d73f74136836",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/integer_budget_test.go",
+      "sha256": "3ae45eca4968255b6d82e279ae5f7a505c515c67b89405eecf046506d6f88b6f",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/integer_contents.go",
+      "sha256": "1467cbd484fe799e5364341f5911438430b29880bff8e8af9f4cd094bfe2ab6d",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/integer_int64_boundary_test.go",
+      "sha256": "4b9f930e90cc756e79e6b49aba49f76818d83248895ba59ea2dbe603c1eebc71",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/limits.go",
+      "sha256": "731b5af6dec4e12a9d6d4d7b52ab17a7761aa5916843fade33a4b929e76399df",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/limits_operation_test.go",
+      "sha256": "1878116bfbc89a311820dea59beb14b5b2201fee15007bf47dcdc5fe393b8a5e",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/location.go",
+      "sha256": "f73507834e4ab6abda44afc65dc6d57348b4f431143a2c0c49c216d30938ffc0",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/location_context_test.go",
+      "sha256": "4b5eb31732e8e0f4c7a31f17783df28ea9c41991d7213d1a3b2b5e2d591292d0",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/lppa_closure_test.go",
+      "sha256": "e94f73e9050b9d0cbebef938ee9867476db3803afad1332d2a828b0c2aef0f0d",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/minimal_integer_octets_test.go",
+      "sha256": "bba0bc9be12843cc1bd353a70bd3349cf120c115f26abd40abe9d392f5bbdc5f",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/modes_test.go",
+      "sha256": "598e8d1991893cfa552024c74e9dd9dac5c99a01fbb43ba85a089e73a2e695d2",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/normally_small_length_test.go",
+      "sha256": "8b8ad1de10f1c1a2ef59234c129a1cc03cde315b741403b4f5a2b1b6e531f6ea",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/normally_small_nonnegative_test.go",
+      "sha256": "dd72b4180cbc1bf990b71fa90372c23054f63fd300cebfa9ea54711a74e377d4",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/oid.go",
+      "sha256": "af87e576b8bbb7e5af730330910d5823b6492e711e5464d845bec1806e98af03",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/opaque.go",
+      "sha256": "d10fafd4ec8b8f284f31f4d025416c1baabaea92a7aa446f2e1524c515052fa8",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/opaque_location_test.go",
+      "sha256": "80c3265ea4ff8452dbd1e9f82590b5cfa1bfa5fbf977bae62785a9bf1b2c3ec9",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/operation_budget.go",
+      "sha256": "0cd42a17c99e4b9c6597b6c9dabe5ebfb41a0142a03b855dd1d8eb6af3f8f5b5",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/operation_error.go",
+      "sha256": "4f79dd511c1b33d45f645042787b3e0731273a9d0cf515a42a26c6a31fc02e59",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/options.go",
+      "sha256": "638d055b95b0646400deb8441cc642b356b33a6c397e5a21f258a112fdae800d",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/options_api.go",
+      "sha256": "08ed3cbd21f1e268827dbe517a627ee52f068a0e4fa6375324240cdf4812a624",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/owned_fragments.go",
+      "sha256": "19487c107a4aa5c70c75139647c1d5fdac995c9dc89602863d64afd1e14f1569",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/owned_fragments_test.go",
+      "sha256": "2c34f5be50b84f936dc449d6a72aeabf9c21c7fe8495155342d0155a21308d83",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/owned_reader_writes_test.go",
+      "sha256": "86fc10a3b562dfb5d5562f6bf1c5779f9af307dd574426c039708b426a2ac525",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/owned_value_storage_test.go",
+      "sha256": "9e96426190f4218d48e0d2a4629484648f54fe70beab56463744424045018dc4",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/owned_views_test.go",
+      "sha256": "c11972dc15fdb4a9a52bdf942dc2f1f392df0eb6546cd7c9449daa974064bb3d",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/padding_preserve_test.go",
+      "sha256": "c382aa6065aa6ee653cf8a59ece18dabf2a743ac4ac6e83dc0b88830b3c7abbf",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/padding_public_test.go",
+      "sha256": "0682c935b6b57beb36a5640c8872e9ce59b13391be9d361a7f0da524c8a0d86d",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/padding_reservation_test.go",
+      "sha256": "6b38f8a6daf05639033199314a02d93fc093bd209279acc8072fbf17887553db",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/ported_guards_test.go",
+      "sha256": "b212bbbdd0a4ffa3f6d6102fdd902c98f9b689b9a0242d8561289b5085de6028",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/primitives.go",
+      "sha256": "c32759c9f5aa679bd2f357475840ae8480fdaeb3a967164e33cb44650e197a1a",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/range_error.go",
+      "sha256": "f43e57162300cc0ef3e47a3af97d6456bbf189262c1b74fe533765cc573bb6db",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/read_work.go",
+      "sha256": "0da2d281b93f116058576b032991266f6c65c236e7f2f10b818fe3a75c7e03cc",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/readbytes_fast_test.go",
+      "sha256": "39b1dc2750a738a129d5a7b00ecc6130a28c287d8dd3b5ce4b98a761aafe5098",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/received_budget_regression_test.go",
+      "sha256": "582e8e787a7866b838272260092690ea8f17dc142db87c6a1998ac8550808577",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/replay.go",
+      "sha256": "c6600641b6489d70ab2b2882633d0a89934bf15fb299c99682fd1c2eb774cf44",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/replay_budget_test.go",
+      "sha256": "940efb7c70d5c8cb9209ab9bd1ff64903a3f9357447cc9b0f3c7657f96756179",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/replay_copy_test.go",
+      "sha256": "9f059efc55ea1920ae1e7cff66ad099db8b69f5b28c95852d91bfad8ebcf0c12",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/replay_cost_test.go",
+      "sha256": "732be897f07b87735cc03034fe3c525650712d00b80b81017ba4ce5792f9c547",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/replay_test.go",
+      "sha256": "26f6144a91fe040e8f35bdd9b82e9b2121e0d11462ff8c5223b8fac6d0d2662c",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/sequence_extension.go",
+      "sha256": "9c6f9ed8f85b4a5aad60173a513dacf27ca32fdfd2e2b8940ce364b40b215762",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/sequence_extension_origin_test.go",
+      "sha256": "19868e2a478976e25140dcbea30d78f88382dbfc0c4f7ef584d08e4c29c44dc1",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/source_rule.go",
+      "sha256": "e1ff6af8d85bbea1202550ad51d5ef8dac970931b3983ca6117ba5781d0175c2",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/strict_checks_test.go",
+      "sha256": "b00e3a7a26251d099d477bbffc52c8f565c2adb637fef96e2add83cd9e08edfc",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/strict_padding_test.go",
+      "sha256": "1697e7218f9045c08bb05db94827a9a27b85096251f6277054091e0460bac947",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/terminal_padding.go",
+      "sha256": "214da15dcc2a1fd186a0c2ef66d0703c8457b11d9b2a999c65bb18b1400cb3ed",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/terminal_padding_tolerance_test.go",
+      "sha256": "3a8947f207a2ccf12360c6aeded06ab8b2e4db7fec311d8410a6f22f3308dbb8",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/terminal_padding_type.go",
+      "sha256": "316008deed3b06dcbd8afe0b49250a96bb0cbe6782b2338356e2e5c98ebe9f61",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/test_helpers_test.go",
+      "sha256": "cbb7cab6b7991d5ab9f50b760683d36a84a82043d92974afb1cc5758c26285b6",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/tolerance.go",
+      "sha256": "f6b5f39bec6d1c00621c51695bc28cabdd497beb8d1871b04e872b40c6fdb9cd",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/unmapped_padding_test.go",
+      "sha256": "8f054bca9d7172aba494bd9f3d0e14fed5581ce4fb8406e17190335bb9d57356",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/wire_span.go",
+      "sha256": "c7240504c6e649df05425d1fe4d0b2d731ad9310713ceffdde77135a77e39559",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/decode_path.go",
+      "sha256": "181bd1ee6ac3507c75a16ebf9bc863a34cb404f2a5a530853df008aac4e6286d",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/decode_path_test.go",
+      "sha256": "0135d38187bb1760f3e51d96c77c6987364a8a4ab0d83bc073aa37a36cf8a8b4",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/guard_census_test.go",
+      "sha256": "6588b58986a63d981e8ec2d8ae3ea261df9a1031b664ac7ac5a78384799ee520",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/integer_value.go",
+      "sha256": "c3e8c478ef08a2bc89cabfa32401d4a1f895a0b4ea6895fe5a146822e5edc165",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/integer_value_test.go",
+      "sha256": "8cad3b2eac1db66c7aa50730c4ab13d61ac0b673fc3e3e7b2a04c686db91a8a6",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/interfaces_test.go",
+      "sha256": "437069ca7d21fb63ff94f361b8d14a03a5d4ad2a4fb90211af1784373d6bc70f",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/oid.go",
+      "sha256": "50183f78fb2e49123abe638d47b7ebfc7b4a3d83f9e57c509c66f7175c663047",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/oid_limits_test.go",
+      "sha256": "46b7a36589bfa22d5399a2c7566152fb9c860cfb3fdbf2eb71934a434afd5012",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/per_choice.go",
+      "sha256": "fd6627be36a80769f061a9069187c228c2641aa65a256d686ff18ac1f5c2fe27",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/types.go",
+      "sha256": "aee07a630a8662baeb7e8918984fd472b4f6568ae40fdcde422cc6c11a22d1d2",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/types_test.go",
+      "sha256": "b487adb6185402cc30ea7be3d8d9b755212e1f87270828e290ee209ec5d6effb",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/value_guards_test.go",
+      "sha256": "ff164533b4043c850c0b4dce90c647e1f67e8451a932d7910c270ca72004e3e7",
+      "role": "runtime"
+    }
+  ]
+}

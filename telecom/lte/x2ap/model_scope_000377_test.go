@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 )
 
-func earlyStatusTransferIEFieldfreshMust(value s11.EarlyStatusTransferIEField, err error) s11.EarlyStatusTransferIEField {
+func earlyStatusTransferIEFieldfreshMust(value s08.EarlyStatusTransferIEField, err error) s08.EarlyStatusTransferIEField {
 	if err != nil {
 		panic(err)
 	}

@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func deactivateTracefreshMust(value s19.DeactivateTrace, err error) s19.DeactivateTrace {
+func deactivateTracefreshMust(value s15.DeactivateTrace, err error) s15.DeactivateTrace {
 	if err != nil {
 		panic(err)
 	}

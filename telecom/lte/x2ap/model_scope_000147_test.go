@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s19 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s19"
+	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
 )
 
-func initiatingMessageapiMust(v s19.InitiatingMessage, err error) s19.InitiatingMessage {
+func initiatingMessageapiMust(v s15.InitiatingMessage, err error) s15.InitiatingMessage {
 	if err != nil {
 		panic(err)
 	}

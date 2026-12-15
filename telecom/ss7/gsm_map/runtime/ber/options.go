@@ -1,11 +1,10 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/options.go; SHA-256 faaabfac193ecc6875896307e883cfab571be11fce3dcffab1928b72ba6be876.
+// Runtime source: runtime/ber/options.go; SHA-256 b41096162d76682615d18ce7a8747deea16b5a6fbb92f212bcaec67b90a98e26.
 package ber
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime/tag"
 )
@@ -182,7 +181,7 @@ func decodeOptionsSlow(options []DecodeOption) (decodeConfig, error) {
 	for _, option := range options {
 		switch value := option.(type) {
 		case constraintPathOption:
-			if value == "" || strings.Contains(string(value), ".") {
+			if !validConstraintPathComponent(string(value)) {
 				return config, fmt.Errorf("%w: invalid BER constraint path component", ErrInvalidValue)
 			}
 			config.collectionSizeChecked = false

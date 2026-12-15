@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/tolerance.go; SHA-256 bd43ae7eca01cd687f6725981f32faadd7aa8286d8a8f6b7737faccd4be3664f.
+// Runtime source: runtime/uper/tolerance.go; SHA-256 b6e46a2b29e6745cb4775b944ad55acfc1647ca32736fa57d534bbf9290eee46.
 package uper
 
 import (
@@ -401,13 +401,8 @@ func AppendContainedBits(bb *BitBuffer, kept FinalPadding) error {
 // encoding, never a tolerated suffix, and is zero unless EmptyEncodingTolerance explicitly accepts and records a nonzero octet.
 //
 // The decode's deferral records are published with its tolerance records.
-// A decode whose ContainedDecoding is unknown, or defers without a
-// Deferrals log, fails here, before anything is published.
 func CaptureFinalBits(bb *BitBuffer, root string) (FinalPadding, error) {
 	if err := bb.checkRecoveryBits(0); err != nil {
-		return FinalPadding{}, err
-	}
-	if err := bb.checkContainedDecoding(); err != nil {
 		return FinalPadding{}, err
 	}
 	final, err := captureFinalBits(bb, "top-level value")

@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s09 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s09"
+	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
 )
 
-func transportLayerAddressAPERValueapiMust(v s09.TransportLayerAddressAPERValue, err error) s09.TransportLayerAddressAPERValue {
+func transportLayerAddressAPERValueapiMust(v s06.TransportLayerAddressAPERValue, err error) s06.TransportLayerAddressAPERValue {
 	if err != nil {
 		panic(err)
 	}

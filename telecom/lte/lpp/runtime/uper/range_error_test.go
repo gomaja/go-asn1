@@ -1,6 +1,6 @@
 // Code generated from LPP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/range_error_test.go; SHA-256 beda9a7998ce80cea1ad22a344331515138ad05f03937f498dccecf6e08efaa0.
+// Runtime source: runtime/uper/range_error_test.go; SHA-256 9c9795b60d36290b99ce32622a57bc646436d9e240671f5c57c0f706ace96904.
 package uper
 
 import (
@@ -30,7 +30,7 @@ func TestCollectionRootErrorReportsSizeBounds(t *testing.T) {
 		if err := EncodeUnconstrainedLength(bb, 2); err != nil {
 			t.Fatal(err)
 		}
-		_, err := DecodeCollection(NewBitBufferFromBytes(bb.Bytes()), tc.size, false, func(int64, int64) error { return nil })
+		_, err := DecodeCollection(NewBitBufferFromBytes(bb.Bytes()), tc.size, func(int64, int64) error { return nil })
 		if !errors.Is(err, ErrConstraintViolation) || !strings.HasSuffix(err.Error(), ": "+tc.want) {
 			t.Fatalf("error = %v, want %q", err, tc.want)
 		}

@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/replay_parts.go; SHA-256 8c3ada856bf19ff109f4b2ad86127a5ff816f73600d8e597d326c6bb370285c3.
+// Runtime source: runtime/ber/replay_parts.go; SHA-256 f6c7ac757627ea970bd0454366a8b9777ed0599d3fe7d0e01ccc5df4d4792dce.
 package ber
 
 import (
@@ -190,7 +190,15 @@ func shiftReplayPart(part *replayPart, offset int) {
 func wrapReplayPart(received *replayPart, children []replayPartPlan, size int) replayPartPlan {
 	header := received.header
 	if !received.cleanHeader || !received.indefinite && size != len(received.content) {
-		header = append(received.tag.Encode(), EncodeLength(size)...)
+		identifier, err := received.tag.Encode()
+		if err != nil {
+			return replayPartPlan{size: -1}
+		}
+		length, err := EncodeLengthChecked(size)
+		if err != nil {
+			return replayPartPlan{size: -1}
+		}
+		header = append(identifier, length...)
 	}
 	eoc := received.indefinite && received.cleanHeader
 	tail := 0

@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s16 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s16"
+	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
 )
 
-func traceStartIEFieldfreshMust(value s16.TraceStartIEField, err error) s16.TraceStartIEField {
+func traceStartIEFieldfreshMust(value s11.TraceStartIEField, err error) s11.TraceStartIEField {
 	if err != nil {
 		panic(err)
 	}

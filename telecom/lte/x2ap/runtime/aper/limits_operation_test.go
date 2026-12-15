@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/limits_operation_test.go; SHA-256 bb2b2da0949dec96fbe7d485dbc73194450fe26e53bb571d82f80745c144199f.
+// Runtime source: runtime/aper/limits_operation_test.go; SHA-256 5462bbcea0413849d7fa1b52581e6ea788780284a41fad96c2ba0c5b9a53f4cc.
 package aper
 
 import (
@@ -384,5 +384,23 @@ func TestUint64ExtensionCarrierIsOperational(t *testing.T) {
 				t.Fatalf("non-minimal syntax classified as carrier limit: %v", err)
 			}
 		})
+	}
+}
+
+func TestSnapshotAllocationFailureUsesRootBoundary(t *testing.T) {
+	data, state := OwnDecodeOptions([]byte{0x80})
+	root := NewCompleteDecodeBuffer(data, state)
+	if err := root.SetDecodeOptionsAligned(state); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := root.ReadBits(5); err != nil {
+		t.Fatal(err)
+	}
+	budget := root.Budget()
+	budget.operational.MaxAllocatedBytes = budget.allocated
+	err := NewBudgetBuffer(budget).ChargeAllocation(1, 1)
+	var located *DecodeError
+	if !errors.Is(err, ErrLimit) || !errors.As(err, &located) || !located.Location.HasWireLocation || len(located.Location.Spans) != 1 || located.Location.Spans[0] != (BitSpan{Start: 5, End: 5}) {
+		t.Fatalf("snapshot failure = %+v, want the root reader's consumed boundary", located)
 	}
 }

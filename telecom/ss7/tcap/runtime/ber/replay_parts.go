@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/replay_parts.go; SHA-256 696b15e210fe3e41f86ebb62e4274837848e2d3acaaa3873a55d96959efc04fa.
+// Runtime source: runtime/ber/replay_parts.go; SHA-256 bb3f0dc380151e25075283990bcae3eb02cf388ccaead5e501e327c1c9f8f36d.
 package ber
 
 import (
@@ -189,7 +189,15 @@ func shiftReplayPart(part *replayPart, offset int) {
 func wrapReplayPart(received *replayPart, children []replayPartPlan, size int) replayPartPlan {
 	header := received.header
 	if !received.cleanHeader || !received.indefinite && size != len(received.content) {
-		header = append(received.tag.Encode(), EncodeLength(size)...)
+		identifier, err := received.tag.Encode()
+		if err != nil {
+			return replayPartPlan{size: -1}
+		}
+		length, err := EncodeLengthChecked(size)
+		if err != nil {
+			return replayPartPlan{size: -1}
+		}
+		header = append(identifier, length...)
 	}
 	eoc := received.indefinite && received.cleanHeader
 	tail := 0

@@ -4,24 +4,24 @@ package x2ap
 
 import (
 	bytes "bytes"
+	s02 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s02"
 	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	testing "testing"
 )
 
 func TestWithoutReplayNamedListAndGeneric(t *testing.T) {
-	item := s04.CriticalityDiagnosticsIEListElem{}
+	item := s02.CriticalityDiagnosticsIEListElem{}
 	if err := item.SetExtension(0, []byte{0x80}); err != nil {
 		t.Fatal(err)
 	}
-	*s04.X2apInternalCriticalityDiagnosticsIEListElemFieldExtCount(&item) = 3
-	*s04.X2apInternalCriticalityDiagnosticsIEListElemFieldExtPresent(&item) = append(*s04.X2apInternalCriticalityDiagnosticsIEListElemFieldExtPresent(&item), false, false, false)
-	*s04.X2apInternalCriticalityDiagnosticsIEListElemFieldExtData(&item) = append(*s04.X2apInternalCriticalityDiagnosticsIEListElemFieldExtData(&item), nil, nil, nil)
-	list := s14.CriticalityDiagnosticsIEListComplete{Value: s06.CriticalityDiagnosticsIEList{item}}
+	*s02.X2apInternalCriticalityDiagnosticsIEListElemFieldExtCount(&item) = 3
+	*s02.X2apInternalCriticalityDiagnosticsIEListElemFieldExtPresent(&item) = append(*s02.X2apInternalCriticalityDiagnosticsIEListElemFieldExtPresent(&item), false, false, false)
+	*s02.X2apInternalCriticalityDiagnosticsIEListElemFieldExtData(&item) = append(*s02.X2apInternalCriticalityDiagnosticsIEListElemFieldExtData(&item), nil, nil, nil)
+	list := s10.CriticalityDiagnosticsIEListComplete{Value: s04.CriticalityDiagnosticsIEList{item}}
 	wire := listByteapiMust(list.MarshalAPER())
-	var original s14.CriticalityDiagnosticsIEListComplete
+	var original s10.CriticalityDiagnosticsIEListComplete
 	if _, err := original.UnmarshalAPER(wire); err != nil {
 		t.Fatal(err)
 	}
@@ -32,12 +32,12 @@ func TestWithoutReplayNamedListAndGeneric(t *testing.T) {
 	if !bytes.Equal(got, want) || bytes.Equal(got, wire) {
 		t.Fatalf("named list copy = %x, option = %x, received = %x", got, want, wire)
 	}
-	for _, v := range []*s14.CriticalityDiagnosticsIEListComplete{&original, &sibling} {
+	for _, v := range []*s10.CriticalityDiagnosticsIEListComplete{&original, &sibling} {
 		if !bytes.Equal(listByteapiMust(v.MarshalAPER()), wire) {
 			t.Fatal("named list fresh copy changed original or sibling")
 		}
 	}
-	codec := s14.CriticalityDiagnosticsIEListCodec()
+	codec := s10.CriticalityDiagnosticsIEListCodec()
 	decoded, _, err := codec.DecodeAPER(wire)
 	if err != nil {
 		t.Fatal(err)

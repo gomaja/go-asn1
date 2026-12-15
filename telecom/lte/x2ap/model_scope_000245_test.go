@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 )
 
-func cellActivationFailurefreshMust(value s14.CellActivationFailure, err error) s14.CellActivationFailure {
+func cellActivationFailurefreshMust(value s10.CellActivationFailure, err error) s10.CellActivationFailure {
 	if err != nil {
 		panic(err)
 	}

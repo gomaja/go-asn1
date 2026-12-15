@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
+	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
 )
 
-func sCGFailureInformationReportIEFieldfreshMust(value s11.SCGFailureInformationReportIEField, err error) s11.SCGFailureInformationReportIEField {
+func sCGFailureInformationReportIEFieldfreshMust(value s07.SCGFailureInformationReportIEField, err error) s07.SCGFailureInformationReportIEField {
 	if err != nil {
 		panic(err)
 	}

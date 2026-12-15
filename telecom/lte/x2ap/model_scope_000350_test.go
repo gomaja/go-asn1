@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s18 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s18"
+	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
 )
 
-func eNDCPartialResetRequiredIEFieldfreshMust(value s18.ENDCPartialResetRequiredIEField, err error) s18.ENDCPartialResetRequiredIEField {
+func eNDCPartialResetRequiredIEFieldfreshMust(value s13.ENDCPartialResetRequiredIEField, err error) s13.ENDCPartialResetRequiredIEField {
 	if err != nil {
 		panic(err)
 	}

@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
+	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 )
 
-func unsuccessfulOutcomeapiMust(v s14.UnsuccessfulOutcome, err error) s14.UnsuccessfulOutcome {
+func unsuccessfulOutcomeapiMust(v s10.UnsuccessfulOutcome, err error) s10.UnsuccessfulOutcome {
 	if err != nil {
 		panic(err)
 	}

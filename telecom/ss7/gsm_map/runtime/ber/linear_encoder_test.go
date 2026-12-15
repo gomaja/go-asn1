@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/linear_encoder_test.go; SHA-256 ac8947f9e6cff2944df80b4022e93ef95865d3b2864fdef04d2348b5d65ef53e.
+// Runtime source: runtime/ber/linear_encoder_test.go; SHA-256 887985cb0338fd95ab5606d379992e43b18ec739c4379d35a95363abc5abf931.
 package ber
 
 import (
@@ -67,11 +67,11 @@ func TestLinearEncoderPoolKeepsReturnedBytes(t *testing.T) {
 func TestReleaseOversizedLinearEncoderClearsState(t *testing.T) {
 	encoder := acquireLinearEncoder()
 	encoder.Append(bytes.Repeat([]byte{0xaa}, 70<<10))
-	encoder.sortElements = append(encoder.sortElements, linearSortElement{wire: []byte{1}})
+	encoder.sortElements = append(encoder.sortElements, derElement{encoded: []byte{1}})
 	encoder.OverrideNextTag(tag.Tag{Class: tag.ClassContextSpecific, Number: 7}, false)
 	releaseLinearEncoder(encoder)
 	if cap(encoder.raw) > len(encoder.inlineRaw) || len(encoder.raw) != 0 ||
-		len(encoder.sortElements) != 0 || encoder.inlineSortItems[0].wire != nil ||
+		len(encoder.sortElements) != 0 || encoder.inlineSortItems[0].encoded != nil ||
 		encoder.hasNextTag || encoder.nextTag != (tag.Tag{}) {
 		t.Fatal("released oversized builder retains state")
 	}

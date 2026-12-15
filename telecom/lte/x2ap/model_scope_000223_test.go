@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s16 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s16"
+	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
 )
 
-func resourceStatusResponseIEFieldfreshMust(value s16.ResourceStatusResponseIEField, err error) s16.ResourceStatusResponseIEField {
+func resourceStatusResponseIEFieldfreshMust(value s11.ResourceStatusResponseIEField, err error) s11.ResourceStatusResponseIEField {
 	if err != nil {
 		panic(err)
 	}

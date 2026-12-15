@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
+	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 )
 
-func errorIndicationIEFieldapiMust(v s11.ErrorIndicationIEField, err error) s11.ErrorIndicationIEField {
+func errorIndicationIEFieldapiMust(v s08.ErrorIndicationIEField, err error) s08.ErrorIndicationIEField {
 	if err != nil {
 		panic(err)
 	}

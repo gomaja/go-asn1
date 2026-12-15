@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
+	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 )
 
-func gNBStatusIndicationIEFieldfreshMust(value s07.GNBStatusIndicationIEField, err error) s07.GNBStatusIndicationIEField {
+func gNBStatusIndicationIEFieldfreshMust(value s04.GNBStatusIndicationIEField, err error) s04.GNBStatusIndicationIEField {
 	if err != nil {
 		panic(err)
 	}

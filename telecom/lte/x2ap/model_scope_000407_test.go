@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
+	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
 )
 
-func eRABsToBeSetupRetrieveItemExtIEsExtFieldapiMust(v s10.ERABsToBeSetupRetrieveItemExtIEsExtField, err error) s10.ERABsToBeSetupRetrieveItemExtIEsExtField {
+func eRABsToBeSetupRetrieveItemExtIEsExtFieldapiMust(v s06.ERABsToBeSetupRetrieveItemExtIEsExtField, err error) s06.ERABsToBeSetupRetrieveItemExtIEsExtField {
 	if err != nil {
 		panic(err)
 	}

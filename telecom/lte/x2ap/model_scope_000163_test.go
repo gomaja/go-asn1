@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s17 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s17"
+	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
 )
 
-func eNBENDCX2SetupReqIEFieldapiMust(v s17.ENBENDCX2SetupReqIEField, err error) s17.ENBENDCX2SetupReqIEField {
+func eNBENDCX2SetupReqIEFieldapiMust(v s13.ENBENDCX2SetupReqIEField, err error) s13.ENBENDCX2SetupReqIEField {
 	if err != nil {
 		panic(err)
 	}

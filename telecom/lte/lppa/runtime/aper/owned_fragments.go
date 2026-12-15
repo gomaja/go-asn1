@@ -1,9 +1,11 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/owned_fragments.go; SHA-256 4695c92ad610b0d950bd846c5bfbe38554501c1fd0ffa72808065807c977e966.
+// Runtime source: runtime/aper/owned_fragments.go; SHA-256 69e8747582581009622a032a88d77e2e4e898b91ff501f984fa571d0634d5faf.
 package aper
 
 import (
+	"errors"
+	"fmt"
 	"math"
 	"sort"
 )
@@ -89,33 +91,41 @@ func (s WireSpan) decodeBuffer(parent *BitBuffer) *BitBuffer {
 		segments[i] = wireSegment{localStart: offset, localEnd: offset + n, sourceStart: p.Start}
 		offset += n
 	}
-	child.bitLen = int(offset)
-	if origin.segments == nil {
-		origin.segments = make(map[*BitBuffer][]wireSegment)
+	if offset > uint64(math.MaxInt) {
+		child.decodeBudget().err = ErrInvalidValue
+		return child
 	}
 	if err := ReserveMapEntry(child, origin.segments, child); err != nil {
 		return child
 	}
-	origin.segments[child] = segments
 	if parent != nil {
-		if origin.readers == nil {
-			origin.readers = make(map[*BitBuffer]*fragmentedReader)
-		}
 		if err := ReserveMapEntry(child, origin.readers, child); err != nil {
 			return child
 		}
 		if err := ChargeValue(child, fragmentedReader{}); err != nil {
 			return child
 		}
+	}
+	if origin.segments == nil {
+		origin.segments = make(map[*BitBuffer][]wireSegment)
+	}
+	origin.segments[child] = segments
+	if parent != nil {
+		if origin.readers == nil {
+			origin.readers = make(map[*BitBuffer]*fragmentedReader)
+		}
 		origin.readers[child] = &fragmentedReader{segments: segments, original: s.original}
 	}
-
+	// Publish the logical length only when every fragment can be read.
+	child.bitLen = int(offset)
 	return child
 }
 
 // decodeOwnedOpaque parses length determinants without joining fragments.
 // X.691 (02/2021) §§11.2.2 and 11.9.3.8 delimit their complete contents.
-func decodeOwnedOpaque(bb *BitBuffer, reason OpaqueReason, rule SourceRule) (OpaqueOpenType, error) {
+func decodeOwnedOpaque(bb *BitBuffer, reason OpaqueReason, rule SourceRule) (result OpaqueOpenType, resultErr error) {
+	sourceStart := bb.BitPos()
+	defer bb.locateDecodeFailure(sourceStart, "§11.2.1", &resultErr)
 	if err := bb.EnterOpenType(); err != nil {
 		return OpaqueOpenType{}, err
 	}
@@ -124,12 +134,15 @@ func decodeOwnedOpaque(bb *BitBuffer, reason OpaqueReason, rule SourceRule) (Opa
 	var first BitSpan
 	var spans []BitSpan
 	count := 0
-	total, err := decodeLengthFragmentsBounded(bb, true, math.MaxInt64, func(offset int64, n int64) error {
-		if limit := bb.decodeBudget().operational.MaxOpenTypeBytes; limit != 0 && (uint64(offset) > limit || uint64(n) > limit-uint64(offset)) {
-			return bb.resourceError("open type bytes exceeded")
+	total, err := decodeLengthFragmentsBounded(bb, true, int64(bb.openTypeMaximum()), func(offset int64, n int64) error {
+		if n < 0 || n > int64(math.MaxInt) {
+			return fmt.Errorf("%w: fragment length %d exceeds host int", ErrInvalidValue, n)
 		}
-		if n < 0 || n > int64(math.MaxInt) || n > int64(bb.BitsRemaining()/8) {
-			return ErrTruncated
+		if n > int64(bb.BitsRemaining()/8) {
+			if offset > 0 || n >= perFragmentUnit {
+				return bb.syntaxError(bb.BitPos(), "§11.9.3.8.2", "incomplete fragment contents", ErrTruncated)
+			}
+			return fmt.Errorf("%w: fragment requires %d octets with %d bits remaining", ErrTruncated, n, bb.BitsRemaining())
 		}
 		bitStart := bb.BitPos()
 		if err := bb.examineReadBits(uint64(n) * 8); err != nil {
@@ -139,38 +152,45 @@ func decodeOwnedOpaque(bb *BitBuffer, reason OpaqueReason, rule SourceRule) (Opa
 		if n == 0 {
 			return nil
 		}
-		add := func(p BitSpan) {
+		add := func(p BitSpan) error {
 			if count == 0 {
 				first = p
 			} else {
+				var err error
 				if count == 1 {
-					spans, _ = AppendValues(bb, spans, first)
+					spans, err = AppendValues(bb, spans, first, p)
+				} else {
+					spans, err = AppendValues(bb, spans, p)
 				}
-				spans, _ = AppendValues(bb, spans, p)
+				if err != nil {
+					return err
+				}
 			}
 			count++
+			return nil
 		}
 		if p, ok := originalContiguousRange(bb, uint64(bitStart), uint64(bb.BitPos())); ok {
-			add(p)
-			return nil
+			return add(p)
 		}
 		parts, ok := originalRange(bb, uint64(bitStart), uint64(bb.BitPos()))
 		if !ok {
 			return ErrInvalidValue
 		}
 		for _, p := range parts {
-			add(p)
+			if err := add(p); err != nil {
+				return err
+			}
 		}
 		return nil
 	})
 	if err != nil {
+		if errors.Is(err, ErrConstraintViolation) && bb.decodeBudget().operational.MaxOpenTypeBytes != 0 {
+			return OpaqueOpenType{}, bb.resourceError("open type bytes exceeded")
+		}
 		return OpaqueOpenType{}, err
 	}
-	if bb.budget.err != nil {
-		return OpaqueOpenType{}, bb.budget.err
-	}
 	if total == 0 {
-		return OpaqueOpenType{}, ErrInvalidValue
+		return OpaqueOpenType{}, bb.syntaxError(bb.BitPos(), "§11.2.1", "APER open type has an empty complete encoding", ErrInvalidValue)
 	}
 	image := WireSpan{original: bb.budget.owner.original, start: first.Start, end: first.End, segments: spans}
 	framing := bb.CaptureWireSpan(start)

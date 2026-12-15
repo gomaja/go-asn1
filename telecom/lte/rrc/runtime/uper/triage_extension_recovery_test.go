@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/triage_extension_recovery_test.go; SHA-256 5ada59228785322c47c0a6469695c9a12488a7deb00ede4d6231aa869c3f5433.
+// Runtime source: runtime/uper/triage_extension_recovery_test.go; SHA-256 80335673b6fadb56cb2d95d2112876f20d6accc5fc985eea5825d9c708bfdfce.
 package uper
 
 import (
@@ -23,7 +23,7 @@ func TestKnownExtensionRecovery(t *testing.T) {
 				t.Fatal(err)
 			}
 			mark := parent.EnterComponent("Holder")
-			a := ExtensionAdditions{aligned: aligned, present: []bool{true, true}}
+			a := ExtensionAdditions{present: []bool{true, true}}
 			decoded, padding, err := decodeKnownAddition(&a, parent, 0, []byte{0x80}, func(child *BitBuffer) error {
 				if _, err := child.ReadBits(3); err != nil {
 					return err

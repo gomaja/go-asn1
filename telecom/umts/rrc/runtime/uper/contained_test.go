@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/contained_test.go; SHA-256 f7bdda9ce4982d0a54d1814af63f8e8a350900bfeec92c6666b29976e516157f.
+// Runtime source: runtime/uper/contained_test.go; SHA-256 5e0a375a2c4339fd711d28368162525e20b56db6fc2e8aea23824e26f660b9c6.
 package uper
 
 import (
@@ -140,25 +140,34 @@ func TestDeferWithoutError(t *testing.T) {
 	}
 }
 
-func TestContainedDecodingRequiresLog(t *testing.T) {
+func TestInvalidDecodeOptionsFailBeforeReading(t *testing.T) {
 	for _, options := range []DecodeOptions{
 		{ContainedDecoding: DeferOnError},
 		{ContainedDecoding: DeferAll, TrailingBitsTolerance: &ToleranceLog{}},
 		{ContainedDecoding: 7, Deferrals: &DeferralLog{}},
+		{ContainedBitsTolerance: &ContainedBitsPolicy{}},
+		{ContainedBitsTolerance: &ContainedBitsPolicy{Log: &ToleranceLog{}, MaxBits: -1}},
 	} {
-		bb := NewBitBufferFromBytes([]byte{0})
-		if err := bb.SetDecodeOptions(options); err != nil {
-			t.Fatal(err)
+		if err := ValidateDecodeOptions(options); !errors.Is(err, ErrInvalidValue) {
+			t.Errorf("validate %+v: %v", options, err)
 		}
-		if _, err := CaptureFinalBits(bb, "Root"); !errors.Is(err, ErrInvalidValue) {
-			t.Errorf("%+v: %v", options, err)
-		}
-		bits, _ := NewBitBufferFromBits([]byte{0}, 1)
-		if err := bits.SetDecodeOptions(options); err != nil {
-			t.Fatal(err)
-		}
-		if _, err := CaptureDeferredBits(bits, "Root"); !errors.Is(err, ErrInvalidValue) {
-			t.Errorf("deferred bits %+v: %v", options, err)
+		for _, width := range []int{1, 8} {
+			bb, err := NewBitBufferFromBits([]byte{0}, width)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := bb.SetDecodeOptions(options); !errors.Is(err, ErrInvalidValue) {
+				t.Errorf("set %+v: %v", options, err)
+			}
+			if _, err := bb.ReadBit(); !errors.Is(err, ErrInvalidValue) || bb.BitPos() != 0 {
+				t.Errorf("read after invalid %+v: pos=%d err=%v", options, bb.BitPos(), err)
+			}
+			if _, err := CaptureFinalBits(bb, "Root"); !errors.Is(err, ErrInvalidValue) {
+				t.Errorf("final %+v: %v", options, err)
+			}
+			if _, err := CaptureDeferredBits(bb, "Root"); !errors.Is(err, ErrInvalidValue) {
+				t.Errorf("deferred %+v: %v", options, err)
+			}
 		}
 	}
 }
