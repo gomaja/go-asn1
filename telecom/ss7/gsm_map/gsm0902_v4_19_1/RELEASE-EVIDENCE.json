@@ -2,13 +2,13 @@
   "format": 2,
   "development": false,
   "compiler": {
-    "commit": "f8fe699a5923b0dcc64ae370eecce35ce82dfb2e",
+    "commit": "3011d4d90d178c04cf64fb4576fa1cb780bf34b7",
     "dirty": false,
-    "binary_sha256": "cddb990e0455bba1258d5d095e18632905eea5d117b8d312756271f71148cb7b"
+    "binary_sha256": "a765fe506a9a7dae48bb42715ba00c27bdba4f9ea81e318cc843c0353fd2448c"
   },
   "checkout": {
-    "commit": "f8fe699a5923b0dcc64ae370eecce35ce82dfb2e",
-    "tree": "61fda236de514047bbd161971cbb08b7db7c63da",
+    "commit": "3011d4d90d178c04cf64fb4576fa1cb780bf34b7",
+    "tree": "08ba9e5e7cab6137289a07a4dfd4f8288c6d38f3",
     "dirty": false,
     "manifest_sha256": "d66440ad4fe8dbcbd9d907c36f894f6c1234c2c79700a5080e41612ea3d2779f"
   },
@@ -695,14 +695,14 @@
     {
       "path": "ber/linear_encoder.go",
       "mode": "0644",
-      "size": 13223,
-      "sha256": "78c9f10e7e831982b6b3a84e68d908b2d2401a818ea197448f33312c3d9aa08e"
+      "size": 13754,
+      "sha256": "b377f00182096c96277663857b2e5c90a337df6c0ecbce31a4bcba2603f3ac80"
     },
     {
       "path": "ber/linear_encoder_test.go",
       "mode": "0644",
-      "size": 7813,
-      "sha256": "887985cb0338fd95ab5606d379992e43b18ec739c4379d35a95363abc5abf931"
+      "size": 11077,
+      "sha256": "6e6fb33a215841112df4c5c49ea9ce1caf57d2b8111e07f893e3339fc232e25f"
     },
     {
       "path": "ber/map_profile.go",

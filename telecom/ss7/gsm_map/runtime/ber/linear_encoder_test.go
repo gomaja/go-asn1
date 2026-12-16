@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/linear_encoder_test.go; SHA-256 887985cb0338fd95ab5606d379992e43b18ec739c4379d35a95363abc5abf931.
+// Runtime source: runtime/ber/linear_encoder_test.go; SHA-256 6e6fb33a215841112df4c5c49ea9ce1caf57d2b8111e07f893e3339fc232e25f.
 package ber
 
 import (
@@ -247,5 +247,104 @@ func TestLinearEncoderResultCapacityBound(t *testing.T) {
 		if cap(encoded)-len(encoded) > 64 {
 			t.Fatalf("size %d: retained %d unused bytes", size, cap(encoded)-len(encoded))
 		}
+	}
+}
+
+func TestLinearEncoderRejectsIndefinitePrimitiveOverride(t *testing.T) {
+	// ITU-T X.690 (02/2021) §§8.1.3.2 a), 8.1.3.6: indefinite length requires a
+	// constructed encoding.
+	override := tag.Tag{Class: tag.ClassContextSpecific, Number: 1}
+	for _, tc := range []struct {
+		name string
+		emit func(*LinearEncoder)
+	}{
+		{"octet string", func(e *LinearEncoder) {
+			e.OverrideNextTag(override, true)
+			e.Append([]byte{0x04, 0x01, 0xaa})
+		}},
+		{"null", func(e *LinearEncoder) {
+			e.OverrideNextTag(override, true)
+			e.Append([]byte{0x05, 0x00})
+		}},
+		{"high-tag primitive", func(e *LinearEncoder) {
+			e.OverrideNextTag(override, true)
+			e.Append([]byte{0x1f, 0x20, 0x01, 0xaa})
+		}},
+		{"boolean helper", func(e *LinearEncoder) {
+			e.OverrideNextTag(override, true)
+			e.AppendBoolean(true, 0)
+		}},
+		{"nested outer indefinite override", func(e *LinearEncoder) {
+			e.OverrideNextTag(override, true)
+			e.OverrideNextTag(tag.Tag{Class: tag.ClassContextSpecific, Number: 2}, false)
+			e.Append([]byte{0x04, 0x01, 0xaa})
+		}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := EncodeLinear(func(e *LinearEncoder) error {
+				tc.emit(e)
+				return nil
+			})
+			if !errors.Is(err, ErrInvalidValue) || got != nil {
+				t.Fatalf("EncodeLinear = %x, %v; want nil, ErrInvalidValue", got, err)
+			}
+		})
+	}
+
+	// Controls: primitive definite override and constructed indefinite override
+	// (from both definite and already-indefinite constructed children) remain valid.
+	for _, tc := range []struct {
+		name       string
+		indefinite bool
+		child      []byte
+		want       []byte
+	}{
+		{"primitive definite", false, []byte{0x04, 0x01, 0xaa}, []byte{0x81, 0x01, 0xaa}},
+		{"constructed definite to indefinite", true, []byte{0x30, 0x03, 0x04, 0x01, 0xaa}, []byte{0xa1, 0x80, 0x04, 0x01, 0xaa, 0x00, 0x00}},
+		{"constructed indefinite to indefinite", true, []byte{0x30, 0x80, 0x04, 0x01, 0xaa, 0x00, 0x00}, []byte{0xa1, 0x80, 0x04, 0x01, 0xaa, 0x00, 0x00}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := EncodeLinear(func(e *LinearEncoder) error {
+				e.OverrideNextTag(override, tc.indefinite)
+				e.Append(tc.child)
+				return nil
+			})
+			if err != nil || !bytes.Equal(got, tc.want) {
+				t.Fatalf("EncodeLinear = %x, %v; want %x", got, err, tc.want)
+			}
+			if _, _, _, err := DecodeTLV(got); err != nil {
+				t.Fatalf("DecodeTLV(%x) = %v", got, err)
+			}
+		})
+	}
+}
+
+func TestLinearEncoderRejectsIndefiniteDERSetOverride(t *testing.T) {
+	// ITU-T X.690 (02/2021) §10.1: DER forbids indefinite length encodings.
+	override := tag.Tag{Class: tag.ClassContextSpecific, Number: 3}
+	setTag := tag.Tag{Class: tag.ClassUniversal, Number: tag.TagSet}
+	for _, tc := range []struct {
+		name  string
+		setOf bool
+	}{
+		{"DER SET", false},
+		{"DER SET OF", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := EncodeLinear(func(e *LinearEncoder) error {
+				e.OverrideNextTag(override, true)
+				var frame LinearFrame
+				if tc.setOf {
+					frame = e.BeginDERSetOf(setTag)
+				} else {
+					frame = e.BeginDERSet(setTag)
+				}
+				e.Append([]byte{0x02, 0x01, 0x01})
+				return e.End(frame)
+			})
+			if !errors.Is(err, ErrInvalidValue) || got != nil {
+				t.Fatalf("EncodeLinear = %x, %v; want nil, ErrInvalidValue", got, err)
+			}
+		})
 	}
 }

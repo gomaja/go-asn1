@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/linear_encoder.go; SHA-256 3410a8390d9b16b7d6eadb912682c07bcd0d09a42dd9e8bf94fdd02062dbdb73.
+// Runtime source: runtime/ber/linear_encoder.go; SHA-256 6efd4c634e92b064e88c4364a9c73e9d46030787dd68692ab12ff45d5dcaddc0.
 package ber
 
 import (
@@ -186,6 +186,12 @@ func (e *LinearEncoder) Append(encoded []byte) {
 		indefinite := e.nextIndefinite
 		e.hasNextTag = false
 		e.nextIndefinite = false
+		if indefinite && !t.Constructed {
+			// ITU-T X.690 (02/2021) §§8.1.3.2 a), 8.1.3.6: indefinite length
+			// is permitted only when the encoding is constructed.
+			e.err = fmt.Errorf("%w: indefinite length requires constructed encoding", ErrInvalidValue)
+			return
+		}
 		identifier, err := encodeTag(t)
 		if err != nil {
 			e.err = err

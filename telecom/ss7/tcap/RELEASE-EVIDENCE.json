@@ -2,13 +2,13 @@
   "format": 2,
   "development": false,
   "compiler": {
-    "commit": "f8fe699a5923b0dcc64ae370eecce35ce82dfb2e",
+    "commit": "3011d4d90d178c04cf64fb4576fa1cb780bf34b7",
     "dirty": false,
-    "binary_sha256": "c41a18a317784bed733e18428c9daf9488ac1ba1728c1a4b7648d21c01135e46"
+    "binary_sha256": "66a6bc79951dac477f96d7ef8158563eed159d30d837955e04956b1a9ee19bfb"
   },
   "checkout": {
-    "commit": "f8fe699a5923b0dcc64ae370eecce35ce82dfb2e",
-    "tree": "61fda236de514047bbd161971cbb08b7db7c63da",
+    "commit": "3011d4d90d178c04cf64fb4576fa1cb780bf34b7",
+    "tree": "08ba9e5e7cab6137289a07a4dfd4f8288c6d38f3",
     "dirty": false,
     "manifest_sha256": "0399c35fc068e0b9649495d976d477934ebac0877b516d62245da906c89bb9e7"
   },
@@ -585,14 +585,14 @@
     {
       "path": "ber/linear_encoder.go",
       "mode": "0644",
-      "size": 13022,
-      "sha256": "3410a8390d9b16b7d6eadb912682c07bcd0d09a42dd9e8bf94fdd02062dbdb73"
+      "size": 13553,
+      "sha256": "6efd4c634e92b064e88c4364a9c73e9d46030787dd68692ab12ff45d5dcaddc0"
     },
     {
       "path": "ber/linear_encoder_test.go",
       "mode": "0644",
-      "size": 7735,
-      "sha256": "149a2febba62ed3b364aa4b80d5661cea9315be95e050f515d5925e9233fecce"
+      "size": 10999,
+      "sha256": "3f92242d25763ec4bb8f95c992c4b9341ed4312dc75027f12661cc6a3159ad71"
     },
     {
       "path": "ber/misplaced_component_test.go",
@@ -1691,14 +1691,14 @@
     {
       "path": "ber/linear_encoder.go",
       "mode": "0644",
-      "size": 11837,
-      "sha256": "5da8ea2544f47d8ff7109e00305b486562a95b35087383495555e750df4ced15"
+      "size": 12110,
+      "sha256": "fd2df555a7f67ed2e3b0f529d1ae7b475ae0fcbcc6fa525b3b290741142ea594"
     },
     {
       "path": "ber/linear_encoder_test.go",
       "mode": "0644",
       "size": 5379,
-      "sha256": "ffc564b41f55d2fea8ebac256557842b3f6c995e945445c1fe1e11604d77bb2b"
+      "sha256": "898a34c2ed45964634f5870817984476b27b00d87f68c9ddd84268f168167f25"
     },
     {
       "path": "ber/misplaced_component_test.go",
@@ -2701,14 +2701,14 @@
     {
       "path": "runtime/ber/linear_encoder.go",
       "mode": "0644",
-      "size": 11837,
-      "sha256": "5da8ea2544f47d8ff7109e00305b486562a95b35087383495555e750df4ced15"
+      "size": 12110,
+      "sha256": "fd2df555a7f67ed2e3b0f529d1ae7b475ae0fcbcc6fa525b3b290741142ea594"
     },
     {
       "path": "runtime/ber/linear_encoder_test.go",
       "mode": "0644",
       "size": 5379,
-      "sha256": "ffc564b41f55d2fea8ebac256557842b3f6c995e945445c1fe1e11604d77bb2b"
+      "sha256": "898a34c2ed45964634f5870817984476b27b00d87f68c9ddd84268f168167f25"
     },
     {
       "path": "runtime/ber/misplaced_component_test.go",
