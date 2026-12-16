@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/linear_encoder.go; SHA-256 78c9f10e7e831982b6b3a84e68d908b2d2401a818ea197448f33312c3d9aa08e.
+// Runtime source: runtime/ber/linear_encoder.go; SHA-256 b377f00182096c96277663857b2e5c90a337df6c0ecbce31a4bcba2603f3ac80.
 package ber
 
 import (
@@ -149,6 +149,14 @@ func (e *LinearEncoder) BeginDERSetOf(t tag.Tag) LinearFrame {
 }
 
 func (e *LinearEncoder) beginSorted(t tag.Tag, setOf bool) LinearFrame {
+	if e.err != nil {
+		return LinearFrame{}
+	}
+	if e.hasNextTag && e.nextIndefinite {
+		// ITU-T X.690 (02/2021) §10.1: DER requires definite length.
+		e.err = fmt.Errorf("%w: DER requires definite length encoding", ErrInvalidValue)
+		return LinearFrame{}
+	}
 	frame := e.Begin(t)
 	if e.err != nil {
 		return frame
@@ -208,6 +216,12 @@ func (e *LinearEncoder) Append(encoded []byte) {
 		indefinite := e.nextIndefinite
 		e.hasNextTag = false
 		e.nextIndefinite = false
+		if indefinite && !t.Constructed {
+			// ITU-T X.690 (02/2021) §§8.1.3.2 a), 8.1.3.6: indefinite length
+			// is permitted only when the encoding is constructed.
+			e.err = fmt.Errorf("%w: indefinite length requires constructed encoding", ErrInvalidValue)
+			return
+		}
 		identifier, err := encodeTag(t)
 		if err != nil {
 			e.err = err

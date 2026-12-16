@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "gsm_map/RELEASE-EVIDENCE.json",
-      "sha256": "ae5dfeb3143cd3275a5e9b7b13528889529120bf2860ce4b8a76409d648ecbfb",
+      "sha256": "cb87add7c79c65eb1b1a9e93f9c7edc78f543c14fc7655a0034ed0edc901ff1a",
       "role": "evidence"
     },
     {
@@ -564,12 +564,12 @@
     },
     {
       "path": "gsm_map/runtime/ber/linear_encoder.go",
-      "sha256": "4659ce95bf2446af0ee8ee2fa430955672fd9df175abb2000fc18f4000b20cd3",
+      "sha256": "d6524b0cf0c2836cb60514d088d5756fd9c8c9f6e008bb58d5666095f3297fe0",
       "role": "runtime"
     },
     {
       "path": "gsm_map/runtime/ber/linear_encoder_test.go",
-      "sha256": "7821f48017a7597b614e0403c98de1af8358ac8ab033d5852c0136598700e019",
+      "sha256": "10c265b184ebebf4de70ac7aa97d00b204dfa0c9ac75ea697909fff33d0a0a52",
       "role": "runtime"
     },
     {
