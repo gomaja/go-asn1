@@ -14,12 +14,12 @@
     },
     {
       "path": "lpp/lppbroadcastdefinitions.go",
-      "sha256": "81a8f3ce308a1dec05832c3f8fddd1ed9a87a0c0be2324515796c567874833e1",
+      "sha256": "f68b23c349286cdbf88109bb70157ebaca59f99ec6f2aa5b87ed225e40a916f4",
       "role": "source"
     },
     {
       "path": "lpp/lpppdudefinitions.go",
-      "sha256": "8f7a3528db507ac047958f5f2a33e4dc0319d17247d9549f31b91b4934772fd1",
+      "sha256": "f39165aa7df8de0715012583a352645646d3e28af7f0e26b7f0caf1d222ba2e1",
       "role": "source"
     },
     {

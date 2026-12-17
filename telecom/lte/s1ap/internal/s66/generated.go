@@ -6233,7 +6233,7 @@ func (v *S1APPDU) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 	if isExtension {
 		return fmt.Errorf("%s extension choice %d not supported", "S1APPDU:", v.Choice)
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation; gen/codegen_aper.go:155
+	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation
 	if v.Choice < 1 {
 		return fmt.Errorf("choice index outside root")
 	}
@@ -6321,7 +6321,7 @@ func (v *S1APPDU) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 	if err != nil {
 		return err
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation; gen/codegen_aper.go:250
+	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation
 	if idx < 0 || idx >= int64(^uint(0)>>1) {
 		return fmt.Errorf("choice index exceeds host int")
 	}

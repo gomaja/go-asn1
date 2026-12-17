@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/time.go; SHA-256 643947ed644f6cbc7b5b17c915448011a15cc84a9d552a9723071ff401ae7a18.
+// Runtime source: runtime/time.go; SHA-256 88d84cf65d23f27682ec8be038aff65421a63223faac606c04fec49587ec2d90.
 package runtime
 
 import (
@@ -71,8 +71,8 @@ type GeneralizedTime struct{ text string }
 // rejects it. == compares lexical identity; Equal compares abstract values.
 type UTCTime struct{ text string }
 
-// timeFields holds the abstract value, excluding GeneralizedTime's decimal sign
-// and whole-hour offset spelling (X.680 (02/2021) §46.3 a) 2), §46.3 c)).
+// timeFields holds the parsed abstract value (X.680 (02/2021) §46.3; X.690
+// (02/2021) §11.7); accuracy and zone kind are preserved by runtime policy.
 type timeFields struct {
 	year, month, day, hour, minute, second int
 	unit                                   TimeUnit
@@ -147,6 +147,15 @@ func timeSyntaxError(kind, s string) error {
 	return fmt.Errorf("%w: %s %q", ErrTimeSyntax, kind, s)
 }
 
+// validLeapSecondUTC checks ITU-R TF.460-6 Annex 1 §§2.1–2.2 (referenced via
+// ISO 8601 and X.680 (02/2021) §46.3): a UTC positive leap second can occur
+// only at 23:59:60 UTC on the last day of a UTC month.
+func validLeapSecondUTC(year, month, day, hour, minute, offsetMinutes int) bool {
+	utcMinute := time.Date(year, time.Month(month), day, hour, minute-offsetMinutes, 0, 0, time.UTC)
+	lastDay := time.Date(utcMinute.Year(), utcMinute.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day()
+	return utcMinute.Hour() == 23 && utcMinute.Minute() == 59 && utcMinute.Day() == lastDay
+}
+
 // parseGeneralizedFields applies X.680 (02/2021) §46.3 a)–c):
 // YYYYMMDDhh[mm[ss]][(.|,)f+][Z|±hh[mm]].
 func parseGeneralizedFields(s string) (timeFields, error) {
@@ -178,6 +187,9 @@ func parseGeneralizedFields(s string) (timeFields, error) {
 	}
 	var ok bool
 	if f.zone, f.offset, ok = parseTimeZone(rest, true, true); !ok || !f.validRanges() {
+		return f, timeSyntaxError("GeneralizedTime", s)
+	}
+	if f.second == 60 && f.zone != TimeZoneLocal && !validLeapSecondUTC(f.year, f.month, f.day, f.hour, f.minute, f.offset) {
 		return f, timeSyntaxError("GeneralizedTime", s)
 	}
 	return f, nil
@@ -273,8 +285,8 @@ func (u UTCTime) Zone() (kind TimeZoneKind, offsetMinutes int) {
 }
 
 // Accuracy reports the least significant unit present and the number of
-// fraction digits applied to it. Both describe the accuracy of the value
-// (X.680 (02/2021) §46.2 a)–c)). It returns (0, 0) when the value is not set.
+// fraction digits applied to it (X.680 (02/2021) §46.3). Both are preserved
+// in Equal by runtime policy. It returns (0, 0) when the value is not set.
 func (g GeneralizedTime) Accuracy() (unit TimeUnit, fractionDigits int) {
 	if g.IsZero() {
 		return 0, 0
@@ -292,10 +304,10 @@ func (u UTCTime) Accuracy() (unit TimeUnit, fractionDigits int) {
 	return u.fields().unit, 0
 }
 
-// Equal compares abstract values: date, time, accuracy, zone kind and differential
-// (X.680 (02/2021) §46.2 a)–c)), ignoring decimal sign and whole-hour offset
-// spelling (§46.3 a) 2), c)). Canonical separately supplies the CER/DER form
-// (X.690 (02/2021) §11.7). Two unset values are equal.
+// Equal reports whether both carry the same abstract value (X.680 (02/2021)
+// §46.3; X.690 (02/2021) §11.7): decimal sign and whole-hour differential
+// spelling are normalized, while accuracy and zone kind are preserved by
+// runtime policy. Two unset values are equal.
 func (g GeneralizedTime) Equal(other GeneralizedTime) bool {
 	if g.IsZero() || other.IsZero() {
 		return g.IsZero() && other.IsZero()

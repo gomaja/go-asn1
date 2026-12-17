@@ -15,7 +15,7 @@ func TestPrepareBERReplayGeneratedMarkerUsesStrictTypedReturn(t *testing.T) {
 			state := &ReplayState{nodeCount: 1, eagerBaseline: eager}
 			node := &ReplayNode{state: state, original: []byte{4, 1, 'A'}}
 			state.root = node
-			state.same = func(any, *replayNodeComparisons) berValueComparison { return berValueDifferent }
+			state.setSame(func(any, *replayNodeComparisons) berValueComparison { return berValueDifferent })
 			if eager {
 				state.baselineNodes = map[*ReplayNode]*replayRecord{node: {}}
 			}
@@ -46,7 +46,7 @@ func TestPrepareBERReplayGeneratedMarkerWithLongLengthUsesTypedReturn(t *testing
 	node := &ReplayNode{state: state, original: []byte{4, 0x81, 1, 'A'}}
 	state.root = node
 	state.baselineNodes = map[*ReplayNode]*replayRecord{node: {}}
-	state.same = func(any, *replayNodeComparisons) berValueComparison { return berValueDifferent }
+	state.setSame(func(any, *replayNodeComparisons) berValueComparison { return berValueDifferent })
 	comparisonEncodes := 0
 	options, err := PrepareBERReplay(node, []EncodeOption{generatedEncodeMarker{}}, func(EncodeOption) ([]byte, error) {
 		comparisonEncodes++

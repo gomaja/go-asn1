@@ -8,7 +8,6 @@ import (
 	s03 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s03"
 	s04 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s04"
 	s05 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s05"
-	s06 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s06"
 	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	reflect "reflect"
@@ -222,87 +221,6 @@ func TestSelectedCellMeasurementResultNRENDCItemIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	t.Logf("union CellMeasurementResultNRENDCItemIEValue: 1 synthetic rows")
-}
-func TestSelectedCellTrafficTraceIEValue(t *testing.T) {
-	var absent *CellTrafficTraceIEValue
-	selectedAssert(t, absent)
-	v := CellTrafficTraceIEValue{}
-	selectedAssert(t, &v)
-	opaqueBudget, err := aper.BuildBudget()
-	if err != nil {
-		t.Fatal(err)
-	}
-	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
-	if err != nil {
-		t.Fatal(err)
-	}
-	v.isOpaque = true
-	v.opaque = opaque
-	if _, ok := v.Opaque(); !ok {
-		t.Fatal("opaque arm not selected")
-	}
-	selectedAssert(t, &v)
-	{
-		v := CellTrafficTraceIEValue{}
-		v.id = s00.ProtocolIEID(111)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s07.UEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := CellTrafficTraceIEValue{}
-		v.id = s00.ProtocolIEID(207)
-		selectedAssert(t, &v)
-		v.rowSgNBUEX2APID = new(s05.SgNBUEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := CellTrafficTraceIEValue{}
-		v.id = s00.ProtocolIEID(333)
-		selectedAssert(t, &v)
-		v.rowEUTRANTraceID = new(s00.EUTRANTraceID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := CellTrafficTraceIEValue{}
-		v.id = s00.ProtocolIEID(377)
-		selectedAssert(t, &v)
-		v.rowTraceCollectionEntityIPAddress = new(s06.TraceCollectionEntityIPAddress)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := CellTrafficTraceIEValue{}
-		v.id = s00.ProtocolIEID(376)
-		selectedAssert(t, &v)
-		v.rowPrivacyIndicator = new(s00.PrivacyIndicator)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := CellTrafficTraceIEValue{}
-		v.id = s00.ProtocolIEID(157)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s07.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union CellTrafficTraceIEValue: 6 synthetic rows")
 }
 func TestSelectedDeactivateTraceIEValue(t *testing.T) {
 	var absent *DeactivateTraceIEValue

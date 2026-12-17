@@ -19,7 +19,7 @@ func TestNewRealLargeDecimalWithoutTrailingZero(t *testing.T) {
 	}
 	var value runtime.Real
 	var err error
-	allocated, allocations := allocationCost(t, 5, func() { value, err = runtime.NewReal(10, mantissa, big.NewInt(0)) })
+	allocated, allocations := allocationCost(t, func() { value, err = runtime.NewReal(10, mantissa, big.NewInt(0)) })
 	if err != nil || value.Mantissa.Cmp(mantissa) != 0 || value.Exponent.Sign() != 0 {
 		t.Fatalf("NewReal: value=%#v err=%v", value, err)
 	}
@@ -39,7 +39,7 @@ func TestNewRealLargeDecimalWithOneTrailingZero(t *testing.T) {
 	}
 	var value runtime.Real
 	var err error
-	allocated, allocations := allocationCost(t, 5, func() { value, err = runtime.NewReal(10, mantissa, big.NewInt(0)) })
+	allocated, allocations := allocationCost(t, func() { value, err = runtime.NewReal(10, mantissa, big.NewInt(0)) })
 	if err != nil || value.Exponent.Cmp(big.NewInt(1)) != 0 || new(big.Int).Mul(value.Mantissa, big.NewInt(10)).Cmp(mantissa) != 0 {
 		t.Fatalf("NewReal: exponent=%v err=%v", value.Exponent, err)
 	}

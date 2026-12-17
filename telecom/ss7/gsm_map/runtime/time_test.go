@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/time_test.go; SHA-256 66244e9ecf29234d3ca5f072d00796a35d694d990a20224d0c40c0a9744deeb1.
+// Runtime source: runtime/time_test.go; SHA-256 0c132350020db7c8e9e257190c1041bfef8410372cd943fb0aa45ff193e0d450.
 package runtime
 
 import (
@@ -386,7 +386,27 @@ func oracleGeneralized(s string) bool {
 	if m[5] != "" && oracleNumber(m[5]) > 59 || m[6] != "" && oracleNumber(m[6]) > 60 {
 		return false
 	}
-	return oracleZone(m[8])
+	if !oracleZone(m[8]) {
+		return false
+	}
+	if m[6] == "60" && m[8] != "" {
+		offset := 0
+		if m[8] != "Z" {
+			offset = oracleNumber(m[8][1:3]) * 60
+			if len(m[8]) == 5 {
+				offset += oracleNumber(m[8][3:5])
+			}
+			if m[8][0] == '-' {
+				offset = -offset
+			}
+		}
+		utc := time.Date(oracleNumber(m[1]), time.Month(oracleNumber(m[2])), oracleNumber(m[3]), oracleNumber(m[4]), oracleNumber(m[5])-offset, 0, 0, time.UTC)
+		lastDay := time.Date(utc.Year(), utc.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day()
+		if utc.Hour() != 23 || utc.Minute() != 59 || utc.Day() != lastDay {
+			return false
+		}
+	}
+	return true
 }
 
 func oracleUTC(s string) bool {
@@ -688,4 +708,14 @@ func FuzzParseUTCTime(f *testing.F) {
 		f.Add(c.in)
 	}
 	f.Fuzz(func(t *testing.T, s string) { checkUTCTime(t, s) })
+}
+
+func TestTimeZoneRejectsNonSignPrefix(t *testing.T) {
+	// X.680 (02/2021) §§46.3(c), 47.3(c): a numeric zone starts with + or -.
+	if _, err := ParseGeneralizedTime("20260101000000x0100"); !errors.Is(err, ErrTimeSyntax) {
+		t.Errorf("GeneralizedTime zone without sign: %v", err)
+	}
+	if _, err := ParseUTCTime("260101000000x0100"); !errors.Is(err, ErrTimeSyntax) {
+		t.Errorf("UTCTime zone without sign: %v", err)
+	}
 }

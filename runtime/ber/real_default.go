@@ -41,10 +41,20 @@ func RealEqualsDERDefault(value runtime.Real, defaultDER string) (bool, error) {
 		leftTwo.Cmp(rightTwo) == 0 && leftFive.Cmp(rightFive) == 0, nil
 }
 
+// realFactorDivisionHook is nil outside unit tests; when set by a test in this
+// package, it counts every big.Int QuoRem executed inside RealEqualsDERDefault.
+var realFactorDivisionHook func()
+
 func realFactors(value runtime.Real) (*big.Int, *big.Int, *big.Int) {
+	mantissa, two, five, _ := realFactorsWithDivisions(value)
+	return mantissa, two, five
+}
+
+func realFactorsWithDivisions(value runtime.Real) (*big.Int, *big.Int, *big.Int, int) {
 	mantissa := new(big.Int).Set(value.Mantissa)
 	two := new(big.Int).Set(value.Exponent)
 	five := new(big.Int)
+	divisions := 0
 	if value.Base == 10 {
 		five.Set(value.Exponent)
 	}
@@ -67,6 +77,10 @@ func realFactors(value runtime.Real) (*big.Int, *big.Int, *big.Int) {
 		remainder := new(big.Int)
 		for i := len(powers); i > 0; {
 			i--
+			divisions++
+			if realFactorDivisionHook != nil {
+				realFactorDivisionHook()
+			}
 			quotient.QuoRem(abs, powers[i], remainder)
 			if remainder.Sign() != 0 {
 				continue
@@ -79,5 +93,5 @@ func realFactors(value runtime.Real) (*big.Int, *big.Int, *big.Int) {
 			mantissa.Neg(mantissa)
 		}
 	}
-	return mantissa, two, five
+	return mantissa, two, five, divisions
 }

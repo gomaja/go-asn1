@@ -9,11 +9,10 @@ import (
 // allocationCost measures a fixed number of calls after warming f once. Tests
 // using it must run serially: MemStats counts allocations for the whole process.
 // One P also keeps background work from running alongside the measured calls.
-func allocationCost(t testing.TB, runs int, f func()) (bytes, allocs uint64) {
+func allocationCost(t testing.TB, f func()) (bytes, allocs uint64) {
+	const runs = 5
+
 	t.Helper()
-	if runs < 1 {
-		t.Fatal("allocation measurement needs at least one call")
-	}
 	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(1))
 	f()
 	var before, after runtime.MemStats
@@ -28,7 +27,8 @@ func allocationCost(t testing.TB, runs int, f func()) (bytes, allocs uint64) {
 
 // minimumTime is the fallback for scans whose repeated work does not allocate.
 // Five independent batches reduce interference from scheduling and concurrent
-// host load; each batch uses the same number of calls, independent of its time.
+// host load. Every measured batch must span at least 50 ms: a calibration
+// pause must not let later samples fall below a coarse clock's resolution.
 // Prefer allocationCost wherever the regression increases allocated memory.
 func minimumTime(t testing.TB, f func()) time.Duration {
 	t.Helper()
@@ -37,28 +37,26 @@ func minimumTime(t testing.TB, f func()) time.Duration {
 }
 
 func minimumTimeSamples(f func(), now func() time.Time) time.Duration {
+	const maxBatch = 1 << 24
 	f()
 	calls := 1
-	for calls < 1_000_000 {
-		start := now()
-		for range calls {
-			f()
-		}
-		if now().Sub(start) >= 5*time.Millisecond {
-			break
-		}
-		calls *= 2
-	}
 	var minimum time.Duration
-	for sample := range 5 {
+	for sample := 0; sample < 5; {
 		start := now()
 		for range calls {
 			f()
 		}
 		elapsed := now().Sub(start)
-		if sample == 0 || elapsed < minimum {
-			minimum = elapsed
+		if elapsed < 50*time.Millisecond && calls < maxBatch {
+			calls *= 2
+			continue
 		}
+		// Batches can grow between samples, so compare per-call durations.
+		perCall := elapsed / time.Duration(calls)
+		if sample == 0 || perCall < minimum {
+			minimum = perCall
+		}
+		sample++
 	}
-	return max(time.Nanosecond, minimum/time.Duration(calls))
+	return max(time.Nanosecond, minimum)
 }

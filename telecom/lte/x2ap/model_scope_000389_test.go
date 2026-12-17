@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
+	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
 )
 
-func cellTrafficTraceIEFieldfreshMust(value s08.CellTrafficTraceIEField, err error) s08.CellTrafficTraceIEField {
+func cellTrafficTraceIEFieldfreshMust(value s07.CellTrafficTraceIEField, err error) s07.CellTrafficTraceIEField {
 	if err != nil {
 		panic(err)
 	}

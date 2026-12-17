@@ -340,7 +340,7 @@ func TestViolationLogConcurrentIdempotency(t *testing.T) {
 func TestBERUTF8ReportsLinearCost(t *testing.T) {
 	var baseline int64
 	for _, size := range []int{128, 512, 2048, 8192} {
-		wire := mustEncode(t)(EncodeUTF8String(string(bytes.Repeat([]byte{255}, size))))
+		wire := mustEncode(t)(EncodeTLV(tag.Tag{Number: tag.TagUTF8String}, bytes.Repeat([]byte{255}, size)))
 		operation := func() {
 			var reports ViolationLog
 			options, finish := StageDecodeReports([]DecodeOption{WithConstraintTolerance(&reports), WithDiagnosticLimits(DiagnosticLimits{MaxRecords: size})})
@@ -355,7 +355,7 @@ func TestBERUTF8ReportsLinearCost(t *testing.T) {
 				t.Fatal("malformed octets collapsed or duplicated")
 			}
 		}
-		allocated, _ := allocationCost(t, 5, operation)
+		allocated, _ := allocationCost(t, operation)
 		// Repeated scans can be quadratic without allocating more memory.
 		elapsed := minimumTime(t, operation)
 		if baseline == 0 {
@@ -385,5 +385,54 @@ func TestBERUTF8ReportOffsets(t *testing.T) {
 	}
 	if !reflect.DeepEqual(offsets, []int{6, 8, 9}) {
 		t.Fatalf("offsets %v", offsets)
+	}
+}
+
+// TestFailedChildStageRollsBackLedger guards M1: a rolled-back child stage
+// must restore provisional reports and diagnostic budget for later siblings
+// or opaque qualification.
+func TestFailedChildStageRollsBackLedger(t *testing.T) {
+	wire := structureWire(t, "0c01ff")
+	var reports ViolationLog
+	parent, parentFinish := StageDecodeReports([]DecodeOption{
+		WithConstraintTolerance(&reports),
+		WithDiagnosticLimits(DiagnosticLimits{MaxRecords: 1}),
+	})
+	parent = TrackBERForm(parent)
+	if err := ValidateBERElement(wire, parent...); err != nil {
+		t.Fatal(err)
+	}
+	// Speculative child stage upgrades the provisional entry to "trial", then fails.
+	child, childFinish := StageDecodeReports(ChildDecodeOptions(parent, "trial"))
+	if _, _, err := DecodeString(wire, tag.TagUTF8String, child...); err != nil {
+		t.Fatal(err)
+	}
+	childFinish(false)
+	// Opaque qualification on the parent must still see the provisional entry
+	// and succeed within the MaxRecords=1 budget.
+	MarkPreflightOpaque(parent, "payload", wire, len(wire))
+	parentFinish(true)
+	got := reports.Snapshot()
+	if len(got) != 1 || got[0].Path != "payload" {
+		t.Fatalf("reports after child rollback = %+v, want 1 record at payload", got)
+	}
+
+	// Also verify a failed child's brand-new record frees its MaxRecords=1 slot.
+	var budgetReports ViolationLog
+	p2, p2Finish := StageDecodeReports([]DecodeOption{
+		WithConstraintTolerance(&budgetReports),
+		WithDiagnosticLimits(DiagnosticLimits{MaxRecords: 1}),
+	})
+	c2, c2Finish := StageDecodeReports(ChildDecodeOptions(p2, "failed"))
+	if err := CheckDecodedValue(c2, "", "(0)", "1"); err != nil {
+		t.Fatal(err)
+	}
+	c2Finish(false)
+	if err := CheckDecodedValue(p2, "kept", "(0)", "2"); err != nil {
+		t.Fatalf("sibling after rolled-back child failed budget: %v", err)
+	}
+	p2Finish(true)
+	if got := budgetReports.Snapshot(); len(got) != 1 || got[0].Path != "kept" {
+		t.Fatalf("budgetReports = %+v, want 1 record at kept", got)
 	}
 }

@@ -906,7 +906,7 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("SeNBModificationRequestAcknowledge", func(t *testing.T) {
-		var fields s11.SeNBModificationRequestAcknowledgeIEContainer
+		var fields s10.SeNBModificationRequestAcknowledgeIEContainer
 		v0, _, err0 := s11.SeNBModificationRequestAcknowledgeIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
@@ -1603,7 +1603,7 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 		fields = append(fields, sgNBReleaseRequestIEFieldfreshMust(s11.SgNBReleaseRequestIEs().Cause().New(v1.Value)))
 		body := sgNBReleaseRequestfreshMust(s15.NewSgNBReleaseRequest(fields))
-		env := initiatingMessagefreshMust(s16.MeNBinitiatedSgNBReleaseProcedure().Initiating().Build(body))
+		env := initiatingMessagefreshMust(s15.MeNBinitiatedSgNBReleaseProcedure().Initiating().Build(body))
 		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
 		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
@@ -1626,8 +1626,8 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 			t.Fatal(err1)
 		}
 		fields = append(fields, sgNBReleaseRequestAcknowledgeIEFieldfreshMust(s12.SgNBReleaseRequestAcknowledgeIEs().SgNBUEX2APID().New(v1.Value)))
-		body := sgNBReleaseRequestAcknowledgefreshMust(s16.NewSgNBReleaseRequestAcknowledge(fields))
-		env := successfulOutcomefreshMust(s16.MeNBinitiatedSgNBReleaseProcedure().Successful().Build(body))
+		body := sgNBReleaseRequestAcknowledgefreshMust(s15.NewSgNBReleaseRequestAcknowledge(fields))
+		env := successfulOutcomefreshMust(s15.MeNBinitiatedSgNBReleaseProcedure().Successful().Build(body))
 		pdu := x2APPDUfreshMust(s16.NewX2APPDUSuccessfulOutcome(env))
 		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
@@ -1656,7 +1656,7 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 		fields = append(fields, sgNBReleaseRequestRejectIEFieldfreshMust(s08.SgNBReleaseRequestRejectIEs().Cause().New(v2.Value)))
 		body := sgNBReleaseRequestRejectfreshMust(s10.NewSgNBReleaseRequestReject(fields))
-		env := unsuccessfulOutcomefreshMust(s16.MeNBinitiatedSgNBReleaseProcedure().Unsuccessful().Build(body))
+		env := unsuccessfulOutcomefreshMust(s15.MeNBinitiatedSgNBReleaseProcedure().Unsuccessful().Build(body))
 		pdu := x2APPDUfreshMust(s16.NewX2APPDUUnsuccessfulOutcome(env))
 		report, err := s16.ValidateMessage(&pdu)
 		if err != nil || len(report.Issues) != 0 {
@@ -1684,7 +1684,7 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 			t.Fatal(err2)
 		}
 		fields = append(fields, sgNBReleaseRequiredIEFieldfreshMust(s12.SgNBReleaseRequiredIEs().Cause().New(v2.Value)))
-		body := sgNBReleaseRequiredfreshMust(s16.NewSgNBReleaseRequired(fields))
+		body := sgNBReleaseRequiredfreshMust(s15.NewSgNBReleaseRequired(fields))
 		env := initiatingMessagefreshMust(s16.SgNBinitiatedSgNBReleaseProcedure().Initiating().Build(body))
 		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))
 		report, err := s16.ValidateMessage(&pdu)
@@ -2541,27 +2541,27 @@ func TestEveryProcedureFreshConstruction(t *testing.T) {
 		}
 	})
 	t.Run("CellTrafficTrace", func(t *testing.T) {
-		var fields s08.CellTrafficTraceIEContainer
-		v0, _, err0 := s08.CellTrafficTraceIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		var fields s07.CellTrafficTraceIEContainer
+		v0, _, err0 := s07.CellTrafficTraceIEs().MeNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err0 != nil {
 			t.Fatal(err0)
 		}
-		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s08.CellTrafficTraceIEs().MeNBUEX2APID().New(v0.Value)))
-		v1, _, err1 := s08.CellTrafficTraceIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
+		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s07.CellTrafficTraceIEs().MeNBUEX2APID().New(v0.Value)))
+		v1, _, err1 := s07.CellTrafficTraceIEs().SgNBUEX2APID().Codec().DecodeAPER(freshHex("0000"))
 		if err1 != nil {
 			t.Fatal(err1)
 		}
-		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s08.CellTrafficTraceIEs().SgNBUEX2APID().New(v1.Value)))
-		v2, _, err2 := s08.CellTrafficTraceIEs().EUTRANTraceID().Codec().DecodeAPER(freshHex("0000000000000000"))
+		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s07.CellTrafficTraceIEs().SgNBUEX2APID().New(v1.Value)))
+		v2, _, err2 := s07.CellTrafficTraceIEs().EUTRANTraceID().Codec().DecodeAPER(freshHex("0000000000000000"))
 		if err2 != nil {
 			t.Fatal(err2)
 		}
-		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s08.CellTrafficTraceIEs().EUTRANTraceID().New(v2.Value)))
-		v3, _, err3 := s08.CellTrafficTraceIEs().TraceCollectionEntityIPAddress().Codec().DecodeAPER(freshHex("000000"))
+		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s07.CellTrafficTraceIEs().EUTRANTraceID().New(v2.Value)))
+		v3, _, err3 := s07.CellTrafficTraceIEs().TraceCollectionEntityIPAddress().Codec().DecodeAPER(freshHex("000000"))
 		if err3 != nil {
 			t.Fatal(err3)
 		}
-		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s08.CellTrafficTraceIEs().TraceCollectionEntityIPAddress().New(v3.Value)))
+		fields = append(fields, cellTrafficTraceIEFieldfreshMust(s07.CellTrafficTraceIEs().TraceCollectionEntityIPAddress().New(v3.Value)))
 		body := cellTrafficTracefreshMust(s15.NewCellTrafficTrace(fields))
 		env := initiatingMessagefreshMust(s15.CellTrafficTraceProcedure().Initiating().Build(body))
 		pdu := x2APPDUfreshMust(s16.NewX2APPDUInitiatingMessage(env))

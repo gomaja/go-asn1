@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 	"time"
+	_ "time/tzdata"
 )
 
 type timeExample struct {
@@ -75,7 +76,7 @@ var invalidTimes = []struct {
 	in  string
 }{
 	{false, "20260101240000Z"},     // §46.2 a) excludes midnight at the end of a day
-	{false, "20261231235960Z"},     // leap second: decision D4
+	{false, "20261231235961Z"},     // ISO 8601 permits 60, but never 61
 	{false, "20260101120000.Z"},    // decimal sign without digits
 	{false, "20260101120000z"},     // §46.3 b) upper-case Z
 	{false, "20260230120000Z"},     // no 30 February
@@ -379,10 +380,30 @@ func oracleGeneralized(s string) bool {
 	if !oracleDate(oracleNumber(m[1]), oracleNumber(m[2]), oracleNumber(m[3])) || oracleNumber(m[4]) > 23 {
 		return false
 	}
-	if m[5] != "" && oracleNumber(m[5]) > 59 || m[6] != "" && oracleNumber(m[6]) > 59 {
+	if m[5] != "" && oracleNumber(m[5]) > 59 || m[6] != "" && oracleNumber(m[6]) > 60 {
 		return false
 	}
-	return oracleZone(m[8])
+	if !oracleZone(m[8]) {
+		return false
+	}
+	if m[6] == "60" && m[8] != "" {
+		offset := 0
+		if m[8] != "Z" {
+			offset = oracleNumber(m[8][1:3]) * 60
+			if len(m[8]) == 5 {
+				offset += oracleNumber(m[8][3:5])
+			}
+			if m[8][0] == '-' {
+				offset = -offset
+			}
+		}
+		utc := time.Date(oracleNumber(m[1]), time.Month(oracleNumber(m[2])), oracleNumber(m[3]), oracleNumber(m[4]), oracleNumber(m[5])-offset, 0, 0, time.UTC)
+		lastDay := time.Date(utc.Year(), utc.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day()
+		if utc.Hour() != 23 || utc.Minute() != 59 || utc.Day() != lastDay {
+			return false
+		}
+	}
+	return true
 }
 
 func oracleUTC(s string) bool {
@@ -456,13 +477,22 @@ func checkGeneralizedTime(t *testing.T, s string) {
 		if !errors.Is(err, ErrNoCanonicalTime) || g.IsCanonical() {
 			t.Fatalf("%q: local time canonicalised to %q", s, c)
 		}
-		if _, err := g.Time(); !errors.Is(err, ErrLocalTime) {
+		want := ErrLocalTime
+		if reGeneralized.FindStringSubmatch(s)[6] == "60" {
+			want = ErrTimeRange
+		}
+		if _, err := g.Time(); !errors.Is(err, want) {
 			t.Fatalf("%q: local Time() = %v", s, err)
 		}
 		return
 	}
 	if err != nil {
 		y := exactInstant(s)
+		// A leap second belongs to its containing minute. Counting it as the
+		// following minute would incorrectly admit the year-0000 boundary.
+		if reGeneralized.FindStringSubmatch(s)[6] == "60" {
+			y = exactInstant(s[:12] + "59" + s[14:])
+		}
 		lo := new(big.Rat).SetInt64(time.Date(0, 1, 1, 0, 0, 0, 0, time.UTC).Unix())
 		hi := new(big.Rat).SetInt64(time.Date(10000, 1, 1, 0, 0, 0, 0, time.UTC).Unix())
 		if !errors.Is(err, ErrNoCanonicalTime) || y.Cmp(lo) >= 0 && y.Cmp(hi) < 0 {
@@ -472,6 +502,9 @@ func checkGeneralizedTime(t *testing.T, s string) {
 	}
 	if !reDERGeneralized.MatchString(c.String()) || !oracleGeneralized(c.String()) {
 		t.Fatalf("%q: canonical %q violates X.690 §11.7", s, c)
+	}
+	if reGeneralized.FindStringSubmatch(s)[6] == "60" && c.String()[12:14] != "60" {
+		t.Fatalf("%q: canonical %q lost the leap second", s, c)
 	}
 	if exactInstant(s).Cmp(exactInstant(c.String())) != 0 {
 		t.Fatalf("%q: canonical %q is a different instant", s, c)
@@ -483,6 +516,12 @@ func checkGeneralizedTime(t *testing.T, s string) {
 		t.Fatalf("%q: IsCanonical() = %v, canonical %q", s, g.IsCanonical(), c)
 	}
 	inst, err := g.Time()
+	if reGeneralized.FindStringSubmatch(s)[6] == "60" {
+		if !errors.Is(err, ErrTimeRange) || !strings.Contains(err.Error(), "leap second") {
+			t.Fatalf("%q: leap second conversion = %v, %v", s, inst, err)
+		}
+		return
+	}
 	if err != nil {
 		t.Fatalf("%q: Time: %v", s, err)
 	}
@@ -537,7 +576,10 @@ func checkUTCTime(t *testing.T, s string) {
 	}
 	if g, err := time.Parse(layout, s); err == nil {
 		if g.Year() >= 2050 && g.Year() <= 2068 {
-			g = g.AddDate(-100, 0, 0)
+			// Shift the century at the parsed offset. A local zone can use a
+			// different offset for the same wall clock a century earlier.
+			_, offset := g.Zone()
+			g = time.Date(g.Year()-100, g.Month(), g.Day(), g.Hour(), g.Minute(), g.Second(), g.Nanosecond(), time.FixedZone("", offset))
 		}
 		if !g.Equal(inst) {
 			t.Fatalf("%q: time.Parse=%v, Time()=%v", s, g, inst)
@@ -631,10 +673,29 @@ func FuzzParseGeneralizedTime(f *testing.F) {
 	for _, c := range invalidTimes {
 		f.Add(c.in)
 	}
+	for _, text := range []string{"20161231235960Z", "20161231235960.500Z", "00000101005960+0100", "00000101000060+0001", "99991231235960Z"} {
+		f.Add(text)
+	}
 	f.Fuzz(func(t *testing.T, s string) { checkGeneralizedTime(t, s) })
 }
 
+// checkUTCTime's cross-check with time.Parse shifts 2050–2068 back a century.
+// The shift must keep the parsed offset: Europe/Paris is on +0200 in June 2050
+// but had no summer time in 1950, so shifting in the local zone moved the
+// instant by an hour.
+func TestUTCTimeOracleKeepsParsedOffset(t *testing.T) {
+	paris, err := time.LoadLocation("Europe/Paris")
+	if err != nil {
+		t.Fatal(err)
+	}
+	saved := time.Local
+	time.Local = paris
+	defer func() { time.Local = saved }()
+	checkUTCTime(t, "500601003000+0200")
+}
+
 func FuzzParseUTCTime(f *testing.F) {
+	f.Add("500601003000+0200") // offset kept across the century shift, whatever the local zone
 	for _, e := range timeExamples {
 		if e.utc {
 			f.Add(e.in)

@@ -1,11 +1,11 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/external.go; SHA-256 e2c8798ead4ddd0a812600b1a2241ca134ba8ba6cdbce828b8008426ef6bd910.
+// Runtime source: runtime/external.go; SHA-256 d4e97fad36f7c8264b35788cad1a40e855725a6ecf9736f212da56619ac38d4f.
 package runtime
 
 import (
+	"bytes"
 	"math/big"
-	"reflect"
 )
 
 // ExternalEncoding selects the X.690 (02/2021) §8.18 encoding alternative.
@@ -56,9 +56,37 @@ func (e *External) RememberBER(wire []byte) {
 	e.originalBER = append([]byte(nil), wire...)
 }
 
+func (e External) equalFields(other *External) bool {
+	if other == nil || e.DirectReference != other.DirectReference || e.Encoding != other.Encoding {
+		return false
+	}
+	if (e.IndirectReference == nil) != (other.IndirectReference == nil) ||
+		(e.IndirectReference != nil && e.IndirectReference.Cmp(other.IndirectReference) != 0) {
+		return false
+	}
+	if (e.DataValueDescriptor == nil) != (other.DataValueDescriptor == nil) ||
+		(e.DataValueDescriptor != nil && *e.DataValueDescriptor != *other.DataValueDescriptor) {
+		return false
+	}
+	if e.SingleASN1Type.Class != other.SingleASN1Type.Class ||
+		e.SingleASN1Type.Tag != other.SingleASN1Type.Tag ||
+		e.SingleASN1Type.Constructed != other.SingleASN1Type.Constructed ||
+		!bytes.Equal(e.SingleASN1Type.Bytes, other.SingleASN1Type.Bytes) {
+		return false
+	}
+	if !bytes.Equal(e.OctetAligned, other.OctetAligned) {
+		return false
+	}
+	if e.Arbitrary.BitLength != other.Arbitrary.BitLength ||
+		!bytes.Equal(e.Arbitrary.Bytes, other.Arbitrary.Bytes) {
+		return false
+	}
+	return true
+}
+
 // UnchangedBER returns the original BER if no typed field was modified.
 func (e External) UnchangedBER() []byte {
-	if e.originalFields != nil && reflect.DeepEqual(e.fieldsCopy(), *e.originalFields) {
+	if e.originalFields != nil && e.equalFields(e.originalFields) {
 		return append([]byte(nil), e.originalBER...)
 	}
 	return nil

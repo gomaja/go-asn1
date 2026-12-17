@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/restricted_string.go; SHA-256 8ed4a64c91f42b82de1157ab7463032e85753d3863cc60ab3bc24989c15915c3.
+// Runtime source: runtime/ber/restricted_string.go; SHA-256 539e33522b572cccfb1454695532641bef3c6091a8052f976f9ddac86333dadd.
 package ber
 
 import (
@@ -8,6 +8,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime"
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime/tag"
 )
 
@@ -61,7 +62,6 @@ func isCheckedRestrictedString(number int) bool {
 	if number < tag.TagNumericString || number > tag.TagBMPString {
 		return false
 	}
-
 	return isAlphabetString(number) || number == tag.TagBMPString || number == tag.TagUniversalString || number == tag.TagUTCTime || number == tag.TagGeneralizedTime
 }
 
@@ -70,12 +70,13 @@ func isCheckedRestrictedString(number int) bool {
 // another restricted-string root, so a scan needs only one local state;
 // no frame fields or concatenation buffer are needed.
 type restrictedStringState struct {
-	number   int
-	scalar   uint32
-	pending  byte
-	invalid  bool
-	clock    restrictedTimeSyntax
-	controls stringControlState
+	number         int
+	scalar         uint32
+	pending        byte
+	invalid        bool
+	controlInvalid bool
+	clock          restrictedTimeSyntax
+	controls       stringControlState
 }
 
 func (s *restrictedStringState) consume(contents []byte) {
@@ -95,9 +96,8 @@ func (s *restrictedStringState) consume(contents []byte) {
 				// §§7 a), 8 exclude permanently reserved noncharacters; BMP ends at U+FFFD.
 				if s.scalar > utf8.MaxRune || !validUCSCharacter(rune(s.scalar)) || s.number == tag.TagBMPString && s.scalar > 0xfffd {
 					s.invalid = true
-				}
-				if s.controls.consume(s.number, rune(s.scalar)) {
-					s.invalid = true
+				} else if s.controls.consume(s.number, rune(s.scalar)) {
+					s.controlInvalid = true
 				}
 				s.scalar, s.pending = 0, 0
 			}
@@ -106,8 +106,11 @@ func (s *restrictedStringState) consume(contents []byte) {
 		s.clock.consume(contents)
 	default:
 		for _, b := range contents {
-			if !alphabetOctet(s.number, b) || s.number == tag.TagIA5String && s.controls.consume(s.number, rune(b)) {
+			if !alphabetOctet(s.number, b) {
 				s.invalid = true
+			}
+			if s.number == tag.TagIA5String && s.controls.consume(s.number, rune(b)) {
+				s.controlInvalid = true
 			}
 		}
 	}
@@ -124,9 +127,12 @@ func (s *restrictedStringState) finish() error {
 			return fmt.Errorf("%w: %s", ErrInvalidValue, alphabetRule(s.number))
 		}
 	}
+	if s.controlInvalid {
+		return invalidStringControl(s.number)
+	}
 	if s.number == tag.TagUTCTime || s.number == tag.TagGeneralizedTime {
 		if !s.clock.valid(s.number == tag.TagUTCTime) {
-			return fmt.Errorf("%w: invalid time syntax (X.680 (02/2021) §§46.3, 47.3; X.690 (02/2021) §8.25)", ErrInvalidValue)
+			return fmt.Errorf("%w: %w: invalid time syntax (X.680 (02/2021) §§46.3, 47.3; X.690 (02/2021) §8.25)", ErrInvalidValue, runtime.ErrTimeSyntax)
 		}
 	}
 	return nil
@@ -147,6 +153,7 @@ type restrictedTimeSyntax struct {
 	zone          [4]byte
 	count         byte
 	zoneCount     byte
+	zoneSign      byte
 	phase         byte // 0 calendar, 1 fraction, 2 differential, 3 Z, 4 invalid
 	fraction      bool
 	fractionDigit bool
@@ -192,6 +199,7 @@ func (s *restrictedTimeSyntax) consume(contents []byte) {
 			s.phase = 3
 		case '+', '-':
 			s.phase = 2
+			s.zoneSign = b
 		default:
 			s.phase = 4
 		}
@@ -246,14 +254,33 @@ func (s *restrictedTimeSyntax) valid(utc bool) bool {
 	if day > time.Date(year, time.Month(month+1), 0, 0, 0, 0, 0, time.UTC).Day() {
 		return false
 	}
+	offsetMinutes := 0
 	if s.phase == 2 {
 		if s.zoneCount != 4 && (utc || s.zoneCount != 2) {
 			return false
 		}
-		if timeDigitPair(s.zone[0], s.zone[1]) > 23 {
+		zoneHours := timeDigitPair(s.zone[0], s.zone[1])
+		if zoneHours > 23 {
 			return false
 		}
-		if s.zoneCount == 4 && timeDigitPair(s.zone[2], s.zone[3]) > 59 {
+		zoneMins := 0
+		if s.zoneCount == 4 {
+			zoneMins = timeDigitPair(s.zone[2], s.zone[3])
+			if zoneMins > 59 {
+				return false
+			}
+		}
+		offsetMinutes = zoneHours*60 + zoneMins
+		if s.zoneSign == '-' {
+			offsetMinutes = -offsetMinutes
+		}
+	}
+	if !utc && second == 60 && (s.phase == 2 || s.phase == 3) {
+		// ITU-R TF.460-6 Annex 1 §§2.1–2.2: a UTC positive leap second occurs
+		// only at 23:59:60 UTC on the last day of a UTC month.
+		utcMin := time.Date(year, time.Month(month), day, hour, minute-offsetMinutes, 0, 0, time.UTC)
+		lastDay := time.Date(utcMin.Year(), utcMin.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day()
+		if utcMin.Hour() != 23 || utcMin.Minute() != 59 || utcMin.Day() != lastDay {
 			return false
 		}
 	}

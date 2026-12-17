@@ -116,6 +116,20 @@ func DecodeExternalValue(value []byte, options ...DecodeOption) (runtime.Externa
 		if innerLen != len(choice) {
 			return result, ErrExtraData
 		}
+		if form := decodeFormState(options); isSliceValidatedInFormRoot(form, choice, ConstraintToleranceEnabled(options)) {
+			qualifyOpaquePreflightReports(options, "single-ASN1-type", choice, len(choice))
+		} else {
+			staged, commit := StageDecodeReports(options)
+			// Use an isolated form state for standalone inner validation so a
+			// failed DecodeExternal call never marks a caller-retained tracker.
+			isolated := append(staged[:len(staged):len(staged)], berFormOption{state: new(berFormState)})
+			if err := validateBERElement(choice, isolated, false); err != nil {
+				commit(false)
+				return result, err
+			}
+			qualifyOpaquePreflightReports(isolated, "single-ASN1-type", choice, len(choice))
+			commit(true)
+		}
 		result.Encoding = runtime.ExternalSingleASN1Type
 		result.SingleASN1Type = runtime.RawValue{Bytes: append([]byte(nil), choice...)}
 	case 1:
@@ -163,6 +177,11 @@ func encodeExternal(value runtime.External, der bool, options ...EncodeOption) (
 	}
 	if !der && BERReplayEnabled(options) {
 		if original := value.UnchangedBER(); original != nil {
+			if value.Encoding == runtime.ExternalSingleASN1Type {
+				if err := ValidateBEROpaqueElement(value.SingleASN1Type.Bytes, "single-ASN1-type", options...); err != nil {
+					return nil, err
+				}
+			}
 			return original, nil
 		}
 	}
@@ -194,11 +213,15 @@ func encodeExternal(value runtime.External, der bool, options ...EncodeOption) (
 			return nil, err
 		}
 		inner := value.SingleASN1Type.Bytes
-		if err := ValidateBERElement(inner, encodingStructureOption(inner)); err != nil {
-			return nil, err
-		}
 		if der {
+			if err := ValidateBERElement(inner, encodingStructureOption(inner)); err != nil {
+				return nil, err
+			}
 			if err := ValidateDEREncodedElement(inner); err != nil {
+				return nil, err
+			}
+		} else {
+			if err := ValidateBEROpaqueElement(inner, "single-ASN1-type", options...); err != nil {
 				return nil, err
 			}
 		}

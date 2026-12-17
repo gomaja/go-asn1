@@ -74,12 +74,19 @@ func TestUTF8StringToleranceRetainsOctets(t *testing.T) {
 					if n != len(wire) || !bytes.Equal([]byte(got), want) {
 						t.Errorf("decoded %x n=%d want %x", got, n, want)
 					}
-					replay, encodeErr := EncodeUTF8String(got)
+					if _, encodeErr := EncodeUTF8String(got); !errors.Is(encodeErr, ErrInvalidValue) {
+						t.Errorf("strict EncodeUTF8String(%x) err = %v, want ErrInvalidValue", got, encodeErr)
+					}
+					var encodeReports ViolationLog
+					replay, encodeErr := EncodeBERUTF8String(got, WithConstraintTolerance(&encodeReports))
 					if encodeErr != nil {
 						t.Fatal(encodeErr)
 					}
 					if !bytes.Equal(replay[2:], want) {
 						t.Errorf("octets changed: %x", replay)
+					}
+					if len(encodeReports.Snapshot()) != wantReports {
+						t.Errorf("tolerant encode reports = %+v, want %d", encodeReports.Snapshot(), wantReports)
 					}
 				case "implicit":
 					var got string
@@ -112,7 +119,9 @@ func TestUTF8StringToleranceRetainsOctets(t *testing.T) {
 }
 
 func TestUTF8StringAcceptsSplitScalars(t *testing.T) {
-	for _, wireText := range []string{"0c00", "0c07efbfbdf48fbfbf", "2c090401e20401820401ac", "2c800401f0248004019004018000000401800000", "2c0404002400"} {
+	// U+10FFFD (f48fbfbd) is the highest valid Unicode scalar outside the
+	// permanently reserved noncharacter range (U+10FFFE–U+10FFFF).
+	for _, wireText := range []string{"0c00", "0c07efbfbdf48fbfbd", "2c090401e20401820401ac", "2c800401f0248004019004018000000401800000", "2c0404002400"} {
 		wire := structureWire(t, wireText)
 		if err := ValidateBERElement(wire); err != nil {
 			t.Fatalf("%s: %v", wireText, err)
@@ -122,25 +131,71 @@ func TestUTF8StringAcceptsSplitScalars(t *testing.T) {
 			t.Fatalf("%s: %x n=%d err=%v", wireText, text, n, err)
 		}
 	}
+	// Permanently reserved noncharacter U+10FFFF (f48fbfbf) is rejected.
+	if err := ValidateBERElement(structureWire(t, "0c04f48fbfbf")); !errors.Is(err, ErrInvalidValue) {
+		t.Fatalf("noncharacter U+10FFFF: got %v, want ErrInvalidValue", err)
+	}
 	// OCTET STRING does not impose a character repertoire.
 	if err := ValidateBERElement(structureWire(t, "0401ff")); err != nil {
 		t.Fatal(err)
 	}
 }
 
+// independentUTF8ReportCount checks UTF-8 validity, Unicode noncharacters, and
+// UTF8String code-extension prohibitions without reusing production helpers.
+func independentUTF8ReportCount(contents []byte) int {
+	reports := 0
+	escState := 0 // 0 none, 1 after ESC, 2 after ESC+intermediates
+	for offset := 0; offset < len(contents); {
+		r, size := utf8.DecodeRune(contents[offset:])
+		if r == utf8.RuneError && size == 1 {
+			escState = 0
+			reports++
+			offset++
+			continue
+		}
+		badNonchar := (r >= 0xfdd0 && r <= 0xfdef) || (r >= 0 && r <= utf8.MaxRune && (r&0xffff) >= 0xfffe)
+		badControl := false
+		if r == 0x0e || r == 0x0f || r == 0x8e || r == 0x8f {
+			escState = 0
+			badControl = true
+		} else if escState == 1 || escState == 2 {
+			if r >= 0x20 && r <= 0x2f {
+				escState = 2
+			} else if r >= 0x30 && r <= 0x7e {
+				escState = 0
+				badControl = true
+			} else if r == 0x1b {
+				escState = 1
+			} else {
+				escState = 0
+			}
+		} else if r == 0x1b {
+			escState = 1
+		}
+		if badNonchar || badControl {
+			reports++
+		}
+		offset += size
+	}
+	return reports
+}
+
 func FuzzUTF8StringValidation(f *testing.F) {
-	for _, text := range []string{"", "ff", "c080", "eda080", "e282", "e282ac", "f48fbfbf"} {
+	for _, text := range []string{"", "ff", "c080", "eda080", "e282", "e282ac", "f48fbfbd", "f48fbfbf", "1b2842", "0e"} {
 		f.Add(structureWire(f, text))
 	}
 	f.Fuzz(func(t *testing.T, contents []byte) {
 		if len(contents) > 4096 {
 			t.Skip()
 		}
+		wantReports := independentUTF8ReportCount(contents)
+		wantValid := wantReports == 0
 		wire := mustEncode(t)(EncodeTLV(tag.Tag{Number: tag.TagUTF8String}, contents))
 		scanErr := ValidateBERElement(wire)
 		got, _, decodeErr := DecodeString(wire, tag.TagUTF8String)
-		if (scanErr == nil) != utf8.Valid(contents) || (decodeErr == nil) != utf8.Valid(contents) {
-			t.Fatalf("UTF-8 agreement: scan=%v typed=%v", scanErr, decodeErr)
+		if (scanErr == nil) != wantValid || (decodeErr == nil) != wantValid {
+			t.Fatalf("UTF-8 agreement: wantValid=%t scan=%v typed=%v", wantValid, scanErr, decodeErr)
 		}
 		if decodeErr == nil && !bytes.Equal([]byte(got), contents) {
 			t.Fatal("valid text changed")
@@ -148,7 +203,7 @@ func FuzzUTF8StringValidation(f *testing.F) {
 		split := len(contents) / 2
 		fragments := append(mustEncode(t)(EncodeOctetString(contents[:split])), mustEncode(t)(EncodeOctetString(contents[split:]))...)
 		wire = mustEncode(t)(EncodeTLV(tag.Tag{Number: tag.TagUTF8String, Constructed: true}, fragments))
-		if err := ValidateBERElement(wire); (err == nil) != utf8.Valid(contents) {
+		if err := ValidateBERElement(wire); (err == nil) != wantValid {
 			t.Fatalf("segmented text: %v", err)
 		}
 		var reports ViolationLog
@@ -161,16 +216,8 @@ func FuzzUTF8StringValidation(f *testing.F) {
 			t.Fatalf("tolerant text: %v", err)
 		}
 		finish(true)
-		wantReports := 0
-		// Go's string iteration replaces each malformed octet independently;
-		// an actually encoded U+FFFD is valid and must not produce a report.
-		for offset, r := range string(contents) {
-			if r == utf8.RuneError && !bytes.HasPrefix(contents[offset:], []byte{0xef, 0xbf, 0xbd}) {
-				wantReports++
-			}
-		}
 		if len(reports.Snapshot()) != wantReports {
-			t.Fatal("wrong report count")
+			t.Fatalf("wrong report count: got %d want %d", len(reports.Snapshot()), wantReports)
 		}
 		for _, record := range reports.Snapshot() {
 			if record.Path != "text" || record.OctetOffset == nil {

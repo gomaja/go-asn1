@@ -37,12 +37,12 @@ func TestDecodeRealDecimalForms(t *testing.T) {
 			if consumed != len(wire) {
 				t.Fatalf("consumed %d, want %d", consumed, len(wire))
 			}
-			assertReal(t, got, runtime.RealFinite, test.base, test.mantissa, test.exponent)
+			assertReal(t, got, test.base, test.mantissa, test.exponent)
 			implicit, err := DecodeRealValue([]byte(test.contents))
 			if err != nil {
 				t.Fatal(err)
 			}
-			assertReal(t, implicit, runtime.RealFinite, test.base, test.mantissa, test.exponent)
+			assertReal(t, implicit, test.base, test.mantissa, test.exponent)
 		})
 	}
 }
@@ -82,7 +82,7 @@ func TestDecodeRealBinaryArbitraryWidth(t *testing.T) {
 		t.Fatal(err)
 	}
 	wantExponent := new(big.Int).Add(exponent, big.NewInt(32))
-	assertReal(t, got, runtime.RealFinite, 2, "1", wantExponent.String())
+	assertReal(t, got, 2, "1", wantExponent.String())
 
 	encoded, err := EncodeReal(got)
 	if err != nil {
@@ -92,7 +92,7 @@ func TestDecodeRealBinaryArbitraryWidth(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertReal(t, roundTrip, runtime.RealFinite, 2, "1", wantExponent.String())
+	assertReal(t, roundTrip, 2, "1", wantExponent.String())
 }
 
 func TestDecodeRealAcceptsBERValueWithoutDERRepresentation(t *testing.T) {
@@ -151,7 +151,7 @@ func TestDecodeRealBinaryBasesAndScaleFactor(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			assertReal(t, got, runtime.RealFinite, 2, test.mantissa, test.exponent)
+			assertReal(t, got, 2, test.mantissa, test.exponent)
 		})
 	}
 }
@@ -304,7 +304,9 @@ func FuzzDecodeRealRejectsNR3ZeroExponentWithoutPlusSign(f *testing.F) {
 	})
 }
 
-func assertReal(t *testing.T, got runtime.Real, kind runtime.RealKind, base int, mantissa, exponent string) {
+func assertReal(t *testing.T, got runtime.Real, base int, mantissa, exponent string) {
+	const kind = runtime.RealFinite
+
 	t.Helper()
 	if got.Kind != kind || got.Base != base || got.Mantissa == nil || got.Exponent == nil || got.Mantissa.String() != mantissa || got.Exponent.String() != exponent {
 		t.Fatalf("REAL = %#v, want kind=%v base=%d mantissa=%s exponent=%s", got, kind, base, mantissa, exponent)

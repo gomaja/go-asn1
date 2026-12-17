@@ -2,6 +2,7 @@ package ber
 
 import (
 	"math/big"
+	"math/bits"
 	"testing"
 
 	"github.com/gomaja/go-asn1/runtime"
@@ -44,10 +45,10 @@ func TestRealEqualsDERDefaultLargePowerOfFive(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Squared powers use logarithmically many divisions. Bound quotient
-	// allocations, and retain the scan fallback for a per-factor loop that
-	// reuses its quotient storage instead of allocating it each time.
-	var previousTime, previousExponent int64
+	// Squared powers use logarithmically many big.Int divisions rather than one
+	// per factor of 5. Assert both allocation bounds and the exact logarithmic
+	// division count so the check catches a quotient-reusing linear loop
+	// without depending on wall-clock timing or Karatsuba/Toom-Cook exponents.
 	for _, exponent := range []int64{1024, 4096, 16384, 65536, 100000} {
 		mantissa := new(big.Int).Exp(big.NewInt(5), big.NewInt(exponent), nil)
 		value := runtime.Real{Kind: runtime.RealFinite, Base: 2, Mantissa: mantissa, Exponent: big.NewInt(0)}
@@ -57,16 +58,22 @@ func TestRealEqualsDERDefaultLargePowerOfFive(t *testing.T) {
 				t.Fatalf("equality = %t, %v; want false", equal, err)
 			}
 		}
-		allocated, allocations := allocationCost(t, 5, operation)
+		allocated, allocations := allocationCost(t, operation)
 		if allocated > uint64(64*exponent+8192) || allocations > 256 {
 			t.Fatalf("5^%d: %d bytes, %d allocations", exponent, allocated, allocations)
 		}
-		elapsed := minimumTime(t, operation).Nanoseconds()
-		if previousTime != 0 && elapsed*previousExponent > 3*previousTime*exponent {
-			t.Fatalf("5^%d: %d ns, previous 5^%d: %d ns; exceeds linear bound", exponent, elapsed, previousExponent, previousTime)
+		divisions := 0
+		realFactorDivisionHook = func() { divisions++ }
+		equal, err := RealEqualsDERDefault(value, string(defaultDER))
+		realFactorDivisionHook = nil
+		if err != nil || equal {
+			t.Fatalf("5^%d: RealEqualsDERDefault = %t, %v; want false", exponent, equal, err)
 		}
-		previousTime, previousExponent = elapsed, exponent
-		t.Logf("5^%d: %d bytes, %d allocations, minimum %d ns", exponent, allocated, allocations, elapsed)
+		maxDivisions := bits.Len64(uint64(exponent)) + 1
+		if divisions == 0 || divisions > maxDivisions {
+			t.Fatalf("5^%d: %d divisions during RealEqualsDERDefault, want in [1, %d]", exponent, divisions, maxDivisions)
+		}
+		t.Logf("5^%d: %d bytes, %d allocations, %d divisions", exponent, allocated, allocations, divisions)
 	}
 }
 

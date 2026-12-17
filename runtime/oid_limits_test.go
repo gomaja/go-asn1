@@ -276,7 +276,7 @@ func TestOIDFormattingWidthPreflightBound(t *testing.T) {
 				t.Fatal(e)
 			}
 		}
-		allocated, _ := allocationCost(t, 5, operation)
+		allocated, _ := allocationCost(t, operation)
 		// Repeated scans can be quadratic without allocating more memory.
 		elapsed := minimumTime(t, operation)
 		if int64(allocated) > 256 || elapsed.Nanoseconds() > 100000 {

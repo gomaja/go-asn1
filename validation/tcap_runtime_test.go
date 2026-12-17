@@ -304,7 +304,7 @@ func TestIndirectOnlyDialogueErrorIsLocated(t *testing.T) {
 	var message tcap.TCMessage
 	err := message.UnmarshalBER(mustHex(t, "620c4801016b0728050201008100"))
 	decodeErr := decodeErrorOf(t, err)
-	if decodeErr.Path != "begin.dialoguePortion.identification" {
+	if decodeErr.Path != "begin.dialoguePortion.indirect-reference" {
 		t.Fatalf("path %q, error %v", decodeErr.Path, err)
 	}
 	if otid := decodeErr.Prefix.Otid; otid == nil || !bytes.Equal(*otid, mustHex(t, "01")) {

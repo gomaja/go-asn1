@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "release_set": "go-asn1",
-  "compiler_commit": "df33899d4e56e49b1983adf46620009a84ddfda2",
-  "target_base_commit": "59638a87dc061c10a53801e5033f78efb7d2e059",
+  "compiler_commit": "60c6e5787be0af63fa4d776af5f27383d75ecb79",
+  "target_base_commit": "89f2e9023aaea046525672cdfdebf3f1c11d3ba2",
   "inputs": {
     "sha256": "bceb513dc1eb935ed03c8a876c759fbfb714ca4d1b75b456a7b3bda9477b9c26",
     "files": [
@@ -30,7 +30,7 @@
         "encoding": "ber",
         "version": 1,
         "compiler": {
-          "commit": "df33899d4e56e49b1983adf46620009a84ddfda2",
+          "commit": "60c6e5787be0af63fa4d776af5f27383d75ecb79",
           "dirty": false
         },
         "frontend": {
@@ -155,24 +155,29 @@
             "size_bytes": 2467
           },
           {
+            "path": "sgp22/ber-replay.go",
+            "sha256": "136da032323272e570dc9802b06fda233b2fa567fb42a81b63bff0c23d514568",
+            "size_bytes": 562595
+          },
+          {
             "path": "sgp22/pedefinitions.go",
-            "sha256": "11df6d69d07540c3cff20250fe99f79462296aae590a6395d7206f1b918ad120",
-            "size_bytes": 3124761
+            "sha256": "22066bdce59bee7d34ef0a2792d958e81511ff42d5cef131f3aa334d93e44588",
+            "size_bytes": 3107704
           },
           {
             "path": "sgp22/pkix1explicit88.go",
-            "sha256": "43268bd556a7f332f0d21a48f51f2be4355faba6c4d92fceb6460e385c4b8f8c",
-            "size_bytes": 603270
+            "sha256": "9b6f9df60555a290872a81d67c1513a89b4858402826d7a20dc1b0ee094beae1",
+            "size_bytes": 583696
           },
           {
             "path": "sgp22/pkix1implicit88.go",
-            "sha256": "748806aebd26cd3c01c84bf506de7bb40db911d43a0789656d4c45cacfab58ba",
-            "size_bytes": 306815
+            "sha256": "8bf3e12f8ebee9e1205bbb28188939808779c3bff028c59af94b8132c5284395",
+            "size_bytes": 295991
           },
           {
             "path": "sgp22/rspdefinitions.go",
-            "sha256": "24438c57a43f9217b739d14c51807dff32bd2799d1564ad06c56dc28ecaf2f2a",
-            "size_bytes": 1948994
+            "sha256": "fbc5449b536622789c15065b57fb589d977650c800db0d8f2237122025eefb57",
+            "size_bytes": 1910962
           }
         ],
         "standards": [
@@ -211,7 +216,7 @@
           },
           {
             "name": "go",
-            "tool_version": "go1.26.9",
+            "tool_version": "go1.27.5",
             "args": [
               "build",
               "-trimpath",
@@ -225,7 +230,7 @@
           },
           {
             "name": "go",
-            "tool_version": "go1.26.9",
+            "tool_version": "go1.27.5",
             "args": [
               "build",
               "./..."
@@ -235,7 +240,7 @@
           },
           {
             "name": "go",
-            "tool_version": "go1.26.9",
+            "tool_version": "go1.27.5",
             "args": [
               "run",
               "./cmd/asn1c",
@@ -257,7 +262,7 @@
           },
           {
             "name": "go",
-            "tool_version": "go1.26.9",
+            "tool_version": "go1.27.5",
             "args": [
               "test",
               "./...",
@@ -268,7 +273,7 @@
           },
           {
             "name": "go",
-            "tool_version": "go1.26.9",
+            "tool_version": "go1.27.5",
             "args": [
               "vet",
               "./..."
@@ -278,7 +283,7 @@
           },
           {
             "name": "golangci-lint",
-            "tool_version": "2.14.0",
+            "tool_version": "2.15.0",
             "args": [
               "run",
               "--allow-serial-runners",
@@ -289,11 +294,12 @@
           },
           {
             "name": "gopls",
-            "tool_version": "v0.23.0",
+            "tool_version": "v0.24.0",
             "args": [
               "check",
               "$WORK/sgp22/generated/sgp22/asn1_wire_vectors_test.go",
               "$WORK/sgp22/generated/sgp22/ber-error-paths.go",
+              "$WORK/sgp22/generated/sgp22/ber-replay.go",
               "$WORK/sgp22/generated/sgp22/pedefinitions.go",
               "$WORK/sgp22/generated/sgp22/pkix1explicit88.go",
               "$WORK/sgp22/generated/sgp22/pkix1implicit88.go",
@@ -304,7 +310,7 @@
           },
           {
             "name": "python3",
-            "tool_version": "3.14.4",
+            "tool_version": "3.14.11",
             "args": [
               "extractor/extract.py",
               "--source-plan",
@@ -334,7 +340,7 @@
           },
           {
             "name": "tshark",
-            "tool_version": "4.6.8",
+            "tool_version": "4.6.10",
             "args": [
               "-r",
               "$WORK/sgp22/wire-captures/capture-000.pcap",
@@ -347,7 +353,7 @@
           },
           {
             "name": "tshark",
-            "tool_version": "4.6.8",
+            "tool_version": "4.6.10",
             "args": [
               "-v"
             ],
@@ -375,7 +381,7 @@
               },
               {
                 "name": "go",
-                "tool_version": "go1.26.9",
+                "tool_version": "go1.27.5",
                 "args": [
                   "build",
                   "-trimpath",
@@ -413,7 +419,7 @@
         "encoding": "ber",
         "version": 1,
         "compiler": {
-          "commit": "df33899d4e56e49b1983adf46620009a84ddfda2",
+          "commit": "60c6e5787be0af63fa4d776af5f27383d75ecb79",
           "dirty": false
         },
         "frontend": {
@@ -556,29 +562,34 @@
             "size_bytes": 2467
           },
           {
+            "path": "sgp32/ber-replay.go",
+            "sha256": "f0dbf68adf77386f31313753bc85a49dd539e1f710c008444d25ed406b890ef6",
+            "size_bytes": 840818
+          },
+          {
             "path": "sgp32/pedefinitions.go",
-            "sha256": "0e46931a8669a3d183956f1e0cd5565bb959f84489de7bf1302790d6beb1ab2b",
-            "size_bytes": 3124761
+            "sha256": "8f3dc6f8f71f5010ab79e946e0a9b739eb7a924154c0c1ccd0ff6d7ff08c92a9",
+            "size_bytes": 3107704
           },
           {
             "path": "sgp32/pkix1explicit88.go",
-            "sha256": "975cdd46755036eeac339c7cd5a566010ff109c73aa62ffe8d426b1a113bac66",
-            "size_bytes": 603270
+            "sha256": "07ae33acd01cdc2cec05e6bce88b45279d4bea5259e3cceab2d802c9344f6408",
+            "size_bytes": 583696
           },
           {
             "path": "sgp32/pkix1implicit88.go",
-            "sha256": "8e24f6d6d39939fd6dbb78a1670ddf63e50312e92e7f673fb39260a81fd51baf",
-            "size_bytes": 306815
+            "sha256": "fded84fcf04c8e9e54fbe0b7c1c81e1cb35b7deb49f161ea817bdbce786973ce",
+            "size_bytes": 295991
           },
           {
             "path": "sgp32/rspdefinitions.go",
-            "sha256": "5efdf00440bb7487c8b2e1490db59a2182529eb633543661599f198d691e634a",
-            "size_bytes": 1948994
+            "sha256": "c078d22471ee79d97d330e7f607e4592377d318f7b21d046456ce906c71e25c1",
+            "size_bytes": 1910962
           },
           {
             "path": "sgp32/sgp32definitions.go",
-            "sha256": "31ff57280bb6c8852b3ac496143eed40ee98c97516a54cd42b43cc78ec7b0d8a",
-            "size_bytes": 2527280
+            "sha256": "85fc749941e0eebd632f0ae985a08671090a7c5d109594eae6a04b1965512832",
+            "size_bytes": 2482989
           }
         ],
         "standards": [
@@ -617,7 +628,7 @@
           },
           {
             "name": "go",
-            "tool_version": "go1.26.9",
+            "tool_version": "go1.27.5",
             "args": [
               "build",
               "-trimpath",
@@ -631,7 +642,7 @@
           },
           {
             "name": "go",
-            "tool_version": "go1.26.9",
+            "tool_version": "go1.27.5",
             "args": [
               "build",
               "./..."
@@ -641,7 +652,7 @@
           },
           {
             "name": "go",
-            "tool_version": "go1.26.9",
+            "tool_version": "go1.27.5",
             "args": [
               "run",
               "./cmd/asn1c",
@@ -663,7 +674,7 @@
           },
           {
             "name": "go",
-            "tool_version": "go1.26.9",
+            "tool_version": "go1.27.5",
             "args": [
               "test",
               "./...",
@@ -674,7 +685,7 @@
           },
           {
             "name": "go",
-            "tool_version": "go1.26.9",
+            "tool_version": "go1.27.5",
             "args": [
               "vet",
               "./..."
@@ -684,7 +695,7 @@
           },
           {
             "name": "golangci-lint",
-            "tool_version": "2.14.0",
+            "tool_version": "2.15.0",
             "args": [
               "run",
               "--allow-serial-runners",
@@ -695,11 +706,12 @@
           },
           {
             "name": "gopls",
-            "tool_version": "v0.23.0",
+            "tool_version": "v0.24.0",
             "args": [
               "check",
               "$WORK/sgp32/generated/sgp32/asn1_wire_vectors_test.go",
               "$WORK/sgp32/generated/sgp32/ber-error-paths.go",
+              "$WORK/sgp32/generated/sgp32/ber-replay.go",
               "$WORK/sgp32/generated/sgp32/pedefinitions.go",
               "$WORK/sgp32/generated/sgp32/pkix1explicit88.go",
               "$WORK/sgp32/generated/sgp32/pkix1implicit88.go",
@@ -711,7 +723,7 @@
           },
           {
             "name": "python3",
-            "tool_version": "3.14.4",
+            "tool_version": "3.14.11",
             "args": [
               "extractor/extract.py",
               "--source-plan",
@@ -741,7 +753,7 @@
           },
           {
             "name": "tshark",
-            "tool_version": "4.6.8",
+            "tool_version": "4.6.10",
             "args": [
               "-r",
               "$WORK/sgp32/wire-captures/capture-000.pcap",
@@ -754,7 +766,7 @@
           },
           {
             "name": "tshark",
-            "tool_version": "4.6.8",
+            "tool_version": "4.6.10",
             "args": [
               "-v"
             ],
@@ -782,7 +794,7 @@
               },
               {
                 "name": "go",
-                "tool_version": "go1.26.9",
+                "tool_version": "go1.27.5",
                 "args": [
                   "build",
                   "-trimpath",
@@ -813,13 +825,19 @@
     }
   ],
   "outputs": {
-    "sha256": "e62ca6d3bc9ae02b94c3ac08b486c9395a09ce73d92bbe087474a8276ebea437",
+    "sha256": "ab54fd8e1bc66f5475f397aaf03f53d274efbcafc59927015b2e337eb4b150c3",
     "files": [
+      {
+        "path": "runtime/ber/ber_real_validation_test.go",
+        "mode": "0644",
+        "sha256": "0e74708a2f31585deb219014d77988b56d20623c684f5f97a3b6d6981cf2ef6f",
+        "size_bytes": 4153
+      },
       {
         "path": "runtime/ber/ber_test.go",
         "mode": "0644",
-        "sha256": "5a97d36d5444ea2ba92c99ba6eed7819a8f515c2f57ff6113ad5caaf0bd54dc1",
-        "size_bytes": 38658
+        "sha256": "488d0db1e6415e7ef405079424d390b2c323f05d71bd6c52ca526414f84f22ec",
+        "size_bytes": 38760
       },
       {
         "path": "runtime/ber/bigint_value_test.go",
@@ -854,8 +872,8 @@
       {
         "path": "runtime/ber/collection_tag.go",
         "mode": "0644",
-        "sha256": "5b9170d70acd7dad07b439fc2b29a1cf9daa204181f1cd5429017c2ca5f3594b",
-        "size_bytes": 3836
+        "sha256": "8f90c4051806c0dbf7c5171d1553c53b4c3562cb88ae22c7cd1b16ed0873b047",
+        "size_bytes": 4226
       },
       {
         "path": "runtime/ber/collection_tag_test.go",
@@ -866,8 +884,8 @@
       {
         "path": "runtime/ber/constraints.go",
         "mode": "0644",
-        "sha256": "a4429f51a23111c7d2aa89918c86a53829130cf2a7dc2242a3945895a0b17a80",
-        "size_bytes": 29017
+        "sha256": "f74ec9974500ac41def87ec0cccbc4cf70103f421b525160bcdee7419648c2b0",
+        "size_bytes": 53549
       },
       {
         "path": "runtime/ber/constraints_example_test.go",
@@ -894,22 +912,28 @@
         "size_bytes": 4895
       },
       {
+        "path": "runtime/ber/cost_clock_test.go",
+        "mode": "0644",
+        "sha256": "ca62537abc88c9a22d31a2e3bfa8607b9fbfcfc33c609f1c9047c3326fdf2c90",
+        "size_bytes": 1308
+      },
+      {
         "path": "runtime/ber/cost_test.go",
         "mode": "0644",
-        "sha256": "eea88904ff885f7e3897543e616d273d765de3c7e09d81fd952eb246036eb417",
-        "size_bytes": 1837
+        "sha256": "ef0adb8f09b1a517c4c43feee28aff834dc77b883440057ce23b4c7467afe4ef",
+        "size_bytes": 1912
       },
       {
         "path": "runtime/ber/decoder.go",
         "mode": "0644",
-        "sha256": "630d0283053775c033e80ff9032de00837d108919345fd64c68ad34d96f4ede1",
-        "size_bytes": 60428
+        "sha256": "c1ebdf523e7b87d8480608f5109e52cdf1ff175b63ebc3f43b816e5dda843bde",
+        "size_bytes": 66246
       },
       {
         "path": "runtime/ber/depth_overflow_test.go",
         "mode": "0644",
-        "sha256": "0782318af0b579d4daf285ba0587a9783cecc1453a93d0aefb14b18bbd4ae4c5",
-        "size_bytes": 1004
+        "sha256": "6d71e14721c87e6867422fc7effd59f916b3c14427758e687a4b49947a2aeb9c",
+        "size_bytes": 1007
       },
       {
         "path": "runtime/ber/der_real_cost_test.go",
@@ -918,10 +942,16 @@
         "size_bytes": 940
       },
       {
+        "path": "runtime/ber/der_set_order_test.go",
+        "mode": "0644",
+        "sha256": "7ed0566b265e246e716ddffa615510716b251fd3568c5be27f913ccacb31184e",
+        "size_bytes": 7067
+      },
+      {
         "path": "runtime/ber/diagnostic_limits_test.go",
         "mode": "0644",
-        "sha256": "a1ff6555c400f03d77cf96861bf9f920e1811a03bf44aa0314fdc7ac82e18444",
-        "size_bytes": 6811
+        "sha256": "dcf8fbb30bd9d1ca72a42b26da274f74f4fec036131e6d1b5974f3e8be8926c1",
+        "size_bytes": 6890
       },
       {
         "path": "runtime/ber/diagnostic_retention_test.go",
@@ -950,8 +980,8 @@
       {
         "path": "runtime/ber/encoder.go",
         "mode": "0644",
-        "sha256": "65db2ccd026527414a020b1606f01545f9cff86fc508a4cf5d60fd28f5f86f7c",
-        "size_bytes": 25944
+        "sha256": "8d4b1fcc138163b6dde1fb8ad9ce7fd8f582b54642fc77f6f9b2926bd662a2cb",
+        "size_bytes": 27232
       },
       {
         "path": "runtime/ber/encoder_limit_test.go",
@@ -968,8 +998,8 @@
       {
         "path": "runtime/ber/entry_options_test.go",
         "mode": "0644",
-        "sha256": "92be6beb40992c86488d243cf5b2de8d9b3ce63fbc79119205dd55f6a7f74ba5",
-        "size_bytes": 8282
+        "sha256": "8d204242a55b6db5dfa27fe0e0cb5362aed6013010433e2b63b605b83265476a",
+        "size_bytes": 8611
       },
       {
         "path": "runtime/ber/errors.go",
@@ -980,8 +1010,8 @@
       {
         "path": "runtime/ber/external.go",
         "mode": "0644",
-        "sha256": "d49e33fb5df19dc7979ceca31e8e2f9d70c454d5717ad2bbc57da2672ccf8ff7",
-        "size_bytes": 8866
+        "sha256": "9009cf025448538effa7ab7fc871c3bbf92ceac4035505ff8808e079efe07933",
+        "size_bytes": 9920
       },
       {
         "path": "runtime/ber/external_limits_test.go",
@@ -1016,8 +1046,8 @@
       {
         "path": "runtime/ber/generated_context.go",
         "mode": "0644",
-        "sha256": "e7c12e3187a3981fb432ed4da2a26dc4a138655d25a7c8d6a72e912e395657c2",
-        "size_bytes": 22851
+        "sha256": "ce2c431119bf7aeaaf8229ed25f8f63ec27eb2be91a4b3bce1c0a948a75dec3f",
+        "size_bytes": 49141
       },
       {
         "path": "runtime/ber/generated_context_external_test.go",
@@ -1028,14 +1058,14 @@
       {
         "path": "runtime/ber/generated_context_test.go",
         "mode": "0644",
-        "sha256": "2cb1a36e6ad912f70fa88aff1c6b43bb29a72518ecc93cf004697b7f34e11ede",
-        "size_bytes": 24958
+        "sha256": "941d31a3edca32644ebb3524dff57530b23340930dbce3d699d6f8440c7d8799",
+        "size_bytes": 61535
       },
       {
         "path": "runtime/ber/generated_encode_options.go",
         "mode": "0644",
-        "sha256": "4dff1ee81c85db429a8b63131fd71eb85c94026e0e1ed939f3df0d3716cd634c",
-        "size_bytes": 4707
+        "sha256": "28d856537ecae640ede740eb8a5f4912e3fdda2358ea050575d0b392525ba902",
+        "size_bytes": 7275
       },
       {
         "path": "runtime/ber/generated_encode_options_test.go",
@@ -1046,8 +1076,8 @@
       {
         "path": "runtime/ber/idempotent_reports_test.go",
         "mode": "0644",
-        "sha256": "6c0709a2eb77a016e9d53cef0e4f4cde4eb0146b76f537d1f8b1040c7a7a7426",
-        "size_bytes": 13598
+        "sha256": "0d82ab2e9f9e80d249a12c7d080fa425a6ad63b27981e8dc16e056cc2fc424c5",
+        "size_bytes": 15559
       },
       {
         "path": "runtime/ber/integer_minimal_test.go",
@@ -1064,14 +1094,14 @@
       {
         "path": "runtime/ber/linear_encoder.go",
         "mode": "0644",
-        "sha256": "468145eaa62f5fcfe11437dbc77c4fb8d430726defc1ff315574719a033a2551",
-        "size_bytes": 13093
+        "sha256": "6089a7b2da89c067371772ecfe595f56618d002e04263d08bb0115d267a8c029",
+        "size_bytes": 14059
       },
       {
         "path": "runtime/ber/linear_encoder_test.go",
         "mode": "0644",
-        "sha256": "9fba18a4d2c0bdf3049947a181fba2f457013eaea450042a388281835b12929a",
-        "size_bytes": 7225
+        "sha256": "f38f10d770dc22ea01f7cf209f124a4e166ef872f43e45a327663a23153dfd3e",
+        "size_bytes": 10939
       },
       {
         "path": "runtime/ber/named_bit_size.go",
@@ -1112,8 +1142,8 @@
       {
         "path": "runtime/ber/options.go",
         "mode": "0644",
-        "sha256": "6c3d672bf9a5d58ffea3121e1c512ed8392a5feb8922185ba8e68d1cd24c0807",
-        "size_bytes": 7891
+        "sha256": "b5194ea93672f0b0d7063e70b931de5dfeaeef9cd6a30a286e37dce266cc0f30",
+        "size_bytes": 9896
       },
       {
         "path": "runtime/ber/preflight_location_test.go",
@@ -1124,8 +1154,8 @@
       {
         "path": "runtime/ber/preflight_path.go",
         "mode": "0644",
-        "sha256": "06f5c3afc46f573e9374ab570055b43720ab78ea2779b8515c65e7f8dc7095a4",
-        "size_bytes": 5755
+        "sha256": "0fd674fa50b5ed4eeb2eb1dddd71858fc02af3595b388b01b7a1ab7b1637785b",
+        "size_bytes": 6548
       },
       {
         "path": "runtime/ber/preflight_path_test.go",
@@ -1136,8 +1166,8 @@
       {
         "path": "runtime/ber/preflight_reports_test.go",
         "mode": "0644",
-        "sha256": "e5e8d701649c0548638e5be715c559f502b48f5dd79339e0326f725b7581569b",
-        "size_bytes": 5739
+        "sha256": "3d277a68eff78e2e80e1080fc8f4b479a65a23610ce20a6100246081815bb0ca",
+        "size_bytes": 5845
       },
       {
         "path": "runtime/ber/present_empty_test.go",
@@ -1150,6 +1180,18 @@
         "mode": "0644",
         "sha256": "36e763c34689727d20dc9917ffcb2ba8ae96d545f26214b86302a24b6fb6d7ec",
         "size_bytes": 3107
+      },
+      {
+        "path": "runtime/ber/provenance.go",
+        "mode": "0644",
+        "sha256": "7c40fc5c3d55cfec5cbfecd67f54e3245d00a0911a3107dc1884d0782575d786",
+        "size_bytes": 38309
+      },
+      {
+        "path": "runtime/ber/provenance_test.go",
+        "mode": "0644",
+        "sha256": "ec5f8fc4507c7007f6f7e7c68bacf1517240eda1ca8ae8816eb4f19e15cb3a49",
+        "size_bytes": 23508
       },
       {
         "path": "runtime/ber/real_capacity_test.go",
@@ -1172,26 +1214,26 @@
       {
         "path": "runtime/ber/real_decimal_fastpath_test.go",
         "mode": "0644",
-        "sha256": "b9d63a46ded75aaf7fdcb27d7d98e660d007ba86aca37a9c446925b8db3bd7f9",
-        "size_bytes": 4158
+        "sha256": "974a473b4edef93bea8ed140b27df12c4e0d715cbd4417db215244a8ad575739",
+        "size_bytes": 4152
       },
       {
         "path": "runtime/ber/real_decimal_test.go",
         "mode": "0644",
-        "sha256": "2cc59996f86fd503d3483d8131cb0bd73747abb1bd581ce37b2382a4dcc15c97",
-        "size_bytes": 11443
+        "sha256": "88da246941daf954bf0a0dff126302be65f30209b1e4df7d1a27db07f80313e9",
+        "size_bytes": 11354
       },
       {
         "path": "runtime/ber/real_default.go",
         "mode": "0644",
-        "sha256": "d6e27c947aafd97a3fd1b4a6dbd57a8e1b7a52de78870aca37406ec14aca77b8",
-        "size_bytes": 2497
+        "sha256": "0c3e53941587915e5027a88d9ecbd1c256b14bccdc3c10ee3b7af1f4434aedae",
+        "size_bytes": 2985
       },
       {
         "path": "runtime/ber/real_default_test.go",
         "mode": "0644",
-        "sha256": "a6d8ab6ee52efb1ca84d8a33c15b60aa26fa5781880398c0d7244526d803ece2",
-        "size_bytes": 3398
+        "sha256": "d6c73447f7937c65f780b3914e7af224cf6b2ce9701034f7e70fbc6e377dfa74",
+        "size_bytes": 3645
       },
       {
         "path": "runtime/ber/real_limits_test.go",
@@ -1202,8 +1244,8 @@
       {
         "path": "runtime/ber/replay_comparator_plan_test.go",
         "mode": "0644",
-        "sha256": "ce5578d478726709fc8c07898653a58b7d7aaded6e46461d0e2c23d9c053a8ca",
-        "size_bytes": 8699
+        "sha256": "9e055ac9fadd4475efb88ba4a1be3ca10ef7cb548d5414cfb9f4eacae317210c",
+        "size_bytes": 9136
       },
       {
         "path": "runtime/ber/replay_comparator_reference_test.go",
@@ -1212,34 +1254,58 @@
         "size_bytes": 12502
       },
       {
+        "path": "runtime/ber/replay_compare.go",
+        "mode": "0644",
+        "sha256": "e44186f583c5dd00193a1da222b8335a28ee2a20b69994bc01ee30b3af63aec6",
+        "size_bytes": 32589
+      },
+      {
+        "path": "runtime/ber/replay_compare_test.go",
+        "mode": "0644",
+        "sha256": "4f3f2f70421f28e668a933be0070ea718db8f9a3840d52eebe64559455bfb825",
+        "size_bytes": 41436
+      },
+      {
         "path": "runtime/ber/replay_context.go",
         "mode": "0644",
-        "sha256": "1b503f7b48b4ace9a53729815d73db46718b712a78ffb306c5c580353f2ddc28",
-        "size_bytes": 46356
+        "sha256": "b1ea30243e1143b73bd32aec8b395cb1703fbe714effb5270fc46fe5657861f9",
+        "size_bytes": 59698
       },
       {
         "path": "runtime/ber/replay_context_test.go",
         "mode": "0644",
-        "sha256": "a4ffc643fcf788e59a3844c69de4466e7fe0d589c9023ee2b79a726e5deaed85",
-        "size_bytes": 38898
+        "sha256": "a6f67cbd3dbc6d56b355c42bccba8e6d8850b99d82bf2af4e4d2c9de73aa068e",
+        "size_bytes": 39851
       },
       {
         "path": "runtime/ber/replay_marker_integration_test.go",
         "mode": "0644",
-        "sha256": "6d8753e193ceb326a5b3524235a4127f7edc9f75e4b2c512076ae9549d566fbf",
-        "size_bytes": 2246
+        "sha256": "c43ba6061117dbcc8d8e731c8e0a64ec0b1f5c7e2cbaad8d1e0b87f625955eae",
+        "size_bytes": 2250
       },
       {
         "path": "runtime/ber/replay_verdict_round15_test.go",
         "mode": "0644",
-        "sha256": "295825ed7a60d4891b68664b7d3a7da482a224ac17b15cf86c097c773d069d41",
-        "size_bytes": 7390
+        "sha256": "5adb97bfe0be940276c48f34e84d138a37e04cc146ab60dcf11519aaf8eef889",
+        "size_bytes": 7375
       },
       {
         "path": "runtime/ber/resource_limits_test.go",
         "mode": "0644",
         "sha256": "8d01bdbc05b77be0d027c6da44af3f3099c8eb1263ab7256c41fcd9feea10e3f",
         "size_bytes": 1591
+      },
+      {
+        "path": "runtime/ber/restricted_string.go",
+        "mode": "0644",
+        "sha256": "41cdb2b5f3af90460ecb0748eab42df019779ebd923275062096e2175e3232c2",
+        "size_bytes": 8861
+      },
+      {
+        "path": "runtime/ber/restricted_string_contents_test.go",
+        "mode": "0644",
+        "sha256": "747f6d6bf6a24ae0ce4564b138ce4bf67c26171ac2b70ac755ac9b66f6c141de",
+        "size_bytes": 17434
       },
       {
         "path": "runtime/ber/retag_capacity_test.go",
@@ -1266,16 +1332,28 @@
         "size_bytes": 507
       },
       {
+        "path": "runtime/ber/string_controls.go",
+        "mode": "0644",
+        "sha256": "973c863158ffecdd75bea0ef42f65579f4f0018606caa09979be095d41189030",
+        "size_bytes": 4480
+      },
+      {
         "path": "runtime/ber/string_fixed_width_test.go",
         "mode": "0644",
         "sha256": "0be580eac8734af85e4fcdef62eeea542bf0257510157a56d76bd551a09e46d8",
         "size_bytes": 5664
       },
       {
+        "path": "runtime/ber/time_leap_second_test.go",
+        "mode": "0644",
+        "sha256": "29181da3792fa06550d70e3e0ed7194b639cf4535bce337a5b2bb050c64f937f",
+        "size_bytes": 3436
+      },
+      {
         "path": "runtime/ber/time_test.go",
         "mode": "0644",
-        "sha256": "0791748b330922efd4af8b219b731084b87e5849b02d01d2d7d147fdba0e6b7c",
-        "size_bytes": 11952
+        "sha256": "c1b34dacd043e1e15154296801c000595d4deeae394fb8889a3efa13efd51d56",
+        "size_bytes": 12840
       },
       {
         "path": "runtime/ber/triage_encode_policy_test.go",
@@ -1340,20 +1418,26 @@
       {
         "path": "runtime/ber/utf8.go",
         "mode": "0644",
-        "sha256": "ea4a81bb47e42d25c52726bbbf68532d292344ea523ffae7a5e578a6fde71fbb",
-        "size_bytes": 2190
+        "sha256": "90c734d94b0263f4900d7bd0196c16d82493ab0fd87e99c8063a45178f5676eb",
+        "size_bytes": 9898
+      },
+      {
+        "path": "runtime/ber/utf8_encode_test.go",
+        "mode": "0644",
+        "sha256": "d49d202d92ccf01649b0a90213ae2276588758242987404d448f82a3613ed8a0",
+        "size_bytes": 3627
       },
       {
         "path": "runtime/ber/utf8_validation_test.go",
         "mode": "0644",
-        "sha256": "e932bc41a3216a89d50c6fcad8ab572b413a98a5603942f1c3759239b19486c2",
-        "size_bytes": 6843
+        "sha256": "eda0fb09f144dd1b079aa38e648681ef1f91098183617654c55f9333d3b208d7",
+        "size_bytes": 8562
       },
       {
         "path": "runtime/ber/work.go",
         "mode": "0644",
-        "sha256": "ae0caa787ab45661a38c823e6a5ea770e2923f7910e60a2154e1eae870c42b8f",
-        "size_bytes": 15912
+        "sha256": "a572c36d3c1dd729ec60248a0dcdea6146c6a14d0299f258cf6774e9673b719b",
+        "size_bytes": 33114
       },
       {
         "path": "runtime/ber/work_encode_test.go",
@@ -1382,8 +1466,8 @@
       {
         "path": "runtime/cost_test.go",
         "mode": "0644",
-        "sha256": "015198c339e0e03ec997a377c65807e7d0bb0bb4b987570526288e5365b8ed6d",
-        "size_bytes": 1846
+        "sha256": "0e0be598a38e8edec3af80f2e0dc6993d7e41dfd45842e8915713249ddff6cf3",
+        "size_bytes": 1921
       },
       {
         "path": "runtime/decode_path.go",
@@ -1400,8 +1484,14 @@
       {
         "path": "runtime/external.go",
         "mode": "0644",
-        "sha256": "e2c8798ead4ddd0a812600b1a2241ca134ba8ba6cdbce828b8008426ef6bd910",
-        "size_bytes": 1876
+        "sha256": "d4e97fad36f7c8264b35788cad1a40e855725a6ecf9736f212da56619ac38d4f",
+        "size_bytes": 2882
+      },
+      {
+        "path": "runtime/external_test.go",
+        "mode": "0644",
+        "sha256": "ae79c02110f41e229065d78f103cb8468adc8f424e0d71939b8126620aca200d",
+        "size_bytes": 4430
       },
       {
         "path": "runtime/integer_value.go",
@@ -1424,8 +1514,14 @@
       {
         "path": "runtime/oid_limits_test.go",
         "mode": "0644",
-        "sha256": "ac09d1c01f6aef03fdcb7de1bde942811386c5a1b142f65e0284b4a955dfadf8",
-        "size_bytes": 8814
+        "sha256": "bb4d1e5f8442296b1aaddac4bbe9c51bcf251394f6836d089bde7b090aeab138",
+        "size_bytes": 8811
+      },
+      {
+        "path": "runtime/oid_test.go",
+        "mode": "0644",
+        "sha256": "bf886b52213015d93ccd55c01a47f8b6b4cce91c022b47dfafc987147ce2033b",
+        "size_bytes": 12249
       },
       {
         "path": "runtime/per_choice.go",
@@ -1442,8 +1538,8 @@
       {
         "path": "runtime/real_decimal_complexity_test.go",
         "mode": "0644",
-        "sha256": "d3d025d4bffa837b7a9da446dbfe6296267795abebc95be4aebb52b16092239c",
-        "size_bytes": 3045
+        "sha256": "6336c2146ffe51e3ce40da32454b3e6b176785181c99748a19edeebd6ebffc06",
+        "size_bytes": 3039
       },
       {
         "path": "runtime/real_test.go",
@@ -1460,14 +1556,20 @@
       {
         "path": "runtime/time.go",
         "mode": "0644",
-        "sha256": "37ee95854474363fcdf5424cd1ca6aa11199c49122acf835b74d05e691e10fca",
-        "size_bytes": 18439
+        "sha256": "f6ac5d199a399dfce67339ad43b934a41e85ecac25277623051baaf16e6bb0d9",
+        "size_bytes": 20311
+      },
+      {
+        "path": "runtime/time_leap_second_test.go",
+        "mode": "0644",
+        "sha256": "afdf7e676a5169d47299a7446bdd48ac592bfe2e254a5b5c2366ca44541de978",
+        "size_bytes": 3060
       },
       {
         "path": "runtime/time_test.go",
         "mode": "0644",
-        "sha256": "ee16fa7e28c708007f3e8edd52db2dd77368ed92be103a4ff00d29c0e11a6fc8",
-        "size_bytes": 22674
+        "sha256": "76a3557987d23bcd4302be43cdb2ee2ced53c99b697cd6ead22bafb7b14907ea",
+        "size_bytes": 25017
       },
       {
         "path": "runtime/types.go",
@@ -1494,28 +1596,34 @@
         "size_bytes": 2467
       },
       {
+        "path": "telecom/esim/sgp22/ber-replay.go",
+        "mode": "0644",
+        "sha256": "136da032323272e570dc9802b06fda233b2fa567fb42a81b63bff0c23d514568",
+        "size_bytes": 562595
+      },
+      {
         "path": "telecom/esim/sgp22/pedefinitions.go",
         "mode": "0644",
-        "sha256": "11df6d69d07540c3cff20250fe99f79462296aae590a6395d7206f1b918ad120",
-        "size_bytes": 3124761
+        "sha256": "22066bdce59bee7d34ef0a2792d958e81511ff42d5cef131f3aa334d93e44588",
+        "size_bytes": 3107704
       },
       {
         "path": "telecom/esim/sgp22/pkix1explicit88.go",
         "mode": "0644",
-        "sha256": "43268bd556a7f332f0d21a48f51f2be4355faba6c4d92fceb6460e385c4b8f8c",
-        "size_bytes": 603270
+        "sha256": "9b6f9df60555a290872a81d67c1513a89b4858402826d7a20dc1b0ee094beae1",
+        "size_bytes": 583696
       },
       {
         "path": "telecom/esim/sgp22/pkix1implicit88.go",
         "mode": "0644",
-        "sha256": "748806aebd26cd3c01c84bf506de7bb40db911d43a0789656d4c45cacfab58ba",
-        "size_bytes": 306815
+        "sha256": "8bf3e12f8ebee9e1205bbb28188939808779c3bff028c59af94b8132c5284395",
+        "size_bytes": 295991
       },
       {
         "path": "telecom/esim/sgp22/rspdefinitions.go",
         "mode": "0644",
-        "sha256": "24438c57a43f9217b739d14c51807dff32bd2799d1564ad06c56dc28ecaf2f2a",
-        "size_bytes": 1948994
+        "sha256": "fbc5449b536622789c15065b57fb589d977650c800db0d8f2237122025eefb57",
+        "size_bytes": 1910962
       },
       {
         "path": "telecom/esim/sgp32/asn1_wire_vectors_test.go",
@@ -1530,34 +1638,40 @@
         "size_bytes": 2467
       },
       {
+        "path": "telecom/esim/sgp32/ber-replay.go",
+        "mode": "0644",
+        "sha256": "f0dbf68adf77386f31313753bc85a49dd539e1f710c008444d25ed406b890ef6",
+        "size_bytes": 840818
+      },
+      {
         "path": "telecom/esim/sgp32/pedefinitions.go",
         "mode": "0644",
-        "sha256": "0e46931a8669a3d183956f1e0cd5565bb959f84489de7bf1302790d6beb1ab2b",
-        "size_bytes": 3124761
+        "sha256": "8f3dc6f8f71f5010ab79e946e0a9b739eb7a924154c0c1ccd0ff6d7ff08c92a9",
+        "size_bytes": 3107704
       },
       {
         "path": "telecom/esim/sgp32/pkix1explicit88.go",
         "mode": "0644",
-        "sha256": "975cdd46755036eeac339c7cd5a566010ff109c73aa62ffe8d426b1a113bac66",
-        "size_bytes": 603270
+        "sha256": "07ae33acd01cdc2cec05e6bce88b45279d4bea5259e3cceab2d802c9344f6408",
+        "size_bytes": 583696
       },
       {
         "path": "telecom/esim/sgp32/pkix1implicit88.go",
         "mode": "0644",
-        "sha256": "8e24f6d6d39939fd6dbb78a1670ddf63e50312e92e7f673fb39260a81fd51baf",
-        "size_bytes": 306815
+        "sha256": "fded84fcf04c8e9e54fbe0b7c1c81e1cb35b7deb49f161ea817bdbce786973ce",
+        "size_bytes": 295991
       },
       {
         "path": "telecom/esim/sgp32/rspdefinitions.go",
         "mode": "0644",
-        "sha256": "5efdf00440bb7487c8b2e1490db59a2182529eb633543661599f198d691e634a",
-        "size_bytes": 1948994
+        "sha256": "c078d22471ee79d97d330e7f607e4592377d318f7b21d046456ce906c71e25c1",
+        "size_bytes": 1910962
       },
       {
         "path": "telecom/esim/sgp32/sgp32definitions.go",
         "mode": "0644",
-        "sha256": "31ff57280bb6c8852b3ac496143eed40ee98c97516a54cd42b43cc78ec7b0d8a",
-        "size_bytes": 2527280
+        "sha256": "85fc749941e0eebd632f0ae985a08671090a7c5d109594eae6a04b1965512832",
+        "size_bytes": 2482989
       },
       {
         "path": "telecom/esim/sgp32/sgp32definitions_test.go",
@@ -1570,7 +1684,7 @@
   "validation": [
     {
       "name": "go",
-      "tool_version": "go1.26.9",
+      "tool_version": "go1.27.5",
       "args": [
         "build",
         "./..."
@@ -1580,7 +1694,7 @@
     },
     {
       "name": "go",
-      "tool_version": "go1.26.9",
+      "tool_version": "go1.27.5",
       "args": [
         "test",
         "-race",
@@ -1592,7 +1706,7 @@
     },
     {
       "name": "go",
-      "tool_version": "go1.26.9",
+      "tool_version": "go1.27.5",
       "args": [
         "test",
         "./...",
@@ -1603,7 +1717,7 @@
     },
     {
       "name": "go",
-      "tool_version": "go1.26.9",
+      "tool_version": "go1.27.5",
       "args": [
         "vet",
         "./..."
@@ -1616,6 +1730,7 @@
       "tool_version": "v0.49.0",
       "args": [
         "-d",
+        "$STAGE/runtime/ber/ber_real_validation_test.go",
         "$STAGE/runtime/ber/ber_test.go",
         "$STAGE/runtime/ber/bigint_value_test.go",
         "$STAGE/runtime/ber/bit_length.go",
@@ -1629,10 +1744,12 @@
         "$STAGE/runtime/ber/constraints_fuzz_test.go",
         "$STAGE/runtime/ber/constraints_test.go",
         "$STAGE/runtime/ber/constructed_bit_string_test.go",
+        "$STAGE/runtime/ber/cost_clock_test.go",
         "$STAGE/runtime/ber/cost_test.go",
         "$STAGE/runtime/ber/decoder.go",
         "$STAGE/runtime/ber/depth_overflow_test.go",
         "$STAGE/runtime/ber/der_real_cost_test.go",
+        "$STAGE/runtime/ber/der_set_order_test.go",
         "$STAGE/runtime/ber/diagnostic_limits_test.go",
         "$STAGE/runtime/ber/diagnostic_retention_test.go",
         "$STAGE/runtime/ber/direct_operation_test.go",
@@ -1672,6 +1789,8 @@
         "$STAGE/runtime/ber/preflight_reports_test.go",
         "$STAGE/runtime/ber/present_empty_test.go",
         "$STAGE/runtime/ber/primitive_options_test.go",
+        "$STAGE/runtime/ber/provenance.go",
+        "$STAGE/runtime/ber/provenance_test.go",
         "$STAGE/runtime/ber/real_capacity_test.go",
         "$STAGE/runtime/ber/real_constraint.go",
         "$STAGE/runtime/ber/real_constraint_test.go",
@@ -1682,16 +1801,22 @@
         "$STAGE/runtime/ber/real_limits_test.go",
         "$STAGE/runtime/ber/replay_comparator_plan_test.go",
         "$STAGE/runtime/ber/replay_comparator_reference_test.go",
+        "$STAGE/runtime/ber/replay_compare.go",
+        "$STAGE/runtime/ber/replay_compare_test.go",
         "$STAGE/runtime/ber/replay_context.go",
         "$STAGE/runtime/ber/replay_context_test.go",
         "$STAGE/runtime/ber/replay_marker_integration_test.go",
         "$STAGE/runtime/ber/replay_verdict_round15_test.go",
         "$STAGE/runtime/ber/resource_limits_test.go",
+        "$STAGE/runtime/ber/restricted_string.go",
+        "$STAGE/runtime/ber/restricted_string_contents_test.go",
         "$STAGE/runtime/ber/retag_capacity_test.go",
         "$STAGE/runtime/ber/set_order_test.go",
         "$STAGE/runtime/ber/stage_fast_path_test.go",
         "$STAGE/runtime/ber/string_capacity_test.go",
+        "$STAGE/runtime/ber/string_controls.go",
         "$STAGE/runtime/ber/string_fixed_width_test.go",
+        "$STAGE/runtime/ber/time_leap_second_test.go",
         "$STAGE/runtime/ber/time_test.go",
         "$STAGE/runtime/ber/triage_encode_policy_test.go",
         "$STAGE/runtime/ber/triage_indefinite_error_test.go",
@@ -1704,6 +1829,7 @@
         "$STAGE/runtime/ber/unused_bits.go",
         "$STAGE/runtime/ber/unused_bits_test.go",
         "$STAGE/runtime/ber/utf8.go",
+        "$STAGE/runtime/ber/utf8_encode_test.go",
         "$STAGE/runtime/ber/utf8_validation_test.go",
         "$STAGE/runtime/ber/work.go",
         "$STAGE/runtime/ber/work_encode_test.go",
@@ -1714,234 +1840,45 @@
         "$STAGE/runtime/decode_path.go",
         "$STAGE/runtime/decode_path_test.go",
         "$STAGE/runtime/external.go",
+        "$STAGE/runtime/external_test.go",
         "$STAGE/runtime/integer_value.go",
         "$STAGE/runtime/integer_value_test.go",
         "$STAGE/runtime/oid.go",
         "$STAGE/runtime/oid_limits_test.go",
         "$STAGE/runtime/oid_test.go",
-        "$STAGE/runtime/per/aligned_bitstring_test.go",
-        "$STAGE/runtime/per/aper.go",
-        "$STAGE/runtime/per/big_width_test.go",
-        "$STAGE/runtime/per/bitbuffer.go",
-        "$STAGE/runtime/per/bitbuffer_arithmetic_test.go",
-        "$STAGE/runtime/per/bitbuffer_bounds_test.go",
-        "$STAGE/runtime/per/charstring.go",
-        "$STAGE/runtime/per/charstring_test.go",
-        "$STAGE/runtime/per/complete_encoding_test.go",
-        "$STAGE/runtime/per/contained.go",
-        "$STAGE/runtime/per/contained_test.go",
-        "$STAGE/runtime/per/decode_limits.go",
-        "$STAGE/runtime/per/decode_limits_test.go",
-        "$STAGE/runtime/per/edited_padding_test.go",
-        "$STAGE/runtime/per/errors.go",
-        "$STAGE/runtime/per/explicit_default.go",
-        "$STAGE/runtime/per/explicit_default_test.go",
-        "$STAGE/runtime/per/fragment.go",
-        "$STAGE/runtime/per/fragment_test.go",
-        "$STAGE/runtime/per/hardening_test.go",
-        "$STAGE/runtime/per/integer_big.go",
-        "$STAGE/runtime/per/integer_big_test.go",
-        "$STAGE/runtime/per/integer_extension_root_test.go",
-        "$STAGE/runtime/per/integer_int64_boundary_test.go",
-        "$STAGE/runtime/per/integer_set.go",
-        "$STAGE/runtime/per/integer_set_test.go",
-        "$STAGE/runtime/per/integer_uint64.go",
-        "$STAGE/runtime/per/minimal_integer_octets_test.go",
-        "$STAGE/runtime/per/named_bits.go",
-        "$STAGE/runtime/per/named_bits_test.go",
-        "$STAGE/runtime/per/normally_small_length_test.go",
-        "$STAGE/runtime/per/normally_small_nonnegative_test.go",
-        "$STAGE/runtime/per/oid.go",
-        "$STAGE/runtime/per/oid_checked_test.go",
-        "$STAGE/runtime/per/padding_preserve_test.go",
-        "$STAGE/runtime/per/padding_public_test.go",
-        "$STAGE/runtime/per/present_empty_test.go",
-        "$STAGE/runtime/per/range_error.go",
-        "$STAGE/runtime/per/range_error_test.go",
-        "$STAGE/runtime/per/readbytes_fast_test.go",
-        "$STAGE/runtime/per/recovery_budget.go",
-        "$STAGE/runtime/per/recovery_budget_test.go",
-        "$STAGE/runtime/per/recovery_cost_test.go",
-        "$STAGE/runtime/per/time.go",
-        "$STAGE/runtime/per/time_test.go",
-        "$STAGE/runtime/per/tolerance.go",
-        "$STAGE/runtime/per/tolerance_test.go",
-        "$STAGE/runtime/per/triage_extension_recovery_test.go",
-        "$STAGE/runtime/per/truncated.go",
-        "$STAGE/runtime/per/truncated_test.go",
-        "$STAGE/runtime/per/uper.go",
-        "$STAGE/runtime/per/uper_test.go",
         "$STAGE/runtime/per_choice.go",
         "$STAGE/runtime/real.go",
         "$STAGE/runtime/real_decimal_complexity_test.go",
         "$STAGE/runtime/real_test.go",
         "$STAGE/runtime/tag/tag.go",
         "$STAGE/runtime/time.go",
+        "$STAGE/runtime/time_leap_second_test.go",
         "$STAGE/runtime/time_test.go",
         "$STAGE/runtime/types.go",
         "$STAGE/runtime/types_test.go",
         "$STAGE/telecom/esim/sgp22/asn1_wire_vectors_test.go",
         "$STAGE/telecom/esim/sgp22/ber-error-paths.go",
+        "$STAGE/telecom/esim/sgp22/ber-replay.go",
         "$STAGE/telecom/esim/sgp22/pedefinitions.go",
         "$STAGE/telecom/esim/sgp22/pkix1explicit88.go",
         "$STAGE/telecom/esim/sgp22/pkix1implicit88.go",
         "$STAGE/telecom/esim/sgp22/rspdefinitions.go",
         "$STAGE/telecom/esim/sgp32/asn1_wire_vectors_test.go",
         "$STAGE/telecom/esim/sgp32/ber-error-paths.go",
+        "$STAGE/telecom/esim/sgp32/ber-replay.go",
         "$STAGE/telecom/esim/sgp32/pedefinitions.go",
         "$STAGE/telecom/esim/sgp32/pkix1explicit88.go",
         "$STAGE/telecom/esim/sgp32/pkix1implicit88.go",
         "$STAGE/telecom/esim/sgp32/rspdefinitions.go",
         "$STAGE/telecom/esim/sgp32/sgp32definitions.go",
-        "$STAGE/telecom/esim/sgp32/sgp32definitions_test.go",
-        "$STAGE/telecom/lte/lpp/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/lte/lpp/doc.go",
-        "$STAGE/telecom/lte/lpp/lppbroadcastdefinitions.go",
-        "$STAGE/telecom/lte/lpp/lpppdudefinitions.go",
-        "$STAGE/telecom/lte/lpp/per_helpers.go",
-        "$STAGE/telecom/lte/lppa/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/lte/lppa/dispatch.go",
-        "$STAGE/telecom/lte/lppa/doc.go",
-        "$STAGE/telecom/lte/lppa/lppacommondatatypes.go",
-        "$STAGE/telecom/lte/lppa/lppaconstants.go",
-        "$STAGE/telecom/lte/lppa/lppacontainers.go",
-        "$STAGE/telecom/lte/lppa/lppaies.go",
-        "$STAGE/telecom/lte/lppa/lppapducontents.go",
-        "$STAGE/telecom/lte/lppa/lppapdudescriptions.go",
-        "$STAGE/telecom/lte/lppa/per_helpers.go",
-        "$STAGE/telecom/lte/rrc/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/lte/rrc/choice_overflow_test.go",
-        "$STAGE/telecom/lte/rrc/doc.go",
-        "$STAGE/telecom/lte/rrc/eutrainternodedefinitions.go",
-        "$STAGE/telecom/lte/rrc/eutrarrcdefinitions.go",
-        "$STAGE/telecom/lte/rrc/eutrasidelinkpreconf.go",
-        "$STAGE/telecom/lte/rrc/eutrauevariables.go",
-        "$STAGE/telecom/lte/rrc/nbiotinternodedefinitions.go",
-        "$STAGE/telecom/lte/rrc/nbiotrrcdefinitions.go",
-        "$STAGE/telecom/lte/rrc/nbiotuevariables.go",
-        "$STAGE/telecom/lte/rrc/package_api_test.go",
-        "$STAGE/telecom/lte/rrc/pc5rrcdefinitions.go",
-        "$STAGE/telecom/lte/rrc/per_helpers.go",
-        "$STAGE/telecom/lte/s1ap/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/lte/s1ap/choice_overflow_test.go",
-        "$STAGE/telecom/lte/s1ap/dispatch.go",
-        "$STAGE/telecom/lte/s1ap/doc.go",
-        "$STAGE/telecom/lte/s1ap/per_helpers.go",
-        "$STAGE/telecom/lte/s1ap/s1apcommondatatypes.go",
-        "$STAGE/telecom/lte/s1ap/s1apconstants.go",
-        "$STAGE/telecom/lte/s1ap/s1apcontainers.go",
-        "$STAGE/telecom/lte/s1ap/s1apies.go",
-        "$STAGE/telecom/lte/s1ap/s1appducontents.go",
-        "$STAGE/telecom/lte/s1ap/s1appdudescriptions.go",
-        "$STAGE/telecom/lte/s1ap/sontransferies.go",
-        "$STAGE/telecom/lte/x2ap/asn1_contract_vectors_test.go",
-        "$STAGE/telecom/lte/x2ap/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/lte/x2ap/dispatch.go",
-        "$STAGE/telecom/lte/x2ap/doc.go",
-        "$STAGE/telecom/lte/x2ap/per_helpers.go",
-        "$STAGE/telecom/lte/x2ap/x2apcommondatatypes.go",
-        "$STAGE/telecom/lte/x2ap/x2apconstants.go",
-        "$STAGE/telecom/lte/x2ap/x2apcontainers.go",
-        "$STAGE/telecom/lte/x2ap/x2apies.go",
-        "$STAGE/telecom/lte/x2ap/x2appducontents.go",
-        "$STAGE/telecom/lte/x2ap/x2appdudescriptions.go",
-        "$STAGE/telecom/ss7/gsm_map/asn1_contract_vectors_test.go",
-        "$STAGE/telecom/ss7/gsm_map/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/ss7/gsm_map/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/ber_value.go",
-        "$STAGE/telecom/ss7/gsm_map/code_types.go",
-        "$STAGE/telecom/ss7/gsm_map/etr091_mobiledomaindefinitions/mobiledomaindefinitions.go",
-        "$STAGE/telecom/ss7/gsm_map/mapapplicationcontexts.go",
-        "$STAGE/telecom/ss7/gsm_map/mapbscode.go",
-        "$STAGE/telecom/ss7/gsm_map/mapcallhandlingoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/mapchdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapcommondatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapdialogueinformation.go",
-        "$STAGE/telecom/ss7/gsm_map/maperdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/maperrors.go",
-        "$STAGE/telecom/ss7/gsm_map/mapextensiondatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapgrdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapgroupcalloperations.go",
-        "$STAGE/telecom/ss7/gsm_map/maplcsdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/maplocationserviceoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/mapmobileserviceoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/mapmsdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapomdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapoperationandmaintenanceoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/mapprotocol.go",
-        "$STAGE/telecom/ss7/gsm_map/mapshortmessageserviceoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/mapsmdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapsscode.go",
-        "$STAGE/telecom/ss7/gsm_map/mapssdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapsupplementaryserviceoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/maptscode.go",
-        "$STAGE/telecom/ss7/gsm_map/ros/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/ros/code_types.go",
-        "$STAGE/telecom/ss7/gsm_map/ros/remoteoperationsgenericrospdus.go",
-        "$STAGE/telecom/ss7/gsm_map/ros/remoteoperationsinformationobjects.go",
-        "$STAGE/telecom/ss7/gsm_map/ros/remoteoperationsusefuldefinitions.go",
-        "$STAGE/telecom/ss7/gsm_map/ssdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/sserrors.go",
-        "$STAGE/telecom/ss7/gsm_map/ssoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/ussd_size_test.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_bs_code/mapbscode.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_commondatatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_commondatatypes/mapcommondatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_er_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_er_datatypes/ber_value.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_er_datatypes/maperdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_errors/code_types.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_errors/maperrors.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_extensiondatatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_extensiondatatypes/mapextensiondatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_lcs_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_lcs_datatypes/maplcsdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ms_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ms_datatypes/mapmsdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_om_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_om_datatypes/mapomdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_sm_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_sm_datatypes/mapsmdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ss_code/mapsscode.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ss_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ss_datatypes/ber_value.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ss_datatypes/mapssdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ts_code/maptscode.go",
-        "$STAGE/telecom/ss7/tcap/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/ss7/tcap/ber-error-paths.go",
-        "$STAGE/telecom/ss7/tcap/code_types.go",
-        "$STAGE/telecom/ss7/tcap/dialoguepdus.go",
-        "$STAGE/telecom/ss7/tcap/linked_invoke_test.go"
-      ],
-      "dir": "$STAGE",
-      "exit_code": 0
-    },
-    {
-      "name": "goimports",
-      "tool_version": "v0.49.0",
-      "args": [
-        "-d",
-        "$STAGE/telecom/ss7/tcap/remoteoperationsgenericrospdus.go",
-        "$STAGE/telecom/ss7/tcap/remoteoperationsinformationobjects.go",
-        "$STAGE/telecom/ss7/tcap/remoteoperationsusefuldefinitions.go",
-        "$STAGE/telecom/ss7/tcap/tcapmessages.go",
-        "$STAGE/telecom/ss7/tcap/unidialoguepdus.go",
-        "$STAGE/telecom/umts/rrc/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/umts/rrc/classdefinitions.go",
-        "$STAGE/telecom/umts/rrc/constantdefinitions.go",
-        "$STAGE/telecom/umts/rrc/doc.go",
-        "$STAGE/telecom/umts/rrc/informationelements.go",
-        "$STAGE/telecom/umts/rrc/internodedefinitions.go",
-        "$STAGE/telecom/umts/rrc/nonstandard_padding_test.go",
-        "$STAGE/telecom/umts/rrc/pdudefinitions.go",
-        "$STAGE/telecom/umts/rrc/per_helpers.go"
+        "$STAGE/telecom/esim/sgp32/sgp32definitions_test.go"
       ],
       "dir": "$STAGE",
       "exit_code": 0
     },
     {
       "name": "golangci-lint",
-      "tool_version": "2.14.0",
+      "tool_version": "2.15.0",
       "args": [
         "run",
         "--allow-serial-runners",
@@ -1955,6 +1892,7 @@
       "tool_version": "v0.24.0",
       "args": [
         "check",
+        "$STAGE/runtime/ber/ber_real_validation_test.go",
         "$STAGE/runtime/ber/ber_test.go",
         "$STAGE/runtime/ber/bigint_value_test.go",
         "$STAGE/runtime/ber/bit_length.go",
@@ -1968,10 +1906,12 @@
         "$STAGE/runtime/ber/constraints_fuzz_test.go",
         "$STAGE/runtime/ber/constraints_test.go",
         "$STAGE/runtime/ber/constructed_bit_string_test.go",
+        "$STAGE/runtime/ber/cost_clock_test.go",
         "$STAGE/runtime/ber/cost_test.go",
         "$STAGE/runtime/ber/decoder.go",
         "$STAGE/runtime/ber/depth_overflow_test.go",
         "$STAGE/runtime/ber/der_real_cost_test.go",
+        "$STAGE/runtime/ber/der_set_order_test.go",
         "$STAGE/runtime/ber/diagnostic_limits_test.go",
         "$STAGE/runtime/ber/diagnostic_retention_test.go",
         "$STAGE/runtime/ber/direct_operation_test.go",
@@ -2011,6 +1951,8 @@
         "$STAGE/runtime/ber/preflight_reports_test.go",
         "$STAGE/runtime/ber/present_empty_test.go",
         "$STAGE/runtime/ber/primitive_options_test.go",
+        "$STAGE/runtime/ber/provenance.go",
+        "$STAGE/runtime/ber/provenance_test.go",
         "$STAGE/runtime/ber/real_capacity_test.go",
         "$STAGE/runtime/ber/real_constraint.go",
         "$STAGE/runtime/ber/real_constraint_test.go",
@@ -2021,16 +1963,22 @@
         "$STAGE/runtime/ber/real_limits_test.go",
         "$STAGE/runtime/ber/replay_comparator_plan_test.go",
         "$STAGE/runtime/ber/replay_comparator_reference_test.go",
+        "$STAGE/runtime/ber/replay_compare.go",
+        "$STAGE/runtime/ber/replay_compare_test.go",
         "$STAGE/runtime/ber/replay_context.go",
         "$STAGE/runtime/ber/replay_context_test.go",
         "$STAGE/runtime/ber/replay_marker_integration_test.go",
         "$STAGE/runtime/ber/replay_verdict_round15_test.go",
         "$STAGE/runtime/ber/resource_limits_test.go",
+        "$STAGE/runtime/ber/restricted_string.go",
+        "$STAGE/runtime/ber/restricted_string_contents_test.go",
         "$STAGE/runtime/ber/retag_capacity_test.go",
         "$STAGE/runtime/ber/set_order_test.go",
         "$STAGE/runtime/ber/stage_fast_path_test.go",
         "$STAGE/runtime/ber/string_capacity_test.go",
+        "$STAGE/runtime/ber/string_controls.go",
         "$STAGE/runtime/ber/string_fixed_width_test.go",
+        "$STAGE/runtime/ber/time_leap_second_test.go",
         "$STAGE/runtime/ber/time_test.go",
         "$STAGE/runtime/ber/triage_encode_policy_test.go",
         "$STAGE/runtime/ber/triage_indefinite_error_test.go",
@@ -2043,6 +1991,7 @@
         "$STAGE/runtime/ber/unused_bits.go",
         "$STAGE/runtime/ber/unused_bits_test.go",
         "$STAGE/runtime/ber/utf8.go",
+        "$STAGE/runtime/ber/utf8_encode_test.go",
         "$STAGE/runtime/ber/utf8_validation_test.go",
         "$STAGE/runtime/ber/work.go",
         "$STAGE/runtime/ber/work_encode_test.go",
@@ -2053,234 +2002,45 @@
         "$STAGE/runtime/decode_path.go",
         "$STAGE/runtime/decode_path_test.go",
         "$STAGE/runtime/external.go",
+        "$STAGE/runtime/external_test.go",
         "$STAGE/runtime/integer_value.go",
         "$STAGE/runtime/integer_value_test.go",
         "$STAGE/runtime/oid.go",
         "$STAGE/runtime/oid_limits_test.go",
         "$STAGE/runtime/oid_test.go",
-        "$STAGE/runtime/per/aligned_bitstring_test.go",
-        "$STAGE/runtime/per/aper.go",
-        "$STAGE/runtime/per/big_width_test.go",
-        "$STAGE/runtime/per/bitbuffer.go",
-        "$STAGE/runtime/per/bitbuffer_arithmetic_test.go",
-        "$STAGE/runtime/per/bitbuffer_bounds_test.go",
-        "$STAGE/runtime/per/charstring.go",
-        "$STAGE/runtime/per/charstring_test.go",
-        "$STAGE/runtime/per/complete_encoding_test.go",
-        "$STAGE/runtime/per/contained.go",
-        "$STAGE/runtime/per/contained_test.go",
-        "$STAGE/runtime/per/decode_limits.go",
-        "$STAGE/runtime/per/decode_limits_test.go",
-        "$STAGE/runtime/per/edited_padding_test.go",
-        "$STAGE/runtime/per/errors.go",
-        "$STAGE/runtime/per/explicit_default.go",
-        "$STAGE/runtime/per/explicit_default_test.go",
-        "$STAGE/runtime/per/fragment.go",
-        "$STAGE/runtime/per/fragment_test.go",
-        "$STAGE/runtime/per/hardening_test.go",
-        "$STAGE/runtime/per/integer_big.go",
-        "$STAGE/runtime/per/integer_big_test.go",
-        "$STAGE/runtime/per/integer_extension_root_test.go",
-        "$STAGE/runtime/per/integer_int64_boundary_test.go",
-        "$STAGE/runtime/per/integer_set.go",
-        "$STAGE/runtime/per/integer_set_test.go",
-        "$STAGE/runtime/per/integer_uint64.go",
-        "$STAGE/runtime/per/minimal_integer_octets_test.go",
-        "$STAGE/runtime/per/named_bits.go",
-        "$STAGE/runtime/per/named_bits_test.go",
-        "$STAGE/runtime/per/normally_small_length_test.go",
-        "$STAGE/runtime/per/normally_small_nonnegative_test.go",
-        "$STAGE/runtime/per/oid.go",
-        "$STAGE/runtime/per/oid_checked_test.go",
-        "$STAGE/runtime/per/padding_preserve_test.go",
-        "$STAGE/runtime/per/padding_public_test.go",
-        "$STAGE/runtime/per/present_empty_test.go",
-        "$STAGE/runtime/per/range_error.go",
-        "$STAGE/runtime/per/range_error_test.go",
-        "$STAGE/runtime/per/readbytes_fast_test.go",
-        "$STAGE/runtime/per/recovery_budget.go",
-        "$STAGE/runtime/per/recovery_budget_test.go",
-        "$STAGE/runtime/per/recovery_cost_test.go",
-        "$STAGE/runtime/per/time.go",
-        "$STAGE/runtime/per/time_test.go",
-        "$STAGE/runtime/per/tolerance.go",
-        "$STAGE/runtime/per/tolerance_test.go",
-        "$STAGE/runtime/per/triage_extension_recovery_test.go",
-        "$STAGE/runtime/per/truncated.go",
-        "$STAGE/runtime/per/truncated_test.go",
-        "$STAGE/runtime/per/uper.go",
-        "$STAGE/runtime/per/uper_test.go",
         "$STAGE/runtime/per_choice.go",
         "$STAGE/runtime/real.go",
         "$STAGE/runtime/real_decimal_complexity_test.go",
         "$STAGE/runtime/real_test.go",
         "$STAGE/runtime/tag/tag.go",
         "$STAGE/runtime/time.go",
+        "$STAGE/runtime/time_leap_second_test.go",
         "$STAGE/runtime/time_test.go",
         "$STAGE/runtime/types.go",
         "$STAGE/runtime/types_test.go",
         "$STAGE/telecom/esim/sgp22/asn1_wire_vectors_test.go",
         "$STAGE/telecom/esim/sgp22/ber-error-paths.go",
+        "$STAGE/telecom/esim/sgp22/ber-replay.go",
         "$STAGE/telecom/esim/sgp22/pedefinitions.go",
         "$STAGE/telecom/esim/sgp22/pkix1explicit88.go",
         "$STAGE/telecom/esim/sgp22/pkix1implicit88.go",
         "$STAGE/telecom/esim/sgp22/rspdefinitions.go",
         "$STAGE/telecom/esim/sgp32/asn1_wire_vectors_test.go",
         "$STAGE/telecom/esim/sgp32/ber-error-paths.go",
+        "$STAGE/telecom/esim/sgp32/ber-replay.go",
         "$STAGE/telecom/esim/sgp32/pedefinitions.go",
         "$STAGE/telecom/esim/sgp32/pkix1explicit88.go",
         "$STAGE/telecom/esim/sgp32/pkix1implicit88.go",
         "$STAGE/telecom/esim/sgp32/rspdefinitions.go",
         "$STAGE/telecom/esim/sgp32/sgp32definitions.go",
-        "$STAGE/telecom/esim/sgp32/sgp32definitions_test.go",
-        "$STAGE/telecom/lte/lpp/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/lte/lpp/doc.go",
-        "$STAGE/telecom/lte/lpp/lppbroadcastdefinitions.go",
-        "$STAGE/telecom/lte/lpp/lpppdudefinitions.go",
-        "$STAGE/telecom/lte/lpp/per_helpers.go",
-        "$STAGE/telecom/lte/lppa/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/lte/lppa/dispatch.go",
-        "$STAGE/telecom/lte/lppa/doc.go",
-        "$STAGE/telecom/lte/lppa/lppacommondatatypes.go",
-        "$STAGE/telecom/lte/lppa/lppaconstants.go",
-        "$STAGE/telecom/lte/lppa/lppacontainers.go",
-        "$STAGE/telecom/lte/lppa/lppaies.go",
-        "$STAGE/telecom/lte/lppa/lppapducontents.go",
-        "$STAGE/telecom/lte/lppa/lppapdudescriptions.go",
-        "$STAGE/telecom/lte/lppa/per_helpers.go",
-        "$STAGE/telecom/lte/rrc/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/lte/rrc/choice_overflow_test.go",
-        "$STAGE/telecom/lte/rrc/doc.go",
-        "$STAGE/telecom/lte/rrc/eutrainternodedefinitions.go",
-        "$STAGE/telecom/lte/rrc/eutrarrcdefinitions.go",
-        "$STAGE/telecom/lte/rrc/eutrasidelinkpreconf.go",
-        "$STAGE/telecom/lte/rrc/eutrauevariables.go",
-        "$STAGE/telecom/lte/rrc/nbiotinternodedefinitions.go",
-        "$STAGE/telecom/lte/rrc/nbiotrrcdefinitions.go",
-        "$STAGE/telecom/lte/rrc/nbiotuevariables.go",
-        "$STAGE/telecom/lte/rrc/package_api_test.go",
-        "$STAGE/telecom/lte/rrc/pc5rrcdefinitions.go",
-        "$STAGE/telecom/lte/rrc/per_helpers.go",
-        "$STAGE/telecom/lte/s1ap/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/lte/s1ap/choice_overflow_test.go",
-        "$STAGE/telecom/lte/s1ap/dispatch.go",
-        "$STAGE/telecom/lte/s1ap/doc.go",
-        "$STAGE/telecom/lte/s1ap/per_helpers.go",
-        "$STAGE/telecom/lte/s1ap/s1apcommondatatypes.go",
-        "$STAGE/telecom/lte/s1ap/s1apconstants.go",
-        "$STAGE/telecom/lte/s1ap/s1apcontainers.go",
-        "$STAGE/telecom/lte/s1ap/s1apies.go",
-        "$STAGE/telecom/lte/s1ap/s1appducontents.go",
-        "$STAGE/telecom/lte/s1ap/s1appdudescriptions.go",
-        "$STAGE/telecom/lte/s1ap/sontransferies.go",
-        "$STAGE/telecom/lte/x2ap/asn1_contract_vectors_test.go",
-        "$STAGE/telecom/lte/x2ap/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/lte/x2ap/dispatch.go",
-        "$STAGE/telecom/lte/x2ap/doc.go",
-        "$STAGE/telecom/lte/x2ap/per_helpers.go",
-        "$STAGE/telecom/lte/x2ap/x2apcommondatatypes.go",
-        "$STAGE/telecom/lte/x2ap/x2apconstants.go",
-        "$STAGE/telecom/lte/x2ap/x2apcontainers.go",
-        "$STAGE/telecom/lte/x2ap/x2apies.go",
-        "$STAGE/telecom/lte/x2ap/x2appducontents.go",
-        "$STAGE/telecom/lte/x2ap/x2appdudescriptions.go",
-        "$STAGE/telecom/ss7/gsm_map/asn1_contract_vectors_test.go",
-        "$STAGE/telecom/ss7/gsm_map/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/ss7/gsm_map/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/ber_value.go",
-        "$STAGE/telecom/ss7/gsm_map/code_types.go",
-        "$STAGE/telecom/ss7/gsm_map/etr091_mobiledomaindefinitions/mobiledomaindefinitions.go",
-        "$STAGE/telecom/ss7/gsm_map/mapapplicationcontexts.go",
-        "$STAGE/telecom/ss7/gsm_map/mapbscode.go",
-        "$STAGE/telecom/ss7/gsm_map/mapcallhandlingoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/mapchdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapcommondatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapdialogueinformation.go",
-        "$STAGE/telecom/ss7/gsm_map/maperdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/maperrors.go",
-        "$STAGE/telecom/ss7/gsm_map/mapextensiondatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapgrdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapgroupcalloperations.go",
-        "$STAGE/telecom/ss7/gsm_map/maplcsdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/maplocationserviceoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/mapmobileserviceoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/mapmsdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapomdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapoperationandmaintenanceoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/mapprotocol.go",
-        "$STAGE/telecom/ss7/gsm_map/mapshortmessageserviceoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/mapsmdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapsscode.go",
-        "$STAGE/telecom/ss7/gsm_map/mapssdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/mapsupplementaryserviceoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/maptscode.go",
-        "$STAGE/telecom/ss7/gsm_map/ros/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/ros/code_types.go",
-        "$STAGE/telecom/ss7/gsm_map/ros/remoteoperationsgenericrospdus.go",
-        "$STAGE/telecom/ss7/gsm_map/ros/remoteoperationsinformationobjects.go",
-        "$STAGE/telecom/ss7/gsm_map/ros/remoteoperationsusefuldefinitions.go",
-        "$STAGE/telecom/ss7/gsm_map/ssdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/sserrors.go",
-        "$STAGE/telecom/ss7/gsm_map/ssoperations.go",
-        "$STAGE/telecom/ss7/gsm_map/ussd_size_test.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_bs_code/mapbscode.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_commondatatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_commondatatypes/mapcommondatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_er_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_er_datatypes/ber_value.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_er_datatypes/maperdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_errors/code_types.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_errors/maperrors.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_extensiondatatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_extensiondatatypes/mapextensiondatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_lcs_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_lcs_datatypes/maplcsdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ms_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ms_datatypes/mapmsdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_om_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_om_datatypes/mapomdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_sm_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_sm_datatypes/mapsmdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ss_code/mapsscode.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ss_datatypes/ber-error-paths.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ss_datatypes/ber_value.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ss_datatypes/mapssdatatypes.go",
-        "$STAGE/telecom/ss7/gsm_map/v21_map_ts_code/maptscode.go",
-        "$STAGE/telecom/ss7/tcap/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/ss7/tcap/ber-error-paths.go",
-        "$STAGE/telecom/ss7/tcap/code_types.go",
-        "$STAGE/telecom/ss7/tcap/dialoguepdus.go",
-        "$STAGE/telecom/ss7/tcap/linked_invoke_test.go"
-      ],
-      "dir": "$STAGE",
-      "exit_code": 0
-    },
-    {
-      "name": "gopls",
-      "tool_version": "v0.24.0",
-      "args": [
-        "check",
-        "$STAGE/telecom/ss7/tcap/remoteoperationsgenericrospdus.go",
-        "$STAGE/telecom/ss7/tcap/remoteoperationsinformationobjects.go",
-        "$STAGE/telecom/ss7/tcap/remoteoperationsusefuldefinitions.go",
-        "$STAGE/telecom/ss7/tcap/tcapmessages.go",
-        "$STAGE/telecom/ss7/tcap/unidialoguepdus.go",
-        "$STAGE/telecom/umts/rrc/asn1_wire_vectors_test.go",
-        "$STAGE/telecom/umts/rrc/classdefinitions.go",
-        "$STAGE/telecom/umts/rrc/constantdefinitions.go",
-        "$STAGE/telecom/umts/rrc/doc.go",
-        "$STAGE/telecom/umts/rrc/informationelements.go",
-        "$STAGE/telecom/umts/rrc/internodedefinitions.go",
-        "$STAGE/telecom/umts/rrc/nonstandard_padding_test.go",
-        "$STAGE/telecom/umts/rrc/pdudefinitions.go",
-        "$STAGE/telecom/umts/rrc/per_helpers.go"
+        "$STAGE/telecom/esim/sgp32/sgp32definitions_test.go"
       ],
       "dir": "$STAGE",
       "exit_code": 0
     },
     {
       "name": "python3",
-      "tool_version": "3.14.4",
+      "tool_version": "3.14.11",
       "args": [
         "-m",
         "pip",

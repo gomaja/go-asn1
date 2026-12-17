@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/decoder.go; SHA-256 5dfe6653380e9a64ffe945d5e40484d28484488c65880faf50b8317fcc259dc3.
+// Runtime source: runtime/ber/decoder.go; SHA-256 79f93ff20570ccae450bca7e1d967565eeffb10461265ccca113b2e464da02e9.
 package ber
 
 import (
@@ -224,7 +224,7 @@ func decodeTLV(data []byte, limits DecodeLimits, form *berFormState) (tag.Tag, i
 			}
 			if data[pos] == 0x00 && data[pos+1] == 0x00 {
 				if depth == 0 {
-					value := data[headerLen:pos]
+					value := data[headerLen:pos:pos]
 					markBERForm(form, t, data[tagLen:headerLen], true, nil)
 					return t, pos + 2, value, nil
 				}
@@ -286,8 +286,8 @@ func decodeTLV(data []byte, limits DecodeLimits, form *berFormState) (tag.Tag, i
 	if end > limits.MaxWork {
 		return tag.Tag{}, 0, nil, fmt.Errorf("%w: BER total-work limit exceeded", ErrResourceLimit)
 	}
-	markBERForm(form, t, data[tagLen:headerLen], false, data[headerLen:end])
-	return t, end, data[headerLen:end], nil
+	markBERForm(form, t, data[tagLen:headerLen], false, data[headerLen:end:end])
+	return t, end, data[headerLen:end:end], nil
 }
 
 // ValidateDERElement verifies that data contains exactly one DER TLV.
@@ -775,7 +775,7 @@ func DecodeSequenceChildren(data []byte, options ...DecodeOption) ([][]byte, err
 		}
 		_ = t
 		_ = value
-		children = append(children, data[offset:offset+total])
+		children = append(children, data[offset:offset+total:offset+total])
 		offset += total
 	}
 	return children, nil
@@ -1054,7 +1054,7 @@ func decodeStringSegments(data []byte, expectedTag, depth int, budget *berWorkBu
 			return 0, 0, fmt.Errorf("%w: BER string destination limit exceeded", ErrResourceLimit)
 		}
 		if depth == 0 {
-			*result = contents // clean primitive values retain the borrowed fast path
+			*result = contents[:len(contents):len(contents)] // clean primitive values retain the borrowed fast path with bounded capacity
 			if unused != 0 && len(contents) != 0 && contents[len(contents)-1]&byte((1<<unused)-1) != 0 {
 				*result = bytes.Clone(contents)
 			}
@@ -1326,7 +1326,7 @@ func DecodeImplicitBitStringValue(constructed bool, value []byte, options ...Dec
 		MarkBERNonCanonical(options)
 	}
 	decoded, unused, err := decodeBitStringValue(constructed, value, options...)
-	if err == nil && !constructed && len(options) != 0 && isGeneratedDecodeContext(options[0]) {
+	if err == nil && !constructed && hasGeneratedDecodeContext(options) {
 		decoded = bytes.Clone(decoded)
 	}
 	return decoded, unused, err
@@ -1346,10 +1346,10 @@ func DecodeImplicitOctetStringValue(constructed bool, value []byte, options ...D
 		if err := ValidateDecodeOptions(options...); err != nil {
 			return nil, err
 		}
-		if len(options) != 0 && isGeneratedDecodeContext(options[0]) {
+		if hasGeneratedDecodeContext(options) {
 			return bytes.Clone(value), nil
 		}
-		return value, nil
+		return value[:len(value):len(value)], nil
 	}
 	MarkBERNonCanonical(options)
 	budget, err := newBERWorkBudget(options)
@@ -1433,7 +1433,7 @@ func decodePrimitiveBitStringValue(value []byte) ([]byte, int, error) {
 	if err := validatePrimitiveBitStringContents(value); err != nil {
 		return nil, 0, err
 	}
-	decoded, unused := value[1:], int(value[0])
+	decoded, unused := value[1:len(value):len(value)], int(value[0])
 	// X.690 (02/2021) §§8.6.2.1–8.6.2.2: unused positions are
 	// not part of the abstract value. BER accepts their received bits;
 	// copy before clearing them so the wire bytes remain available for replay.

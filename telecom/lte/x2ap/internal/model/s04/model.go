@@ -4336,6 +4336,48 @@ func X2apInternalM6ConfigurationExtIEsValuecompareX2APProtocolExtensionContainer
 	}
 	s.End(f, aper.Snapshot{}, false)
 }
+func X2apInternalM7ConfigurationExtIEsValuecaptureX2APProtocolExtensionContainer(v *M7ConfigurationExtIEsExtContainer, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalM7ConfigurationExtIEsValuecaptureX2APProtocolExtensionField(&(*v)[i], s)
+		}
+		s.End(f, nil, false)
+	}
+	s.End(f, nil, false)
+}
+func X2apInternalM7ConfigurationExtIEsValuecompareX2APProtocolExtensionContainer(v *M7ConfigurationExtIEsExtContainer, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalM7ConfigurationExtIEsValuecompareX2APProtocolExtensionField(&(*v)[i], s)
+		}
+		s.End(f, aper.Snapshot{}, false)
+	}
+	s.End(f, aper.Snapshot{}, false)
+}
 func X2apInternalENBENDCX2RemovalReqAckIEValuecaptureX2APProtocolIEContainer(v *ENBENDCX2RemovalReqAckIEContainer, s *aper.SemanticCapture) {
 	f := s.Begin()
 	if s.Failed() {
@@ -6632,6 +6674,94 @@ func X2apInternalM5ConfigurationValueCodecEncodeUnplanned(c M5ConfigurationValue
 	return out, aper.OperationError(err, c.path)
 }
 func X2apInternalM5ConfigurationValueCodecEncodeChanged(c M5ConfigurationValueCodec, value M5Configuration, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
+	budget := plan.EncodingBudget()
+	aper.NewBudgetBuffer(&budget).SetReplayPlan(&plan)
+	out, err := c.encode(value, fresh, &budget)
+	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
+		err = failure
+	}
+	return out, aper.OperationError(err, c.path)
+}
+
+// M6ConfigurationValueCodec is the concrete ValueCodec[M6Configuration].
+type M6ConfigurationValueCodec struct {
+	context s00.X2apInternalCodecContext
+	capture func(M6Configuration, aper.DecodeState) (M6Configuration, aper.Snapshot)
+	compare func(M6Configuration, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan
+	path    aper.Path
+	decode  func([]byte, aper.DecodeState) (M6Configuration, error)
+	encode  func(M6Configuration, bool, *aper.DecodeBudget) ([]byte, error)
+}
+
+// New validates the source value and constructs a value without received replay state.
+func (c M6ConfigurationValueCodec) New(value M6Configuration) (M6ConfigurationAPERValue, error) {
+	if c.encode == nil {
+		return M6ConfigurationAPERValue{}, aper.OperationError(fmt.Errorf("%w: unbound value codec", aper.ErrInvalidValue), "Value.New")
+	}
+	budget, err := aper.BuildBudget()
+	if err != nil {
+		return M6ConfigurationAPERValue{}, aper.OperationError(err, "Value.New")
+	}
+	if _, err := c.encode(value, false, budget); err != nil {
+		return M6ConfigurationAPERValue{}, aper.OperationError(err, "Value.New")
+	}
+	return M6ConfigurationAPERValue{Value: value}, aper.OperationError(nil, "Value.New")
+}
+
+// DecodeAPER decodes one complete APER value and retains its received representation.
+func (c M6ConfigurationValueCodec) DecodeAPER(data []byte, options ...aper.DecodeOption) (M6ConfigurationAPERValue, aper.DecodeReport, error) {
+	if c.decode == nil || c.encode == nil {
+		return M6ConfigurationAPERValue{}, aper.DecodeReport{}, fmt.Errorf("%w: unbound value codec", aper.ErrInvalidValue)
+	}
+	data, settings := aper.OwnDecodeOptions(data, options...)
+	value, err := c.decode(data, settings)
+	if err == nil {
+		if c.capture == nil {
+			err = fmt.Errorf("%w: missing semantic visitor", aper.ErrInvalidValue)
+		} else {
+			value, replay := c.capture(value, settings)
+			report, err := aper.FinishDecode(settings, nil)
+			if err != nil {
+				return M6ConfigurationAPERValue{}, report, aper.OperationError(err, c.path)
+			}
+			return M6ConfigurationAPERValue{Value: value, received: aper.OriginalWire(data), replay: replay, context: c.context}, report, nil
+		}
+	}
+	report, err := aper.FinishDecode(settings, aper.OperationError(err, c.path))
+	return M6ConfigurationAPERValue{}, report, aper.OperationError(err, c.path)
+}
+
+// EncodeAPER encodes the value, preserving unchanged received contents unless replay is disabled.
+func (c M6ConfigurationValueCodec) EncodeAPER(value M6ConfigurationAPERValue, options ...aper.EncodeOption) ([]byte, error) {
+	if c.encode == nil {
+		return nil, aper.ErrInvalidValue
+	}
+	fresh := value.withoutReplay || aper.EncodeWithoutReplay(options...)
+	budget, err := aper.EncodeBudgetValue(options...)
+	if err != nil {
+		return nil, aper.OperationError(err, c.path)
+	}
+	if !fresh && value.context == c.context && value.replay.Present() {
+		plan := c.compare(value.Value, value.replay, budget)
+		if err := plan.Error(); err != nil {
+			return nil, aper.OperationError(err, c.path)
+		}
+		if plan.Unchanged(value.replay) {
+			out, err := value.received.EncodePlanBytes(plan)
+			return out, aper.OperationError(err, c.path)
+		}
+		return X2apInternalM6ConfigurationValueCodecEncodeChanged(c, value.Value, fresh, plan)
+	}
+	return X2apInternalM6ConfigurationValueCodecEncodeUnplanned(c, value.Value, fresh, budget)
+}
+func X2apInternalM6ConfigurationValueCodecEncodeUnplanned(c M6ConfigurationValueCodec, value M6Configuration, fresh bool, budget aper.DecodeBudget) ([]byte, error) {
+	out, err := c.encode(value, fresh, &budget)
+	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
+		err = failure
+	}
+	return out, aper.OperationError(err, c.path)
+}
+func X2apInternalM6ConfigurationValueCodecEncodeChanged(c M6ConfigurationValueCodec, value M6Configuration, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
 	budget := plan.EncodingBudget()
 	aper.NewBudgetBuffer(&budget).SetReplayPlan(&plan)
 	out, err := c.encode(value, fresh, &budget)
@@ -14230,21 +14360,21 @@ func X2apInternalProcedureStageChoiceValueCodecEncodeChanged(c ProcedureStageCho
 // EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding binds GlobalGNBID to ProtocolIE-Field {{En-gNB-ENDCX2RemovalReqAckIEs}} of TS 36.423 §9.3.8.
 type EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding struct {
 	info   FieldInfo
-	codec  s03.GlobalGNBIDValueCodec
-	inject func(s03.GlobalGNBID) EnGNBENDCX2RemovalReqAckIEValue
-	get    func(*EnGNBENDCX2RemovalReqAckIEValue) (*s03.GlobalGNBID, bool)
+	codec  s02.GlobalGNBIDValueCodec
+	inject func(s02.GlobalGNBID) EnGNBENDCX2RemovalReqAckIEValue
+	get    func(*EnGNBENDCX2RemovalReqAckIEValue) (*s02.GlobalGNBID, bool)
 }
 
 // Info returns the source metadata for this binding.
 func (b EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding) Info() FieldInfo { return b.info }
 
 // Codec returns the complete APER codec for the bound source value.
-func (b EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding) Codec() s03.GlobalGNBIDValueCodec {
+func (b EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding) Codec() s02.GlobalGNBIDValueCodec {
 	return b.codec
 }
 
 // New validates the source value and constructs a value without received replay state.
-func (b EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding) New(value s03.GlobalGNBID) (EnGNBENDCX2RemovalReqAckIEField, error) {
+func (b EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding) New(value s02.GlobalGNBID) (EnGNBENDCX2RemovalReqAckIEField, error) {
 	if b.inject == nil {
 		return EnGNBENDCX2RemovalReqAckIEField{}, aper.OperationError(fmt.Errorf("unbound IE binding"), "Value.New")
 	}
@@ -14252,7 +14382,7 @@ func (b EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding) New(value s03.GlobalGNBID)
 	if err != nil {
 		return EnGNBENDCX2RemovalReqAckIEField{}, aper.OperationError(err, "Value.New")
 	}
-	if _, err := (*s03.X2apInternalGlobalGNBIDValueCodecFieldEncode(&b.codec))(value, false, budget); err != nil {
+	if _, err := (*s02.X2apInternalGlobalGNBIDValueCodecFieldEncode(&b.codec))(value, false, budget); err != nil {
 		return EnGNBENDCX2RemovalReqAckIEField{}, aper.OperationError(fmt.Errorf("IE %d: %w", b.info.ID, err), "Value.New")
 	}
 	if err := aper.ChargeValue(aper.NewBudgetBuffer(budget), value); err != nil {
@@ -14262,7 +14392,7 @@ func (b EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding) New(value s03.GlobalGNBID)
 }
 
 // Get returns the selected value when the field matches this binding.
-func (b EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding) Get(field *EnGNBENDCX2RemovalReqAckIEField) (*s03.GlobalGNBID, bool) {
+func (b EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding) Get(field *EnGNBENDCX2RemovalReqAckIEField) (*s02.GlobalGNBID, bool) {
 	if field == nil || field.Id != b.info.ID || b.get == nil {
 		return nil, false
 	}
@@ -14390,19 +14520,19 @@ func X2apInternalEnGNBENDCX2RemovalReqAckIEFieldUnmarshalAPERFrom(v *EnGNBENDCX2
 // EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding binds GlobalGNBID to ProtocolIE-Field {{En-gNB-ENDCX2RemovalReqIEs}} of TS 36.423 §9.3.8.
 type EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding struct {
 	info   FieldInfo
-	codec  s03.GlobalGNBIDValueCodec
-	inject func(s03.GlobalGNBID) EnGNBENDCX2RemovalReqIEValue
-	get    func(*EnGNBENDCX2RemovalReqIEValue) (*s03.GlobalGNBID, bool)
+	codec  s02.GlobalGNBIDValueCodec
+	inject func(s02.GlobalGNBID) EnGNBENDCX2RemovalReqIEValue
+	get    func(*EnGNBENDCX2RemovalReqIEValue) (*s02.GlobalGNBID, bool)
 }
 
 // Info returns the source metadata for this binding.
 func (b EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding) Info() FieldInfo { return b.info }
 
 // Codec returns the complete APER codec for the bound source value.
-func (b EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding) Codec() s03.GlobalGNBIDValueCodec { return b.codec }
+func (b EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding) Codec() s02.GlobalGNBIDValueCodec { return b.codec }
 
 // New validates the source value and constructs a value without received replay state.
-func (b EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding) New(value s03.GlobalGNBID) (EnGNBENDCX2RemovalReqIEField, error) {
+func (b EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding) New(value s02.GlobalGNBID) (EnGNBENDCX2RemovalReqIEField, error) {
 	if b.inject == nil {
 		return EnGNBENDCX2RemovalReqIEField{}, aper.OperationError(fmt.Errorf("unbound IE binding"), "Value.New")
 	}
@@ -14410,7 +14540,7 @@ func (b EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding) New(value s03.GlobalGNBID) (E
 	if err != nil {
 		return EnGNBENDCX2RemovalReqIEField{}, aper.OperationError(err, "Value.New")
 	}
-	if _, err := (*s03.X2apInternalGlobalGNBIDValueCodecFieldEncode(&b.codec))(value, false, budget); err != nil {
+	if _, err := (*s02.X2apInternalGlobalGNBIDValueCodecFieldEncode(&b.codec))(value, false, budget); err != nil {
 		return EnGNBENDCX2RemovalReqIEField{}, aper.OperationError(fmt.Errorf("IE %d: %w", b.info.ID, err), "Value.New")
 	}
 	if err := aper.ChargeValue(aper.NewBudgetBuffer(budget), value); err != nil {
@@ -14420,7 +14550,7 @@ func (b EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding) New(value s03.GlobalGNBID) (E
 }
 
 // Get returns the selected value when the field matches this binding.
-func (b EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding) Get(field *EnGNBENDCX2RemovalReqIEField) (*s03.GlobalGNBID, bool) {
+func (b EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding) Get(field *EnGNBENDCX2RemovalReqIEField) (*s02.GlobalGNBID, bool) {
 	if field == nil || field.Id != b.info.ID || b.get == nil {
 		return nil, false
 	}
@@ -15577,182 +15707,6 @@ func (b X2SetupFailureCriticalityDiagnosticsIEBinding) Get(field *X2SetupFailure
 		return nil, false
 	}
 	return b.get(&field.Value)
-}
-
-// CoMPInformationItemValueCodec is the concrete ValueCodec[CoMPInformationItem].
-type CoMPInformationItemValueCodec struct {
-	context s00.X2apInternalCodecContext
-	capture func(CoMPInformationItem, aper.DecodeState) (CoMPInformationItem, aper.Snapshot)
-	compare func(CoMPInformationItem, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan
-	path    aper.Path
-	decode  func([]byte, aper.DecodeState) (CoMPInformationItem, error)
-	encode  func(CoMPInformationItem, bool, *aper.DecodeBudget) ([]byte, error)
-}
-
-// New validates the source value and constructs a value without received replay state.
-func (c CoMPInformationItemValueCodec) New(value CoMPInformationItem) (CoMPInformationItemAPERValue, error) {
-	if c.encode == nil {
-		return CoMPInformationItemAPERValue{}, aper.OperationError(fmt.Errorf("%w: unbound value codec", aper.ErrInvalidValue), "Value.New")
-	}
-	budget, err := aper.BuildBudget()
-	if err != nil {
-		return CoMPInformationItemAPERValue{}, aper.OperationError(err, "Value.New")
-	}
-	if _, err := c.encode(value, false, budget); err != nil {
-		return CoMPInformationItemAPERValue{}, aper.OperationError(err, "Value.New")
-	}
-	return CoMPInformationItemAPERValue{Value: value}, aper.OperationError(nil, "Value.New")
-}
-
-// DecodeAPER decodes one complete APER value and retains its received representation.
-func (c CoMPInformationItemValueCodec) DecodeAPER(data []byte, options ...aper.DecodeOption) (CoMPInformationItemAPERValue, aper.DecodeReport, error) {
-	if c.decode == nil || c.encode == nil {
-		return CoMPInformationItemAPERValue{}, aper.DecodeReport{}, fmt.Errorf("%w: unbound value codec", aper.ErrInvalidValue)
-	}
-	data, settings := aper.OwnDecodeOptions(data, options...)
-	value, err := c.decode(data, settings)
-	if err == nil {
-		if c.capture == nil {
-			err = fmt.Errorf("%w: missing semantic visitor", aper.ErrInvalidValue)
-		} else {
-			value, replay := c.capture(value, settings)
-			report, err := aper.FinishDecode(settings, nil)
-			if err != nil {
-				return CoMPInformationItemAPERValue{}, report, aper.OperationError(err, c.path)
-			}
-			return CoMPInformationItemAPERValue{Value: value, received: aper.OriginalWire(data), replay: replay, context: c.context}, report, nil
-		}
-	}
-	report, err := aper.FinishDecode(settings, aper.OperationError(err, c.path))
-	return CoMPInformationItemAPERValue{}, report, aper.OperationError(err, c.path)
-}
-
-// EncodeAPER encodes the value, preserving unchanged received contents unless replay is disabled.
-func (c CoMPInformationItemValueCodec) EncodeAPER(value CoMPInformationItemAPERValue, options ...aper.EncodeOption) ([]byte, error) {
-	if c.encode == nil {
-		return nil, aper.ErrInvalidValue
-	}
-	fresh := value.withoutReplay || aper.EncodeWithoutReplay(options...)
-	budget, err := aper.EncodeBudgetValue(options...)
-	if err != nil {
-		return nil, aper.OperationError(err, c.path)
-	}
-	if !fresh && value.context == c.context && value.replay.Present() {
-		plan := c.compare(value.Value, value.replay, budget)
-		if err := plan.Error(); err != nil {
-			return nil, aper.OperationError(err, c.path)
-		}
-		if plan.Unchanged(value.replay) {
-			out, err := value.received.EncodePlanBytes(plan)
-			return out, aper.OperationError(err, c.path)
-		}
-		return X2apInternalCoMPInformationItemValueCodecEncodeChanged(c, value.Value, fresh, plan)
-	}
-	return X2apInternalCoMPInformationItemValueCodecEncodeUnplanned(c, value.Value, fresh, budget)
-}
-func X2apInternalCoMPInformationItemValueCodecEncodeUnplanned(c CoMPInformationItemValueCodec, value CoMPInformationItem, fresh bool, budget aper.DecodeBudget) ([]byte, error) {
-	out, err := c.encode(value, fresh, &budget)
-	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
-		err = failure
-	}
-	return out, aper.OperationError(err, c.path)
-}
-func X2apInternalCoMPInformationItemValueCodecEncodeChanged(c CoMPInformationItemValueCodec, value CoMPInformationItem, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
-	budget := plan.EncodingBudget()
-	aper.NewBudgetBuffer(&budget).SetReplayPlan(&plan)
-	out, err := c.encode(value, fresh, &budget)
-	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
-		err = failure
-	}
-	return out, aper.OperationError(err, c.path)
-}
-
-// CoMPInformationStartTimeValueCodec is the concrete ValueCodec[CoMPInformationStartTime].
-type CoMPInformationStartTimeValueCodec struct {
-	context s00.X2apInternalCodecContext
-	capture func(CoMPInformationStartTime, aper.DecodeState) (CoMPInformationStartTime, aper.Snapshot)
-	compare func(CoMPInformationStartTime, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan
-	path    aper.Path
-	decode  func([]byte, aper.DecodeState) (CoMPInformationStartTime, error)
-	encode  func(CoMPInformationStartTime, bool, *aper.DecodeBudget) ([]byte, error)
-}
-
-// New validates the source value and constructs a value without received replay state.
-func (c CoMPInformationStartTimeValueCodec) New(value CoMPInformationStartTime) (CoMPInformationStartTimeAPERValue, error) {
-	if c.encode == nil {
-		return CoMPInformationStartTimeAPERValue{}, aper.OperationError(fmt.Errorf("%w: unbound value codec", aper.ErrInvalidValue), "Value.New")
-	}
-	budget, err := aper.BuildBudget()
-	if err != nil {
-		return CoMPInformationStartTimeAPERValue{}, aper.OperationError(err, "Value.New")
-	}
-	if _, err := c.encode(value, false, budget); err != nil {
-		return CoMPInformationStartTimeAPERValue{}, aper.OperationError(err, "Value.New")
-	}
-	return CoMPInformationStartTimeAPERValue{Value: value}, aper.OperationError(nil, "Value.New")
-}
-
-// DecodeAPER decodes one complete APER value and retains its received representation.
-func (c CoMPInformationStartTimeValueCodec) DecodeAPER(data []byte, options ...aper.DecodeOption) (CoMPInformationStartTimeAPERValue, aper.DecodeReport, error) {
-	if c.decode == nil || c.encode == nil {
-		return CoMPInformationStartTimeAPERValue{}, aper.DecodeReport{}, fmt.Errorf("%w: unbound value codec", aper.ErrInvalidValue)
-	}
-	data, settings := aper.OwnDecodeOptions(data, options...)
-	value, err := c.decode(data, settings)
-	if err == nil {
-		if c.capture == nil {
-			err = fmt.Errorf("%w: missing semantic visitor", aper.ErrInvalidValue)
-		} else {
-			value, replay := c.capture(value, settings)
-			report, err := aper.FinishDecode(settings, nil)
-			if err != nil {
-				return CoMPInformationStartTimeAPERValue{}, report, aper.OperationError(err, c.path)
-			}
-			return CoMPInformationStartTimeAPERValue{Value: value, received: aper.OriginalWire(data), replay: replay, context: c.context}, report, nil
-		}
-	}
-	report, err := aper.FinishDecode(settings, aper.OperationError(err, c.path))
-	return CoMPInformationStartTimeAPERValue{}, report, aper.OperationError(err, c.path)
-}
-
-// EncodeAPER encodes the value, preserving unchanged received contents unless replay is disabled.
-func (c CoMPInformationStartTimeValueCodec) EncodeAPER(value CoMPInformationStartTimeAPERValue, options ...aper.EncodeOption) ([]byte, error) {
-	if c.encode == nil {
-		return nil, aper.ErrInvalidValue
-	}
-	fresh := value.withoutReplay || aper.EncodeWithoutReplay(options...)
-	budget, err := aper.EncodeBudgetValue(options...)
-	if err != nil {
-		return nil, aper.OperationError(err, c.path)
-	}
-	if !fresh && value.context == c.context && value.replay.Present() {
-		plan := c.compare(value.Value, value.replay, budget)
-		if err := plan.Error(); err != nil {
-			return nil, aper.OperationError(err, c.path)
-		}
-		if plan.Unchanged(value.replay) {
-			out, err := value.received.EncodePlanBytes(plan)
-			return out, aper.OperationError(err, c.path)
-		}
-		return X2apInternalCoMPInformationStartTimeValueCodecEncodeChanged(c, value.Value, fresh, plan)
-	}
-	return X2apInternalCoMPInformationStartTimeValueCodecEncodeUnplanned(c, value.Value, fresh, budget)
-}
-func X2apInternalCoMPInformationStartTimeValueCodecEncodeUnplanned(c CoMPInformationStartTimeValueCodec, value CoMPInformationStartTime, fresh bool, budget aper.DecodeBudget) ([]byte, error) {
-	out, err := c.encode(value, fresh, &budget)
-	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
-		err = failure
-	}
-	return out, aper.OperationError(err, c.path)
-}
-func X2apInternalCoMPInformationStartTimeValueCodecEncodeChanged(c CoMPInformationStartTimeValueCodec, value CoMPInformationStartTime, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
-	budget := plan.EncodingBudget()
-	aper.NewBudgetBuffer(&budget).SetReplayPlan(&plan)
-	out, err := c.encode(value, fresh, &budget)
-	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
-		err = failure
-	}
-	return out, aper.OperationError(err, c.path)
 }
 
 // CriticalityDiagnosticsIEListValueCodec is the concrete ValueCodec[CriticalityDiagnosticsIEList].
@@ -18479,6 +18433,31 @@ type X2apInternalM7ConfigurationExtIEsValueprotocolOpenValue interface {
 	rule() aper.SourceRule
 }
 
+func X2apInternalM7ConfigurationExtIEsValuecaptureX2APProtocolExtensionField(v *M7ConfigurationExtIEsExtField, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	s00.X2apInternalCaptureX2APProtocolIEID(&v.Id, s)
+	s00.X2apInternalCaptureX2APCriticality(&v.Criticality, s)
+	v.ExtensionValue = X2apInternalM7ConfigurationExtIEsValueCaptureSemantics(v.ExtensionValue, *s)
+	s.End(f, &v.replay, v.withoutReplay)
+}
+func X2apInternalM7ConfigurationExtIEsValuecompareX2APProtocolExtensionField(v *M7ConfigurationExtIEsExtField, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	s00.X2apInternalCompareX2APProtocolIEID(&v.Id, s)
+	s00.X2apInternalCompareX2APCriticality(&v.Criticality, s)
+	*s = X2apInternalM7ConfigurationExtIEsValueCompareSemantics(v.ExtensionValue, *s)
+	s.End(f, v.replay, v.withoutReplay)
+}
+
 // meNBResourceCoordinationInformationExtIEsValueprotocolOpenValue is the concrete protocolOpenValue[MeNBResourceCoordinationInformationExtIEsValue].
 type X2apInternalMeNBResourceCoordinationInformationExtIEsValueprotocolOpenValue interface {
 	captureSemantics(aper.SemanticCapture) MeNBResourceCoordinationInformationExtIEsValue
@@ -18705,6 +18684,28 @@ func (v M5ConfigurationAPERValue) WithoutReplay() M5ConfigurationAPERValue {
 	return v
 }
 
+// M6ConfigurationAPERValue is the concrete APERValue[M6Configuration].
+type M6ConfigurationAPERValue struct {
+	context       s00.X2apInternalCodecContext
+	Value         M6Configuration
+	received      aper.WireSpan
+	replay        aper.Snapshot
+	withoutReplay bool
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v M6ConfigurationAPERValue) ReceivedForm() aper.ReceivedForm {
+	return aper.NewReceivedSpanForm(v.received.Present(), v.received, aper.Location{}, nil)
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v M6ConfigurationAPERValue) WithoutReplay() M6ConfigurationAPERValue {
+	v.received = aper.WireSpan{}
+	v.replay = aper.Snapshot{}
+	v.withoutReplay = true
+	return v
+}
+
 // CriticalityDiagnosticsAPERValue is the concrete APERValue[CriticalityDiagnostics].
 type CriticalityDiagnosticsAPERValue struct {
 	context       s00.X2apInternalCodecContext
@@ -18853,50 +18854,6 @@ func (v ERABActivityNotifyItemListAPERValue) ReceivedForm() aper.ReceivedForm {
 
 // WithoutReplay returns a copy that encodes without received replay state.
 func (v ERABActivityNotifyItemListAPERValue) WithoutReplay() ERABActivityNotifyItemListAPERValue {
-	v.received = aper.WireSpan{}
-	v.replay = aper.Snapshot{}
-	v.withoutReplay = true
-	return v
-}
-
-// CoMPInformationItemAPERValue is the concrete APERValue[CoMPInformationItem].
-type CoMPInformationItemAPERValue struct {
-	context       s00.X2apInternalCodecContext
-	Value         CoMPInformationItem
-	received      aper.WireSpan
-	replay        aper.Snapshot
-	withoutReplay bool
-}
-
-// ReceivedForm returns the retained wire representation, if present.
-func (v CoMPInformationItemAPERValue) ReceivedForm() aper.ReceivedForm {
-	return aper.NewReceivedSpanForm(v.received.Present(), v.received, aper.Location{}, nil)
-}
-
-// WithoutReplay returns a copy that encodes without received replay state.
-func (v CoMPInformationItemAPERValue) WithoutReplay() CoMPInformationItemAPERValue {
-	v.received = aper.WireSpan{}
-	v.replay = aper.Snapshot{}
-	v.withoutReplay = true
-	return v
-}
-
-// CoMPInformationStartTimeAPERValue is the concrete APERValue[CoMPInformationStartTime].
-type CoMPInformationStartTimeAPERValue struct {
-	context       s00.X2apInternalCodecContext
-	Value         CoMPInformationStartTime
-	received      aper.WireSpan
-	replay        aper.Snapshot
-	withoutReplay bool
-}
-
-// ReceivedForm returns the retained wire representation, if present.
-func (v CoMPInformationStartTimeAPERValue) ReceivedForm() aper.ReceivedForm {
-	return aper.NewReceivedSpanForm(v.received.Present(), v.received, aper.Location{}, nil)
-}
-
-// WithoutReplay returns a copy that encodes without received replay state.
-func (v CoMPInformationStartTimeAPERValue) WithoutReplay() CoMPInformationStartTimeAPERValue {
 	v.received = aper.WireSpan{}
 	v.replay = aper.Snapshot{}
 	v.withoutReplay = true
@@ -22990,8 +22947,8 @@ func X2apInternalCaptureX2APCoMPInformation(v *CoMPInformation, s *aper.Semantic
 	}
 	s.EnterValue()
 	defer s.LeaveValue()
-	X2apInternalCaptureX2APCoMPInformationItem(&v.CoMPInformationItem, s)
-	X2apInternalCaptureX2APCoMPInformationStartTime(&v.CoMPInformationStartTime, s)
+	s03.X2apInternalCaptureX2APCoMPInformationItem(&v.CoMPInformationItem, s)
+	s03.X2apInternalCaptureX2APCoMPInformationStartTime(&v.CoMPInformationStartTime, s)
 	s.Bool(v.IEExtensions == nil)
 	s02.X2apInternalCoMPInformationExtIEsValuecaptureX2APProtocolExtensionContainer(&v.IEExtensions, s)
 	s.ExtensionData(v.extData, v.extWire)
@@ -23004,96 +22961,12 @@ func X2apInternalCompareX2APCoMPInformation(v *CoMPInformation, s *aper.Semantic
 	}
 	s.EnterValue()
 	defer s.LeaveValue()
-	X2apInternalCompareX2APCoMPInformationItem(&v.CoMPInformationItem, s)
-	X2apInternalCompareX2APCoMPInformationStartTime(&v.CoMPInformationStartTime, s)
+	s03.X2apInternalCompareX2APCoMPInformationItem(&v.CoMPInformationItem, s)
+	s03.X2apInternalCompareX2APCoMPInformationStartTime(&v.CoMPInformationStartTime, s)
 	s.Bool(v.IEExtensions == nil)
 	s02.X2apInternalCoMPInformationExtIEsValuecompareX2APProtocolExtensionContainer(&v.IEExtensions, s)
 	s.ExtensionData(v.extData, v.extWire)
 	s.End(f, v.replay, v.withoutReplay)
-}
-func X2apInternalCaptureX2APCoMPInformationItem(v *CoMPInformationItem, s *aper.SemanticCapture) {
-	f := s.Begin()
-	if s.Failed() {
-		return
-	}
-	s.EnterValue()
-	defer s.LeaveValue()
-	{
-		f := s.Begin()
-		s.Uint(uint64(len((*v))))
-		s.Elements(uint64(len((*v))))
-		for i := range *v {
-			if s.Failed() {
-				break
-			}
-			s03.X2apInternalCaptureX2APCoMPInformationItemElem(&(*v)[i], s)
-		}
-		s.End(f, nil, false)
-	}
-	s.End(f, nil, false)
-}
-func X2apInternalCompareX2APCoMPInformationItem(v *CoMPInformationItem, s *aper.SemanticComparison) {
-	f := s.Begin()
-	if s.Failed() {
-		return
-	}
-	s.EnterValue()
-	defer s.LeaveValue()
-	{
-		f := s.Begin()
-		s.Uint(uint64(len((*v))))
-		s.Elements(uint64(len((*v))))
-		for i := range *v {
-			if s.Failed() {
-				break
-			}
-			s03.X2apInternalCompareX2APCoMPInformationItemElem(&(*v)[i], s)
-		}
-		s.End(f, aper.Snapshot{}, false)
-	}
-	s.End(f, aper.Snapshot{}, false)
-}
-func X2apInternalCaptureX2APCoMPInformationStartTime(v *CoMPInformationStartTime, s *aper.SemanticCapture) {
-	f := s.Begin()
-	if s.Failed() {
-		return
-	}
-	s.EnterValue()
-	defer s.LeaveValue()
-	{
-		f := s.Begin()
-		s.Uint(uint64(len((*v))))
-		s.Elements(uint64(len((*v))))
-		for i := range *v {
-			if s.Failed() {
-				break
-			}
-			s02.X2apInternalCaptureX2APCoMPInformationStartTimeElem(&(*v)[i], s)
-		}
-		s.End(f, nil, false)
-	}
-	s.End(f, nil, false)
-}
-func X2apInternalCompareX2APCoMPInformationStartTime(v *CoMPInformationStartTime, s *aper.SemanticComparison) {
-	f := s.Begin()
-	if s.Failed() {
-		return
-	}
-	s.EnterValue()
-	defer s.LeaveValue()
-	{
-		f := s.Begin()
-		s.Uint(uint64(len((*v))))
-		s.Elements(uint64(len((*v))))
-		for i := range *v {
-			if s.Failed() {
-				break
-			}
-			s02.X2apInternalCompareX2APCoMPInformationStartTimeElem(&(*v)[i], s)
-		}
-		s.End(f, aper.Snapshot{}, false)
-	}
-	s.End(f, aper.Snapshot{}, false)
 }
 func X2apInternalCaptureX2APCriticalityDiagnostics(v *CriticalityDiagnostics, s *aper.SemanticCapture) {
 	f := s.Begin()
@@ -26265,7 +26138,7 @@ func X2apInternalCaptureX2APEnGNBENDCX2RemovalReqAckIEValue(v *EnGNBENDCX2Remova
 				f := s.Begin()
 				s.Bool(v.rowGlobalenGNBID == nil)
 				if v.rowGlobalenGNBID != nil {
-					s03.X2apInternalCaptureX2APGlobalGNBID(v.rowGlobalenGNBID, s)
+					s02.X2apInternalCaptureX2APGlobalGNBID(v.rowGlobalenGNBID, s)
 				}
 				s.End(f, nil, false)
 			}
@@ -26297,7 +26170,7 @@ func X2apInternalCompareX2APEnGNBENDCX2RemovalReqAckIEValue(v *EnGNBENDCX2Remova
 				f := s.Begin()
 				s.Bool(v.rowGlobalenGNBID == nil)
 				if v.rowGlobalenGNBID != nil {
-					s03.X2apInternalCompareX2APGlobalGNBID(v.rowGlobalenGNBID, s)
+					s02.X2apInternalCompareX2APGlobalGNBID(v.rowGlobalenGNBID, s)
 				}
 				s.End(f, aper.Snapshot{}, false)
 			}
@@ -26329,7 +26202,7 @@ func X2apInternalCaptureX2APEnGNBENDCX2RemovalReqIEValue(v *EnGNBENDCX2RemovalRe
 				f := s.Begin()
 				s.Bool(v.rowGlobalenGNBID == nil)
 				if v.rowGlobalenGNBID != nil {
-					s03.X2apInternalCaptureX2APGlobalGNBID(v.rowGlobalenGNBID, s)
+					s02.X2apInternalCaptureX2APGlobalGNBID(v.rowGlobalenGNBID, s)
 				}
 				s.End(f, nil, false)
 			}
@@ -26361,7 +26234,7 @@ func X2apInternalCompareX2APEnGNBENDCX2RemovalReqIEValue(v *EnGNBENDCX2RemovalRe
 				f := s.Begin()
 				s.Bool(v.rowGlobalenGNBID == nil)
 				if v.rowGlobalenGNBID != nil {
-					s03.X2apInternalCompareX2APGlobalGNBID(v.rowGlobalenGNBID, s)
+					s02.X2apInternalCompareX2APGlobalGNBID(v.rowGlobalenGNBID, s)
 				}
 				s.End(f, aper.Snapshot{}, false)
 			}
@@ -27204,6 +27077,50 @@ func X2apInternalCompareX2APM5ConfigurationExtIEsValue(v *M5ConfigurationExtIEsV
 func X2apInternalM5ConfigurationExtIEsValueCompareSemantics(v M5ConfigurationExtIEsValue, s aper.SemanticComparison) aper.SemanticComparison {
 	X2apInternalCompareX2APM5ConfigurationExtIEsValue(&v, &s)
 	return s
+}
+func X2apInternalCaptureX2APM6Configuration(v *M6Configuration, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	s00.X2apInternalCaptureX2APM6reportInterval(&v.M6reportInterval, s)
+	{
+		f := s.Begin()
+		s.Bool(v.M6delayThreshold == nil)
+		if v.M6delayThreshold != nil {
+			s00.X2apInternalCaptureX2APM6delayThreshold(v.M6delayThreshold, s)
+		}
+		s.End(f, nil, false)
+	}
+	s00.X2apInternalCaptureX2APLinksToLog(&v.M6LinksToLog, s)
+	s.Bool(v.IEExtensions == nil)
+	X2apInternalM6ConfigurationExtIEsValuecaptureX2APProtocolExtensionContainer(&v.IEExtensions, s)
+	s.ExtensionData(v.extData, v.extWire)
+	s.End(f, &v.replay, v.withoutReplay)
+}
+func X2apInternalCompareX2APM6Configuration(v *M6Configuration, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	s00.X2apInternalCompareX2APM6reportInterval(&v.M6reportInterval, s)
+	{
+		f := s.Begin()
+		s.Bool(v.M6delayThreshold == nil)
+		if v.M6delayThreshold != nil {
+			s00.X2apInternalCompareX2APM6delayThreshold(v.M6delayThreshold, s)
+		}
+		s.End(f, aper.Snapshot{}, false)
+	}
+	s00.X2apInternalCompareX2APLinksToLog(&v.M6LinksToLog, s)
+	s.Bool(v.IEExtensions == nil)
+	X2apInternalM6ConfigurationExtIEsValuecompareX2APProtocolExtensionContainer(&v.IEExtensions, s)
+	s.ExtensionData(v.extData, v.extWire)
+	s.End(f, v.replay, v.withoutReplay)
 }
 func X2apInternalCaptureX2APM6ConfigurationExtIEsValue(v *M6ConfigurationExtIEsValue, s *aper.SemanticCapture) {
 	f := s.Begin()
@@ -38001,7 +37918,7 @@ type EnGNBENDCX2RemovalReqAckIEValue struct {
 	replay           aper.Snapshot
 	opaque           aper.OpaqueOpenType
 	isOpaque         bool
-	rowGlobalenGNBID *s03.GlobalGNBID
+	rowGlobalenGNBID *s02.GlobalGNBID
 }
 
 func X2apInternalEnGNBENDCX2RemovalReqAckIEValueMatchesID(v EnGNBENDCX2RemovalReqAckIEValue, id s00.ProtocolIEID, _ *aper.DecodeBudget) bool {
@@ -38039,7 +37956,7 @@ func X2apInternalEnGNBENDCX2RemovalReqAckIEValueReason(internalReceiver EnGNBEND
 }
 
 // AsGlobalenGNBID returns the selected GlobalenGNBID value of EnGNBENDCX2RemovalReqAckIEValue and reports whether that alternative is active.
-func (v *EnGNBENDCX2RemovalReqAckIEValue) AsGlobalenGNBID() (*s03.GlobalGNBID, bool) {
+func (v *EnGNBENDCX2RemovalReqAckIEValue) AsGlobalenGNBID() (*s02.GlobalGNBID, bool) {
 	if v == nil || v.id != s00.ProtocolIEID(252) || v.rowGlobalenGNBID == nil {
 		return nil, false
 	}
@@ -38054,19 +37971,19 @@ func X2apInternalEnGNBENDCX2RemovalReqAckIEValueDecode(v EnGNBENDCX2RemovalReqAc
 			return out, err
 		}
 		defer scope.LeaveOpenType()
-		var value s03.GlobalGNBID
+		var value s02.GlobalGNBID
 		child := scope
-		if err := s03.X2apInternalGlobalGNBIDUnmarshalAPERFrom(&value, child); err != nil {
+		if err := s02.X2apInternalGlobalGNBIDUnmarshalAPERFrom(&value, child); err != nil {
 			return out, fmt.Errorf("GlobalenGNBID: %w", err)
 		}
 		padding, err := aper.CaptureFinalBits(child, "GlobalGNBID")
 		if err != nil {
 			return out, err
 		}
-		*s03.X2apInternalGlobalGNBIDFieldPerPadding(&value) = padding
-		*s03.X2apInternalGlobalGNBIDFieldReceived(&value) = true
-		raw.RetainContents(s03.X2apInternalGlobalGNBIDFieldReceivedBytes(&value))
-		*s03.X2apInternalGlobalGNBIDFieldReceivedLocation(&value) = raw.CaptureContentLocation()
+		*s02.X2apInternalGlobalGNBIDFieldPerPadding(&value) = padding
+		*s02.X2apInternalGlobalGNBIDFieldReceived(&value) = true
+		raw.RetainContents(s02.X2apInternalGlobalGNBIDFieldReceivedBytes(&value))
+		*s02.X2apInternalGlobalGNBIDFieldReceivedLocation(&value) = raw.CaptureContentLocation()
 		if err := aper.ChargeValue(raw.BudgetBuffer(), value); err != nil {
 			return out, err
 		}
@@ -38103,7 +38020,7 @@ func X2apInternalEnGNBENDCX2RemovalReqAckIEValueEncodeFresh(v EnGNBENDCX2Removal
 				return v.received.EncodeBytes(budget)
 			}
 		}
-		candidate, err := s03.X2apInternalGlobalGNBIDMarshalAPERBudget(v.rowGlobalenGNBID, budget, fresh)
+		candidate, err := s02.X2apInternalGlobalGNBIDMarshalAPERBudget(v.rowGlobalenGNBID, budget, fresh)
 		if err != nil {
 			return nil, err
 		}
@@ -38119,7 +38036,7 @@ type EnGNBENDCX2RemovalReqIEValue struct {
 	replay           aper.Snapshot
 	opaque           aper.OpaqueOpenType
 	isOpaque         bool
-	rowGlobalenGNBID *s03.GlobalGNBID
+	rowGlobalenGNBID *s02.GlobalGNBID
 }
 
 func X2apInternalEnGNBENDCX2RemovalReqIEValueMatchesID(v EnGNBENDCX2RemovalReqIEValue, id s00.ProtocolIEID, _ *aper.DecodeBudget) bool {
@@ -38157,7 +38074,7 @@ func X2apInternalEnGNBENDCX2RemovalReqIEValueReason(internalReceiver EnGNBENDCX2
 }
 
 // AsGlobalenGNBID returns the selected GlobalenGNBID value of EnGNBENDCX2RemovalReqIEValue and reports whether that alternative is active.
-func (v *EnGNBENDCX2RemovalReqIEValue) AsGlobalenGNBID() (*s03.GlobalGNBID, bool) {
+func (v *EnGNBENDCX2RemovalReqIEValue) AsGlobalenGNBID() (*s02.GlobalGNBID, bool) {
 	if v == nil || v.id != s00.ProtocolIEID(252) || v.rowGlobalenGNBID == nil {
 		return nil, false
 	}
@@ -38172,19 +38089,19 @@ func X2apInternalEnGNBENDCX2RemovalReqIEValueDecode(v EnGNBENDCX2RemovalReqIEVal
 			return out, err
 		}
 		defer scope.LeaveOpenType()
-		var value s03.GlobalGNBID
+		var value s02.GlobalGNBID
 		child := scope
-		if err := s03.X2apInternalGlobalGNBIDUnmarshalAPERFrom(&value, child); err != nil {
+		if err := s02.X2apInternalGlobalGNBIDUnmarshalAPERFrom(&value, child); err != nil {
 			return out, fmt.Errorf("GlobalenGNBID: %w", err)
 		}
 		padding, err := aper.CaptureFinalBits(child, "GlobalGNBID")
 		if err != nil {
 			return out, err
 		}
-		*s03.X2apInternalGlobalGNBIDFieldPerPadding(&value) = padding
-		*s03.X2apInternalGlobalGNBIDFieldReceived(&value) = true
-		raw.RetainContents(s03.X2apInternalGlobalGNBIDFieldReceivedBytes(&value))
-		*s03.X2apInternalGlobalGNBIDFieldReceivedLocation(&value) = raw.CaptureContentLocation()
+		*s02.X2apInternalGlobalGNBIDFieldPerPadding(&value) = padding
+		*s02.X2apInternalGlobalGNBIDFieldReceived(&value) = true
+		raw.RetainContents(s02.X2apInternalGlobalGNBIDFieldReceivedBytes(&value))
+		*s02.X2apInternalGlobalGNBIDFieldReceivedLocation(&value) = raw.CaptureContentLocation()
 		if err := aper.ChargeValue(raw.BudgetBuffer(), value); err != nil {
 			return out, err
 		}
@@ -38221,7 +38138,7 @@ func X2apInternalEnGNBENDCX2RemovalReqIEValueEncodeFresh(v EnGNBENDCX2RemovalReq
 				return v.received.EncodeBytes(budget)
 			}
 		}
-		candidate, err := s03.X2apInternalGlobalGNBIDMarshalAPERBudget(v.rowGlobalenGNBID, budget, fresh)
+		candidate, err := s02.X2apInternalGlobalGNBIDMarshalAPERBudget(v.rowGlobalenGNBID, budget, fresh)
 		if err != nil {
 			return nil, err
 		}
@@ -40344,94 +40261,6 @@ func (t CHOinformationREQExtIETable) NewOpaque(id s00.ProtocolIEID, criticality 
 			return CHOinformationREQExtIEsExtField{}, aper.OperationError(err, "Opaque")
 		}
 		return CHOinformationREQExtIEsExtField{Id: id, Criticality: criticality, ExtensionValue: CHOinformationREQExtIEsValue{id: id, opaque: opaque, isOpaque: true}}, aper.OperationError(nil, "Opaque")
-	}
-}
-
-type CoMPHypothesisSetItemExtIETable struct{}
-
-func CoMPHypothesisSetItemExtIEs() CoMPHypothesisSetItemExtIETable {
-	return CoMPHypothesisSetItemExtIETable{}
-}
-
-// ID returns the ASN.1 object-set identity of CoMPHypothesisSetItemExtIETable.
-func (CoMPHypothesisSetItemExtIETable) ID() s00.TableID {
-	return s00.X2apInternalConstructT7TableIDF6source(aper.SourceAssignment{Module: "X2AP-IEs", Assignment: "CoMPHypothesisSetItem-ExtIEs"})
-}
-
-// NewOpaque constructs an owned opaque field for an identifier without a typed row in CoMPHypothesisSetItemExtIETable.
-func (t CoMPHypothesisSetItemExtIETable) NewOpaque(id s00.ProtocolIEID, criticality s00.Criticality, data []byte) (s01.CoMPHypothesisSetItemExtIEsExtField, error) {
-	if id < 0 || id > 65535 || criticality < 0 || criticality > 2 {
-		return s01.CoMPHypothesisSetItemExtIEsExtField{}, aper.OperationError(fmt.Errorf("invalid opaque extension selector or criticality"), "Opaque")
-	}
-	switch id {
-	default:
-		budget, err := aper.BuildBudget()
-		if err != nil {
-			return s01.CoMPHypothesisSetItemExtIEsExtField{}, aper.OperationError(err, "Opaque")
-		}
-		opaque, err := aper.BuildOpaqueOpenType(data, budget)
-		if err != nil {
-			return s01.CoMPHypothesisSetItemExtIEsExtField{}, aper.OperationError(err, "Opaque")
-		}
-		return s01.CoMPHypothesisSetItemExtIEsExtField{Id: id, Criticality: criticality, ExtensionValue: s01.X2apInternalConstructT32CoMPHypothesisSetItemExtIEsValueF2idF6opaqueF8isOpaque(id, opaque, true)}, aper.OperationError(nil, "Opaque")
-	}
-}
-
-type CoMPInformationExtIETable struct{}
-
-func CoMPInformationExtIEs() CoMPInformationExtIETable { return CoMPInformationExtIETable{} }
-
-// ID returns the ASN.1 object-set identity of CoMPInformationExtIETable.
-func (CoMPInformationExtIETable) ID() s00.TableID {
-	return s00.X2apInternalConstructT7TableIDF6source(aper.SourceAssignment{Module: "X2AP-IEs", Assignment: "CoMPInformation-ExtIEs"})
-}
-
-// NewOpaque constructs an owned opaque field for an identifier without a typed row in CoMPInformationExtIETable.
-func (t CoMPInformationExtIETable) NewOpaque(id s00.ProtocolIEID, criticality s00.Criticality, data []byte) (s01.CoMPInformationExtIEsExtField, error) {
-	if id < 0 || id > 65535 || criticality < 0 || criticality > 2 {
-		return s01.CoMPInformationExtIEsExtField{}, aper.OperationError(fmt.Errorf("invalid opaque extension selector or criticality"), "Opaque")
-	}
-	switch id {
-	default:
-		budget, err := aper.BuildBudget()
-		if err != nil {
-			return s01.CoMPInformationExtIEsExtField{}, aper.OperationError(err, "Opaque")
-		}
-		opaque, err := aper.BuildOpaqueOpenType(data, budget)
-		if err != nil {
-			return s01.CoMPInformationExtIEsExtField{}, aper.OperationError(err, "Opaque")
-		}
-		return s01.CoMPInformationExtIEsExtField{Id: id, Criticality: criticality, ExtensionValue: s01.X2apInternalConstructT26CoMPInformationExtIEsValueF2idF6opaqueF8isOpaque(id, opaque, true)}, aper.OperationError(nil, "Opaque")
-	}
-}
-
-type CoMPInformationItemExtIETable struct{}
-
-func CoMPInformationItemExtIEs() CoMPInformationItemExtIETable {
-	return CoMPInformationItemExtIETable{}
-}
-
-// ID returns the ASN.1 object-set identity of CoMPInformationItemExtIETable.
-func (CoMPInformationItemExtIETable) ID() s00.TableID {
-	return s00.X2apInternalConstructT7TableIDF6source(aper.SourceAssignment{Module: "X2AP-IEs", Assignment: "CoMPInformationItem-ExtIEs"})
-}
-
-// NewOpaque constructs an owned opaque field for an identifier without a typed row in CoMPInformationItemExtIETable.
-func (t CoMPInformationItemExtIETable) NewOpaque(id s00.ProtocolIEID, criticality s00.Criticality, data []byte) (s01.CoMPInformationItemExtIEsExtField, error) {
-	if id < 0 || id > 65535 || criticality < 0 || criticality > 2 {
-		return s01.CoMPInformationItemExtIEsExtField{}, aper.OperationError(fmt.Errorf("invalid opaque extension selector or criticality"), "Opaque")
-	}
-	switch id {
-	default:
-		budget, err := aper.BuildBudget()
-		if err != nil {
-			return s01.CoMPInformationItemExtIEsExtField{}, aper.OperationError(err, "Opaque")
-		}
-		opaque, err := aper.BuildOpaqueOpenType(data, budget)
-		if err != nil {
-			return s01.CoMPInformationItemExtIEsExtField{}, aper.OperationError(err, "Opaque")
-		}
-		return s01.CoMPInformationItemExtIEsExtField{Id: id, Criticality: criticality, ExtensionValue: s01.X2apInternalConstructT30CoMPInformationItemExtIEsValueF2idF6opaqueF8isOpaque(id, opaque, true)}, aper.OperationError(nil, "Opaque")
 	}
 }
 
@@ -49581,43 +49410,43 @@ func X2apInternalEnGNBENDCX2RemovalReqAckIETableInfoGlobalenGNBID(internalReceiv
 
 // GlobalenGNBID returns the typed binding for the GlobalenGNBID row of EnGNBENDCX2RemovalReqAckIETable.
 func (t EnGNBENDCX2RemovalReqAckIETable) GlobalenGNBID() EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding {
-	return EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding{info: X2apInternalEnGNBENDCX2RemovalReqAckIETableInfoGlobalenGNBID(t), codec: s03.X2apInternalConstructT21GlobalGNBIDValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context("GlobalGNBID", func(data []byte, options aper.DecodeState) (s03.GlobalGNBID, error) {
+	return EnGNBENDCX2RemovalReqAckGlobalGNBIDIEBinding{info: X2apInternalEnGNBENDCX2RemovalReqAckIETableInfoGlobalenGNBID(t), codec: s02.X2apInternalConstructT21GlobalGNBIDValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context("GlobalGNBID", func(data []byte, options aper.DecodeState) (s02.GlobalGNBID, error) {
 		valueScope := aper.DecodeBuffer(options)
 		if err := valueScope.
 			EnterOpenType(); err != nil {
-			var zero s03.GlobalGNBID
+			var zero s02.GlobalGNBID
 			return zero, err
 		}
 		defer valueScope.LeaveOpenType()
-		var value s03.GlobalGNBID
-		if err := s03.X2apInternalGlobalGNBIDUnmarshalAPERWithOptions(&value, data, options); err != nil {
-			return s03.GlobalGNBID{}, err
+		var value s02.GlobalGNBID
+		if err := s02.X2apInternalGlobalGNBIDUnmarshalAPERWithOptions(&value, data, options); err != nil {
+			return s02.GlobalGNBID{}, err
 		}
-		*s03.X2apInternalGlobalGNBIDFieldReceived(&value) = true
-		*s03.X2apInternalGlobalGNBIDFieldReceivedAbsolute(&value) = true
-		*s03.X2apInternalGlobalGNBIDFieldReceivedBytes(&value) = aper.OriginalWire(data)
+		*s02.X2apInternalGlobalGNBIDFieldReceived(&value) = true
+		*s02.X2apInternalGlobalGNBIDFieldReceivedAbsolute(&value) = true
+		*s02.X2apInternalGlobalGNBIDFieldReceivedBytes(&value) = aper.OriginalWire(data)
 		return value, nil
-	}, func(value s03.GlobalGNBID, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
-		return s03.X2apInternalGlobalGNBIDMarshalAPERBudget((&value), budget, fresh)
-	}, func(v s03.GlobalGNBID, options aper.DecodeState) (s03.GlobalGNBID, aper.Snapshot) {
+	}, func(value s02.GlobalGNBID, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+		return s02.X2apInternalGlobalGNBIDMarshalAPERBudget((&value), budget, fresh)
+	}, func(v s02.GlobalGNBID, options aper.DecodeState) (s02.GlobalGNBID, aper.Snapshot) {
 		s := aper.SemanticCaptureFor(options)
 		f := s.Begin()
-		s03.X2apInternalCaptureX2APGlobalGNBID(&v, &s)
+		s02.X2apInternalCaptureX2APGlobalGNBID(&v, &s)
 		var root aper.Snapshot
 
 		s.End(f, &root, false)
 		return v, root
-	}, func(v s03.GlobalGNBID, root aper.Snapshot, budget aper.DecodeBudget) aper.ReplayPlan {
+	}, func(v s02.GlobalGNBID, root aper.Snapshot, budget aper.DecodeBudget) aper.ReplayPlan {
 		s := aper.NewSemanticComparison(
 			root, budget)
 		f := s.Begin()
-		s03.X2apInternalCompareX2APGlobalGNBID(&v, &s)
+		s02.X2apInternalCompareX2APGlobalGNBID(&v, &s)
 		s.End(f, root, false)
 		return s.Plan()
 	}, s00.X2apInternalConstructT12codecContextF6source("source-value:GlobalGNBID")),
-		inject: func(value s03.GlobalGNBID) EnGNBENDCX2RemovalReqAckIEValue {
+		inject: func(value s02.GlobalGNBID) EnGNBENDCX2RemovalReqAckIEValue {
 			return EnGNBENDCX2RemovalReqAckIEValue{id: s00.ProtocolIEID(252), rowGlobalenGNBID: &value}
-		}, get: func(value *EnGNBENDCX2RemovalReqAckIEValue) (*s03.GlobalGNBID, bool) { return value.AsGlobalenGNBID() }}
+		}, get: func(value *EnGNBENDCX2RemovalReqAckIEValue) (*s02.GlobalGNBID, bool) { return value.AsGlobalenGNBID() }}
 }
 
 // NewOpaque constructs an owned opaque field for an identifier without a typed row in EnGNBENDCX2RemovalReqAckIETable.
@@ -49655,43 +49484,43 @@ func X2apInternalEnGNBENDCX2RemovalReqIETableInfoGlobalenGNBID(internalReceiver 
 
 // GlobalenGNBID returns the typed binding for the GlobalenGNBID row of EnGNBENDCX2RemovalReqIETable.
 func (t EnGNBENDCX2RemovalReqIETable) GlobalenGNBID() EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding {
-	return EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding{info: X2apInternalEnGNBENDCX2RemovalReqIETableInfoGlobalenGNBID(t), codec: s03.X2apInternalConstructT21GlobalGNBIDValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context("GlobalGNBID", func(data []byte, options aper.DecodeState) (s03.GlobalGNBID, error) {
+	return EnGNBENDCX2RemovalReqGlobalGNBIDIEBinding{info: X2apInternalEnGNBENDCX2RemovalReqIETableInfoGlobalenGNBID(t), codec: s02.X2apInternalConstructT21GlobalGNBIDValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context("GlobalGNBID", func(data []byte, options aper.DecodeState) (s02.GlobalGNBID, error) {
 		valueScope := aper.DecodeBuffer(options)
 		if err := valueScope.
 			EnterOpenType(); err != nil {
-			var zero s03.GlobalGNBID
+			var zero s02.GlobalGNBID
 			return zero, err
 		}
 		defer valueScope.LeaveOpenType()
-		var value s03.GlobalGNBID
-		if err := s03.X2apInternalGlobalGNBIDUnmarshalAPERWithOptions(&value, data, options); err != nil {
-			return s03.GlobalGNBID{}, err
+		var value s02.GlobalGNBID
+		if err := s02.X2apInternalGlobalGNBIDUnmarshalAPERWithOptions(&value, data, options); err != nil {
+			return s02.GlobalGNBID{}, err
 		}
-		*s03.X2apInternalGlobalGNBIDFieldReceived(&value) = true
-		*s03.X2apInternalGlobalGNBIDFieldReceivedAbsolute(&value) = true
-		*s03.X2apInternalGlobalGNBIDFieldReceivedBytes(&value) = aper.OriginalWire(data)
+		*s02.X2apInternalGlobalGNBIDFieldReceived(&value) = true
+		*s02.X2apInternalGlobalGNBIDFieldReceivedAbsolute(&value) = true
+		*s02.X2apInternalGlobalGNBIDFieldReceivedBytes(&value) = aper.OriginalWire(data)
 		return value, nil
-	}, func(value s03.GlobalGNBID, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
-		return s03.X2apInternalGlobalGNBIDMarshalAPERBudget((&value), budget, fresh)
-	}, func(v s03.GlobalGNBID, options aper.DecodeState) (s03.GlobalGNBID, aper.Snapshot) {
+	}, func(value s02.GlobalGNBID, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+		return s02.X2apInternalGlobalGNBIDMarshalAPERBudget((&value), budget, fresh)
+	}, func(v s02.GlobalGNBID, options aper.DecodeState) (s02.GlobalGNBID, aper.Snapshot) {
 		s := aper.SemanticCaptureFor(options)
 		f := s.Begin()
-		s03.X2apInternalCaptureX2APGlobalGNBID(&v, &s)
+		s02.X2apInternalCaptureX2APGlobalGNBID(&v, &s)
 		var root aper.Snapshot
 
 		s.End(f, &root, false)
 		return v, root
-	}, func(v s03.GlobalGNBID, root aper.Snapshot, budget aper.DecodeBudget) aper.ReplayPlan {
+	}, func(v s02.GlobalGNBID, root aper.Snapshot, budget aper.DecodeBudget) aper.ReplayPlan {
 		s := aper.NewSemanticComparison(
 			root, budget)
 		f := s.Begin()
-		s03.X2apInternalCompareX2APGlobalGNBID(&v, &s)
+		s02.X2apInternalCompareX2APGlobalGNBID(&v, &s)
 		s.End(f, root, false)
 		return s.Plan()
 	}, s00.X2apInternalConstructT12codecContextF6source("source-value:GlobalGNBID")),
-		inject: func(value s03.GlobalGNBID) EnGNBENDCX2RemovalReqIEValue {
+		inject: func(value s02.GlobalGNBID) EnGNBENDCX2RemovalReqIEValue {
 			return EnGNBENDCX2RemovalReqIEValue{id: s00.ProtocolIEID(252), rowGlobalenGNBID: &value}
-		}, get: func(value *EnGNBENDCX2RemovalReqIEValue) (*s03.GlobalGNBID, bool) { return value.AsGlobalenGNBID() }}
+		}, get: func(value *EnGNBENDCX2RemovalReqIEValue) (*s02.GlobalGNBID, bool) { return value.AsGlobalenGNBID() }}
 }
 
 // NewOpaque constructs an owned opaque field for an identifier without a typed row in EnGNBENDCX2RemovalReqIETable.
@@ -51744,9 +51573,9 @@ type CoMPInformation struct {
 	receivedAbsolute              bool
 	receivedBytes                 aper.WireSpan
 	receivedLocation              aper.Location
-	CoMPInformationItem           CoMPInformationItem                   `asn1:"tag:0,context,implicit"`
+	CoMPInformationItem           s03.CoMPInformationItem               `asn1:"tag:0,context,implicit"`
 	coMPInformationItemIndef      bool                                  `asn1:"-" json:"-"`
-	CoMPInformationStartTime      CoMPInformationStartTime              `asn1:"tag:1,context,implicit"`
+	CoMPInformationStartTime      s03.CoMPInformationStartTime          `asn1:"tag:1,context,implicit"`
 	coMPInformationStartTimeIndef bool                                  `asn1:"-" json:"-"`
 	IEExtensions                  s01.CoMPInformationExtIEsExtContainer `asn1:"tag:2,context,implicit,optional" json:"IEExtensions,omitzero"`
 	iEExtensionsIndef             bool                                  `asn1:"-" json:"-"`
@@ -51758,8 +51587,6 @@ type CoMPInformation struct {
 	extOrigin                     []aper.OpaqueOrigin
 	extWire                       []aper.WireSpan
 }
-type CoMPInformationItem = []s03.CoMPInformationItemElem
-type CoMPInformationStartTime = []s02.CoMPInformationStartTimeElem
 
 // CriticalityDiagnostics represents the ASN.1 type CriticalityDiagnostics (SEQUENCE).
 type CriticalityDiagnostics struct {
@@ -51904,6 +51731,29 @@ type M5Configuration struct {
 	extWire           []aper.WireSpan
 }
 
+// M6Configuration represents the ASN.1 type M6Configuration (SEQUENCE).
+type M6Configuration struct {
+	replay            aper.Snapshot
+	stream            aper.WireSpan
+	received          bool
+	withoutReplay     bool
+	receivedAbsolute  bool
+	receivedBytes     aper.WireSpan
+	receivedLocation  aper.Location
+	M6reportInterval  s00.M6reportInterval              `asn1:"tag:0,context,implicit"`
+	M6delayThreshold  *s00.M6delayThreshold             `asn1:"tag:1,context,implicit,optional" json:"M6delayThreshold,omitempty"`
+	M6LinksToLog      s00.LinksToLog                    `asn1:"tag:2,context,implicit"`
+	IEExtensions      M6ConfigurationExtIEsExtContainer `asn1:"tag:3,context,implicit,optional" json:"IEExtensions,omitzero"`
+	iEExtensionsIndef bool                              `asn1:"-" json:"-"`
+	extCount          int64                             `asn1:"-" json:"-"`
+	extPresent        []bool                            `asn1:"-" json:"-"`
+	extData           [][]byte                          `asn1:"-" json:"-"`
+	perPadding        aper.FinalPadding                 `asn1:"-" json:"-"`
+	perExtPadding     []aper.CompletePadding            `asn1:"-" json:"-"`
+	extOrigin         []aper.OpaqueOrigin
+	extWire           []aper.WireSpan
+}
+
 // MarshalAPER encodes CoMPInformation to APER format.
 func X2apInternalCoMPInformationMarshalAPERLegacy(v *CoMPInformation) ([]byte, error) {
 	bb := aper.NewBitBuffer()
@@ -51953,7 +51803,7 @@ func X2apInternalCoMPInformationMarshalAPERTo(v *CoMPInformation, bb *aper.BitBu
 		return err
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.CoMPInformationItem)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_compinformationitem, fragmentLength_compinformationitem int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_compinformationitem < 0 || fragmentOffset_compinformationitem > int64(len(v.CoMPInformationItem)) || fragmentLength_compinformationitem < 0 || fragmentLength_compinformationitem > int64(len(v.CoMPInformationItem[fragmentOffset_compinformationitem:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -51967,7 +51817,7 @@ func X2apInternalCoMPInformationMarshalAPERTo(v *CoMPInformation, bb *aper.BitBu
 		return fmt.Errorf("encoding coMPInformationItem: %w", err)
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.CoMPInformationStartTime)), aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 1, HasUpper: true}, true, func(fragmentOffset_compinformationstarttime, fragmentLength_compinformationstarttime int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_compinformationstarttime < 0 || fragmentOffset_compinformationstarttime > int64(len(v.CoMPInformationStartTime)) || fragmentLength_compinformationstarttime < 0 || fragmentLength_compinformationstarttime > int64(len(v.CoMPInformationStartTime[fragmentOffset_compinformationstarttime:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -51982,7 +51832,7 @@ func X2apInternalCoMPInformationMarshalAPERTo(v *CoMPInformation, bb *aper.BitBu
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -51999,14 +51849,14 @@ func X2apInternalCoMPInformationMarshalAPERTo(v *CoMPInformation, bb *aper.BitBu
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52016,7 +51866,7 @@ func X2apInternalCoMPInformationMarshalAPERTo(v *CoMPInformation, bb *aper.BitBu
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52074,9 +51924,9 @@ func X2apInternalCoMPInformationUnmarshalAPERFrom(v *CoMPInformation, bb *aper.B
 		return err
 	}
 	toleranceMark_compinformationitem := bb.EnterComponent("CoMPInformationItem")
-	v.CoMPInformationItem = make(CoMPInformationItem, 0)
+	v.CoMPInformationItem = make(s03.CoMPInformationItem, 0)
 	_, errCollection_compinformationitem := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_compinformationitem, fragmentLength_compinformationitem int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_compinformationitem < 0 || fragmentLength_compinformationitem < 0 || fragmentLength_compinformationitem > int64(^uint(0)>>1) || fragmentOffset_compinformationitem > int64(^uint(0)>>1)-fragmentLength_compinformationitem {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -52100,9 +51950,9 @@ func X2apInternalCoMPInformationUnmarshalAPERFrom(v *CoMPInformation, bb *aper.B
 	}
 	bb.LeaveComponent(toleranceMark_compinformationitem)
 	toleranceMark_compinformationstarttime := bb.EnterComponent("CoMPInformationStartTime")
-	v.CoMPInformationStartTime = make(CoMPInformationStartTime, 0)
+	v.CoMPInformationStartTime = make(s03.CoMPInformationStartTime, 0)
 	_, errCollection_compinformationstarttime := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 1, HasUpper: true}, true, func(fragmentOffset_compinformationstarttime, fragmentLength_compinformationstarttime int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_compinformationstarttime < 0 || fragmentLength_compinformationstarttime < 0 || fragmentLength_compinformationstarttime > int64(^uint(0)>>1) || fragmentOffset_compinformationstarttime > int64(^uint(0)>>1)-fragmentLength_compinformationstarttime {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -52129,7 +51979,7 @@ func X2apInternalCoMPInformationUnmarshalAPERFrom(v *CoMPInformation, bb *aper.B
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(s01.CoMPInformationExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -52160,7 +52010,7 @@ func X2apInternalCoMPInformationUnmarshalAPERFrom(v *CoMPInformation, bb *aper.B
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52177,7 +52027,7 @@ func X2apInternalCoMPInformationUnmarshalAPERFrom(v *CoMPInformation, bb *aper.B
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52280,7 +52130,7 @@ func X2apInternalCriticalityDiagnosticsMarshalAPERTo(v *CriticalityDiagnostics, 
 	}
 	if v.IEsCriticalityDiagnostics != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEsCriticalityDiagnostics)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_iescriticalitydiagnostics, fragmentLength_iescriticalitydiagnostics int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_iescriticalitydiagnostics < 0 || fragmentOffset_iescriticalitydiagnostics > int64(len(v.IEsCriticalityDiagnostics)) || fragmentLength_iescriticalitydiagnostics < 0 || fragmentLength_iescriticalitydiagnostics > int64(len(v.IEsCriticalityDiagnostics[fragmentOffset_iescriticalitydiagnostics:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -52296,7 +52146,7 @@ func X2apInternalCriticalityDiagnosticsMarshalAPERTo(v *CriticalityDiagnostics, 
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -52313,14 +52163,14 @@ func X2apInternalCriticalityDiagnosticsMarshalAPERTo(v *CriticalityDiagnostics, 
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52330,7 +52180,7 @@ func X2apInternalCriticalityDiagnosticsMarshalAPERTo(v *CriticalityDiagnostics, 
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52443,7 +52293,7 @@ func X2apInternalCriticalityDiagnosticsUnmarshalAPERFrom(v *CriticalityDiagnosti
 		toleranceMark_iescriticalitydiagnostics := bb.EnterComponent("IEsCriticalityDiagnostics")
 		tmp_iescriticalitydiagnostics := make(CriticalityDiagnosticsIEList, 0)
 		_, errCollection_iescriticalitydiagnostics := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_iescriticalitydiagnostics, fragmentLength_iescriticalitydiagnostics int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_iescriticalitydiagnostics < 0 || fragmentLength_iescriticalitydiagnostics < 0 || fragmentLength_iescriticalitydiagnostics > int64(^uint(0)>>1) || fragmentOffset_iescriticalitydiagnostics > int64(^uint(0)>>1)-fragmentLength_iescriticalitydiagnostics {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -52472,7 +52322,7 @@ func X2apInternalCriticalityDiagnosticsUnmarshalAPERFrom(v *CriticalityDiagnosti
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(s01.CriticalityDiagnosticsExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -52503,7 +52353,7 @@ func X2apInternalCriticalityDiagnosticsUnmarshalAPERFrom(v *CriticalityDiagnosti
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52520,7 +52370,7 @@ func X2apInternalCriticalityDiagnosticsUnmarshalAPERFrom(v *CriticalityDiagnosti
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52608,7 +52458,7 @@ func X2apInternalFDDInfoMarshalAPERTo(v *FDDInfo, bb *aper.BitBuffer, fresh ...b
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -52625,14 +52475,14 @@ func X2apInternalFDDInfoMarshalAPERTo(v *FDDInfo, bb *aper.BitBuffer, fresh ...b
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52642,7 +52492,7 @@ func X2apInternalFDDInfoMarshalAPERTo(v *FDDInfo, bb *aper.BitBuffer, fresh ...b
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52723,7 +52573,7 @@ func X2apInternalFDDInfoUnmarshalAPERFrom(v *FDDInfo, bb *aper.BitBuffer) error 
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(FDDInfoExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -52754,7 +52604,7 @@ func X2apInternalFDDInfoUnmarshalAPERFrom(v *FDDInfo, bb *aper.BitBuffer) error 
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52771,7 +52621,7 @@ func X2apInternalFDDInfoUnmarshalAPERFrom(v *FDDInfo, bb *aper.BitBuffer) error 
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52859,7 +52709,7 @@ func X2apInternalGBRQosInformationMarshalAPERTo(v *GBRQosInformation, bb *aper.B
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -52876,14 +52726,14 @@ func X2apInternalGBRQosInformationMarshalAPERTo(v *GBRQosInformation, bb *aper.B
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52893,7 +52743,7 @@ func X2apInternalGBRQosInformationMarshalAPERTo(v *GBRQosInformation, bb *aper.B
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -52974,7 +52824,7 @@ func X2apInternalGBRQosInformationUnmarshalAPERFrom(v *GBRQosInformation, bb *ap
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(GBRQosInformationExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -53005,7 +52855,7 @@ func X2apInternalGBRQosInformationUnmarshalAPERFrom(v *GBRQosInformation, bb *ap
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53022,7 +52872,7 @@ func X2apInternalGBRQosInformationUnmarshalAPERFrom(v *GBRQosInformation, bb *ap
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53104,7 +52954,7 @@ func X2apInternalLocationReportingInformationMarshalAPERTo(v *LocationReportingI
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -53121,14 +52971,14 @@ func X2apInternalLocationReportingInformationMarshalAPERTo(v *LocationReportingI
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53138,7 +52988,7 @@ func X2apInternalLocationReportingInformationMarshalAPERTo(v *LocationReportingI
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53209,7 +53059,7 @@ func X2apInternalLocationReportingInformationUnmarshalAPERFrom(v *LocationReport
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(LocationReportingInformationExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -53240,7 +53090,7 @@ func X2apInternalLocationReportingInformationUnmarshalAPERFrom(v *LocationReport
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53257,7 +53107,7 @@ func X2apInternalLocationReportingInformationUnmarshalAPERFrom(v *LocationReport
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53339,7 +53189,7 @@ func X2apInternalM4ConfigurationMarshalAPERTo(v *M4Configuration, bb *aper.BitBu
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -53356,14 +53206,14 @@ func X2apInternalM4ConfigurationMarshalAPERTo(v *M4Configuration, bb *aper.BitBu
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53373,7 +53223,7 @@ func X2apInternalM4ConfigurationMarshalAPERTo(v *M4Configuration, bb *aper.BitBu
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53444,7 +53294,7 @@ func X2apInternalM4ConfigurationUnmarshalAPERFrom(v *M4Configuration, bb *aper.B
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(M4ConfigurationExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -53475,7 +53325,7 @@ func X2apInternalM4ConfigurationUnmarshalAPERFrom(v *M4Configuration, bb *aper.B
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53492,7 +53342,7 @@ func X2apInternalM4ConfigurationUnmarshalAPERFrom(v *M4Configuration, bb *aper.B
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53574,7 +53424,7 @@ func X2apInternalM5ConfigurationMarshalAPERTo(v *M5Configuration, bb *aper.BitBu
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -53591,14 +53441,14 @@ func X2apInternalM5ConfigurationMarshalAPERTo(v *M5Configuration, bb *aper.BitBu
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53608,7 +53458,7 @@ func X2apInternalM5ConfigurationMarshalAPERTo(v *M5Configuration, bb *aper.BitBu
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53679,7 +53529,7 @@ func X2apInternalM5ConfigurationUnmarshalAPERFrom(v *M5Configuration, bb *aper.B
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(M5ConfigurationExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -53710,7 +53560,7 @@ func X2apInternalM5ConfigurationUnmarshalAPERFrom(v *M5Configuration, bb *aper.B
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53727,7 +53577,266 @@ func X2apInternalM5ConfigurationUnmarshalAPERFrom(v *M5Configuration, bb *aper.B
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
+		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
+			return fmt.Errorf("extension count out of range")
+		}
+		for i := int64(0); i <= extCount; i++ {
+			if extPresent[i] {
+				opaque, err := aper.DecodeOpaqueOpenTypeAligned(bb, aper.UnknownSelector, aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.5"})
+				if err != nil {
+					return runtime.WrapDecodePath(err, fmt.Sprintf("ExtData_[%d]", i))
+				}
+				opaque = opaque.WithPath("Extensions")
+				if err := opaque.ObserveIndexed(aper.UnknownExtension, i); err != nil {
+					return err
+				}
+				var retained aper.WireSpan
+				opaque.RetainContents(&retained)
+				v.extWire[i] = retained
+				v.extOrigin[i] = opaque.CaptureOrigin()
+			}
+		}
+	}
+	v.stream = bb.CaptureWireSpan(replayStart)
+
+	return nil
+}
+
+// MarshalAPER encodes M6Configuration to APER format.
+func X2apInternalM6ConfigurationMarshalAPERLegacy(v *M6Configuration) ([]byte, error) {
+	bb := aper.NewBitBuffer()
+	if err := X2apInternalM6ConfigurationMarshalAPERTo(v, bb); err != nil {
+		return nil, err
+	}
+	return bb.CompleteBytesWithFinalPadding(v.perPadding)
+}
+func X2apInternalM6ConfigurationMarshalAPERTo(v *M6Configuration, bb *aper.BitBuffer, fresh ...bool) error {
+	if v.withoutReplay {
+		fresh = []bool{true}
+	}
+	if len(fresh) > 0 && fresh[0] {
+		previous := bb.SuspendReplayPlan()
+		defer bb.
+			RestoreReplayPlan(
+				previous)
+	}
+	if v != nil && bb.ReplayPlan() != nil && bb.ReplayPlan().Unchanged(v.replay) && !v.withoutReplay {
+		if ok, err := v.stream.
+			ReplayTo(bb); ok || err != nil {
+			return err
+		}
+	}
+
+	extensionCount := v.extCount
+	if len(fresh) != 0 && fresh[0] {
+		extensionCount, _ = s00.X2apInternalPreferredSequenceTail(v.extPresent, v.extData)
+	}
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	hasExtensions := false
+	for _, present := range v.extPresent {
+		hasExtensions = hasExtensions || present
+	}
+	for _, data := range v.extData {
+		hasExtensions = hasExtensions || data != nil
+	}
+	if err := aper.EncodeBoolean(bb, hasExtensions); err != nil {
+		return err
+	}
+	// Preamble bitmap for optional root fields
+	if err := aper.EncodeBoolean(bb, v.M6delayThreshold != nil); err != nil {
+		return err
+	}
+	if err := aper.EncodeBoolean(bb, v.IEExtensions != nil); err != nil {
+		return err
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.M6reportInterval), 4, true); err != nil {
+		return fmt.Errorf("encoding m6report-interval: %w", err)
+	}
+	if v.M6delayThreshold != nil {
+		if err := aper.EncodeEnumeratedAligned(bb, int64(*v.M6delayThreshold), 12, true); err != nil {
+			return fmt.Errorf("encoding m6delay-threshold: %w", err)
+		}
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.M6LinksToLog), 3, true); err != nil {
+		return fmt.Errorf("encoding m6-links-to-log: %w", err)
+	}
+	if v.IEExtensions != nil {
+		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
+			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
+				return fmt.Errorf("collection fragment outside value")
+			}
+			for _, elem := range v.IEExtensions[fragmentOffset_ieextensions : fragmentOffset_ieextensions+fragmentLength_ieextensions] {
+				if err := X2apInternalM6ConfigurationExtIEsExtFieldMarshalAPERTo(&elem, bb, len(fresh) != 0 && fresh[0]); err != nil {
+					return fmt.Errorf("encoding iE-Extensions element: %w", err)
+				}
+			}
+			return nil
+		}); err != nil {
+			return fmt.Errorf("encoding iE-Extensions: %w", err)
+		}
+	}
+	if hasExtensions {
+		extCount := extensionCount
+		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
+		if extCount < 0 || extCount >= 16383 {
+			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
+		}
+		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
+			return err
+		}
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
+		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
+			return fmt.Errorf("extension count out of range")
+		}
+		for i := int64(0); i <= extCount; i++ {
+			p := (i < int64(len(v.extPresent)) && v.extPresent[i]) || (i < int64(len(v.extData)) && v.extData[i] != nil)
+			if err := aper.EncodeBoolean(bb, p); err != nil {
+				return err
+			}
+		}
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
+		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
+			return fmt.Errorf("extension count out of range")
+		}
+		for i := int64(0); i <= extCount; i++ {
+			if (i < int64(len(v.extPresent)) && v.extPresent[i]) || (i < int64(len(v.extData)) && v.extData[i] != nil) {
+				var data []byte
+				if i < int64(len(v.extData)) {
+					data = v.extData[i]
+				}
+				if err := aper.EncodeExtensionContents(bb, data, v.extWire, i); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+// UnmarshalAPER decodes M6Configuration from APER format.
+func X2apInternalM6ConfigurationUnmarshalAPERLegacy(v *M6Configuration, data []byte) error {
+	return X2apInternalM6ConfigurationUnmarshalAPERWithOptions(v, data, aper.DecodeState{})
+}
+func X2apInternalM6ConfigurationUnmarshalAPERWithOptions(v *M6Configuration, data []byte, options aper.DecodeState) error {
+	bb := aper.NewCompleteDecodeBuffer(data, options)
+	if err := bb.SetDecodeOptionsAligned(options); err != nil {
+		return runtime.WrapDecodePath(err, "M6Configuration")
+	}
+	bb.EnterComponent("M6Configuration")
+	if err := X2apInternalM6ConfigurationUnmarshalAPERFrom(v, bb); err != nil {
+		return runtime.WrapDecodePath(err, "M6Configuration")
+	}
+	padding, err := aper.CaptureFinalBits(bb, "M6Configuration")
+	if err != nil {
+		return runtime.WrapDecodePath(err, "M6Configuration")
+	}
+	v.perPadding = padding
+	return nil
+}
+func X2apInternalM6ConfigurationUnmarshalAPERFrom(v *M6Configuration, bb *aper.BitBuffer) error {
+	replayStart := bb.BitPos()
+
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+	*v = M6Configuration{}
+	var extAdditions aper.ExtensionAdditions
+	hasExtensions, err := aper.DecodeBoolean(bb)
+	if err != nil {
+		return err
+	}
+	// Read preamble bitmap for optional root fields
+	opt_m6delaythreshold, err := aper.DecodeBoolean(bb)
+	if err != nil {
+		return err
+	}
+	opt_ieextensions, err := aper.DecodeBoolean(bb)
+	if err != nil {
+		return err
+	}
+	val_m6reportinterval, err := aper.DecodeEnumeratedAligned(bb, 4, true, aper.EnumerationSource{KnownExtensions: 0, Path: "M6reportInterval"})
+	if err != nil {
+		return runtime.WrapDecodePath(err, "M6reportInterval")
+	}
+	v.M6reportInterval = s00.M6reportInterval(val_m6reportinterval)
+	if opt_m6delaythreshold {
+		val_m6delaythreshold, err := aper.DecodeEnumeratedAligned(bb, 12, true, aper.EnumerationSource{KnownExtensions: 0, Path: "M6delayThreshold"})
+		if err != nil {
+			return runtime.WrapDecodePath(err, "M6delayThreshold")
+		}
+		tmp_m6delaythreshold := s00.M6delayThreshold(val_m6delaythreshold)
+		if err := aper.ChargeValue(bb, tmp_m6delaythreshold); err != nil {
+			return err
+		}
+		v.M6delayThreshold = (*s00.M6delayThreshold)(bb.OwnInt64(int64(tmp_m6delaythreshold)))
+
+	}
+	val_m6linkstolog, err := aper.DecodeEnumeratedAligned(bb, 3, true, aper.EnumerationSource{KnownExtensions: 0, Path: "M6LinksToLog"})
+	if err != nil {
+		return runtime.WrapDecodePath(err, "M6LinksToLog")
+	}
+	v.M6LinksToLog = s00.LinksToLog(val_m6linkstolog)
+	if opt_ieextensions {
+		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
+		tmp_ieextensions := make(M6ConfigurationExtIEsExtContainer, 0)
+		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
+			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
+				return fmt.Errorf("collection fragment count out of range")
+			}
+			for i := int64(0); i < fragmentLength_ieextensions; i++ {
+				var elem M6ConfigurationExtIEsExtField
+				elementMark := bb.EnterIndex(fragmentOffset_ieextensions + i)
+				if err := X2apInternalM6ConfigurationExtIEsExtFieldUnmarshalAPERFrom(&elem, bb); err != nil {
+					return runtime.WrapDecodePath(err, fmt.Sprintf("IEExtensions[%d]", fragmentOffset_ieextensions+i))
+				}
+				bb.LeaveComponent(elementMark)
+				if next, err := aper.AppendValues(bb, tmp_ieextensions, elem); err != nil {
+					return err
+				} else {
+					tmp_ieextensions = next
+				}
+			}
+			return nil
+		})
+		if errCollection_ieextensions != nil {
+			return runtime.WrapDecodePath(errCollection_ieextensions, "IEExtensions")
+		}
+		v.IEExtensions = tmp_ieextensions
+		bb.LeaveComponent(toleranceMark_ieextensions)
+	}
+	if hasExtensions {
+		extCount, extPresent, err := extAdditions.DecodeBitmapAligned(bb)
+		if err != nil {
+			return runtime.WrapDecodePath(err, "ExtData_")
+		}
+		v.extCount = extCount
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
+		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
+			return fmt.Errorf("extension count out of range")
+		}
+		if err := aper.ChargeSlice[[]byte](bb, uint64(len(extPresent))); err != nil {
+			return err
+		}
+		v.extData = make([][]byte, len(extPresent))
+		if err := aper.ChargeSlice[aper.OpaqueOrigin](bb, uint64(len(v.extData))); err != nil {
+			return err
+		}
+		v.extOrigin = make([]aper.OpaqueOrigin, len(v.extData))
+		if err := aper.ChargeSlice[aper.WireSpan](bb, uint64(len(v.extData))); err != nil {
+			return err
+		}
+		v.extWire = make([]aper.WireSpan, len(v.extData))
+		v.extPresent = extPresent
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -53916,6 +54025,30 @@ func (v M5Configuration) WithoutReplay() M5Configuration {
 	v.receivedBytes = aper.WireSpan{}
 	v.receivedLocation = aper.Location{}
 	var zero M5Configuration
+	v.perPadding = zero.perPadding
+	v.perExtPadding = nil
+	return v
+}
+
+// ReceivedForm returns an owned view of the complete value's original bytes.
+func (v *M6Configuration) ReceivedForm() aper.ReceivedForm {
+	if v == nil {
+		return aper.ReceivedForm{}
+	}
+	if v.receivedLocation.HasWireLocation {
+		return s00.X2apInternalReceivedFormAt(v.received, v.receivedBytes, "M6Configuration", v.receivedLocation, v.perPadding)
+	}
+	return aper.NewCompleteReceivedSpanForm(v.received, v.receivedBytes, "M6Configuration", v.receivedAbsolute, v.perPadding)
+}
+
+// WithoutReplay clears private received framing for a fresh complete encoding.
+func (v M6Configuration) WithoutReplay() M6Configuration {
+	v.withoutReplay = true
+	v.received = false
+	v.receivedAbsolute = false
+	v.receivedBytes = aper.WireSpan{}
+	v.receivedLocation = aper.Location{}
+	var zero M6Configuration
 	v.perPadding = zero.perPadding
 	v.perExtPadding = nil
 	return v
@@ -54186,6 +54319,45 @@ func (v *M5Configuration) RemoveExtension(index uint64) error {
 	}
 	if err := aper.RemoveSequenceExtension(&v.extCount, &v.extPresent, &v.extData, &v.extOrigin, index); err != nil {
 		return runtime.WrapDecodePath(err, fmt.Sprintf("M5Configuration.Extensions[%d]", index))
+	}
+	if index < uint64(len(v.extWire)) {
+		v.extWire[index] = aper.WireSpan{}
+	}
+	v.perExtPadding = nil
+	return nil
+}
+
+// Extensions returns owned unknown sequence additions.
+func (v *M6Configuration) Extensions() []aper.SequenceExtension {
+	if v == nil {
+		return nil
+	}
+	views := aper.SequenceExtensionViews(v.extPresent, aper.ExtensionContents(v.extData, v.extWire), v.extOrigin)
+	return views
+}
+
+// SetExtension stores an owned unknown sequence addition.
+func (v *M6Configuration) SetExtension(index uint64, contents []byte) error {
+	if v == nil {
+		return runtime.WrapDecodePath(aper.ErrInvalidValue, fmt.Sprintf("M6Configuration.Extensions[%d]", index))
+	}
+	if err := aper.SetSequenceExtension(&v.extCount, &v.extPresent, &v.extData, &v.extOrigin, index, contents); err != nil {
+		return runtime.WrapDecodePath(err, fmt.Sprintf("M6Configuration.Extensions[%d]", index))
+	}
+	if index < uint64(len(v.extWire)) {
+		v.extWire[index] = aper.WireSpan{}
+	}
+	v.perExtPadding = nil
+	return nil
+}
+
+// RemoveExtension removes one unknown sequence addition.
+func (v *M6Configuration) RemoveExtension(index uint64) error {
+	if v == nil {
+		return runtime.WrapDecodePath(aper.ErrInvalidValue, fmt.Sprintf("M6Configuration.Extensions[%d]", index))
+	}
+	if err := aper.RemoveSequenceExtension(&v.extCount, &v.extPresent, &v.extData, &v.extOrigin, index); err != nil {
+		return runtime.WrapDecodePath(err, fmt.Sprintf("M6Configuration.Extensions[%d]", index))
 	}
 	if index < uint64(len(v.extWire)) {
 		v.extWire[index] = aper.WireSpan{}
@@ -54838,6 +55010,98 @@ func X2apInternalM5ConfigurationMarshalAPERPlanned(v *M5Configuration, budget *a
 	return out, nil
 }
 
+// MarshalAPER encodes a complete value using one per-call semantic plan.
+func (v *M6Configuration) MarshalAPER(options ...aper.EncodeOption) ([]byte, error) {
+	if v == nil {
+		return nil, aper.OperationError(aper.ErrInvalidValue, "M6Configuration")
+	}
+	budget, err := aper.EncodeBudgetValue(options...)
+	if err != nil {
+		return nil, aper.OperationError(err, "M6Configuration")
+	}
+	fresh := v.withoutReplay || aper.EncodeWithoutReplay(options...)
+	if !fresh && v.replay.Present() {
+		s := aper.NewSemanticComparison(v.replay, budget)
+		X2apInternalCompareX2APM6Configuration(v, &s)
+		plan := s.Plan()
+		if err := plan.Error(); err != nil {
+			return nil, aper.OperationError(err, "M6Configuration")
+		}
+		if plan.Unchanged(v.replay) && v.received {
+			out, err := v.receivedBytes.EncodePlanBytes(plan)
+			return out, aper.OperationError(err, "M6Configuration")
+		}
+		return X2apInternalM6ConfigurationMarshalAPERWithPlan(v, fresh, plan)
+	}
+	return X2apInternalM6ConfigurationMarshalAPERUnplanned(v, fresh, budget)
+}
+func X2apInternalM6ConfigurationMarshalAPERWithPlan(v *M6Configuration, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
+	budget := plan.EncodingBudget()
+	bb := aper.NewBudgetBuffer(&budget)
+	bb.SetReplayPlan(&plan)
+	out, err := X2apInternalM6ConfigurationMarshalAPERPlanned(v, &budget, fresh)
+	if failure := bb.CheckOutput(uint64(len(out))); failure != nil {
+		err = failure
+	}
+	return out, aper.OperationError(err, "M6Configuration")
+}
+func X2apInternalM6ConfigurationMarshalAPERUnplanned(v *M6Configuration, fresh bool, budget aper.DecodeBudget) ([]byte, error) {
+	out, err := X2apInternalM6ConfigurationMarshalAPERPlanned(v, &budget, fresh)
+	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
+		err = failure
+	}
+	return out, aper.OperationError(err, "M6Configuration")
+}
+func X2apInternalM6ConfigurationMarshalAPERBudget(v *M6Configuration, budget *aper.DecodeBudget, fresh bool) ([]byte, error) {
+	if v == nil {
+		return nil, aper.ErrInvalidValue
+	}
+	fresh = fresh || v.withoutReplay
+	plan := aper.NewBudgetBuffer(budget).ReplayPlan()
+	if !fresh && v.replay.Present() && plan == nil {
+		s := aper.NewSemanticComparison(v.replay, *budget)
+		X2apInternalCompareX2APM6Configuration(v, &s)
+		decisions := s.Plan()
+		if err := decisions.CommitBudget(budget); err != nil {
+			return nil, err
+		}
+		if decisions.Unchanged(v.replay) && v.received {
+			return v.receivedBytes.EncodeBytes(budget)
+		}
+		return X2apInternalM6ConfigurationMarshalAPERChanged(v, budget, fresh, decisions)
+	}
+	if !fresh && plan != nil && plan.Unchanged(v.replay) && v.received {
+		return v.receivedBytes.EncodeBytes(budget)
+	}
+	return X2apInternalM6ConfigurationMarshalAPERPlanned(v, budget, fresh)
+}
+func X2apInternalM6ConfigurationMarshalAPERChanged(v *M6Configuration, budget *aper.DecodeBudget, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
+	bb := aper.NewBudgetBuffer(budget)
+	previous := bb.ReplayPlan()
+	bb.SetReplayPlan(&plan)
+	defer bb.SetReplayPlan(previous)
+	return X2apInternalM6ConfigurationMarshalAPERPlanned(v, budget, fresh)
+}
+func X2apInternalM6ConfigurationMarshalAPERPlanned(v *M6Configuration, budget *aper.DecodeBudget, fresh bool) ([]byte, error) {
+	bb := aper.NewBudgetBuffer(budget)
+	value := v
+	if fresh {
+		copyValue := v.WithoutReplay()
+		value = &copyValue
+	}
+	if err := X2apInternalM6ConfigurationMarshalAPERTo(value, bb, fresh); err != nil {
+		return nil, err
+	}
+	out, err := bb.CompleteBytesWithFinalPadding(value.perPadding)
+	if err != nil {
+		return nil, err
+	}
+	if err := bb.CheckOutput(uint64(len(out))); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UnmarshalAPER decodes atomically into one immutable wire owner.
 func (v *CoMPInformation) UnmarshalAPER(data []byte, options ...aper.DecodeOption) (aper.DecodeReport, error) {
 	if v == nil {
@@ -55004,6 +55268,30 @@ func (v *M5Configuration) UnmarshalAPER(data []byte, options ...aper.DecodeOptio
 	}
 	*v = decoded
 	return report, aper.OperationError(nil, "M5Configuration")
+}
+
+// UnmarshalAPER decodes atomically into one immutable wire owner.
+func (v *M6Configuration) UnmarshalAPER(data []byte, options ...aper.DecodeOption) (aper.DecodeReport, error) {
+	if v == nil {
+		return aper.DecodeReport{}, aper.OperationError(aper.ErrInvalidValue, "M6Configuration")
+	}
+	data, settings := aper.OwnDecodeOptions(data, options...)
+	var decoded M6Configuration
+	err := X2apInternalM6ConfigurationUnmarshalAPERWithOptions(&decoded, data, settings)
+	if err == nil {
+		decoded.received = true
+		decoded.receivedAbsolute = true
+		decoded.receivedBytes = aper.OriginalWire(data)
+		s := aper.SemanticCaptureFor(settings)
+		X2apInternalCaptureX2APM6Configuration(&decoded, &s)
+	}
+	report, err := aper.FinishDecode(settings, err)
+	if err != nil {
+		*v = M6Configuration{}
+		return report, aper.OperationError(err, "M6Configuration")
+	}
+	*v = decoded
+	return report, aper.OperationError(nil, "M6Configuration")
 }
 
 // ProcedureStageChoice represents the ASN.1 CHOICE type ProcedureStageChoice.
@@ -55178,7 +55466,7 @@ func X2apInternalProcedureStageChoiceMarshalAPERTo(v *ProcedureStageChoice, bb *
 	if v.Choice < 1 {
 		return fmt.Errorf("ProcedureStageChoice: choice %d must be positive", v.Choice)
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation; gen/codegen_aper.go:149
+	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation
 	if v.Choice < 1 {
 		return fmt.Errorf("choice index outside root")
 	}
@@ -55245,7 +55533,7 @@ func X2apInternalProcedureStageChoiceUnmarshalAPERFrom(v *ProcedureStageChoice, 
 	if err != nil {
 		return err
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation; gen/codegen_aper.go:236
+	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation
 	if idx < 0 || idx >= int64(^uint(0)>>1) {
 		return fmt.Errorf("choice index exceeds host int")
 	}
@@ -55337,7 +55625,7 @@ func X2apInternalFirstDLCountMarshalAPERTo(v *FirstDLCount, bb *aper.BitBuffer, 
 		return err
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.ERABsSubjectToEarlyStatusTransfer)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_erabssubjecttoearlystatustransfer, fragmentLength_erabssubjecttoearlystatustransfer int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_erabssubjecttoearlystatustransfer < 0 || fragmentOffset_erabssubjecttoearlystatustransfer > int64(len(v.ERABsSubjectToEarlyStatusTransfer)) || fragmentLength_erabssubjecttoearlystatustransfer < 0 || fragmentLength_erabssubjecttoearlystatustransfer > int64(len(v.ERABsSubjectToEarlyStatusTransfer[fragmentOffset_erabssubjecttoearlystatustransfer:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -55352,7 +55640,7 @@ func X2apInternalFirstDLCountMarshalAPERTo(v *FirstDLCount, bb *aper.BitBuffer, 
 	}
 	if v.IEExtension != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtension)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextension, fragmentLength_ieextension int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextension < 0 || fragmentOffset_ieextension > int64(len(v.IEExtension)) || fragmentLength_ieextension < 0 || fragmentLength_ieextension > int64(len(v.IEExtension[fragmentOffset_ieextension:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -55369,14 +55657,14 @@ func X2apInternalFirstDLCountMarshalAPERTo(v *FirstDLCount, bb *aper.BitBuffer, 
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -55386,7 +55674,7 @@ func X2apInternalFirstDLCountMarshalAPERTo(v *FirstDLCount, bb *aper.BitBuffer, 
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -55446,7 +55734,7 @@ func X2apInternalFirstDLCountUnmarshalAPERFrom(v *FirstDLCount, bb *aper.BitBuff
 	toleranceMark_erabssubjecttoearlystatustransfer := bb.EnterComponent("ERABsSubjectToEarlyStatusTransfer")
 	v.ERABsSubjectToEarlyStatusTransfer = make(ERABsSubjectToEarlyStatusTransferList, 0)
 	_, errCollection_erabssubjecttoearlystatustransfer := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_erabssubjecttoearlystatustransfer, fragmentLength_erabssubjecttoearlystatustransfer int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_erabssubjecttoearlystatustransfer < 0 || fragmentLength_erabssubjecttoearlystatustransfer < 0 || fragmentLength_erabssubjecttoearlystatustransfer > int64(^uint(0)>>1) || fragmentOffset_erabssubjecttoearlystatustransfer > int64(^uint(0)>>1)-fragmentLength_erabssubjecttoearlystatustransfer {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -55473,7 +55761,7 @@ func X2apInternalFirstDLCountUnmarshalAPERFrom(v *FirstDLCount, bb *aper.BitBuff
 		toleranceMark_ieextension := bb.EnterComponent("IEExtension")
 		tmp_ieextension := make(s01.FirstDLCountExtIEsExtContainer, 0)
 		_, errCollection_ieextension := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextension, fragmentLength_ieextension int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextension < 0 || fragmentLength_ieextension < 0 || fragmentLength_ieextension > int64(^uint(0)>>1) || fragmentOffset_ieextension > int64(^uint(0)>>1)-fragmentLength_ieextension {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -55504,7 +55792,7 @@ func X2apInternalFirstDLCountUnmarshalAPERFrom(v *FirstDLCount, bb *aper.BitBuff
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -55521,7 +55809,7 @@ func X2apInternalFirstDLCountUnmarshalAPERFrom(v *FirstDLCount, bb *aper.BitBuff
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -55594,7 +55882,7 @@ func X2apInternalDLDiscardingMarshalAPERTo(v *DLDiscarding, bb *aper.BitBuffer, 
 		return err
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.ERABsSubjectToDLDiscardingList)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_erabssubjecttodldiscardinglist, fragmentLength_erabssubjecttodldiscardinglist int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_erabssubjecttodldiscardinglist < 0 || fragmentOffset_erabssubjecttodldiscardinglist > int64(len(v.ERABsSubjectToDLDiscardingList)) || fragmentLength_erabssubjecttodldiscardinglist < 0 || fragmentLength_erabssubjecttodldiscardinglist > int64(len(v.ERABsSubjectToDLDiscardingList[fragmentOffset_erabssubjecttodldiscardinglist:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -55609,7 +55897,7 @@ func X2apInternalDLDiscardingMarshalAPERTo(v *DLDiscarding, bb *aper.BitBuffer, 
 	}
 	if v.IEExtension != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtension)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextension, fragmentLength_ieextension int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextension < 0 || fragmentOffset_ieextension > int64(len(v.IEExtension)) || fragmentLength_ieextension < 0 || fragmentLength_ieextension > int64(len(v.IEExtension[fragmentOffset_ieextension:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -55626,14 +55914,14 @@ func X2apInternalDLDiscardingMarshalAPERTo(v *DLDiscarding, bb *aper.BitBuffer, 
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -55643,7 +55931,7 @@ func X2apInternalDLDiscardingMarshalAPERTo(v *DLDiscarding, bb *aper.BitBuffer, 
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -55703,7 +55991,7 @@ func X2apInternalDLDiscardingUnmarshalAPERFrom(v *DLDiscarding, bb *aper.BitBuff
 	toleranceMark_erabssubjecttodldiscardinglist := bb.EnterComponent("ERABsSubjectToDLDiscardingList")
 	v.ERABsSubjectToDLDiscardingList = make(ERABsSubjectToDLDiscardingList, 0)
 	_, errCollection_erabssubjecttodldiscardinglist := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_erabssubjecttodldiscardinglist, fragmentLength_erabssubjecttodldiscardinglist int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_erabssubjecttodldiscardinglist < 0 || fragmentLength_erabssubjecttodldiscardinglist < 0 || fragmentLength_erabssubjecttodldiscardinglist > int64(^uint(0)>>1) || fragmentOffset_erabssubjecttodldiscardinglist > int64(^uint(0)>>1)-fragmentLength_erabssubjecttodldiscardinglist {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -55730,7 +56018,7 @@ func X2apInternalDLDiscardingUnmarshalAPERFrom(v *DLDiscarding, bb *aper.BitBuff
 		toleranceMark_ieextension := bb.EnterComponent("IEExtension")
 		tmp_ieextension := make(s01.DLDiscardingExtIEsExtContainer, 0)
 		_, errCollection_ieextension := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextension, fragmentLength_ieextension int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextension < 0 || fragmentLength_ieextension < 0 || fragmentLength_ieextension > int64(^uint(0)>>1) || fragmentOffset_ieextension > int64(^uint(0)>>1)-fragmentLength_ieextension {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -55761,7 +56049,7 @@ func X2apInternalDLDiscardingUnmarshalAPERFrom(v *DLDiscarding, bb *aper.BitBuff
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -55778,7 +56066,7 @@ func X2apInternalDLDiscardingUnmarshalAPERFrom(v *DLDiscarding, bb *aper.BitBuff
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -55858,7 +56146,7 @@ func X2apInternalERABsToBeReleasedSgNBModReqdItemMarshalAPERTo(v *ERABsToBeRelea
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -55875,14 +56163,14 @@ func X2apInternalERABsToBeReleasedSgNBModReqdItemMarshalAPERTo(v *ERABsToBeRelea
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -55892,7 +56180,7 @@ func X2apInternalERABsToBeReleasedSgNBModReqdItemMarshalAPERTo(v *ERABsToBeRelea
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -55963,7 +56251,7 @@ func X2apInternalERABsToBeReleasedSgNBModReqdItemUnmarshalAPERFrom(v *ERABsToBeR
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(ERABsToBeReleasedSgNBModReqdItemExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -55994,7 +56282,7 @@ func X2apInternalERABsToBeReleasedSgNBModReqdItemUnmarshalAPERFrom(v *ERABsToBeR
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -56011,7 +56299,7 @@ func X2apInternalERABsToBeReleasedSgNBModReqdItemUnmarshalAPERFrom(v *ERABsToBeR
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -56090,7 +56378,7 @@ func X2apInternalInitiatingNodeTypeEndcX2RemovalMarshalAPERTo(v *InitiatingNodeT
 	if isExtension {
 		return fmt.Errorf("InitiatingNodeTypeEndcX2Removal: extension choice %d not supported", v.Choice)
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation; gen/codegen_aper.go:149
+	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation
 	if v.Choice < 1 {
 		return fmt.Errorf("choice index outside root")
 	}
@@ -56100,7 +56388,7 @@ func X2apInternalInitiatingNodeTypeEndcX2RemovalMarshalAPERTo(v *InitiatingNodeT
 	switch v.Choice {
 	case s00.InitiatingNodeTypeEndcX2RemovalChoiceInitENB:
 		if err := aper.EncodeCollection(bb, int64(len(v.InitENB)), aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_initenb, fragmentLength_initenb int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_initenb < 0 || fragmentOffset_initenb > int64(len(v.InitENB)) || fragmentLength_initenb < 0 || fragmentLength_initenb > int64(len(v.InitENB[fragmentOffset_initenb:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -56115,7 +56403,7 @@ func X2apInternalInitiatingNodeTypeEndcX2RemovalMarshalAPERTo(v *InitiatingNodeT
 		}
 	case s00.InitiatingNodeTypeEndcX2RemovalChoiceInitEnGNB:
 		if err := aper.EncodeCollection(bb, int64(len(v.InitEnGNB)), aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_initengnb, fragmentLength_initengnb int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_initengnb < 0 || fragmentOffset_initengnb > int64(len(v.InitEnGNB)) || fragmentLength_initengnb < 0 || fragmentLength_initengnb > int64(len(v.InitEnGNB[fragmentOffset_initengnb:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -56187,7 +56475,7 @@ func X2apInternalInitiatingNodeTypeEndcX2RemovalUnmarshalAPERFrom(v *InitiatingN
 	if err != nil {
 		return err
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation; gen/codegen_aper.go:236
+	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation
 	if idx < 0 || idx >= int64(^uint(0)>>1) {
 		return fmt.Errorf("choice index exceeds host int")
 	}
@@ -56197,7 +56485,7 @@ func X2apInternalInitiatingNodeTypeEndcX2RemovalUnmarshalAPERFrom(v *InitiatingN
 		toleranceMark_initenb := bb.EnterComponent("InitENB")
 		tmp_initenb := make(ENBENDCX2RemovalReqIEContainer, 0)
 		_, errCollection_initenb := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_initenb, fragmentLength_initenb int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_initenb < 0 || fragmentLength_initenb < 0 || fragmentLength_initenb > int64(^uint(0)>>1) || fragmentOffset_initenb > int64(^uint(0)>>1)-fragmentLength_initenb {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -56225,7 +56513,7 @@ func X2apInternalInitiatingNodeTypeEndcX2RemovalUnmarshalAPERFrom(v *InitiatingN
 		toleranceMark_initengnb := bb.EnterComponent("InitEnGNB")
 		tmp_initengnb := make(EnGNBENDCX2RemovalReqIEContainer, 0)
 		_, errCollection_initengnb := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_initengnb, fragmentLength_initengnb int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_initengnb < 0 || fragmentLength_initengnb < 0 || fragmentLength_initengnb > int64(^uint(0)>>1) || fragmentOffset_initengnb > int64(^uint(0)>>1)-fragmentLength_initengnb {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -56308,7 +56596,7 @@ func X2apInternalRespondingNodeTypeEndcX2RemovalMarshalAPERTo(v *RespondingNodeT
 	if isExtension {
 		return fmt.Errorf("RespondingNodeTypeEndcX2Removal: extension choice %d not supported", v.Choice)
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation; gen/codegen_aper.go:149
+	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation
 	if v.Choice < 1 {
 		return fmt.Errorf("choice index outside root")
 	}
@@ -56318,7 +56606,7 @@ func X2apInternalRespondingNodeTypeEndcX2RemovalMarshalAPERTo(v *RespondingNodeT
 	switch v.Choice {
 	case s00.RespondingNodeTypeEndcX2RemovalChoiceRespondENB:
 		if err := aper.EncodeCollection(bb, int64(len(v.RespondENB)), aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_respondenb, fragmentLength_respondenb int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_respondenb < 0 || fragmentOffset_respondenb > int64(len(v.RespondENB)) || fragmentLength_respondenb < 0 || fragmentLength_respondenb > int64(len(v.RespondENB[fragmentOffset_respondenb:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -56333,7 +56621,7 @@ func X2apInternalRespondingNodeTypeEndcX2RemovalMarshalAPERTo(v *RespondingNodeT
 		}
 	case s00.RespondingNodeTypeEndcX2RemovalChoiceRespondEnGNB:
 		if err := aper.EncodeCollection(bb, int64(len(v.RespondEnGNB)), aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_respondengnb, fragmentLength_respondengnb int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_respondengnb < 0 || fragmentOffset_respondengnb > int64(len(v.RespondEnGNB)) || fragmentLength_respondengnb < 0 || fragmentLength_respondengnb > int64(len(v.RespondEnGNB[fragmentOffset_respondengnb:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -56405,7 +56693,7 @@ func X2apInternalRespondingNodeTypeEndcX2RemovalUnmarshalAPERFrom(v *RespondingN
 	if err != nil {
 		return err
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation; gen/codegen_aper.go:236
+	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation
 	if idx < 0 || idx >= int64(^uint(0)>>1) {
 		return fmt.Errorf("choice index exceeds host int")
 	}
@@ -56415,7 +56703,7 @@ func X2apInternalRespondingNodeTypeEndcX2RemovalUnmarshalAPERFrom(v *RespondingN
 		toleranceMark_respondenb := bb.EnterComponent("RespondENB")
 		tmp_respondenb := make(ENBENDCX2RemovalReqAckIEContainer, 0)
 		_, errCollection_respondenb := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_respondenb, fragmentLength_respondenb int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_respondenb < 0 || fragmentLength_respondenb < 0 || fragmentLength_respondenb > int64(^uint(0)>>1) || fragmentOffset_respondenb > int64(^uint(0)>>1)-fragmentLength_respondenb {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -56443,7 +56731,7 @@ func X2apInternalRespondingNodeTypeEndcX2RemovalUnmarshalAPERFrom(v *RespondingN
 		toleranceMark_respondengnb := bb.EnterComponent("RespondEnGNB")
 		tmp_respondengnb := make(EnGNBENDCX2RemovalReqAckIEContainer, 0)
 		_, errCollection_respondengnb := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_respondengnb, fragmentLength_respondengnb int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_respondengnb < 0 || fragmentLength_respondengnb < 0 || fragmentLength_respondengnb > int64(^uint(0)>>1) || fragmentOffset_respondengnb > int64(^uint(0)>>1)-fragmentLength_respondengnb {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -57577,11 +57865,21 @@ func X2apInternalM5ConfigurationFieldReceivedLocation(v *M5Configuration) *aper.
 func X2apInternalM5ConfigurationValueCodecFieldEncode(v *M5ConfigurationValueCodec) *func(M5Configuration, bool, *aper.DecodeBudget) ([]byte, error) {
 	return &v.encode
 }
-func X2apInternalM7ConfigurationExtIEsExtFieldFieldReplay(v *M7ConfigurationExtIEsExtField) *aper.Snapshot {
-	return &v.replay
+func X2apInternalM6ConfigurationFieldPerPadding(v *M6Configuration) *aper.FinalPadding {
+	return &v.perPadding
 }
-func X2apInternalM7ConfigurationExtIEsExtFieldFieldWithoutReplay(v *M7ConfigurationExtIEsExtField) *bool {
-	return &v.withoutReplay
+func X2apInternalM6ConfigurationFieldReceived(v *M6Configuration) *bool { return &v.received }
+func X2apInternalM6ConfigurationFieldReceivedAbsolute(v *M6Configuration) *bool {
+	return &v.receivedAbsolute
+}
+func X2apInternalM6ConfigurationFieldReceivedBytes(v *M6Configuration) *aper.WireSpan {
+	return &v.receivedBytes
+}
+func X2apInternalM6ConfigurationFieldReceivedLocation(v *M6Configuration) *aper.Location {
+	return &v.receivedLocation
+}
+func X2apInternalM6ConfigurationValueCodecFieldEncode(v *M6ConfigurationValueCodec) *func(M6Configuration, bool, *aper.DecodeBudget) ([]byte, error) {
+	return &v.encode
 }
 func X2apInternalMeNBResourceCoordinationInformationExtIEsExtFieldFieldReplay(v *MeNBResourceCoordinationInformationExtIEsExtField) *aper.Snapshot {
 	return &v.replay
@@ -57714,17 +58012,14 @@ func X2apInternalConstructT25M4ConfigurationValueCodecF4pathF6decodeF6encodeF7ca
 func X2apInternalConstructT25M5ConfigurationValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (M5Configuration, error), v2 func(M5Configuration, bool, *aper.DecodeBudget) ([]byte, error), v3 func(M5Configuration, aper.DecodeState) (M5Configuration, aper.Snapshot), v4 func(M5Configuration, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 s00.X2apInternalCodecContext) M5ConfigurationValueCodec {
 	return M5ConfigurationValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
 }
-func X2apInternalConstructT29CoMPInformationItemValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (CoMPInformationItem, error), v2 func(CoMPInformationItem, bool, *aper.DecodeBudget) ([]byte, error), v3 func(CoMPInformationItem, aper.DecodeState) (CoMPInformationItem, aper.Snapshot), v4 func(CoMPInformationItem, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 s00.X2apInternalCodecContext) CoMPInformationItemValueCodec {
-	return CoMPInformationItemValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
+func X2apInternalConstructT25M6ConfigurationValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (M6Configuration, error), v2 func(M6Configuration, bool, *aper.DecodeBudget) ([]byte, error), v3 func(M6Configuration, aper.DecodeState) (M6Configuration, aper.Snapshot), v4 func(M6Configuration, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 s00.X2apInternalCodecContext) M6ConfigurationValueCodec {
+	return M6ConfigurationValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
 }
 func X2apInternalConstructT30ProcedureStageChoiceValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (ProcedureStageChoice, error), v2 func(ProcedureStageChoice, bool, *aper.DecodeBudget) ([]byte, error), v3 func(ProcedureStageChoice, aper.DecodeState) (ProcedureStageChoice, aper.Snapshot), v4 func(ProcedureStageChoice, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 s00.X2apInternalCodecContext) ProcedureStageChoiceValueCodec {
 	return ProcedureStageChoiceValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
 }
 func X2apInternalConstructT32CriticalityDiagnosticsValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (CriticalityDiagnostics, error), v2 func(CriticalityDiagnostics, bool, *aper.DecodeBudget) ([]byte, error), v3 func(CriticalityDiagnostics, aper.DecodeState) (CriticalityDiagnostics, aper.Snapshot), v4 func(CriticalityDiagnostics, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 s00.X2apInternalCodecContext) CriticalityDiagnosticsValueCodec {
 	return CriticalityDiagnosticsValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
-}
-func X2apInternalConstructT34CoMPInformationStartTimeValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (CoMPInformationStartTime, error), v2 func(CoMPInformationStartTime, bool, *aper.DecodeBudget) ([]byte, error), v3 func(CoMPInformationStartTime, aper.DecodeState) (CoMPInformationStartTime, aper.Snapshot), v4 func(CoMPInformationStartTime, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 s00.X2apInternalCodecContext) CoMPInformationStartTimeValueCodec {
-	return CoMPInformationStartTimeValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
 }
 func X2apInternalConstructT36ERABActivityNotifyItemListValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (ERABActivityNotifyItemList, error), v2 func(ERABActivityNotifyItemList, bool, *aper.DecodeBudget) ([]byte, error), v3 func(ERABActivityNotifyItemList, aper.DecodeState) (ERABActivityNotifyItemList, aper.Snapshot), v4 func(ERABActivityNotifyItemList, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 s00.X2apInternalCodecContext) ERABActivityNotifyItemListValueCodec {
 	return ERABActivityNotifyItemListValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}

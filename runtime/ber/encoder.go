@@ -395,17 +395,7 @@ func decimalRealCapacity(mantissa, exponent int) (int, error) {
 
 // EncodeUTF8String encodes a UTF8String.
 func EncodeUTF8String(v string) ([]byte, error) {
-	return EncodeTLV(tag.Tag{Class: tag.ClassUniversal, Number: tag.TagUTF8String}, []byte(v))
-}
-
-// EncodeIA5String encodes an IA5String.
-func EncodeIA5String(v string) ([]byte, error) {
-	return EncodeTLV(tag.Tag{Class: tag.ClassUniversal, Number: tag.TagIA5String}, []byte(v))
-}
-
-// EncodePrintableString encodes a PrintableString.
-func EncodePrintableString(v string) ([]byte, error) {
-	return EncodeTLV(tag.Tag{Class: tag.ClassUniversal, Number: tag.TagPrintableString}, []byte(v))
+	return EncodeStringTagChecked(tag.TagUTF8String, v)
 }
 
 // EncodeStringTag encodes a character string value under an arbitrary
@@ -433,34 +423,59 @@ func EncodeStringValueTagChecked(tagNum int, v string) ([]byte, error) {
 
 func encodeStringValueTag(tagNum int, v string) ([]byte, error) {
 	switch tagNum {
+	case tag.TagNumericString, tag.TagPrintableString, tag.TagIA5String, tag.TagVisibleString, tag.TagUTCTime, tag.TagGeneralizedTime:
+		if err := validateRestrictedStringContents(tagNum, []byte(v)); err != nil {
+			return nil, err
+		}
+		return []byte(v), nil
+	case tag.TagUTF8String:
+		// X.690 (02/2021) §8.23.10 requires shortest-form UTF-8 scalar text
+		// without permanently reserved noncharacters or ISO/IEC 2022 controls.
+		if !validUTF8Contents([]byte(v)) {
+			if !validStringControls(tag.TagUTF8String, v) {
+				return nil, invalidStringControl(tag.TagUTF8String)
+			}
+			return nil, fmt.Errorf("%w: UTF8String is not shortest-form UTF-8 scalar text", ErrInvalidValue)
+		}
+		return []byte(v), nil
 	case tag.TagBMPString:
 		if !utf8.ValidString(v) {
-			return nil, fmt.Errorf("BMPString contains invalid UTF-8")
+			return nil, fmt.Errorf("%w: BMPString contains invalid UTF-8", ErrInvalidValue)
 		}
 		capacity, err := fixedWidthStringCapacity(utf8.RuneCountInString(v), 2)
 		if err != nil {
 			return nil, err
 		}
 		value := make([]byte, 0, capacity)
+		var controls stringControlState
 		for _, r := range v {
-			if r > 0xffff || !utf8.ValidRune(r) {
-				return nil, fmt.Errorf("BMPString character U+%04X is outside the Basic Multilingual Plane", r)
+			// X.680 (02/2021) §41.15 excludes surrogates and the last two BMP cells;
+			// ISO/IEC 10646:2003 §§7 a), 8 exclude permanently reserved noncharacters.
+			if r > 0xfffd || !validUCSCharacter(r) {
+				return nil, fmt.Errorf("%w: BMPString character U+%04X is outside the Basic Multilingual Plane repertoire", ErrInvalidValue, r)
+			}
+			if controls.consume(tagNum, r) {
+				return nil, invalidStringControl(tagNum)
 			}
 			value = binary.BigEndian.AppendUint16(value, uint16(r))
 		}
 		return value, nil
 	case tag.TagUniversalString:
 		if !utf8.ValidString(v) {
-			return nil, fmt.Errorf("UniversalString contains invalid UTF-8")
+			return nil, fmt.Errorf("%w: UniversalString contains invalid UTF-8", ErrInvalidValue)
 		}
 		capacity, err := fixedWidthStringCapacity(utf8.RuneCountInString(v), 4)
 		if err != nil {
 			return nil, err
 		}
 		value := make([]byte, 0, capacity)
+		var controls stringControlState
 		for _, r := range v {
-			if r < 0 || r > utf8.MaxRune || !utf8.ValidRune(r) {
-				return nil, fmt.Errorf("UniversalString character U+%04X is not a Unicode scalar value", r)
+			if r < 0 || r > utf8.MaxRune || !validUCSCharacter(r) {
+				return nil, fmt.Errorf("%w: UniversalString character U+%04X is not a valid UCS character", ErrInvalidValue, r)
+			}
+			if controls.consume(tagNum, r) {
+				return nil, invalidStringControl(tagNum)
 			}
 			value = binary.BigEndian.AppendUint32(value, uint32(r))
 		}
@@ -569,6 +584,12 @@ func EncodeDERSet(children []byte) ([]byte, error) {
 		}
 		return elements[left].tag.Number < elements[right].tag.Number
 	})
+	for i := 1; i < len(elements); i++ {
+		// X.680 (02/2021) §27.3 and X.690 (02/2021) §10.3 require distinct SET tags.
+		if elements[i-1].tag.Class == elements[i].tag.Class && elements[i-1].tag.Number == elements[i].tag.Number {
+			return nil, fmt.Errorf("%w: duplicate DER SET component tag %s", ErrInvalidValue, elements[i].tag)
+		}
+	}
 	joined, err := joinDERElements(elements)
 	if err != nil {
 		return nil, err
@@ -659,32 +680,48 @@ func EncodeImplicitTag(tagNum int, content []byte) ([]byte, error) {
 // EncodeImplicitTagWithClass replaces the outer tag while preserving the
 // encoded value's primitive or constructed form and original length encoding.
 func EncodeImplicitTagWithClass(tagClass tag.Class, tagNum int, content []byte) ([]byte, error) {
+	encoded, _, _, err := encodeImplicitTagWithClass(tagClass, tagNum, content)
+	return encoded, err
+}
+
+func encodeImplicitTagWithClass(tagClass tag.Class, tagNum int, content []byte) ([]byte, int, int, error) {
 	if tagClass > tag.ClassPrivate || tagNum < 0 {
-		return nil, fmt.Errorf("%w: invalid implicit tag class %d number %d", ErrInvalidTag, tagClass, tagNum)
+		return nil, 0, 0, fmt.Errorf("%w: invalid implicit tag class %d number %d", ErrInvalidTag, tagClass, tagNum)
 	}
 	decodedTag, tagLength, err := DecodeTag(content)
 	if err != nil {
-		return nil, fmt.Errorf("retag implicit value: %w", err)
+		return nil, 0, 0, fmt.Errorf("retag implicit value: %w", err)
 	}
 	_, total, _, err := DecodeEncodedTLV(content)
 	if err != nil {
-		return nil, fmt.Errorf("retag implicit value: %w", err)
+		return nil, 0, 0, fmt.Errorf("retag implicit value: %w", err)
 	}
 	if total < 0 || total > len(content) {
-		return nil, ErrInvalidLength
+		return nil, 0, 0, ErrInvalidLength
 	}
 	if total != len(content) {
-		return nil, fmt.Errorf("%w: implicit value has %d trailing octets", ErrInvalidValue, len(content)-total)
+		return nil, 0, 0, fmt.Errorf("%w: implicit value has %d trailing octets", ErrInvalidValue, len(content)-total)
 	}
-	replacement := tag.Tag{Class: tagClass, Number: tagNum, Constructed: decodedTag.Constructed}.Encode()
+	var shortTag [1]byte
+	var replacement []byte
+	if tagNum < 31 {
+		b := byte(tagClass)<<6 | byte(tagNum)
+		if decodedTag.Constructed {
+			b |= 0x20
+		}
+		shortTag[0] = b
+		replacement = shortTag[:]
+	} else {
+		replacement = tag.Tag{Class: tagClass, Number: tagNum, Constructed: decodedTag.Constructed}.Encode()
+	}
 	capacity, err := retagCapacity(len(replacement), len(content), tagLength)
 	if err != nil {
-		return nil, err
+		return nil, 0, 0, err
 	}
 	encoded := make([]byte, 0, capacity)
 	encoded = append(encoded, replacement...)
 	encoded = append(encoded, content[tagLength:]...)
-	return encoded, nil
+	return encoded, len(replacement), tagLength, nil
 }
 
 func retagCapacity(replacement, content, oldTag int) (int, error) {
@@ -707,14 +744,6 @@ func EncodeConstructed(t tag.Tag, children []byte) ([]byte, error) {
 // EncodeIntegerValue returns the raw value bytes for an integer.
 func EncodeIntegerValue(v int64) []byte {
 	return encodeIntBytes(v)
-}
-
-// EncodeBooleanValue returns the raw value byte for a boolean (DER: 0xFF for true).
-func EncodeBooleanValue(v bool) []byte {
-	if v {
-		return []byte{0xFF}
-	}
-	return []byte{0x00}
 }
 
 // EncodeBooleanRaw encodes a boolean TLV using the provided raw value byte.
@@ -768,11 +797,6 @@ func EncodeRelativeOIDValueChecked(oid runtime.RelativeObjectIdentifier) ([]byte
 		return nil, runtime.ErrInvalidOID
 	}
 	return oid.Bytes(), nil
-}
-
-// EncodeStringValue returns the raw value bytes for a string.
-func EncodeStringValue(s string) []byte {
-	return []byte(s)
 }
 
 // EncodeBigIntValue returns only the X.690 §8.3 contents octets for an

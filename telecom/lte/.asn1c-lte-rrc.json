@@ -14,37 +14,37 @@
     },
     {
       "path": "rrc/eutrainternodedefinitions.go",
-      "sha256": "b50a6cfb74cc045e8af422f7865b2f102b556315da25380c48555c8655a3a198",
+      "sha256": "569b844c696dd746b45526466216bfbee27816cb6dbead829978876ec97843c6",
       "role": "source"
     },
     {
       "path": "rrc/eutrarrcdefinitions.go",
-      "sha256": "680894da04a6aaae933844d903d7b9ea782d511f15922926021b4527e2f0e170",
+      "sha256": "bdbe5a3f3e8e0662c2ac48ceb92d69c9acdeb62cb22e14a39abaee2f058ae812",
       "role": "source"
     },
     {
       "path": "rrc/eutrasidelinkpreconf.go",
-      "sha256": "5e1f3ff78c92e8bb12669b3dbe1f3a66b4d7392b8430513e3dce6e212754ac4a",
+      "sha256": "77410378dbc2a1fbc64da9cdbb90c00aa657e998e33cf0f5dcb65c129c57f5d4",
       "role": "source"
     },
     {
       "path": "rrc/eutrauevariables.go",
-      "sha256": "3ea1691217f37534f2060f59f3a2a2d8c459435db17beb5ed4bff5bbd59f79c8",
+      "sha256": "c9c835ee3f486476176da134a38035bb61d481b61b0e6ad1aa794bfc422cefc9",
       "role": "source"
     },
     {
       "path": "rrc/nbiotinternodedefinitions.go",
-      "sha256": "776fec09e3d92916fe546fa55b5790c66191611929729a27fdd10d4a9ffdb408",
+      "sha256": "b086d2d20f2c0a6e1387c91c56dbaa83c37dca2eef72491deb011d5cc1bfebed",
       "role": "source"
     },
     {
       "path": "rrc/nbiotrrcdefinitions.go",
-      "sha256": "47d7aadd66b0c879f08a442473eca4d69769e9bc21b9dd50f428585eaf703bca",
+      "sha256": "98d7bf7103e74dcdd0e0533cca406580b25763e3e7c6f02e00b3cc308ba6fd97",
       "role": "source"
     },
     {
       "path": "rrc/nbiotuevariables.go",
-      "sha256": "d1cb920ed1eaf3608d39321c063b2ee9ee8eb3d88aa31a4b1269df3b2bacdbbc",
+      "sha256": "b44b88d4f9d6f99a48237fe76a17a36d04b50980391af00bd3e7bd100f157826",
       "role": "source"
     },
     {

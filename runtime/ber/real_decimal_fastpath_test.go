@@ -57,7 +57,7 @@ func TestTrackedCanonicalDecimalRealDecodeCost(t *testing.T) {
 	for _, size := range []int{4096, 16384, 65536} {
 		digits := strings.Repeat("7", size)
 		var mantissa *big.Int
-		parseBytes, parseAllocs := allocationCost(t, 5, func() {
+		parseBytes, parseAllocs := allocationCost(t, func() {
 			var ok bool
 			mantissa, ok = new(big.Int).SetString(digits, 10)
 			if !ok || mantissa.Sign() == 0 {
@@ -72,7 +72,7 @@ func TestTrackedCanonicalDecimalRealDecodeCost(t *testing.T) {
 		var value runtime.Real
 		var consumed int
 		var opts []DecodeOption
-		decodeBytes, decodeAllocs := allocationCost(t, 5, func() {
+		decodeBytes, decodeAllocs := allocationCost(t, func() {
 			opts = TrackBERForm(nil)
 			value, consumed, err = DecodeReal(wire, opts...)
 		})

@@ -203,12 +203,12 @@ func TestValidateDERElement(t *testing.T) {
 		t.Fatalf("ValidateDERElement trailing error = %v, want %v", err, ErrExtraData)
 	}
 
-	// A universal SET tag does not reveal whether the schema is SET or SET OF,
-	// whose DER ordering rules differ. Generic validation therefore checks each
-	// child but leaves ordering to the schema-aware encoders.
+	// A universal SET tag does not reveal whether the schema is SET or SET OF.
+	// X.690 (02/2021) §§10.3, 11.6 nevertheless reject components that
+	// follow neither ordering rule, even without a schema.
 	unsortedSetOf := mustEncode(t)(EncodeSet(append(mustEncode(t)(EncodeOctetString([]byte("z"))), mustEncode(t)(EncodeOctetString([]byte("a")))...)))
-	if err := ValidateDERElement(unsortedSetOf); err != nil {
-		t.Fatalf("ValidateDERElement structurally valid SET OF: %v", err)
+	if err := ValidateDERElement(unsortedSetOf); !errors.Is(err, ErrInvalidValue) {
+		t.Fatalf("ValidateDERElement accepted descending SET OF: %v", err)
 	}
 }
 
@@ -809,19 +809,20 @@ func TestEncodeStringTag(t *testing.T) {
 	cases := []struct {
 		name   string
 		tagNum int
+		value  string
 	}{
-		{"UTF8String", tag.TagUTF8String},
-		{"PrintableString", tag.TagPrintableString},
-		{"IA5String", tag.TagIA5String},
-		{"T61String", tag.TagT61String},
-		{"VisibleString", tag.TagVisibleString},
-		{"NumericString", tag.TagNumericString},
-		{"BMPString", tag.TagBMPString},
-		{"UniversalString", tag.TagUniversalString},
+		{"UTF8String", tag.TagUTF8String, "hello"},
+		{"PrintableString", tag.TagPrintableString, "hello"},
+		{"IA5String", tag.TagIA5String, "hello"},
+		{"T61String", tag.TagT61String, "hello"},
+		{"VisibleString", tag.TagVisibleString, "hello"},
+		{"NumericString", tag.TagNumericString, "123 45"},
+		{"BMPString", tag.TagBMPString, "hello"},
+		{"UniversalString", tag.TagUniversalString, "hello"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			encoded := mustEncode(t)(EncodeStringTag(c.tagNum, "hello"))
+			encoded := mustEncode(t)(EncodeStringTag(c.tagNum, c.value))
 			decoded, n, err := DecodeString(encoded, c.tagNum)
 			if err != nil {
 				t.Fatalf("decode error: %v", err)
@@ -829,8 +830,8 @@ func TestEncodeStringTag(t *testing.T) {
 			if n != len(encoded) {
 				t.Errorf("consumed: got %d, want %d", n, len(encoded))
 			}
-			if decoded != "hello" {
-				t.Errorf("got %q, want %q", decoded, "hello")
+			if decoded != c.value {
+				t.Errorf("got %q, want %q", decoded, c.value)
 			}
 		})
 	}

@@ -3,15 +3,65 @@ package ber
 import (
 	"bytes"
 	"fmt"
-	"math"
 	"math/big"
 	"reflect"
 	"strings"
 	"sync"
+	"sync/atomic"
+	"unsafe"
 
 	"github.com/gomaja/go-asn1/runtime"
 	"github.com/gomaja/go-asn1/runtime/tag"
 )
+
+type replayBaseline interface {
+	encodeBaseline(EncodeOption) ([]byte, error)
+	clearBaseline()
+	compareBaseline(any, *replayNodeComparisons) berValueComparison
+	hasBaseline() bool
+	hasCompare() bool
+}
+
+type funcReplayBaseline struct {
+	encode func(EncodeOption) ([]byte, error)
+	same   func(any, *replayNodeComparisons) berValueComparison
+}
+
+func (f *funcReplayBaseline) encodeBaseline(mode EncodeOption) ([]byte, error) {
+	return f.encode(mode)
+}
+func (f *funcReplayBaseline) clearBaseline() { f.encode = nil }
+func (f *funcReplayBaseline) compareBaseline(current any, nodeValues *replayNodeComparisons) berValueComparison {
+	if f.same == nil {
+		return berValueUnknown
+	}
+	return f.same(current, nodeValues)
+}
+func (f *funcReplayBaseline) hasBaseline() bool { return f.encode != nil }
+func (f *funcReplayBaseline) hasCompare() bool  { return f.same != nil }
+
+type typedReplayBaseline[T any] struct {
+	value      T
+	encode     func(*T, ...EncodeOption) ([]byte, error)
+	comparator BERReplayComparator[T]
+}
+
+func (b *typedReplayBaseline[T]) encodeBaseline(mode EncodeOption) ([]byte, error) {
+	return b.encode(&b.value, mode)
+}
+func (b *typedReplayBaseline[T]) clearBaseline() { b.encode = nil }
+func (b *typedReplayBaseline[T]) compareBaseline(current any, nodeValues *replayNodeComparisons) berValueComparison {
+	if b.comparator != nil {
+		typedCurrent, ok := current.(*T)
+		if !ok {
+			return berValueUnknown
+		}
+		return b.comparator(typedCurrent, &b.value, nodeValues)
+	}
+	return compareBERValueNodes(reflect.ValueOf(current), reflect.ValueOf(&b.value), 0, nodeValues)
+}
+func (b *typedReplayBaseline[T]) hasBaseline() bool { return b.encode != nil }
+func (b *typedReplayBaseline[T]) hasCompare() bool  { return true }
 
 // ReplayState owns a decoded value's first replay decision. Both modes retain
 // a detached typed baseline. Proof mode encodes its comparison stream on
@@ -21,15 +71,16 @@ import (
 type ReplayState struct {
 	once           sync.Once
 	root           *ReplayNode
-	baseline       func(EncodeOption) ([]byte, error)
-	same           func(any, *replayNodeComparisons) berValueComparison
+	typed          replayBaseline
 	baselineBytes  []byte
 	baselineNodes  map[*ReplayNode]*replayRecord
+	lastCaptured   *ReplayNode
+	sink           atomic.Pointer[ViolationLog]
+	nodeCount      int
 	eagerBaseline  bool
 	decodeTolerant bool
-	nodeCount      int
-	disabled       bool
-	sink           ViolationLog
+	disabled       atomic.Bool
+	rootNode       ReplayNode
 }
 
 // ReplayNode identifies one generated value in both the decoded tree and its
@@ -42,8 +93,71 @@ type ReplayNode struct {
 	wireTagKnown bool
 }
 
+func (s *ReplayState) ensureSink() *ViolationLog {
+	if existing := s.sink.Load(); existing != nil {
+		return existing
+	}
+	created := new(ViolationLog)
+	if s.sink.CompareAndSwap(nil, created) {
+		return created
+	}
+	return s.sink.Load()
+}
+
 func (s *ReplayState) setBaseline(encode func(EncodeOption) ([]byte, error)) {
-	s.baseline = encode
+	if existing, ok := s.typed.(*funcReplayBaseline); ok {
+		existing.encode = encode
+		return
+	}
+	s.typed = &funcReplayBaseline{encode: encode}
+}
+
+func (s *ReplayState) setSame(same func(any, *replayNodeComparisons) berValueComparison) {
+	if existing, ok := s.typed.(*funcReplayBaseline); ok {
+		existing.same = same
+		return
+	}
+	s.typed = &funcReplayBaseline{same: same}
+}
+
+func (s *ReplayState) hasCompare() bool {
+	return s.typed != nil && s.typed.hasCompare()
+}
+
+type replaySeenSet struct {
+	count    int
+	inline   [8]*ReplayNode
+	overflow map[*ReplayNode]struct{}
+}
+
+func (s *replaySeenSet) reset() {
+	s.count = 0
+	s.overflow = nil
+}
+
+// record adds node to the set and reports whether it was already present.
+func (s *replaySeenSet) record(node *ReplayNode) bool {
+	if s == nil || node == nil {
+		return false
+	}
+	for index := 0; index < s.count; index++ {
+		if s.inline[index] == node {
+			return true
+		}
+	}
+	if s.count < len(s.inline) {
+		s.inline[s.count] = node
+		s.count++
+		return false
+	}
+	if s.overflow == nil {
+		s.overflow = make(map[*ReplayNode]struct{})
+	}
+	if _, exists := s.overflow[node]; exists {
+		return true
+	}
+	s.overflow[node] = struct{}{}
+	return false
 }
 
 type replayModeOption struct {
@@ -57,6 +171,7 @@ type replayModeOption struct {
 	sink       *ViolationLog
 	fast       *replayFastState
 	unchanged  map[*ReplayNode]bool
+	seen       *replaySeenSet
 	typed      *replayNodeComparisons
 	top        *ReplayNode
 	prepared   []byte
@@ -73,7 +188,9 @@ type replayFastState struct {
 	nodeValues  *replayNodeComparisons
 	stack       []replayFastFrame
 	matched     map[*ReplayNode]bool
+	seen        replaySeenSet
 	uncertain   bool
+	duplicate   bool
 }
 
 type replayFastFrame struct {
@@ -106,7 +223,7 @@ func (s *replayFastState) leave(node *ReplayNode, encoded []byte) []byte {
 	// Received contents alone cannot prove that the decoded value survived
 	// an edit: BER BIT STRING unused bits can make a new encoding look
 	// received (X.690 (02/2021) §8.6.2.2; DER tightens this in §11.2.1).
-	if comparison, _ := s.nodeValues.get(reflect.ValueOf(node).Pointer()); comparison == berValueDifferent {
+	if comparison, _ := s.nodeValues.get(replayNodeKey(node)); comparison == berValueDifferent {
 		// A changed node is established by its typed ASN.1 value, not by
 		// comparing received BER with a canonical stream.
 		changed = true
@@ -131,6 +248,15 @@ func (s *replayFastState) leave(node *ReplayNode, encoded []byte) []byte {
 			s.uncertain = true
 		}
 	}
+	if s.seen.record(node) {
+		s.duplicate = true
+		s.uncertain = true
+		delete(s.matched, node)
+		result = encoded
+		changed = true
+	} else if s.matched != nil && bytes.Equal(result, node.original) {
+		s.matched[node] = true
+	}
 	if len(s.stack) != 0 {
 		parent := &s.stack[len(s.stack)-1]
 		parent.childChanged = parent.childChanged || changed
@@ -140,9 +266,6 @@ func (s *replayFastState) leave(node *ReplayNode, encoded []byte) []byte {
 			parent.replayedBytes = result
 			parent.replayedCount++
 		}
-	}
-	if s.matched != nil && bytes.Equal(result, node.original) {
-		s.matched[node] = true
 	}
 	return result
 }
@@ -495,10 +618,10 @@ func (option replayModeOption) applyEncode(config *encodeConfig) error {
 		config.tolerant = true
 		if option.sink != nil {
 			config.violations = option.sink
-		} else if option.collector != nil && !option.baseline {
+		} else if option.collector != nil {
 			config.violations = &option.collector.sink
 		} else {
-			config.violations = &option.state.sink
+			config.violations = option.state.ensureSink()
 		}
 	}
 	return nil
@@ -532,7 +655,7 @@ func PrepareBERReplay(node *ReplayNode, options []EncodeOption, canonical func(E
 		return options, nil
 	}
 	state := node.state
-	if state.disabled {
+	if state.disabled.Load() {
 		return options, nil
 	}
 	// A strict decode already checked the retained value. Equality with its
@@ -541,11 +664,17 @@ func PrepareBERReplay(node *ReplayNode, options []EncodeOption, canonical func(E
 	strict := len(options) == 0 || generatedEncodePublicOptionCount(options) == 0
 	rootComparison := berValueUnknown
 	var nodeValues *replayNodeComparisons
-	if strict && state.same != nil && node == state.root {
+	if strict && state.hasCompare() && node == state.root {
 		if state.nodeCount > 1 {
 			nodeValues = new(replayNodeComparisons)
 		}
-		rootComparison = state.same(current, nodeValues)
+		rootComparison = state.typed.compareBaseline(current, nodeValues)
+		if rootComparison != berValueEqual && nodeValues != nil && nodeValues.uninspected {
+			if !poisonDuplicateReplayNodes(reflect.ValueOf(current), nodeValues) {
+				nodeValues = nil
+				rootComparison = berValueUnknown
+			}
+		}
 		switch rootComparison {
 		case berValueEqual:
 			if !state.decodeTolerant {
@@ -557,7 +686,7 @@ func PrepareBERReplay(node *ReplayNode, options []EncodeOption, canonical func(E
 			rootUnknown = true
 		}
 	}
-	if strict && rootComparison == berValueDifferent && !state.eagerBaseline {
+	if strict && !state.decodeTolerant && rootComparison == berValueDifferent && !state.eagerBaseline {
 		// Every decoded node with a firm typed verdict can make its replay
 		// decision from that value comparison. A changed root with no child
 		// needs no baseline either. Equal children retain their received
@@ -571,28 +700,28 @@ func PrepareBERReplay(node *ReplayNode, options []EncodeOption, canonical func(E
 	}
 	if !state.eagerBaseline {
 		state.once.Do(func() {
-			if state.baseline == nil {
-				state.disabled = true
+			if state.typed == nil || !state.typed.hasBaseline() {
+				state.disabled.Store(true)
 				return
 			}
 			collector := newReplayCollector(len(node.original))
-			baseline, err := state.baseline(replayModeOption{state: state, baseline: true, collector: collector})
+			baseline, err := state.typed.encodeBaseline(replayModeOption{state: state, baseline: true, collector: collector})
 			if err != nil || collector.finish(baseline) != nil {
-				state.disabled = true
+				state.disabled.Store(true)
 			} else {
 				state.baselineBytes = baseline
 				state.baselineNodes = collector.nodes
 			}
-			state.baseline = nil
+			state.typed.clearBaseline()
 		})
 	}
-	if state.disabled {
+	if state.disabled.Load() {
 		return options, nil
 	}
 	if canonical == nil {
 		return nil, fmt.Errorf("%w: BER replay comparison encoder is unavailable", ErrInvalidValue)
 	}
-	if rootComparison != berValueUnknown && strict {
+	if rootComparison != berValueUnknown && strict && !state.decodeTolerant {
 		// A firm typed result supplies the replay decision for every known
 		// generated node. The generated encoder can then make its final pass
 		// directly, preserving equal descendants without a comparison pass.
@@ -603,7 +732,7 @@ func PrepareBERReplay(node *ReplayNode, options []EncodeOption, canonical func(E
 		}
 		complete := true
 		for candidate := range state.baselineNodes {
-			comparison, ok := nodeValues.get(reflect.ValueOf(candidate).Pointer())
+			comparison, ok := nodeValues.get(replayNodeKey(candidate))
 			if !ok || comparison == berValueUnknown {
 				complete = false
 				break
@@ -615,19 +744,24 @@ func PrepareBERReplay(node *ReplayNode, options []EncodeOption, canonical func(E
 	}
 	var fastBytes []byte
 	var fastMatches map[*ReplayNode]bool
+	var seen *replaySeenSet
 	if strict {
 		fast := &replayFastState{state: state, root: node, rootDirty: rootDirty, rootUnknown: rootUnknown, nodeValues: nodeValues, stack: make([]replayFastFrame, 0, min(len(state.baselineNodes), 16)), matched: make(map[*ReplayNode]bool, len(state.baselineNodes))}
 		prepared, err := canonical(replayModeOption{state: state, strict: true, fast: fast})
-		if err == nil && !fast.uncertain && len(fast.stack) == 0 {
+		if err == nil && !fast.uncertain && !fast.duplicate && len(fast.stack) == 0 {
 			return []EncodeOption{replayModeOption{state: state, top: node, prepared: prepared, shortcut: bytes.Equal(prepared, node.original)}}, nil
 		}
-		if err == nil && len(fast.stack) == 0 {
+		if err == nil && !fast.duplicate && len(fast.stack) == 0 {
 			fastBytes, fastMatches = prepared, fast.matched
 		}
+		fast.seen.reset()
+		seen = &fast.seen
+	} else {
+		seen = new(replaySeenSet)
 	}
 	unchanged := make(map[*ReplayNode]bool, len(state.baselineNodes))
 	var sink ViolationLog
-	_, err := canonical(replayModeOption{state: state, comparison: true, strict: strict, unchanged: unchanged, sink: &sink})
+	_, err := canonical(replayModeOption{state: state, comparison: true, strict: strict, unchanged: unchanged, seen: seen, sink: &sink})
 	if err != nil {
 		if strict {
 			_, diagnosticErr := canonical(replayModeOption{state: state, comparison: true, strict: true, diagnostic: true, unchanged: make(map[*ReplayNode]bool)})
@@ -725,6 +859,10 @@ func PreserveEncodedBERNode(encoded []byte, node *ReplayNode, options []EncodeOp
 			return mode.fast.leave(node, encoded)
 		}
 		if mode.comparison {
+			if mode.seen != nil && mode.seen.record(node) {
+				delete(mode.unchanged, node)
+				return encoded
+			}
 			if mode.unchanged != nil && replayNodeMatchesBaseline(node, encoded, mode.state) {
 				mode.unchanged[node] = true
 			}
@@ -735,7 +873,7 @@ func PreserveEncodedBERNode(encoded []byte, node *ReplayNode, options []EncodeOp
 			return encoded
 		}
 		if mode.typed != nil {
-			if comparison, _ := mode.typed.get(reflect.ValueOf(node).Pointer()); comparison == berValueEqual {
+			if comparison, _ := mode.typed.get(replayNodeKey(node)); comparison == berValueEqual {
 				if mode.top == node {
 					return bytes.Clone(node.original)
 				}
@@ -759,7 +897,8 @@ func CloneBERValue(value any) (any, error) {
 	if value == nil {
 		return nil, fmt.Errorf("%w: nil BER replay value", ErrInvalidValue)
 	}
-	clone, err := cloneBERReflect(reflect.ValueOf(value), make(map[reflect.Value]reflect.Value))
+	var seen berCloneSeen
+	clone, err := cloneBERValueCopy(reflect.ValueOf(value), &seen)
 	if err != nil {
 		return nil, err
 	}
@@ -770,12 +909,12 @@ func CloneBERValue(value any) (any, error) {
 // definite value difference can skip comparison encoding; an unprovable
 // comparison must fall back to the byte-stream comparison. The common acyclic
 // generated tree needs no visited-pointer map.
-type berValueComparison uint8
+type berValueComparison = BERReplayVerdict
 
 const (
-	berValueUnknown berValueComparison = iota
-	berValueEqual
-	berValueDifferent
+	berValueUnknown   = BERReplayUnknown
+	berValueEqual     = BERReplayEqual
+	berValueDifferent = BERReplayDifferent
 )
 
 type berComparisonField struct {
@@ -875,79 +1014,19 @@ func berTypeContainsReplay(typ reflect.Type, seen map[reflect.Type]bool) bool {
 	return false
 }
 
-// Most generated BER trees have at most eight replay nodes. Keeping their
-// comparisons inline avoids a heap map on every edited encode.
-type replayNodeComparisons struct {
-	count         int
-	inlineNodes   [8]uintptr
-	inlineResults [8]berValueComparison
-	overflow      map[uintptr]berValueComparison
-}
-
-func (c *replayNodeComparisons) put(node uintptr, result berValueComparison) {
-	if c == nil {
-		return
-	}
-	for index := 0; index < c.count; index++ {
-		if c.inlineNodes[index] == node {
-			c.inlineResults[index] = result
-			return
-		}
-	}
-	if c.count < len(c.inlineNodes) {
-		c.inlineNodes[c.count] = node
-		c.inlineResults[c.count] = result
-		c.count++
-		return
-	}
-	if c.overflow == nil {
-		c.overflow = make(map[uintptr]berValueComparison)
-	}
-	c.overflow[node] = result
-}
-
-func (c *replayNodeComparisons) get(node uintptr) (berValueComparison, bool) {
-	if c == nil {
-		return berValueUnknown, false
-	}
-	for index := 0; index < c.count; index++ {
-		if c.inlineNodes[index] == node {
-			return c.inlineResults[index], true
-		}
-	}
-	result, ok := c.overflow[node]
-	return result, ok
-}
-
-func (c *replayNodeComparisons) complete(count int) bool {
-	if c == nil || c.count+len(c.overflow) != count {
-		return false
-	}
-	for index := 0; index < c.count; index++ {
-		if c.inlineResults[index] == berValueUnknown {
-			return false
-		}
-	}
-	for _, result := range c.overflow {
-		if result == berValueUnknown {
-			return false
-		}
-	}
-	return true
-}
+type replayNodeComparisons = BERReplayComparisons
 
 func berComparison(equal bool) berValueComparison {
-	if equal {
-		return berValueEqual
-	}
-	return berValueDifferent
+	return CompareBERReplayBool(equal)
 }
 
-func equalBERValue(left, right reflect.Value, depth int) bool {
-	return compareBERValue(left, right, depth) == berValueEqual
+func equalBERValue(left, right reflect.Value) bool {
+	return compareBERValue(left, right) == berValueEqual
 }
 
-func compareBERValue(left, right reflect.Value, depth int) berValueComparison {
+func compareBERValue(left, right reflect.Value) berValueComparison {
+	const depth = 0
+
 	return compareBERValueNodes(left, right, depth, nil)
 }
 
@@ -969,56 +1048,13 @@ func compareBERValueNodes(left, right reflect.Value, depth int, nodeValues *repl
 			// its selected alternative to the EXTERNAL value.
 			a := left.Addr().Convert(externalPointerType).Interface().(*runtime.External)
 			b := right.Addr().Convert(externalPointerType).Interface().(*runtime.External)
-			if a.Encoding != b.Encoding || a.DirectReference != b.DirectReference {
-				return berValueDifferent
-			}
-			if (a.IndirectReference == nil) != (b.IndirectReference == nil) ||
-				(a.DataValueDescriptor == nil) != (b.DataValueDescriptor == nil) {
-				return berValueUnknown
-			}
-			if a.IndirectReference != nil && a.IndirectReference.Cmp(b.IndirectReference) != 0 {
-				return berValueDifferent
-			}
-			if a.DataValueDescriptor != nil && *a.DataValueDescriptor != *b.DataValueDescriptor {
-				return berValueDifferent
-			}
-			switch a.Encoding {
-			case runtime.ExternalSingleASN1Type:
-				if a.SingleASN1Type.Class == b.SingleASN1Type.Class &&
-					a.SingleASN1Type.Tag == b.SingleASN1Type.Tag &&
-					a.SingleASN1Type.Constructed == b.SingleASN1Type.Constructed &&
-					bytes.Equal(a.SingleASN1Type.Bytes, b.SingleASN1Type.Bytes) {
-					return berValueEqual
-				}
-				return berValueUnknown
-			case runtime.ExternalOctetAligned:
-				return berComparison(bytes.Equal(a.OctetAligned, b.OctetAligned))
-			case runtime.ExternalArbitrary:
-				return compareBERValueNodes(reflect.ValueOf(&a.Arbitrary).Elem(), reflect.ValueOf(&b.Arbitrary).Elem(), depth+1, nodeValues)
-			default:
-				return berValueUnknown
-			}
+			return compareBERExternals(a, b, depth)
 		}
 		if typ == realType {
 			if !left.CanInterface() || !right.CanInterface() {
 				return berValueUnknown
 			}
-			a, b := left.Interface().(runtime.Real), right.Interface().(runtime.Real)
-			if a.Validate() != nil || b.Validate() != nil {
-				return berValueUnknown
-			}
-			// The base of a nonzero REAL is part of its abstract value:
-			// X.690 (02/2021) §8.5.4 distinguishes base 2 from base 10.
-			if a.Kind == runtime.RealFinite && a.Mantissa != nil && a.Base != b.Base {
-				return berValueDifferent
-			}
-			// X.690 (02/2021) §§8.5.4–8.5.7 permit several binary
-			// mantissa and exponent representations of one REAL value.
-			comparison, err := compareReal(a, b)
-			if err != nil {
-				return berValueUnknown
-			}
-			return berComparison(comparison == 0)
+			return compareBERReals(left.Interface().(runtime.Real), right.Interface().(runtime.Real))
 		}
 		if typ == bigIntType {
 			if !left.CanAddr() || !right.CanAddr() || !left.Addr().CanInterface() || !right.Addr().CanInterface() {
@@ -1031,47 +1067,13 @@ func compareBERValueNodes(left, right reflect.Value, depth int, nodeValues *repl
 			if !left.CanInterface() || !right.CanInterface() {
 				return berValueUnknown
 			}
-			a, b := left.Interface().(runtime.BitString), right.Interface().(runtime.BitString)
-			if !berBitStringLengthFits(a) || !berBitStringLengthFits(b) || a.BitLength != b.BitLength {
-				return berValueUnknown
-			}
-			// X.690 (02/2021) §8.6.2.2: a difference in unused bits
-			// is representational, so let the stream comparison decide
-			// whether the caller explicitly changed the received form.
-			full := a.BitLength / 8
-			if !bytes.Equal(a.Bytes[:full], b.Bytes[:full]) {
-				return berValueDifferent
-			}
-			if rem := a.BitLength % 8; rem != 0 {
-				mask := ^byte(0) << (8 - rem)
-				if a.Bytes[full]&mask != b.Bytes[full]&mask {
-					return berValueDifferent
-				}
-			}
-			if bytes.Equal(a.Bytes, b.Bytes) {
-				return berValueEqual
-			}
-			return berValueUnknown
+			return compareBERBitStrings(left.Interface().(runtime.BitString), right.Interface().(runtime.BitString))
 		}
 		if typ == rawValueType {
 			if !left.CanInterface() || !right.CanInterface() {
 				return berValueUnknown
 			}
-			a, b := left.Interface().(runtime.RawValue), right.Interface().(runtime.RawValue)
-			if a.Class == b.Class && a.Tag == b.Tag && a.Constructed == b.Constructed && bytes.Equal(a.Bytes, b.Bytes) {
-				return berValueEqual
-			}
-			// An IMPLICIT site replaces identifier octets but keeps the length
-			// and content (X.690 (02/2021) §8.14). A changed identifier alone
-			// cannot prove that the encoded value changed; a different suffix
-			// or primitive/constructed form can (X.690 (02/2021) §8.1.2).
-			aTag, aLength, aErr := DecodeTag(a.Bytes)
-			bTag, bLength, bErr := DecodeTag(b.Bytes)
-			if aErr == nil && bErr == nil &&
-				(aTag.Constructed != bTag.Constructed || !bytes.Equal(a.Bytes[aLength:], b.Bytes[bLength:])) {
-				return berValueDifferent
-			}
-			return berValueUnknown
+			return compareBERRawValues(left.Interface().(runtime.RawValue), right.Interface().(runtime.RawValue))
 		}
 		if typ == objectIdentifierType {
 			if !left.CanInterface() || !right.CanInterface() {
@@ -1096,14 +1098,7 @@ func compareBERValueNodes(left, right reflect.Value, depth int, nodeValues *repl
 	case reflect.Float32, reflect.Float64:
 		// X.690 (02/2021) §8.5.9 gives NOT-A-NUMBER one abstract
 		// value and distinguishes minus zero from plus zero.
-		a, b := left.Float(), right.Float()
-		if math.IsNaN(a) || math.IsNaN(b) {
-			return berComparison(math.IsNaN(a) && math.IsNaN(b))
-		}
-		if a == 0 && b == 0 {
-			return berComparison(math.Signbit(a) == math.Signbit(b))
-		}
-		return berComparison(a == b)
+		return compareBERFloat64s(left.Float(), right.Float())
 	case reflect.Complex64, reflect.Complex128:
 		return berValueUnknown
 	case reflect.String:
@@ -1112,6 +1107,9 @@ func compareBERValueNodes(left, right reflect.Value, depth int, nodeValues *repl
 		if left.IsNil() || right.IsNil() {
 			if left.IsNil() == right.IsNil() {
 				return berValueEqual
+			}
+			if !left.IsNil() && nodeValues != nil && berTypeContainsReplay(left.Type().Elem(), make(map[reflect.Type]bool)) {
+				nodeValues.MarkUninspected()
 			}
 			return berValueUnknown
 		}
@@ -1127,6 +1125,9 @@ func compareBERValueNodes(left, right reflect.Value, depth int, nodeValues *repl
 			return berValueEqual
 		}
 		if left.Pointer() == right.Pointer() {
+			if nodeValues != nil && berTypeContainsReplay(left.Type().Elem(), make(map[reflect.Type]bool)) {
+				nodeValues.MarkUninspected()
+			}
 			return berValueUnknown
 		}
 		return compareBERValueNodes(left.Elem(), right.Elem(), depth+1, nodeValues)
@@ -1135,11 +1136,17 @@ func compareBERValueNodes(left, right reflect.Value, depth int, nodeValues *repl
 			if left.IsNil() == right.IsNil() {
 				return berValueEqual
 			}
+			if !left.IsNil() && nodeValues != nil {
+				nodeValues.MarkUninspected()
+			}
 			return berValueUnknown
 		}
 		return compareBERValueNodes(left.Elem(), right.Elem(), depth+1, nodeValues)
 	case reflect.Slice, reflect.Array:
 		if left.Len() != right.Len() {
+			if left.Len() != 0 && nodeValues != nil && berTypeContainsReplay(left.Type().Elem(), make(map[reflect.Type]bool)) {
+				nodeValues.MarkUninspected()
+			}
 			return berValueDifferent
 		}
 		if left.Kind() == reflect.Slice && left.Type().Elem().Kind() == reflect.Uint8 {
@@ -1149,6 +1156,9 @@ func compareBERValueNodes(left, right reflect.Value, depth int, nodeValues *repl
 		for index := 0; index < left.Len(); index++ {
 			switch compareBERValueNodes(left.Index(index), right.Index(index), depth+1, nodeValues) {
 			case berValueDifferent:
+				if index+1 < left.Len() && nodeValues != nil && berTypeContainsReplay(left.Type().Elem(), make(map[reflect.Type]bool)) {
+					nodeValues.MarkUninspected()
+				}
 				return berValueDifferent
 			case berValueUnknown:
 				result = berValueUnknown
@@ -1174,6 +1184,9 @@ func compareBERValueNodes(left, right reflect.Value, depth int, nodeValues *repl
 				return berValueUnknown
 			}
 			if leftChoice != rightChoice {
+				if nodeValues != nil {
+					nodeValues.MarkUninspected()
+				}
 				return berValueDifferent
 			}
 			selected = plan.alternatives[leftChoice-1]
@@ -1187,15 +1200,22 @@ func compareBERValueNodes(left, right reflect.Value, depth int, nodeValues *repl
 				continue // No later value-only field can change a firm verdict.
 			}
 			leftField, rightField := left.Field(field.index), right.Field(field.index)
-			if field.nilable && leftField.IsNil() && rightField.IsNil() {
-				continue
-			}
 			var comparison berValueComparison
 			if field.optional && berOptionalPresenceDiffers(leftField, rightField) {
 				// Generated BER emits OPTIONAL and DEFAULT components exactly
 				// when their fields are non-nil. X.690 (02/2021) §§8.9.3,
 				// 8.11.3 permit either form for DEFAULT; §11.5 restricts CER/DER.
+				if field.containsReplay && !leftField.IsNil() && nodeValues != nil {
+					nodeValues.MarkUninspected()
+				}
 				comparison = berValueDifferent
+			} else if depth >= maxBERReplayDepth {
+				if field.containsReplay && nodeValues != nil {
+					nodeValues.MarkUninspected()
+				}
+				comparison = berValueUnknown
+			} else if field.nilable && leftField.IsNil() && rightField.IsNil() {
+				continue
 			} else {
 				switch {
 				case field.byteSlice:
@@ -1233,24 +1253,43 @@ func compareBERValueNodes(left, right reflect.Value, depth int, nodeValues *repl
 			for _, index := range plan.replayFields {
 				field := left.Field(index)
 				baselineField := right.Field(index)
-				if !field.IsNil() && !baselineField.IsNil() && field.Pointer() == baselineField.Pointer() {
-					nodeValues.put(field.Pointer(), result)
+				if !field.IsNil() {
+					key := field.Pointer()
+					if baselineField.IsNil() || key != baselineField.Pointer() {
+						nodeValues.poisonKey(key)
+					} else {
+						if nodeValues.hasKey(key) {
+							nodeValues.poisonKey(key)
+						}
+						nodeValues.put(key, result)
+					}
 				}
 			}
 		}
 		return result
 	case reflect.Map:
 		if left.Len() != right.Len() {
+			if left.Len() != 0 && nodeValues != nil && berTypeContainsReplay(left.Type().Elem(), make(map[reflect.Type]bool)) {
+				nodeValues.MarkUninspected()
+			}
 			return berValueDifferent
 		}
 		result := berValueEqual
+		visited := 0
 		for iterator := left.MapRange(); iterator.Next(); {
+			visited++
 			other := right.MapIndex(iterator.Key())
 			if !other.IsValid() {
+				if nodeValues != nil && berTypeContainsReplay(left.Type().Elem(), make(map[reflect.Type]bool)) {
+					nodeValues.MarkUninspected()
+				}
 				return berValueDifferent
 			}
 			switch compareBERValueNodes(iterator.Value(), other, depth+1, nodeValues) {
 			case berValueDifferent:
+				if visited < left.Len() && nodeValues != nil && berTypeContainsReplay(left.Type().Elem(), make(map[reflect.Type]bool)) {
+					nodeValues.MarkUninspected()
+				}
 				return berValueDifferent
 			case berValueUnknown:
 				result = berValueUnknown
@@ -1276,6 +1315,101 @@ func berOptionalPresenceDiffers(left, right reflect.Value) bool {
 	}
 }
 
+// poisonDuplicateReplayNodes scans current when an unmatched branch was skipped
+// during typed comparison. Any ReplayNode identity occurring more than once in
+// current (for example from copying a decoded child into an optional field or
+// extra slice element) is poisoned so neither occurrence can mis-replay.
+// Returns false if depth or aliasing prevents a sound scan, forcing fallback.
+func poisonDuplicateReplayNodes(root reflect.Value, nodes *replayNodeComparisons) bool {
+	if !root.IsValid() || nodes == nil {
+		return true
+	}
+	seenNodes := make(map[uintptr]int)
+	seenPtrs := make(map[uintptr]struct{})
+	var walk func(v reflect.Value, depth int) bool
+	walk = func(v reflect.Value, depth int) bool {
+		if !v.IsValid() {
+			return true
+		}
+		if depth > maxBERReplayDepth {
+			return false
+		}
+		typ := v.Type()
+		if typ == replayNodeType {
+			if !v.IsNil() {
+				key := v.Pointer()
+				if seenNodes[key] < 2 {
+					seenNodes[key]++
+				}
+				if seenNodes[key] > 1 {
+					nodes.poisonKey(key)
+				}
+			}
+			return true
+		}
+		if !berTypeContainsReplay(typ, make(map[reflect.Type]bool)) {
+			return true
+		}
+		switch v.Kind() {
+		case reflect.Pointer:
+			if v.IsNil() || typ.Elem().Size() == 0 {
+				return true
+			}
+			ptr := v.Pointer()
+			if _, dup := seenPtrs[ptr]; dup {
+				// Two pointers reach the same subgraph that can contain a
+				// ReplayNode; conservatively fall back to canonical comparison.
+				return false
+			}
+			seenPtrs[ptr] = struct{}{}
+			return walk(v.Elem(), depth+1)
+		case reflect.Interface:
+			if v.IsNil() {
+				return true
+			}
+			return walk(v.Elem(), depth+1)
+		case reflect.Slice, reflect.Array:
+			for index := 0; index < v.Len(); index++ {
+				if !walk(v.Index(index), depth+1) {
+					return false
+				}
+			}
+			return true
+		case reflect.Struct:
+			plan := berPlanFor(typ)
+			selected := -1
+			if plan.choice {
+				c := int(v.Field(0).Int())
+				if c >= 1 && c <= len(plan.alternatives) {
+					selected = plan.alternatives[c-1]
+				}
+			}
+			for _, field := range plan.fields {
+				if selected >= 0 && field.index != selected && !field.replayNode {
+					continue
+				}
+				if !field.containsReplay && !field.replayNode {
+					continue
+				}
+				if !walk(v.Field(field.index), depth+1) {
+					return false
+				}
+			}
+			return true
+		case reflect.Map:
+			for it := v.MapRange(); it.Next(); {
+				if !walk(it.Value(), depth+1) {
+					return false
+				}
+			}
+			return true
+		default:
+			return true
+		}
+	}
+	return walk(root, 0)
+}
+
 func berBitStringLengthFits(value runtime.BitString) bool {
 	if value.BitLength < 0 {
 		return false
@@ -1285,6 +1419,8 @@ func berBitStringLengthFits(value runtime.BitString) bool {
 }
 
 var bigIntType = reflect.TypeFor[big.Int]()
+var bigIntPtrType = reflect.TypeFor[*big.Int]()
+var byteSliceType = reflect.TypeFor[[]byte]()
 var externalType = reflect.TypeFor[runtime.External]()
 var externalPointerType = reflect.TypeFor[*runtime.External]()
 var realType = reflect.TypeFor[runtime.Real]()
@@ -1295,99 +1431,497 @@ var relativeObjectIdentifierType = reflect.TypeFor[runtime.RelativeObjectIdentif
 var replayNodeType = reflect.TypeFor[*ReplayNode]()
 var replayStateType = reflect.TypeFor[*ReplayState]()
 
-func cloneBERReflect(value reflect.Value, seen map[reflect.Value]reflect.Value) (reflect.Value, error) {
+type berCloneSeenKey struct {
+	typ    reflect.Type
+	ptr    uintptr
+	length int // -1 for Pointer/Map; slice len for Slice
+}
+
+type berCloneSeenEntry struct {
+	key   berCloneSeenKey
+	clone reflect.Value
+}
+
+type berCloneSeen struct {
+	rootPtr      uintptr
+	rootBase     unsafe.Pointer
+	rootElemType reflect.Type
+	inline       [8]berCloneSeenEntry
+	count        int
+	overflow     map[berCloneSeenKey]reflect.Value
+}
+
+func (s *berCloneSeen) get(key berCloneSeenKey) (reflect.Value, bool) {
+	if s.rootBase != nil && key.ptr == s.rootPtr && key.length == -1 && key.typ == reflect.PointerTo(s.rootElemType) {
+		return reflect.NewAt(s.rootElemType, s.rootBase), true
+	}
+	for i := 0; i < s.count; i++ {
+		if s.inline[i].key == key {
+			return s.inline[i].clone, true
+		}
+	}
+	if s.overflow != nil {
+		v, ok := s.overflow[key]
+		return v, ok
+	}
+	return reflect.Value{}, false
+}
+
+func (s *berCloneSeen) put(key berCloneSeenKey, clone reflect.Value) {
+	for i := 0; i < s.count; i++ {
+		if s.inline[i].key == key {
+			s.inline[i].clone = clone
+			return
+		}
+	}
+	if s.count < len(s.inline) {
+		s.inline[s.count] = berCloneSeenEntry{key: key, clone: clone}
+		s.count++
+		return
+	}
+	if s.overflow == nil {
+		s.overflow = make(map[berCloneSeenKey]reflect.Value, 16)
+	}
+	s.overflow[key] = clone
+}
+
+type berCloneFieldKind uint8
+
+const (
+	berCloneFieldReflect berCloneFieldKind = iota
+	berCloneFieldByteSlice
+	berCloneFieldByteSliceSlice
+	berCloneFieldPointer
+	berCloneFieldStruct
+)
+
+type berCloneField struct {
+	index  int
+	offset uintptr
+	kind   berCloneFieldKind
+	typ    reflect.Type
+	plan   *berClonePlan
+}
+
+type berClonePlan struct {
+	needs  bool
+	fields []berCloneField
+}
+
+var (
+	berClonePlanCache  sync.Map // map[reflect.Type]*berClonePlan
+	byteSliceSliceType = reflect.TypeOf([][]byte(nil))
+)
+
+func cloneBERPlanFor(typ reflect.Type) *berClonePlan {
+	if cached, ok := berClonePlanCache.Load(typ); ok {
+		return cached.(*berClonePlan)
+	}
+	plan := buildBERClonePlan(typ)
+	actual, _ := berClonePlanCache.LoadOrStore(typ, plan)
+	return actual.(*berClonePlan)
+}
+
+func buildBERClonePlan(typ reflect.Type) *berClonePlan {
+	if typ == replayNodeType || typ == replayStateType {
+		return &berClonePlan{}
+	}
+	if typ == bigIntType {
+		return &berClonePlan{needs: true}
+	}
+	switch typ.Kind() {
+	case reflect.Pointer, reflect.Interface, reflect.Slice, reflect.Map,
+		reflect.Func, reflect.Chan, reflect.UnsafePointer:
+		return &berClonePlan{needs: true}
+	case reflect.Array:
+		if typ.Len() == 0 {
+			return &berClonePlan{}
+		}
+		return &berClonePlan{needs: cloneBERPlanFor(typ.Elem()).needs}
+	case reflect.Struct:
+		var fields []berCloneField
+		for i := 0; i < typ.NumField(); i++ {
+			f := typ.Field(i)
+			if !f.IsExported() {
+				continue
+			}
+			fp := cloneBERPlanFor(f.Type)
+			if !fp.needs {
+				continue
+			}
+			kind := berCloneFieldReflect
+			var subPlan *berClonePlan
+			switch {
+			case f.Type.Kind() == reflect.Slice && f.Type.Elem().Kind() == reflect.Uint8:
+				kind = berCloneFieldByteSlice
+			case f.Type == byteSliceSliceType:
+				kind = berCloneFieldByteSliceSlice
+			case f.Type.Kind() == reflect.Pointer:
+				kind = berCloneFieldPointer
+			case f.Type.Kind() == reflect.Struct && f.Type != bigIntType && f.Type != replayNodeType && f.Type != replayStateType:
+				kind = berCloneFieldStruct
+				subPlan = fp
+			}
+			fields = append(fields, berCloneField{
+				index:  i,
+				offset: f.Offset,
+				kind:   kind,
+				typ:    f.Type,
+				plan:   subPlan,
+			})
+		}
+		return &berClonePlan{needs: len(fields) != 0, fields: fields}
+	default:
+		return &berClonePlan{}
+	}
+}
+
+func cloneBERStructAt(base unsafe.Pointer, plan *berClonePlan, seen *berCloneSeen) error {
+	for i := range plan.fields {
+		f := &plan.fields[i]
+		ptr := unsafe.Add(base, f.offset)
+		switch f.kind {
+		case berCloneFieldByteSlice:
+			s := (*[]byte)(ptr)
+			if *s != nil {
+				*s = bytes.Clone(*s)
+			}
+		case berCloneFieldByteSliceSlice:
+			s := (*[][]byte)(ptr)
+			if *s == nil {
+				continue
+			}
+			src := *s
+			dst := make([][]byte, len(src))
+			for j := range src {
+				if src[j] != nil {
+					dst[j] = bytes.Clone(src[j])
+				}
+			}
+			*s = dst
+		case berCloneFieldPointer:
+			if *(*unsafe.Pointer)(ptr) == nil {
+				continue
+			}
+			if err := cloneBERValueInPlace(reflect.NewAt(f.typ, ptr).Elem(), seen); err != nil {
+				return err
+			}
+		case berCloneFieldStruct:
+			if err := cloneBERStructAt(ptr, f.plan, seen); err != nil {
+				return err
+			}
+		default:
+			if err := cloneBERValueInPlace(reflect.NewAt(f.typ, ptr).Elem(), seen); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// cloneBERFieldsInPlace detaches all mutable fields of *value in place so a
+// shallow baseline copy (*value taken before calling) remains immutable without
+// allocating redundant outer struct copies.
+func cloneBERFieldsInPlace[T any](value *T) error {
+	if value == nil {
+		return fmt.Errorf("%w: nil BER replay value", ErrInvalidValue)
+	}
+	typ := reflect.TypeFor[T]()
+	if typ.Kind() == reflect.Struct && typ != bigIntType && typ != replayNodeType && typ != replayStateType {
+		plan := cloneBERPlanFor(typ)
+		if !plan.needs {
+			return nil
+		}
+		base := unsafe.Pointer(value)
+		var seen berCloneSeen
+		seen.rootPtr = uintptr(base)
+		seen.rootBase = base
+		seen.rootElemType = typ
+		return cloneBERStructAt(base, plan, &seen)
+	}
+	rv := reflect.ValueOf(value)
+	elem := rv.Elem()
+	var seen berCloneSeen
+	seen.put(berCloneSeenKey{typ: rv.Type(), ptr: rv.Pointer(), length: -1}, rv)
+	return cloneBERValueInPlace(elem, &seen)
+}
+
+func cloneBERValueInPlace(value reflect.Value, seen *berCloneSeen) error {
 	if !value.IsValid() {
-		return value, nil
+		return nil
 	}
-	if value.Type() == replayNodeType || value.Type() == replayStateType {
-		return value, nil
+	typ := value.Type()
+	if typ == replayNodeType || typ == replayStateType {
+		return nil
 	}
-	if value.Type() == bigIntType {
-		copyValue := new(big.Int)
-		original := value.Interface().(big.Int)
-		copyValue.Set(&original)
-		return reflect.ValueOf(*copyValue), nil
+	if typ == bigIntType {
+		dst := value.Addr().Interface().(*big.Int)
+		var cloned big.Int
+		cloned.Set(dst)
+		*dst = cloned
+		return nil
 	}
 	switch value.Kind() {
 	case reflect.Pointer:
+		if value.IsNil() || typ.Elem().Size() == 0 {
+			return nil
+		}
+		key := berCloneSeenKey{typ: typ, ptr: value.Pointer(), length: -1}
+		if prior, ok := seen.get(key); ok {
+			value.Set(prior)
+			return nil
+		}
+		if typ == bigIntPtrType {
+			orig := value.Interface().(*big.Int)
+			cloned := reflect.ValueOf(new(big.Int).Set(orig))
+			seen.put(key, cloned)
+			value.Set(cloned)
+			return nil
+		}
+		copyValue := reflect.New(typ.Elem())
+		if typ != copyValue.Type() {
+			copyValue = copyValue.Convert(typ)
+		}
+		seen.put(key, copyValue)
+		copyValue.Elem().Set(value.Elem())
+		if err := cloneBERValueInPlace(copyValue.Elem(), seen); err != nil {
+			return err
+		}
+		value.Set(copyValue)
+		return nil
+	case reflect.Interface:
 		if value.IsNil() {
+			return nil
+		}
+		inner, err := cloneBERValueCopy(value.Elem(), seen)
+		if err != nil {
+			return err
+		}
+		value.Set(inner)
+		return nil
+	case reflect.Struct:
+		plan := cloneBERPlanFor(typ)
+		if !plan.needs {
+			return nil
+		}
+		if value.CanAddr() {
+			return cloneBERStructAt(value.Addr().UnsafePointer(), plan, seen)
+		}
+		for i := range plan.fields {
+			if err := cloneBERValueInPlace(value.Field(plan.fields[i].index), seen); err != nil {
+				return err
+			}
+		}
+		return nil
+	case reflect.Slice:
+		if value.IsNil() {
+			return nil
+		}
+		if typ.Elem().Kind() == reflect.Uint8 {
+			value.SetBytes(bytes.Clone(value.Bytes()))
+			return nil
+		}
+		n := value.Len()
+		elemNeeds := n != 0 && cloneBERPlanFor(typ.Elem()).needs
+		var key berCloneSeenKey
+		if elemNeeds {
+			key = berCloneSeenKey{typ: typ, ptr: value.Pointer(), length: n}
+			if prior, ok := seen.get(key); ok {
+				value.Set(prior)
+				return nil
+			}
+		}
+		copyValue := reflect.MakeSlice(typ, n, n)
+		if n != 0 {
+			if elemNeeds {
+				seen.put(key, copyValue)
+			}
+			reflect.Copy(copyValue, value)
+			if elemNeeds {
+				for index := 0; index < n; index++ {
+					if err := cloneBERValueInPlace(copyValue.Index(index), seen); err != nil {
+						return err
+					}
+				}
+			}
+		}
+		value.Set(copyValue)
+		return nil
+	case reflect.Array:
+		n := value.Len()
+		if n == 0 || !cloneBERPlanFor(typ.Elem()).needs {
+			return nil
+		}
+		for index := 0; index < n; index++ {
+			if err := cloneBERValueInPlace(value.Index(index), seen); err != nil {
+				return err
+			}
+		}
+		return nil
+	case reflect.Map:
+		if value.IsNil() {
+			return nil
+		}
+		key := berCloneSeenKey{typ: typ, ptr: value.Pointer(), length: -1}
+		if prior, ok := seen.get(key); ok {
+			value.Set(prior)
+			return nil
+		}
+		copyValue := reflect.MakeMapWithSize(typ, value.Len())
+		seen.put(key, copyValue)
+		keyNeeds := cloneBERPlanFor(typ.Key()).needs
+		iterator := value.MapRange()
+		for iterator.Next() {
+			mk := iterator.Key()
+			if keyNeeds {
+				var err error
+				mk, err = cloneBERValueCopy(mk, seen)
+				if err != nil {
+					return err
+				}
+			}
+			inner, err := cloneBERValueCopy(iterator.Value(), seen)
+			if err != nil {
+				return err
+			}
+			copyValue.SetMapIndex(mk, inner)
+		}
+		value.Set(copyValue)
+		return nil
+	case reflect.Func, reflect.Chan, reflect.UnsafePointer:
+		return fmt.Errorf("%w: unsupported BER replay value kind %s", ErrInvalidValue, value.Kind())
+	default:
+		return nil
+	}
+}
+
+func cloneBERValueCopy(value reflect.Value, seen *berCloneSeen) (reflect.Value, error) {
+	if !value.IsValid() {
+		return value, nil
+	}
+	typ := value.Type()
+	if typ == replayNodeType || typ == replayStateType {
+		return value, nil
+	}
+	if typ == bigIntType {
+		original := value.Interface().(big.Int)
+		var cloned big.Int
+		cloned.Set(&original)
+		return reflect.ValueOf(cloned), nil
+	}
+	switch value.Kind() {
+	case reflect.Pointer:
+		if value.IsNil() || typ.Elem().Size() == 0 {
 			return value, nil
 		}
-		if prior, ok := seen[value]; ok {
+		key := berCloneSeenKey{typ: typ, ptr: value.Pointer(), length: -1}
+		if prior, ok := seen.get(key); ok {
 			return prior, nil
 		}
-		copyValue := reflect.New(value.Type().Elem())
-		seen[value] = copyValue
-		inner, err := cloneBERReflect(value.Elem(), seen)
-		if err != nil {
+		if typ == bigIntPtrType {
+			orig := value.Interface().(*big.Int)
+			cloned := reflect.ValueOf(new(big.Int).Set(orig))
+			seen.put(key, cloned)
+			return cloned, nil
+		}
+		copyValue := reflect.New(typ.Elem())
+		if typ != copyValue.Type() {
+			copyValue = copyValue.Convert(typ)
+		}
+		seen.put(key, copyValue)
+		copyValue.Elem().Set(value.Elem())
+		if err := cloneBERValueInPlace(copyValue.Elem(), seen); err != nil {
 			return reflect.Value{}, err
 		}
-		copyValue.Elem().Set(inner)
 		return copyValue, nil
 	case reflect.Interface:
 		if value.IsNil() {
 			return value, nil
 		}
-		inner, err := cloneBERReflect(value.Elem(), seen)
+		inner, err := cloneBERValueCopy(value.Elem(), seen)
 		if err != nil {
 			return reflect.Value{}, err
 		}
-		copyValue := reflect.New(value.Type()).Elem()
+		copyValue := reflect.New(typ).Elem()
 		copyValue.Set(inner)
 		return copyValue, nil
 	case reflect.Struct:
-		copyValue := reflect.New(value.Type()).Elem()
+		if !cloneBERPlanFor(typ).needs {
+			return value, nil
+		}
+		copyValue := reflect.New(typ).Elem()
 		copyValue.Set(value)
-		for index := 0; index < value.NumField(); index++ {
-			if !copyValue.Field(index).CanSet() || !value.Field(index).CanInterface() {
-				continue
-			}
-			inner, err := cloneBERReflect(value.Field(index), seen)
-			if err != nil {
-				return reflect.Value{}, err
-			}
-			copyValue.Field(index).Set(inner)
+		if err := cloneBERValueInPlace(copyValue, seen); err != nil {
+			return reflect.Value{}, err
 		}
 		return copyValue, nil
 	case reflect.Slice:
 		if value.IsNil() {
 			return value, nil
 		}
-		copyValue := reflect.MakeSlice(value.Type(), value.Len(), value.Len())
-		if value.Type().Elem().Kind() == reflect.Uint8 {
-			reflect.Copy(copyValue, value)
-			return copyValue, nil
+		if typ == byteSliceType {
+			return reflect.ValueOf(bytes.Clone(value.Bytes())), nil
 		}
-		for index := 0; index < value.Len(); index++ {
-			inner, err := cloneBERReflect(value.Index(index), seen)
-			if err != nil {
-				return reflect.Value{}, err
+		n := value.Len()
+		elemNeeds := n != 0 && typ.Elem().Kind() != reflect.Uint8 && cloneBERPlanFor(typ.Elem()).needs
+		var key berCloneSeenKey
+		if elemNeeds {
+			key = berCloneSeenKey{typ: typ, ptr: value.Pointer(), length: n}
+			if prior, ok := seen.get(key); ok {
+				return prior, nil
 			}
-			copyValue.Index(index).Set(inner)
+		}
+		copyValue := reflect.MakeSlice(typ, n, n)
+		if n != 0 {
+			if elemNeeds {
+				seen.put(key, copyValue)
+			}
+			reflect.Copy(copyValue, value)
+			if elemNeeds {
+				for index := 0; index < n; index++ {
+					if err := cloneBERValueInPlace(copyValue.Index(index), seen); err != nil {
+						return reflect.Value{}, err
+					}
+				}
+			}
 		}
 		return copyValue, nil
 	case reflect.Array:
-		copyValue := reflect.New(value.Type()).Elem()
-		for index := 0; index < value.Len(); index++ {
-			inner, err := cloneBERReflect(value.Index(index), seen)
-			if err != nil {
-				return reflect.Value{}, err
-			}
-			copyValue.Index(index).Set(inner)
+		if value.Len() == 0 || !cloneBERPlanFor(typ.Elem()).needs {
+			return value, nil
+		}
+		copyValue := reflect.New(typ).Elem()
+		copyValue.Set(value)
+		if err := cloneBERValueInPlace(copyValue, seen); err != nil {
+			return reflect.Value{}, err
 		}
 		return copyValue, nil
 	case reflect.Map:
 		if value.IsNil() {
 			return value, nil
 		}
-		copyValue := reflect.MakeMapWithSize(value.Type(), value.Len())
+		key := berCloneSeenKey{typ: typ, ptr: value.Pointer(), length: -1}
+		if prior, ok := seen.get(key); ok {
+			return prior, nil
+		}
+		copyValue := reflect.MakeMapWithSize(typ, value.Len())
+		seen.put(key, copyValue)
+		keyNeeds := cloneBERPlanFor(typ.Key()).needs
 		iterator := value.MapRange()
 		for iterator.Next() {
-			inner, err := cloneBERReflect(iterator.Value(), seen)
+			mk := iterator.Key()
+			if keyNeeds {
+				var err error
+				mk, err = cloneBERValueCopy(mk, seen)
+				if err != nil {
+					return reflect.Value{}, err
+				}
+			}
+			inner, err := cloneBERValueCopy(iterator.Value(), seen)
 			if err != nil {
 				return reflect.Value{}, err
 			}
-			copyValue.SetMapIndex(iterator.Key(), inner)
+			copyValue.SetMapIndex(mk, inner)
 		}
 		return copyValue, nil
 	case reflect.Func, reflect.Chan, reflect.UnsafePointer:
