@@ -75,7 +75,7 @@ func TestBERReplayOpaqueAndPresenceVerdicts(t *testing.T) {
 		}{[]byte{}}, berValueEqual},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			got := compareBERValue(reflect.ValueOf(tc.before), reflect.ValueOf(tc.after), 0)
+			got := compareBERValue(reflect.ValueOf(tc.before), reflect.ValueOf(tc.after))
 			if got != tc.want {
 				t.Fatalf("verdict = %v, want %v", got, tc.want)
 			}
@@ -111,7 +111,7 @@ func TestBERReplayChoiceComparesNamedAlternatives(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			shared := new(ReplayNode)
 			tc.before.berReplayNode_, tc.after.berReplayNode_ = shared, shared
-			if got := compareBERValue(reflect.ValueOf(tc.after), reflect.ValueOf(tc.before), 0); got != tc.want {
+			if got := compareBERValue(reflect.ValueOf(tc.after), reflect.ValueOf(tc.before)); got != tc.want {
 				t.Fatalf("verdict = %v, want %v", got, tc.want)
 			}
 		})
@@ -126,7 +126,7 @@ func TestBERReplayChoiceComparesNamedAlternatives(t *testing.T) {
 		shared := new(ReplayNode)
 		before := clash{Choice: 1, berReplayNode_: shared, UnknownExtension: []byte("ABC")}
 		after := clash{Choice: 1, berReplayNode_: shared, UnknownExtension: []byte("XYZ")}
-		if got := compareBERValue(reflect.ValueOf(after), reflect.ValueOf(before), 0); got != berValueDifferent {
+		if got := compareBERValue(reflect.ValueOf(after), reflect.ValueOf(before)); got != berValueDifferent {
 			t.Fatalf("verdict = %v, want different", got)
 		}
 	})
@@ -138,7 +138,7 @@ func TestBERReplayChoiceComparesNamedAlternatives(t *testing.T) {
 		{"outer-inner-octets", outer{Inner: pick{Choice: 1, Octets: []byte("ABC")}}, outer{Inner: pick{Choice: 1, Octets: []byte("XYZ")}}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			if got := compareBERValue(reflect.ValueOf(tc.after), reflect.ValueOf(tc.before), 0); got != berValueDifferent {
+			if got := compareBERValue(reflect.ValueOf(tc.after), reflect.ValueOf(tc.before)); got != berValueDifferent {
 				t.Fatalf("verdict = %v, want different", got)
 			}
 		})
@@ -183,7 +183,7 @@ func TestBERReplayKnownUnknownExtensionNameIsAlternative(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			tc.before.berReplayNode_ = new(ReplayNode)
 			tc.after.berReplayNode_ = tc.before.berReplayNode_
-			if got := compareBERValue(reflect.ValueOf(tc.after), reflect.ValueOf(tc.before), 0); got != berValueDifferent {
+			if got := compareBERValue(reflect.ValueOf(tc.after), reflect.ValueOf(tc.before)); got != berValueDifferent {
 				t.Fatalf("verdict = %v, want different", got)
 			}
 		})

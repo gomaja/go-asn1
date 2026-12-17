@@ -14,7 +14,7 @@ func TestNestedDecodeRejectsDepthOverflow(t *testing.T) {
 		{
 			name: "DER",
 			fn: func() error {
-				_, err := validateDERTLV([]byte{0x30, 0x02, 0x05, 0x00}, math.MaxInt, math.MaxInt)
+				_, err := validateDERTLV([]byte{0x30, 0x02, 0x05, 0x00}, math.MaxInt, math.MaxInt, 0)
 				return err
 			},
 		},

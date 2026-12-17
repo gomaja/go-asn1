@@ -35,6 +35,23 @@ type comparatorRoot struct {
 // and every replay-node verdict. These shapes exercise the same tagged fields,
 // CHOICE layout, open values and collection edits as generated TCAP, GSM MAP
 // and structural replay values.
+func sameReplayNodeVerdicts(a, b replayNodeComparisons) bool {
+	if a.count+len(a.overflow) != b.count+len(b.overflow) {
+		return false
+	}
+	for index := 0; index < a.count; index++ {
+		if got, ok := b.rawGet(a.inlineNodes[index]); !ok || got != a.inlineResults[index] {
+			return false
+		}
+	}
+	for node, want := range a.overflow {
+		if got, ok := b.rawGet(node); !ok || got != want {
+			return false
+		}
+	}
+	return true
+}
+
 func TestBERComparatorPlanMatchesReference(t *testing.T) {
 	random := rand.New(rand.NewSource(13918))
 	for index := range 6000 {
@@ -79,7 +96,7 @@ func TestBERComparatorPlanMatchesReference(t *testing.T) {
 		var oldNodes, newNodes replayNodeComparisons
 		oldResult := compareBERValueNodesReference(reflect.ValueOf(&current), reflect.ValueOf(&base), 0, &oldNodes)
 		newResult := compareBERValueNodes(reflect.ValueOf(&current), reflect.ValueOf(&base), 0, &newNodes)
-		if oldResult != newResult || !reflect.DeepEqual(oldNodes, newNodes) {
+		if oldResult != newResult || !sameReplayNodeVerdicts(oldNodes, newNodes) {
 			t.Fatalf("case %d: result %v vs %v, node verdicts %#v vs %#v", index, oldResult, newResult, oldNodes, newNodes)
 		}
 	}
@@ -150,7 +167,7 @@ func TestBERComparatorPlanKeepsNestedNodeVerdictsAfterDifference(t *testing.T) {
 			var oldNodes, newNodes replayNodeComparisons
 			oldResult := compareBERValueNodesReference(reflect.ValueOf(&value), reflect.ValueOf(&baseline), 0, &oldNodes)
 			newResult := compareBERValueNodes(reflect.ValueOf(&value), reflect.ValueOf(&baseline), 0, &newNodes)
-			if oldResult != newResult || !reflect.DeepEqual(oldNodes, newNodes) {
+			if oldResult != newResult || !sameReplayNodeVerdicts(oldNodes, newNodes) {
 				t.Fatalf("verdicts differ: root %v vs %v, nodes %#v vs %#v", oldResult, newResult, oldNodes, newNodes)
 			}
 		})
@@ -194,7 +211,7 @@ func TestBERComparatorPlanMatchesChoiceExtensions(t *testing.T) {
 			var referenceNodes, plannedNodes replayNodeComparisons
 			reference := compareBERValueNodesReference(reflect.ValueOf(tc.current), reflect.ValueOf(tc.baseline), 0, &referenceNodes)
 			planned := compareBERValueNodes(reflect.ValueOf(tc.current), reflect.ValueOf(tc.baseline), 0, &plannedNodes)
-			if planned != reference || !reflect.DeepEqual(plannedNodes, referenceNodes) {
+			if planned != reference || !sameReplayNodeVerdicts(plannedNodes, referenceNodes) {
 				t.Fatalf("verdicts differ: root %v vs %v, nodes %#v vs %#v", planned, reference, plannedNodes, referenceNodes)
 			}
 		})

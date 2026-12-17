@@ -12,7 +12,6 @@ import (
 	s09 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s09"
 	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 	s11 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s11"
-	s12 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s12"
 	s13 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s13"
 	s14 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s14"
 	s15 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s15"
@@ -551,58 +550,6 @@ func NewX2RemovalResponse(fields s04.X2RemovalResponseIEContainer, options ...ap
 	}
 	return v, aper.OperationError(nil, "X2RemovalResponse")
 }
-func NewSgNBReleaseRequestAcknowledge(fields s12.SgNBReleaseRequestAcknowledgeIEContainer, options ...aper.BuildOption) (s14.SgNBReleaseRequestAcknowledge, error) {
-	budget, err := aper.BuildBudget(options...)
-	if err != nil {
-		return s14.SgNBReleaseRequestAcknowledge{}, aper.OperationError(err, "SgNBReleaseRequestAcknowledge")
-	}
-	bb := aper.NewBudgetBuffer(budget)
-	if err := aper.ChargeSlice[s12.SgNBReleaseRequestAcknowledgeIEField](bb, uint64(len(fields))); err != nil {
-		return s14.SgNBReleaseRequestAcknowledge{}, aper.OperationError(err, "SgNBReleaseRequestAcknowledge")
-	}
-	v := s14.SgNBReleaseRequestAcknowledge{ProtocolIEs: make(s12.SgNBReleaseRequestAcknowledgeIEContainer, len(fields))}
-	copy(v.ProtocolIEs, fields)
-	report, err := s15.X2apInternalValidateSgNBReleaseRequestAcknowledgeBudget(&v, budget)
-	if err != nil {
-		return s14.SgNBReleaseRequestAcknowledge{}, aper.OperationError(err, "SgNBReleaseRequestAcknowledge")
-	}
-	if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-		return s14.SgNBReleaseRequestAcknowledge{}, aper.OperationError(*s08.X2apInternalValidationReportFieldErr(&report), "SgNBReleaseRequestAcknowledge")
-	}
-	if issues := s08.X2apInternalBuildBlockingIssues(report); len(issues) != 0 {
-		return s14.SgNBReleaseRequestAcknowledge{}, aper.OperationError(&s08.BuildError{Issues: issues}, "SgNBReleaseRequestAcknowledge")
-	}
-	if _, err := s14.X2apInternalSgNBReleaseRequestAcknowledgeMarshalAPERBudget(&v, budget, false); err != nil {
-		return s14.SgNBReleaseRequestAcknowledge{}, aper.OperationError(fmt.Errorf("SgNBReleaseRequestAcknowledge.protocolIEs: %w", err), "SgNBReleaseRequestAcknowledge")
-	}
-	return v, aper.OperationError(nil, "SgNBReleaseRequestAcknowledge")
-}
-func NewSgNBReleaseRequired(fields s12.SgNBReleaseRequiredIEContainer, options ...aper.BuildOption) (s15.SgNBReleaseRequired, error) {
-	budget, err := aper.BuildBudget(options...)
-	if err != nil {
-		return s15.SgNBReleaseRequired{}, aper.OperationError(err, "SgNBReleaseRequired")
-	}
-	bb := aper.NewBudgetBuffer(budget)
-	if err := aper.ChargeSlice[s12.SgNBReleaseRequiredIEField](bb, uint64(len(fields))); err != nil {
-		return s15.SgNBReleaseRequired{}, aper.OperationError(err, "SgNBReleaseRequired")
-	}
-	v := s15.SgNBReleaseRequired{ProtocolIEs: make(s12.SgNBReleaseRequiredIEContainer, len(fields))}
-	copy(v.ProtocolIEs, fields)
-	report, err := X2apInternalValidateSgNBReleaseRequiredBudget(&v, budget)
-	if err != nil {
-		return s15.SgNBReleaseRequired{}, aper.OperationError(err, "SgNBReleaseRequired")
-	}
-	if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-		return s15.SgNBReleaseRequired{}, aper.OperationError(*s08.X2apInternalValidationReportFieldErr(&report), "SgNBReleaseRequired")
-	}
-	if issues := s08.X2apInternalBuildBlockingIssues(report); len(issues) != 0 {
-		return s15.SgNBReleaseRequired{}, aper.OperationError(&s08.BuildError{Issues: issues}, "SgNBReleaseRequired")
-	}
-	if _, err := s15.X2apInternalSgNBReleaseRequiredMarshalAPERBudget(&v, budget, false); err != nil {
-		return s15.SgNBReleaseRequired{}, aper.OperationError(fmt.Errorf("SgNBReleaseRequired.protocolIEs: %w", err), "SgNBReleaseRequired")
-	}
-	return v, aper.OperationError(nil, "SgNBReleaseRequired")
-}
 func NewTraceStart(fields s11.TraceStartIEContainer, options ...aper.BuildOption) (s15.TraceStart, error) {
 	budget, err := aper.BuildBudget(options...)
 	if err != nil {
@@ -1034,118 +981,10 @@ func (X2RemovalDescriptor) Unsuccessful() s10.X2RemovalFailureUnsuccessfulBindin
 
 }
 
-// Initiating returns the typed binding for the initiating message of MeNBinitiatedSgNBReleaseDescriptor.
-func (MeNBinitiatedSgNBReleaseDescriptor) Initiating() s15.SgNBReleaseRequestInitiatingBinding {
-	return s15.X2apInternalConstructT35SgNBReleaseRequestInitiatingBindingF4infoF8validateF6encodeF6decodeF6injectF7captureF7compareF7context(MeNBinitiatedSgNBReleaseProcedure().Info(), func(v *s15.SgNBReleaseRequest, budget *aper.DecodeBudget) (s08.ValidationReport, error) {
-		return s15.X2apInternalValidateSgNBReleaseRequestBudget(v, budget)
-	}, func(v *s15.SgNBReleaseRequest, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
-		return s15.X2apInternalSgNBReleaseRequestMarshalAPERBudget(v, budget, fresh)
-	}, func(data []byte, options aper.DecodeState) (s15.SgNBReleaseRequest, error) {
-		var v s15.SgNBReleaseRequest
-		err := s15.X2apInternalSgNBReleaseRequestUnmarshalAPERWithOptions(&v, data, options)
-		if err != nil {
-			return s15.SgNBReleaseRequest{}, err
-		}
-		*s15.X2apInternalSgNBReleaseRequestFieldReceived(&v) = true
-		*s15.X2apInternalSgNBReleaseRequestFieldReceivedAbsolute(&v) = true
-		*s15.X2apInternalSgNBReleaseRequestFieldReceivedBytes(&v) = aper.OriginalWire(data)
-		return v, nil
-	}, func(v s15.SgNBReleaseRequest) s15.InitiatingValue {
-		return s15.X2apInternalConstructT15InitiatingValueF4codeF22bodySgNBReleaseRequest(s00.ProcedureCode(31), &v)
-	}, func(v s15.SgNBReleaseRequest, options aper.DecodeState) (s15.SgNBReleaseRequest, aper.Snapshot) {
-		s := aper.SemanticCaptureFor(options)
-		f := s.Begin()
-		s15.X2apInternalCaptureX2APSgNBReleaseRequest(&v, &s)
-		var root aper.Snapshot
-		s.End(f, &root, false)
-		return v, root
-	}, func(v s15.SgNBReleaseRequest, root aper.Snapshot, budget aper.DecodeBudget) aper.ReplayPlan {
-		s := aper.NewSemanticComparison(root,
-			budget)
-		f := s.Begin()
-		s15.X2apInternalCompareX2APSgNBReleaseRequest(&v, &s)
-		s.
-			End(f, root, false)
-		return s.Plan()
-	}, s00.X2apInternalConstructT12codecContextF6source("source-value:SgNBReleaseRequest"))
-
-}
-
-// Successful returns the typed binding for the successful outcome of MeNBinitiatedSgNBReleaseDescriptor.
-func (MeNBinitiatedSgNBReleaseDescriptor) Successful() s14.SgNBReleaseRequestAcknowledgeSuccessfulBinding {
-	return s14.X2apInternalConstructT46SgNBReleaseRequestAcknowledgeSuccessfulBindingF4infoF8validateF6encodeF6decodeF6injectF7captureF7compareF7context(MeNBinitiatedSgNBReleaseProcedure().Info(), func(v *s14.SgNBReleaseRequestAcknowledge, budget *aper.DecodeBudget) (s08.ValidationReport, error) {
-		return s15.X2apInternalValidateSgNBReleaseRequestAcknowledgeBudget(v, budget)
-	}, func(v *s14.SgNBReleaseRequestAcknowledge, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
-		return s14.X2apInternalSgNBReleaseRequestAcknowledgeMarshalAPERBudget(v, budget, fresh)
-	}, func(data []byte, options aper.DecodeState) (s14.SgNBReleaseRequestAcknowledge, error) {
-		var v s14.SgNBReleaseRequestAcknowledge
-		err := s14.X2apInternalSgNBReleaseRequestAcknowledgeUnmarshalAPERWithOptions(&v, data, options)
-		if err != nil {
-			return s14.SgNBReleaseRequestAcknowledge{}, err
-		}
-		*s14.X2apInternalSgNBReleaseRequestAcknowledgeFieldReceived(&v) = true
-		*s14.X2apInternalSgNBReleaseRequestAcknowledgeFieldReceivedAbsolute(&v) = true
-		*s14.X2apInternalSgNBReleaseRequestAcknowledgeFieldReceivedBytes(&v) = aper.OriginalWire(data)
-		return v, nil
-	}, func(v s14.SgNBReleaseRequestAcknowledge) s14.SuccessfulValue {
-		return s14.X2apInternalConstructT15SuccessfulValueF4codeF33bodySgNBReleaseRequestAcknowledge(s00.ProcedureCode(31), &v)
-	}, func(v s14.SgNBReleaseRequestAcknowledge, options aper.DecodeState) (s14.SgNBReleaseRequestAcknowledge, aper.Snapshot) {
-		s := aper.SemanticCaptureFor(options)
-		f := s.Begin()
-		s14.X2apInternalCaptureX2APSgNBReleaseRequestAcknowledge(&v, &s)
-		var root aper.Snapshot
-		s.End(f, &root, false)
-		return v, root
-	}, func(v s14.SgNBReleaseRequestAcknowledge, root aper.Snapshot, budget aper.DecodeBudget) aper.ReplayPlan {
-		s := aper.NewSemanticComparison(root, budget)
-		f := s.Begin()
-		s14.X2apInternalCompareX2APSgNBReleaseRequestAcknowledge(&v, &s)
-		s.End(f, root, false)
-		return s.Plan()
-	}, s00.X2apInternalConstructT12codecContextF6source("source-value:SgNBReleaseRequestAcknowledge"))
-
-}
-
-// Unsuccessful returns the typed binding for the unsuccessful outcome of MeNBinitiatedSgNBReleaseDescriptor.
-func (MeNBinitiatedSgNBReleaseDescriptor) Unsuccessful() s10.SgNBReleaseRequestRejectUnsuccessfulBinding {
-	return s10.X2apInternalConstructT43SgNBReleaseRequestRejectUnsuccessfulBindingF4infoF8validateF6encodeF6decodeF6injectF7captureF7compareF7context(MeNBinitiatedSgNBReleaseProcedure().Info(), func(v *s10.SgNBReleaseRequestReject, budget *aper.DecodeBudget) (s08.ValidationReport, error) {
-		return s10.X2apInternalValidateSgNBReleaseRequestRejectBudget(v, budget)
-	}, func(v *s10.SgNBReleaseRequestReject, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
-		return s10.X2apInternalSgNBReleaseRequestRejectMarshalAPERBudget(v, budget, fresh)
-	}, func(data []byte, options aper.DecodeState) (s10.SgNBReleaseRequestReject, error) {
-		var v s10.SgNBReleaseRequestReject
-		err := s10.X2apInternalSgNBReleaseRequestRejectUnmarshalAPERWithOptions(&v, data, options)
-		if err != nil {
-			return s10.SgNBReleaseRequestReject{}, err
-		}
-		*s10.X2apInternalSgNBReleaseRequestRejectFieldReceived(&v) = true
-		*s10.X2apInternalSgNBReleaseRequestRejectFieldReceivedAbsolute(&v) = true
-		*s10.X2apInternalSgNBReleaseRequestRejectFieldReceivedBytes(&v) = aper.OriginalWire(data)
-		return v, nil
-	}, func(v s10.SgNBReleaseRequestReject) s10.UnsuccessfulValue {
-		return s10.X2apInternalConstructT17UnsuccessfulValueF4codeF28bodySgNBReleaseRequestReject(s00.ProcedureCode(31), &v)
-	}, func(v s10.SgNBReleaseRequestReject, options aper.DecodeState) (s10.SgNBReleaseRequestReject, aper.Snapshot,
-	) {
-		s := aper.SemanticCaptureFor(options)
-		f := s.Begin()
-		s10.X2apInternalCaptureX2APSgNBReleaseRequestReject(&v, &s)
-		var root aper.Snapshot
-		s.End(f, &root, false)
-		return v, root
-	}, func(v s10.SgNBReleaseRequestReject, root aper.Snapshot, budget aper.DecodeBudget) aper.ReplayPlan {
-		s := aper.NewSemanticComparison(root, budget)
-		f := s.Begin()
-		s10.X2apInternalCompareX2APSgNBReleaseRequestReject(&v, &s)
-		s.End(f, root, false)
-		return s.Plan()
-	}, s00.X2apInternalConstructT12codecContextF6source("source-value:SgNBReleaseRequestReject"))
-
-}
-
 // Initiating returns the typed binding for the initiating message of SgNBinitiatedSgNBReleaseDescriptor.
 func (SgNBinitiatedSgNBReleaseDescriptor) Initiating() s15.SgNBReleaseRequiredInitiatingBinding {
 	return s15.X2apInternalConstructT36SgNBReleaseRequiredInitiatingBindingF4infoF8validateF6encodeF6decodeF6injectF7captureF7compareF7context(SgNBinitiatedSgNBReleaseProcedure().Info(), func(v *s15.SgNBReleaseRequired, budget *aper.DecodeBudget) (s08.ValidationReport, error) {
-		return X2apInternalValidateSgNBReleaseRequiredBudget(v, budget)
+		return s15.X2apInternalValidateSgNBReleaseRequiredBudget(v, budget)
 	}, func(v *s15.SgNBReleaseRequired, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
 		return s15.X2apInternalSgNBReleaseRequiredMarshalAPERBudget(v, budget, fresh)
 	}, func(data []byte, options aper.DecodeState) (s15.SgNBReleaseRequired, error) {
@@ -2032,17 +1871,6 @@ func (X2RemovalDescriptor) Info() s00.ProcedureInfo {
 	return s00.ProcedureInfo{Code: s00.ProcedureCode(18), Criticality: s00.CriticalityReject, HasSuccessfulOutcome: true, HasUnsuccessfulOutcome: true, Rule: aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.3", Assignment: aper.SourceAssignment{Module: "X2AP-PDU-Descriptions", Assignment: "id-x2Removal"}}}
 }
 
-type MeNBinitiatedSgNBReleaseDescriptor struct{}
-
-func MeNBinitiatedSgNBReleaseProcedure() MeNBinitiatedSgNBReleaseDescriptor {
-	return MeNBinitiatedSgNBReleaseDescriptor{}
-}
-
-// Info returns the source-derived procedure metadata for MeNBinitiatedSgNBReleaseDescriptor.
-func (MeNBinitiatedSgNBReleaseDescriptor) Info() s00.ProcedureInfo {
-	return s00.ProcedureInfo{Code: s00.ProcedureCode(31), Criticality: s00.CriticalityIgnore, HasSuccessfulOutcome: true, HasUnsuccessfulOutcome: true, Rule: aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.3", Assignment: aper.SourceAssignment{Module: "X2AP-PDU-Descriptions", Assignment: "id-meNBinitiatedSgNBRelease"}}}
-}
-
 type SgNBinitiatedSgNBReleaseDescriptor struct{}
 
 func SgNBinitiatedSgNBReleaseProcedure() SgNBinitiatedSgNBReleaseDescriptor {
@@ -2077,21 +1905,6 @@ func (UERadioCapabilityIDMappingDescriptor) Info() s00.ProcedureInfo {
 // SgNBReleaseConfirmCodec binds the complete APER value type.
 func SgNBReleaseConfirmCodec() s14.SgNBReleaseConfirmValueCodec {
 	return SgNBinitiatedSgNBReleaseProcedure().Successful().Codec()
-}
-
-// SgNBReleaseRequestAcknowledgeCodec binds the complete APER value type.
-func SgNBReleaseRequestAcknowledgeCodec() s14.SgNBReleaseRequestAcknowledgeValueCodec {
-	return MeNBinitiatedSgNBReleaseProcedure().Successful().Codec()
-}
-
-// SgNBReleaseRequestCodec binds the complete APER value type.
-func SgNBReleaseRequestCodec() s15.SgNBReleaseRequestValueCodec {
-	return MeNBinitiatedSgNBReleaseProcedure().Initiating().Codec()
-}
-
-// SgNBReleaseRequestRejectCodec binds the complete APER value type.
-func SgNBReleaseRequestRejectCodec() s10.SgNBReleaseRequestRejectValueCodec {
-	return MeNBinitiatedSgNBReleaseProcedure().Unsuccessful().Codec()
 }
 
 // SgNBReleaseRequiredCodec binds the complete APER value type.
@@ -2399,17 +2212,6 @@ func X2apInternalValidateX2RemovalResponseBudget(v *s14.X2RemovalResponse, budge
 	rows := []s04.FieldInfo{s04.X2RemovalResponseIEs().GlobalENBID().Info(), s04.X2RemovalResponseIEs().CriticalityDiagnostics().Info()}
 	report := s09.X2apInternalX2RemovalResponseIEValuevalidateX2APIEContainer(v.ProtocolIEs, rows, "X2RemovalResponse.protocolIEs", budget)
 	X2apInternalWalkValidationX2RemovalResponse(v, &report, "X2RemovalResponse", true)
-	return report, nil
-}
-func X2apInternalValidateSgNBReleaseRequiredBudget(v *s15.SgNBReleaseRequired, budget *aper.DecodeBudget,
-
-) (s08.ValidationReport, error) {
-	if v == nil {
-		return s08.X2apInternalConstructT16ValidationReportF6budget(budget), fmt.Errorf("nil SgNBReleaseRequired")
-	}
-	rows := []s04.FieldInfo{s12.SgNBReleaseRequiredIEs().MeNBUEX2APID().Info(), s12.SgNBReleaseRequiredIEs().SgNBUEX2APID().Info(), s12.SgNBReleaseRequiredIEs().Cause().Info(), s12.SgNBReleaseRequiredIEs().MeNBUEX2APIDExtension().Info(), s12.SgNBReleaseRequiredIEs().ERABsToBeReleasedSgNBRelReqdList().Info(), s12.SgNBReleaseRequiredIEs().SgNBtoMeNBContainer().Info(), s12.SgNBReleaseRequiredIEs().SCGUEHistoryInformation().Info()}
-	report := s12.X2apInternalSgNBReleaseRequiredIEValuevalidateX2APIEContainer(v.ProtocolIEs, rows, "SgNBReleaseRequired.protocolIEs", budget)
-	X2apInternalWalkValidationSgNBReleaseRequired(v, &report, "SgNBReleaseRequired", true)
 	return report, nil
 }
 func X2apInternalValidateTraceStartBudget(v *s15.TraceStart, budget *aper.DecodeBudget,
@@ -3000,7 +2802,7 @@ func X2apInternalValidateInitiatingMessage(v *s15.InitiatingMessage, budget *ape
 		}
 		if v.Criticality != s00.CriticalityIgnore {
 			expected, received := s00.CriticalityIgnore, v.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: "InitiatingMessage.criticality"}, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{MeNBinitiatedSgNBReleaseProcedure().Info().Rule}})
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: "InitiatingMessage.criticality"}, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s15.MeNBinitiatedSgNBReleaseProcedure().Info().Rule}})
 		}
 		return report, nil
 	case 32:
@@ -3008,7 +2810,7 @@ func X2apInternalValidateInitiatingMessage(v *s15.InitiatingMessage, budget *ape
 		if !ok {
 			return s08.X2apInternalConstructT16ValidationReportF6budget(budget), fmt.Errorf("InitiatingMessage.value: missing SgNBReleaseRequired")
 		}
-		report, err := X2apInternalValidateSgNBReleaseRequiredBudget(body, budget)
+		report, err := s15.X2apInternalValidateSgNBReleaseRequiredBudget(body, budget)
 		if err != nil {
 			return report, err
 		}
@@ -3912,7 +3714,7 @@ func X2apInternalValidateSuccessfulOutcome(v *s14.SuccessfulOutcome, budget *ape
 		}
 		if v.Criticality != s00.CriticalityIgnore {
 			expected, received := s00.CriticalityIgnore, v.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: "SuccessfulOutcome.criticality"}, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{MeNBinitiatedSgNBReleaseProcedure().Info().Rule}})
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: "SuccessfulOutcome.criticality"}, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s15.MeNBinitiatedSgNBReleaseProcedure().Info().Rule}})
 		}
 		return report, nil
 	case 32:
@@ -4582,7 +4384,7 @@ func X2apInternalValidateUnsuccessfulOutcome(v *s10.UnsuccessfulOutcome, budget 
 		}
 		if v.Criticality != s00.CriticalityIgnore {
 			expected, received := s00.CriticalityIgnore, v.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: "UnsuccessfulOutcome.criticality"}, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{MeNBinitiatedSgNBReleaseProcedure().Info().Rule}})
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: "UnsuccessfulOutcome.criticality"}, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s15.MeNBinitiatedSgNBReleaseProcedure().Info().Rule}})
 		}
 		return report, nil
 	case 32:
@@ -4982,28 +4784,12 @@ func ValidateX2RemovalResponse(v *s14.X2RemovalResponse, options ...aper.Validat
 	*s08.X2apInternalValidationReportFieldErr(&report) = nil
 	return report, aper.OperationError(err, "X2RemovalResponse")
 }
-func ValidateSgNBReleaseRequestAcknowledge(v *s14.SgNBReleaseRequestAcknowledge, options ...aper.ValidationOption) (s08.ValidationReport, error) {
-	budget, err := aper.ValidationBudget(options...)
-	if err != nil {
-		return s08.ValidationReport{}, aper.OperationError(err, "SgNBReleaseRequestAcknowledge")
-	}
-	report, err := s15.X2apInternalValidateSgNBReleaseRequestAcknowledgeBudget(v, budget)
-	if err == nil && !s09.X2apInternalValidationHasValueMismatch(report) {
-		_, err = s14.X2apInternalSgNBReleaseRequestAcknowledgeMarshalAPERBudget(v, budget, false)
-	}
-	if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-		err = *s08.X2apInternalValidationReportFieldErr(&report)
-	}
-	*s08.X2apInternalValidationReportFieldBudget(&report) = nil
-	*s08.X2apInternalValidationReportFieldErr(&report) = nil
-	return report, aper.OperationError(err, "SgNBReleaseRequestAcknowledge")
-}
 func ValidateSgNBReleaseRequired(v *s15.SgNBReleaseRequired, options ...aper.ValidationOption) (s08.ValidationReport, error) {
 	budget, err := aper.ValidationBudget(options...)
 	if err != nil {
 		return s08.ValidationReport{}, aper.OperationError(err, "SgNBReleaseRequired")
 	}
-	report, err := X2apInternalValidateSgNBReleaseRequiredBudget(v, budget)
+	report, err := s15.X2apInternalValidateSgNBReleaseRequiredBudget(v, budget)
 	if err == nil && !s09.X2apInternalValidationHasValueMismatch(report) {
 		_, err = s15.X2apInternalSgNBReleaseRequiredMarshalAPERBudget(v, budget, false)
 	}
@@ -5090,47 +4876,6 @@ func X2apInternalValidateX2APExtensionContainer[V X2apInternalProtocolOpenValue[
 		asIE[i].Value = fields[i].ExtensionValue
 	}
 	return X2apInternalValidateX2APIEContainer(asIE, rows, path, budget)
-}
-func X2apInternalWalkValidationSgNBReleaseRequired(v *s15.SgNBReleaseRequired, report *s08.ValidationReport, path string, skipRoot bool) {
-	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
-		return
-	}
-	bb := aper.NewBudgetBuffer(*s08.X2apInternalValidationReportFieldBudget(report))
-	if err := bb.EnterDecodeValue(); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(report) = err
-		return
-	}
-	defer bb.LeaveDecodeValue()
-	{
-		fields := v.ProtocolIEs
-		nestedPath := path + ".ProtocolIEs"
-		if !skipRoot {
-			rows := []s04.FieldInfo{s12.SgNBReleaseRequiredIEs().MeNBUEX2APID().Info(), s12.SgNBReleaseRequiredIEs().SgNBUEX2APID().Info(), s12.SgNBReleaseRequiredIEs().Cause().Info(), s12.SgNBReleaseRequiredIEs().MeNBUEX2APIDExtension().Info(), s12.SgNBReleaseRequiredIEs().ERABsToBeReleasedSgNBRelReqdList().Info(), s12.SgNBReleaseRequiredIEs().SgNBtoMeNBContainer().Info(), s12.SgNBReleaseRequiredIEs().SCGUEHistoryInformation().Info()}
-			s09.X2apInternalMergeNestedValidation(report, s12.X2apInternalSgNBReleaseRequiredIEValuevalidateX2APIEContainer(fields, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
-		}
-		for i := range fields {
-			if *s08.X2apInternalValidationReportFieldErr(report) != nil {
-				return
-			}
-			switch fields[i].Id {
-			case s00.ProtocolIEID(5):
-				if value, ok := fields[i].Value.AsCause(); ok {
-					s09.X2apInternalWalkValidationCause(value, report, fmt.Sprintf("%s[%d]{id=5}", nestedPath, i), false)
-				}
-			case s00.ProtocolIEID(320):
-				if value, ok := fields[i].Value.AsERABsToBeReleasedSgNBRelReqdList(); ok {
-					s09.X2apInternalWalkValidationERABsToBeReleasedSgNBRelReqdList(value, report, fmt.Sprintf("%s[%d]{id=320}", nestedPath, i), false)
-				}
-			case s00.ProtocolIEID(415):
-				if value, ok := fields[i].Value.AsSCGUEHistoryInformation(); ok {
-					s09.X2apInternalWalkValidationSCGUEHistoryInformation(value, report, fmt.Sprintf("%s[%d]{id=415}", nestedPath, i), false)
-				}
-			}
-		}
-	}
-	if *s08.X2apInternalValidationReportFieldErr(report) != nil {
-		return
-	}
 }
 func X2apInternalWalkValidationSuccessfulOutcome(v *s14.SuccessfulOutcome, report *s08.ValidationReport, path string, skipRoot bool) {
 	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
@@ -5581,7 +5326,7 @@ func X2apInternalMarshalAPERULHighInterferenceIndicationInfoTo(list s08.ULHighIn
 
 	v := X2apInternalAsn1cAPERULHighInterferenceIndicationInfoListValue{Value: list}
 	if err := aper.EncodeCollection(bb, int64(len(v.Value)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -5621,7 +5366,7 @@ func X2apInternalUnmarshalAPERULHighInterferenceIndicationInfoFrom(bb *aper.BitB
 func X2apInternalUnmarshalAPERULHighInterferenceIndicationInfoInto(v *X2apInternalAsn1cAPERULHighInterferenceIndicationInfoListValue, bb *aper.BitBuffer) error {
 	v.Value = make(s08.ULHighInterferenceIndicationInfo, 0)
 	_, errCollection_value := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -5708,7 +5453,7 @@ func X2apInternalMarshalAPERULInterferenceOverloadIndicationTo(list s08.ULInterf
 
 	v := X2apInternalAsn1cAPERULInterferenceOverloadIndicationListValue{Value: list}
 	if err := aper.EncodeCollection(bb, int64(len(v.Value)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 110, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -5748,7 +5493,7 @@ func X2apInternalUnmarshalAPERULInterferenceOverloadIndicationFrom(bb *aper.BitB
 func X2apInternalUnmarshalAPERULInterferenceOverloadIndicationInto(v *X2apInternalAsn1cAPERULInterferenceOverloadIndicationListValue, bb *aper.BitBuffer) error {
 	v.Value = make(s08.ULInterferenceOverloadIndication, 0)
 	_, errCollection_value := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 110, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_2: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1143
+		// arithmetic pattern APER_FRAGMENT_LOOP_2: nonnegative fragment offset and length fit host int
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -5831,7 +5576,7 @@ func X2apInternalMarshalAPERWLANMeasConfigNameListTo(list s09.WLANMeasConfigName
 
 	v := X2apInternalAsn1cAPERWLANMeasConfigNameListListValue{Value: list}
 	if err := aper.EncodeCollection(bb, int64(len(v.Value)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -5871,7 +5616,7 @@ func X2apInternalUnmarshalAPERWLANMeasConfigNameListFrom(bb *aper.BitBuffer) (s0
 func X2apInternalUnmarshalAPERWLANMeasConfigNameListInto(v *X2apInternalAsn1cAPERWLANMeasConfigNameListListValue, bb *aper.BitBuffer) error {
 	v.Value = make(s09.WLANMeasConfigNameList, 0)
 	_, errCollection_value := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_5: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1176
+		// arithmetic pattern APER_FRAGMENT_LOOP_5: nonnegative fragment offset and length fit host int
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
 		}

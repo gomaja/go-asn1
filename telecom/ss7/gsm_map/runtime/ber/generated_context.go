@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/generated_context.go; SHA-256 74c248434b26b7fc3d0a043fe586f8fc1e737f3628c5240405283c9da7a98af5.
+// Runtime source: runtime/ber/generated_context.go; SHA-256 740e3c3b97e89f9a617a2d99012eca3a6d73fb2c4b3d2cde96b0185b45dce020.
 package ber
 
 import (
@@ -174,6 +174,27 @@ func ParentCollectionSizeDecodeContext(options []DecodeOption, component string)
 func isGeneratedDecodeContext(option DecodeOption) bool {
 	_, ok := option.(*generatedDecodeOption)
 	return ok
+}
+
+func hasGeneratedDecodeContext(options []DecodeOption) bool {
+	if len(options) == 1 {
+		if ctx, ok := options[0].(*generatedDecodeOption); ok {
+			return ctx != nil
+		}
+	}
+	for _, option := range options {
+		switch opt := option.(type) {
+		case *generatedDecodeOption:
+			if opt != nil {
+				return true
+			}
+		case diagnosticChildOption:
+			if hasGeneratedDecodeContext(opt.options) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func (option *generatedDecodeOption) validate() error {

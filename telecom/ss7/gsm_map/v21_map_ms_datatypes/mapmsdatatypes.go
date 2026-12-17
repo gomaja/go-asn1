@@ -6642,7 +6642,7 @@ func (v *MSVLRCapability) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedCamelPhases.Bytes, namedBits_SupportedCamelPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedCamelPhases", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedCamelPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -6720,7 +6720,7 @@ func (v *MSVLRCapability) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedLCSCapabilitySets.Bytes, namedBits_SupportedLCSCapabilitySets.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedLCS-CapabilitySets", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedLCSCapabilitySets.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -6748,7 +6748,7 @@ func (v *MSVLRCapability) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4CSIs.Bytes, namedBits_OfferedCamel4CSIs.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4CSIs", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4CSIs.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -6776,7 +6776,7 @@ func (v *MSVLRCapability) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedRATTypesIndicator.Bytes, namedBits_SupportedRATTypesIndicator.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedRAT-TypesIndicator", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedRATTypesIndicator.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -6879,7 +6879,7 @@ func (v *MSVLRCapability) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedCamelPhases.Bytes, namedBits_SupportedCamelPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedCamelPhases", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedCamelPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -6955,7 +6955,7 @@ func (v *MSVLRCapability) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedLCSCapabilitySets.Bytes, namedBits_SupportedLCSCapabilitySets.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedLCS-CapabilitySets", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedLCSCapabilitySets.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -6983,7 +6983,7 @@ func (v *MSVLRCapability) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4CSIs.Bytes, namedBits_OfferedCamel4CSIs.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4CSIs", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4CSIs.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -7011,7 +7011,7 @@ func (v *MSVLRCapability) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedRATTypesIndicator.Bytes, namedBits_SupportedRATTypesIndicator.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedRAT-TypesIndicator", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedRATTypesIndicator.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -16249,7 +16249,7 @@ func (v *MSEPSInfo) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(v.IsrInformation.Bytes, v.IsrInformation.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "isr-Information", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_CHOICE: 0 <= bit length before modulo and subtraction; gen/codegen.go:2943
+		// arithmetic pattern BER_BITSTRING_CHOICE: 0 <= bit length before modulo and subtraction
 		if v.IsrInformation.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -16932,7 +16932,7 @@ func (v *MSSGSNCapability) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedCamelPhases.Bytes, namedBits_SupportedCamelPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedCamelPhases", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedCamelPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -16960,7 +16960,7 @@ func (v *MSSGSNCapability) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedLCSCapabilitySets.Bytes, namedBits_SupportedLCSCapabilitySets.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedLCS-CapabilitySets", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedLCSCapabilitySets.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -16988,7 +16988,7 @@ func (v *MSSGSNCapability) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4CSIs.Bytes, namedBits_OfferedCamel4CSIs.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4CSIs", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4CSIs.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -17025,7 +17025,7 @@ func (v *MSSGSNCapability) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedRATTypesIndicator.Bytes, namedBits_SupportedRATTypesIndicator.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedRAT-TypesIndicator", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedRATTypesIndicator.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -17053,7 +17053,7 @@ func (v *MSSGSNCapability) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedFeatures.Bytes, namedBits_SupportedFeatures.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedFeatures", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedFeatures.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -17140,7 +17140,7 @@ func (v *MSSGSNCapability) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_ExtSupportedFeatures.Bytes, namedBits_ExtSupportedFeatures.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "ext-SupportedFeatures", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_ExtSupportedFeatures.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -17246,7 +17246,7 @@ func (v *MSSGSNCapability) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedCamelPhases.Bytes, namedBits_SupportedCamelPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedCamelPhases", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedCamelPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -17274,7 +17274,7 @@ func (v *MSSGSNCapability) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedLCSCapabilitySets.Bytes, namedBits_SupportedLCSCapabilitySets.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedLCS-CapabilitySets", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedLCSCapabilitySets.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -17302,7 +17302,7 @@ func (v *MSSGSNCapability) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4CSIs.Bytes, namedBits_OfferedCamel4CSIs.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4CSIs", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4CSIs.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -17339,7 +17339,7 @@ func (v *MSSGSNCapability) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedRATTypesIndicator.Bytes, namedBits_SupportedRATTypesIndicator.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedRAT-TypesIndicator", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedRATTypesIndicator.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -17367,7 +17367,7 @@ func (v *MSSGSNCapability) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedFeatures.Bytes, namedBits_SupportedFeatures.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedFeatures", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedFeatures.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -17449,7 +17449,7 @@ func (v *MSSGSNCapability) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_ExtSupportedFeatures.Bytes, namedBits_ExtSupportedFeatures.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "ext-SupportedFeatures", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_ExtSupportedFeatures.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -21395,7 +21395,7 @@ func (v *MSPrepareHOArg) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_LclsNegotiation.Bytes, namedBits_LclsNegotiation.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "lcls-Negotiation", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_LclsNegotiation.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -21423,7 +21423,7 @@ func (v *MSPrepareHOArg) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_LclsConfigurationPreference.Bytes, namedBits_LclsConfigurationPreference.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "lcls-Configuration-Preference", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_LclsConfigurationPreference.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -21949,7 +21949,7 @@ func (v *MSPrepareHOArg) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_LclsNegotiation.Bytes, namedBits_LclsNegotiation.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "lcls-Negotiation", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_LclsNegotiation.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -21977,7 +21977,7 @@ func (v *MSPrepareHOArg) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_LclsConfigurationPreference.Bytes, namedBits_LclsConfigurationPreference.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "lcls-Configuration-Preference", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_LclsConfigurationPreference.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -32177,7 +32177,7 @@ func (v *MSCheckIMEIArg) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	if bitStringErr := ber.ValidateBitStringLength(namedBits_RequestedEquipmentInfo.Bytes, namedBits_RequestedEquipmentInfo.BitLength); bitStringErr != nil {
 		return nil, qualifyBERError(bitStringErr, "requestedEquipmentInfo", "encoding", false)
 	}
-	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 	if namedBits_RequestedEquipmentInfo.BitLength < 0 {
 		return nil, fmt.Errorf("negative bit string length")
 	}
@@ -32255,7 +32255,7 @@ func (v *MSCheckIMEIArg) MarshalDER() ([]byte, error) {
 	if bitStringErr := ber.ValidateBitStringLength(namedBits_RequestedEquipmentInfo.Bytes, namedBits_RequestedEquipmentInfo.BitLength); bitStringErr != nil {
 		return nil, qualifyBERError(bitStringErr, "requestedEquipmentInfo", "encoding", true)
 	}
-	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 	if namedBits_RequestedEquipmentInfo.BitLength < 0 {
 		return nil, fmt.Errorf("negative bit string length")
 	}
@@ -32792,7 +32792,7 @@ func (v *MSUESBIIu) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(v.UesbiIuA.Bytes, v.UesbiIuA.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "uesbi-IuA", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if v.UesbiIuA.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -32816,7 +32816,7 @@ func (v *MSUESBIIu) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(v.UesbiIuB.Bytes, v.UesbiIuB.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "uesbi-IuB", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if v.UesbiIuB.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -32879,7 +32879,7 @@ func (v *MSUESBIIu) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(v.UesbiIuA.Bytes, v.UesbiIuA.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "uesbi-IuA", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if v.UesbiIuA.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -32903,7 +32903,7 @@ func (v *MSUESBIIu) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(v.UesbiIuB.Bytes, v.UesbiIuB.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "uesbi-IuB", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if v.UesbiIuB.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -33607,7 +33607,7 @@ func (v *MSInsertSubscriberDataArg) marshalBER(opts ...ber.EncodeOption) ([]byte
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_AccessRestrictionData.Bytes, namedBits_AccessRestrictionData.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "accessRestrictionData", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_AccessRestrictionData.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -34057,7 +34057,7 @@ func (v *MSInsertSubscriberDataArg) marshalBER(opts ...ber.EncodeOption) ([]byte
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_ExtAccessRestrictionData.Bytes, namedBits_ExtAccessRestrictionData.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "ext-AccessRestrictionData", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_ExtAccessRestrictionData.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -34514,7 +34514,7 @@ func (v *MSInsertSubscriberDataArg) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_AccessRestrictionData.Bytes, namedBits_AccessRestrictionData.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "accessRestrictionData", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_AccessRestrictionData.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -34857,7 +34857,7 @@ func (v *MSInsertSubscriberDataArg) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_ExtAccessRestrictionData.Bytes, namedBits_ExtAccessRestrictionData.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "ext-AccessRestrictionData", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_ExtAccessRestrictionData.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -38365,7 +38365,7 @@ func (v *MSCSGSubscriptionData) marshalBER(opts ...ber.EncodeOption) ([]byte, er
 	if bitStringErr := ber.ValidateBitStringLength(v.CsgId.Bytes, v.CsgId.BitLength); bitStringErr != nil {
 		return nil, qualifyBERError(bitStringErr, "csg-Id", "encoding", false)
 	}
-	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 	if v.CsgId.BitLength < 0 {
 		return nil, fmt.Errorf("negative bit string length")
 	}
@@ -38491,7 +38491,7 @@ func (v *MSCSGSubscriptionData) MarshalDER() ([]byte, error) {
 	if bitStringErr := ber.ValidateBitStringLength(v.CsgId.Bytes, v.CsgId.BitLength); bitStringErr != nil {
 		return nil, qualifyBERError(bitStringErr, "csg-Id", "encoding", true)
 	}
-	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 	if v.CsgId.BitLength < 0 {
 		return nil, fmt.Errorf("negative bit string length")
 	}
@@ -44860,7 +44860,7 @@ func (v *MSAdjacentAccessRestrictionData) marshalBER(opts ...ber.EncodeOption) (
 	if bitStringErr := ber.ValidateBitStringLength(namedBits_AccessRestrictionData.Bytes, namedBits_AccessRestrictionData.BitLength); bitStringErr != nil {
 		return nil, qualifyBERError(bitStringErr, "accessRestrictionData", "encoding", false)
 	}
-	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 	if namedBits_AccessRestrictionData.BitLength < 0 {
 		return nil, fmt.Errorf("negative bit string length")
 	}
@@ -44887,7 +44887,7 @@ func (v *MSAdjacentAccessRestrictionData) marshalBER(opts ...ber.EncodeOption) (
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_ExtAccessRestrictionData.Bytes, namedBits_ExtAccessRestrictionData.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "ext-AccessRestrictionData", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_ExtAccessRestrictionData.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -44968,7 +44968,7 @@ func (v *MSAdjacentAccessRestrictionData) MarshalDER() ([]byte, error) {
 	if bitStringErr := ber.ValidateBitStringLength(namedBits_AccessRestrictionData.Bytes, namedBits_AccessRestrictionData.BitLength); bitStringErr != nil {
 		return nil, qualifyBERError(bitStringErr, "accessRestrictionData", "encoding", true)
 	}
-	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 	if namedBits_AccessRestrictionData.BitLength < 0 {
 		return nil, fmt.Errorf("negative bit string length")
 	}
@@ -44995,7 +44995,7 @@ func (v *MSAdjacentAccessRestrictionData) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_ExtAccessRestrictionData.Bytes, namedBits_ExtAccessRestrictionData.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "ext-AccessRestrictionData", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_ExtAccessRestrictionData.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -52337,7 +52337,7 @@ func (v *MSODBData) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	if bitStringErr := ber.ValidateBitStringLength(namedBits_OdbGeneralData.Bytes, namedBits_OdbGeneralData.BitLength); bitStringErr != nil {
 		return nil, qualifyBERError(bitStringErr, "odb-GeneralData", "encoding", false)
 	}
-	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 	if namedBits_OdbGeneralData.BitLength < 0 {
 		return nil, fmt.Errorf("negative bit string length")
 	}
@@ -52359,7 +52359,7 @@ func (v *MSODBData) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OdbHPLMNData.Bytes, namedBits_OdbHPLMNData.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "odb-HPLMN-Data", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OdbHPLMNData.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -52428,7 +52428,7 @@ func (v *MSODBData) MarshalDER() ([]byte, error) {
 	if bitStringErr := ber.ValidateBitStringLength(namedBits_OdbGeneralData.Bytes, namedBits_OdbGeneralData.BitLength); bitStringErr != nil {
 		return nil, qualifyBERError(bitStringErr, "odb-GeneralData", "encoding", true)
 	}
-	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 	if namedBits_OdbGeneralData.BitLength < 0 {
 		return nil, fmt.Errorf("negative bit string length")
 	}
@@ -52450,7 +52450,7 @@ func (v *MSODBData) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OdbHPLMNData.Bytes, namedBits_OdbHPLMNData.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "odb-HPLMN-Data", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OdbHPLMNData.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -60250,7 +60250,7 @@ func (v *MSInsertSubscriberDataRes) marshalBER(opts ...ber.EncodeOption) ([]byte
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OdbGeneralData.Bytes, namedBits_OdbGeneralData.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "odb-GeneralData", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OdbGeneralData.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -60292,7 +60292,7 @@ func (v *MSInsertSubscriberDataRes) marshalBER(opts ...ber.EncodeOption) ([]byte
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedCamelPhases.Bytes, namedBits_SupportedCamelPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedCamelPhases", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedCamelPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -60333,7 +60333,7 @@ func (v *MSInsertSubscriberDataRes) marshalBER(opts ...ber.EncodeOption) ([]byte
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4CSIs.Bytes, namedBits_OfferedCamel4CSIs.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4CSIs", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4CSIs.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -60361,7 +60361,7 @@ func (v *MSInsertSubscriberDataRes) marshalBER(opts ...ber.EncodeOption) ([]byte
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedFeatures.Bytes, namedBits_SupportedFeatures.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedFeatures", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedFeatures.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -60389,7 +60389,7 @@ func (v *MSInsertSubscriberDataRes) marshalBER(opts ...ber.EncodeOption) ([]byte
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_ExtSupportedFeatures.Bytes, namedBits_ExtSupportedFeatures.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "ext-SupportedFeatures", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_ExtSupportedFeatures.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -60507,7 +60507,7 @@ func (v *MSInsertSubscriberDataRes) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OdbGeneralData.Bytes, namedBits_OdbGeneralData.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "odb-GeneralData", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OdbGeneralData.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -60549,7 +60549,7 @@ func (v *MSInsertSubscriberDataRes) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedCamelPhases.Bytes, namedBits_SupportedCamelPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedCamelPhases", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedCamelPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -60589,7 +60589,7 @@ func (v *MSInsertSubscriberDataRes) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4CSIs.Bytes, namedBits_OfferedCamel4CSIs.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4CSIs", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4CSIs.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -60617,7 +60617,7 @@ func (v *MSInsertSubscriberDataRes) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedFeatures.Bytes, namedBits_SupportedFeatures.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedFeatures", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedFeatures.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -60645,7 +60645,7 @@ func (v *MSInsertSubscriberDataRes) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_ExtSupportedFeatures.Bytes, namedBits_ExtSupportedFeatures.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "ext-SupportedFeatures", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_ExtSupportedFeatures.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -61434,7 +61434,7 @@ func (v *MSDeleteSubscriberDataArg) marshalBER(opts ...ber.EncodeOption) ([]byte
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SpecificCSIWithdraw.Bytes, namedBits_SpecificCSIWithdraw.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "specificCSI-Withdraw", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SpecificCSIWithdraw.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -61829,7 +61829,7 @@ func (v *MSDeleteSubscriberDataArg) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SpecificCSIWithdraw.Bytes, namedBits_SpecificCSIWithdraw.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "specificCSI-Withdraw", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SpecificCSIWithdraw.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -78828,7 +78828,7 @@ func (v *MSVoiceGroupCallData) marshalBER(opts ...ber.EncodeOption) ([]byte, err
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_AdditionalSubscriptions.Bytes, namedBits_AdditionalSubscriptions.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "additionalSubscriptions", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_AdditionalSubscriptions.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -78847,7 +78847,7 @@ func (v *MSVoiceGroupCallData) marshalBER(opts ...ber.EncodeOption) ([]byte, err
 		if bitStringErr := ber.ValidateBitStringLength(v.AdditionalInfo.Bytes, v.AdditionalInfo.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "additionalInfo", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if v.AdditionalInfo.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -78948,7 +78948,7 @@ func (v *MSVoiceGroupCallData) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_AdditionalSubscriptions.Bytes, namedBits_AdditionalSubscriptions.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "additionalSubscriptions", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_AdditionalSubscriptions.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -78967,7 +78967,7 @@ func (v *MSVoiceGroupCallData) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(v.AdditionalInfo.Bytes, v.AdditionalInfo.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "additionalInfo", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if v.AdditionalInfo.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -82760,7 +82760,7 @@ func (v *MSRequestedInfo) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_RequestedNodes.Bytes, namedBits_RequestedNodes.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "requestedNodes", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_RequestedNodes.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -82938,7 +82938,7 @@ func (v *MSRequestedInfo) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_RequestedNodes.Bytes, namedBits_RequestedNodes.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "requestedNodes", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_RequestedNodes.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -87051,7 +87051,7 @@ func (v *MSUserCSGInformation) marshalBER(opts ...ber.EncodeOption) ([]byte, err
 	if bitStringErr := ber.ValidateBitStringLength(v.CsgId.Bytes, v.CsgId.BitLength); bitStringErr != nil {
 		return nil, qualifyBERError(bitStringErr, "csg-Id", "encoding", false)
 	}
-	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 	if v.CsgId.BitLength < 0 {
 		return nil, fmt.Errorf("negative bit string length")
 	}
@@ -87159,7 +87159,7 @@ func (v *MSUserCSGInformation) MarshalDER() ([]byte, error) {
 	if bitStringErr := ber.ValidateBitStringLength(v.CsgId.Bytes, v.CsgId.BitLength); bitStringErr != nil {
 		return nil, qualifyBERError(bitStringErr, "csg-Id", "encoding", true)
 	}
-	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+	// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 	if v.CsgId.BitLength < 0 {
 		return nil, fmt.Errorf("negative bit string length")
 	}
@@ -91515,7 +91515,7 @@ func (v *MSAnyTimeSubscriptionInterrogationRes) marshalBER(opts ...ber.EncodeOpt
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedVLRCAMELPhases.Bytes, namedBits_SupportedVLRCAMELPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedVLR-CAMEL-Phases", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedVLRCAMELPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -91543,7 +91543,7 @@ func (v *MSAnyTimeSubscriptionInterrogationRes) marshalBER(opts ...ber.EncodeOpt
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedSGSNCAMELPhases.Bytes, namedBits_SupportedSGSNCAMELPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedSGSN-CAMEL-Phases", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedSGSNCAMELPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -91584,7 +91584,7 @@ func (v *MSAnyTimeSubscriptionInterrogationRes) marshalBER(opts ...ber.EncodeOpt
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4CSIsInVLR.Bytes, namedBits_OfferedCamel4CSIsInVLR.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4CSIsInVLR", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4CSIsInVLR.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -91612,7 +91612,7 @@ func (v *MSAnyTimeSubscriptionInterrogationRes) marshalBER(opts ...ber.EncodeOpt
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4CSIsInSGSN.Bytes, namedBits_OfferedCamel4CSIsInSGSN.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4CSIsInSGSN", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4CSIsInSGSN.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -91858,7 +91858,7 @@ func (v *MSAnyTimeSubscriptionInterrogationRes) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedVLRCAMELPhases.Bytes, namedBits_SupportedVLRCAMELPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedVLR-CAMEL-Phases", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedVLRCAMELPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -91886,7 +91886,7 @@ func (v *MSAnyTimeSubscriptionInterrogationRes) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedSGSNCAMELPhases.Bytes, namedBits_SupportedSGSNCAMELPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedSGSN-CAMEL-Phases", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedSGSNCAMELPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -91926,7 +91926,7 @@ func (v *MSAnyTimeSubscriptionInterrogationRes) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4CSIsInVLR.Bytes, namedBits_OfferedCamel4CSIsInVLR.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4CSIsInVLR", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4CSIsInVLR.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -91954,7 +91954,7 @@ func (v *MSAnyTimeSubscriptionInterrogationRes) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4CSIsInSGSN.Bytes, namedBits_OfferedCamel4CSIsInSGSN.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4CSIsInSGSN", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4CSIsInSGSN.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -97455,7 +97455,7 @@ func (v *MSCAMELSubscriptionInfo) marshalBER(opts ...ber.EncodeOption) ([]byte, 
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SpecificCSIDeletedList.Bytes, namedBits_SpecificCSIDeletedList.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "specificCSIDeletedList", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SpecificCSIDeletedList.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -97863,7 +97863,7 @@ func (v *MSCAMELSubscriptionInfo) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SpecificCSIDeletedList.Bytes, namedBits_SpecificCSIDeletedList.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "specificCSIDeletedList", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SpecificCSIDeletedList.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -99252,7 +99252,7 @@ func (v *MSAnyTimeModificationArg) marshalBER(opts ...ber.EncodeOption) ([]byte,
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_ActivationRequestForUEReachability.Bytes, namedBits_ActivationRequestForUEReachability.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "activationRequestForUE-reachability", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_ActivationRequestForUEReachability.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -99510,7 +99510,7 @@ func (v *MSAnyTimeModificationArg) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_ActivationRequestForUEReachability.Bytes, namedBits_ActivationRequestForUEReachability.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "activationRequestForUE-reachability", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_ActivationRequestForUEReachability.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -106048,7 +106048,7 @@ func (v *MSNoteSubscriberDataModifiedArg) marshalBER(opts ...ber.EncodeOption) (
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_UeReachable.Bytes, namedBits_UeReachable.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "ue-reachable", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_UeReachable.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -106302,7 +106302,7 @@ func (v *MSNoteSubscriberDataModifiedArg) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_UeReachable.Bytes, namedBits_UeReachable.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "ue-reachable", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_UeReachable.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -107365,7 +107365,7 @@ func (v *MSNoteMMEventArg) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedCAMELPhases.Bytes, namedBits_SupportedCAMELPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedCAMELPhases", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedCAMELPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -107419,7 +107419,7 @@ func (v *MSNoteMMEventArg) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4Functionalities.Bytes, namedBits_OfferedCamel4Functionalities.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4Functionalities", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4Functionalities.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -107555,7 +107555,7 @@ func (v *MSNoteMMEventArg) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_SupportedCAMELPhases.Bytes, namedBits_SupportedCAMELPhases.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "supportedCAMELPhases", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_SupportedCAMELPhases.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -107607,7 +107607,7 @@ func (v *MSNoteMMEventArg) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateBitStringLength(namedBits_OfferedCamel4Functionalities.Bytes, namedBits_OfferedCamel4Functionalities.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "offeredCamel4Functionalities", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:757
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if namedBits_OfferedCamel4Functionalities.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}

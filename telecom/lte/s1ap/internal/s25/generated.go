@@ -8378,7 +8378,7 @@ func (v *BearersSubjectToStatusTransferItem) marshalAPERTo(bb *aper.BitBuffer, f
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -8395,14 +8395,14 @@ func (v *BearersSubjectToStatusTransferItem) marshalAPERTo(bb *aper.BitBuffer, f
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:459
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:463
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -8412,7 +8412,7 @@ func (v *BearersSubjectToStatusTransferItem) marshalAPERTo(bb *aper.BitBuffer, f
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:470
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -8503,7 +8503,7 @@ func (v *BearersSubjectToStatusTransferItem) unmarshalAPERFrom(bb *aper.BitBuffe
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(s16.BearersSubjectToStatusTransferItemExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -8534,7 +8534,7 @@ func (v *BearersSubjectToStatusTransferItem) unmarshalAPERFrom(bb *aper.BitBuffe
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:645
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -8551,7 +8551,7 @@ func (v *BearersSubjectToStatusTransferItem) unmarshalAPERFrom(bb *aper.BitBuffe
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:648
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -8655,7 +8655,7 @@ func (v *CellBasedMDT) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 		return err
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.CellIdListforMDT)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, true, func(fragmentOffset_cellidlistformdt, fragmentLength_cellidlistformdt int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_cellidlistformdt < 0 || fragmentOffset_cellidlistformdt > int64(len(v.CellIdListforMDT)) || fragmentLength_cellidlistformdt < 0 || fragmentLength_cellidlistformdt > int64(len(v.CellIdListforMDT[fragmentOffset_cellidlistformdt:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -8670,7 +8670,7 @@ func (v *CellBasedMDT) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -8687,14 +8687,14 @@ func (v *CellBasedMDT) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:459
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:463
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -8704,7 +8704,7 @@ func (v *CellBasedMDT) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:470
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -8764,7 +8764,7 @@ func (v *CellBasedMDT) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 	toleranceMark_cellidlistformdt := bb.EnterComponent("CellIdListforMDT")
 	v.CellIdListforMDT = make(s20.CellIdListforMDT, 0)
 	_, errCollection_cellidlistformdt := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, true, func(fragmentOffset_cellidlistformdt, fragmentLength_cellidlistformdt int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_cellidlistformdt < 0 || fragmentLength_cellidlistformdt < 0 || fragmentLength_cellidlistformdt > int64(^uint(0)>>1) || fragmentOffset_cellidlistformdt > int64(^uint(0)>>1)-fragmentLength_cellidlistformdt {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -8791,7 +8791,7 @@ func (v *CellBasedMDT) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(s08.CellBasedMDTExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -8822,7 +8822,7 @@ func (v *CellBasedMDT) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:645
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -8839,7 +8839,7 @@ func (v *CellBasedMDT) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:648
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -8934,7 +8934,7 @@ func (v *CellBasedQMC) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 		return err
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.CellIdListforQMC)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, true, func(fragmentOffset_cellidlistforqmc, fragmentLength_cellidlistforqmc int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_cellidlistforqmc < 0 || fragmentOffset_cellidlistforqmc > int64(len(v.CellIdListforQMC)) || fragmentLength_cellidlistforqmc < 0 || fragmentLength_cellidlistforqmc > int64(len(v.CellIdListforQMC[fragmentOffset_cellidlistforqmc:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -8949,7 +8949,7 @@ func (v *CellBasedQMC) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -8966,14 +8966,14 @@ func (v *CellBasedQMC) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:459
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:463
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -8983,7 +8983,7 @@ func (v *CellBasedQMC) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:470
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -9043,7 +9043,7 @@ func (v *CellBasedQMC) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 	toleranceMark_cellidlistforqmc := bb.EnterComponent("CellIdListforQMC")
 	v.CellIdListforQMC = make(s20.CellIdListforQMC, 0)
 	_, errCollection_cellidlistforqmc := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 32, HasUpper: true}, true, func(fragmentOffset_cellidlistforqmc, fragmentLength_cellidlistforqmc int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_cellidlistforqmc < 0 || fragmentLength_cellidlistforqmc < 0 || fragmentLength_cellidlistforqmc > int64(^uint(0)>>1) || fragmentOffset_cellidlistforqmc > int64(^uint(0)>>1)-fragmentLength_cellidlistforqmc {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -9070,7 +9070,7 @@ func (v *CellBasedQMC) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(s08.CellBasedQMCExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -9101,7 +9101,7 @@ func (v *CellBasedQMC) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:645
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -9118,7 +9118,7 @@ func (v *CellBasedQMC) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:648
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -9225,7 +9225,7 @@ func (v *EmergencyAreaIDCancelledItem) marshalAPERTo(bb *aper.BitBuffer, fresh .
 		return fmt.Errorf("encoding emergencyAreaID: %w", err)
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.CancelledCellinEAI)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_cancelledcellineai, fragmentLength_cancelledcellineai int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_cancelledcellineai < 0 || fragmentOffset_cancelledcellineai > int64(len(v.CancelledCellinEAI)) || fragmentLength_cancelledcellineai < 0 || fragmentLength_cancelledcellineai > int64(len(v.CancelledCellinEAI[fragmentOffset_cancelledcellineai:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -9240,7 +9240,7 @@ func (v *EmergencyAreaIDCancelledItem) marshalAPERTo(bb *aper.BitBuffer, fresh .
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -9257,14 +9257,14 @@ func (v *EmergencyAreaIDCancelledItem) marshalAPERTo(bb *aper.BitBuffer, fresh .
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:459
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:463
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -9274,7 +9274,7 @@ func (v *EmergencyAreaIDCancelledItem) marshalAPERTo(bb *aper.BitBuffer, fresh .
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:470
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -9339,7 +9339,7 @@ func (v *EmergencyAreaIDCancelledItem) unmarshalAPERFrom(bb *aper.BitBuffer) err
 	toleranceMark_cancelledcellineai := bb.EnterComponent("CancelledCellinEAI")
 	v.CancelledCellinEAI = make(s20.CancelledCellinEAI, 0)
 	_, errCollection_cancelledcellineai := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_cancelledcellineai, fragmentLength_cancelledcellineai int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_cancelledcellineai < 0 || fragmentLength_cancelledcellineai < 0 || fragmentLength_cancelledcellineai > int64(^uint(0)>>1) || fragmentOffset_cancelledcellineai > int64(^uint(0)>>1)-fragmentLength_cancelledcellineai {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -9366,7 +9366,7 @@ func (v *EmergencyAreaIDCancelledItem) unmarshalAPERFrom(bb *aper.BitBuffer) err
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(s10.EmergencyAreaIDCancelledItemExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -9397,7 +9397,7 @@ func (v *EmergencyAreaIDCancelledItem) unmarshalAPERFrom(bb *aper.BitBuffer) err
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:645
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -9414,7 +9414,7 @@ func (v *EmergencyAreaIDCancelledItem) unmarshalAPERFrom(bb *aper.BitBuffer) err
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:648
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -9511,7 +9511,7 @@ func (v *ENBStatusTransferTransparentContainer) marshalAPERTo(bb *aper.BitBuffer
 		return err
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.BearersSubjectToStatusTransferList)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_bearerssubjecttostatustransferlist, fragmentLength_bearerssubjecttostatustransferlist int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_bearerssubjecttostatustransferlist < 0 || fragmentOffset_bearerssubjecttostatustransferlist > int64(len(v.BearersSubjectToStatusTransferList)) || fragmentLength_bearerssubjecttostatustransferlist < 0 || fragmentLength_bearerssubjecttostatustransferlist > int64(len(v.BearersSubjectToStatusTransferList[fragmentOffset_bearerssubjecttostatustransferlist:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -9526,7 +9526,7 @@ func (v *ENBStatusTransferTransparentContainer) marshalAPERTo(bb *aper.BitBuffer
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -9543,14 +9543,14 @@ func (v *ENBStatusTransferTransparentContainer) marshalAPERTo(bb *aper.BitBuffer
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:459
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:463
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -9560,7 +9560,7 @@ func (v *ENBStatusTransferTransparentContainer) marshalAPERTo(bb *aper.BitBuffer
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:470
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -9620,7 +9620,7 @@ func (v *ENBStatusTransferTransparentContainer) unmarshalAPERFrom(bb *aper.BitBu
 	toleranceMark_bearerssubjecttostatustransferlist := bb.EnterComponent("BearersSubjectToStatusTransferList")
 	v.BearersSubjectToStatusTransferList = make(BearersSubjectToStatusTransferList, 0)
 	_, errCollection_bearerssubjecttostatustransferlist := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_bearerssubjecttostatustransferlist, fragmentLength_bearerssubjecttostatustransferlist int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_bearerssubjecttostatustransferlist < 0 || fragmentLength_bearerssubjecttostatustransferlist < 0 || fragmentLength_bearerssubjecttostatustransferlist > int64(^uint(0)>>1) || fragmentOffset_bearerssubjecttostatustransferlist > int64(^uint(0)>>1)-fragmentLength_bearerssubjecttostatustransferlist {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -9647,7 +9647,7 @@ func (v *ENBStatusTransferTransparentContainer) unmarshalAPERFrom(bb *aper.BitBu
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(s09.ENBStatusTransferTransparentContainerExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -9678,7 +9678,7 @@ func (v *ENBStatusTransferTransparentContainer) unmarshalAPERFrom(bb *aper.BitBu
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:645
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -9695,7 +9695,7 @@ func (v *ENBStatusTransferTransparentContainer) unmarshalAPERFrom(bb *aper.BitBu
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:648
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -10680,7 +10680,7 @@ func (v *CellTrafficTrace) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) erro
 		return err
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.ProtocolIEs)), aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_protocolies, fragmentLength_protocolies int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_protocolies < 0 || fragmentOffset_protocolies > int64(len(v.ProtocolIEs)) || fragmentLength_protocolies < 0 || fragmentLength_protocolies > int64(len(v.ProtocolIEs[fragmentOffset_protocolies:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -10696,14 +10696,14 @@ func (v *CellTrafficTrace) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) erro
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:459
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:463
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -10713,7 +10713,7 @@ func (v *CellTrafficTrace) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) erro
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:470
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -10768,7 +10768,7 @@ func (v *CellTrafficTrace) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 	toleranceMark_protocolies := bb.EnterComponent("ProtocolIEs")
 	v.ProtocolIEs = make(s20.CellTrafficTraceIEContainer, 0)
 	_, errCollection_protocolies := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_protocolies, fragmentLength_protocolies int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_protocolies < 0 || fragmentLength_protocolies < 0 || fragmentLength_protocolies > int64(^uint(0)>>1) || fragmentOffset_protocolies > int64(^uint(0)>>1)-fragmentLength_protocolies {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -10797,7 +10797,7 @@ func (v *CellTrafficTrace) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:645
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -10814,7 +10814,7 @@ func (v *CellTrafficTrace) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:648
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -11149,7 +11149,7 @@ func (v *HOReport) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 		return fmt.Errorf("encoding hoTargetID: %w", err)
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.CandidateCellList)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, true, func(fragmentOffset_candidatecelllist, fragmentLength_candidatecelllist int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_candidatecelllist < 0 || fragmentOffset_candidatecelllist > int64(len(v.CandidateCellList)) || fragmentLength_candidatecelllist < 0 || fragmentLength_candidatecelllist > int64(len(v.CandidateCellList[fragmentOffset_candidatecelllist:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -11181,7 +11181,7 @@ func (v *HOReport) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 			}
 		}
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extHighest+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extHighest < 16383; gen/codegen_aper.go:371
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extHighest < 16383
 		if extHighest < 0 || extHighest >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extHighest)
 		}
@@ -11195,7 +11195,7 @@ func (v *HOReport) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_HIGHEST_1: 0 <= extHighest < max int; gen/codegen_aper.go:387
+		// arithmetic pattern APER_EXT_HIGHEST_1: 0 <= extHighest < max int
 		if extHighest < 0 || extHighest >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -11209,7 +11209,7 @@ func (v *HOReport) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 			extBuf := aper.NewBudgetBuffer(bb.Budget())
 			if v.CandidatePCIList != nil {
 				if err := aper.EncodeCollection(extBuf, int64(len(v.CandidatePCIList)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, true, func(fragmentOffset_candidatepcilist, fragmentLength_candidatepcilist int64) error {
-					// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+					// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 					if fragmentOffset_candidatepcilist < 0 || fragmentOffset_candidatepcilist > int64(len(v.CandidatePCIList)) || fragmentLength_candidatepcilist < 0 || fragmentLength_candidatepcilist > int64(len(v.CandidatePCIList[fragmentOffset_candidatepcilist:])) {
 						return fmt.Errorf("collection fragment outside value")
 					}
@@ -11235,7 +11235,7 @@ func (v *HOReport) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool) error {
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_HIGHEST_2: 0 <= extHighest < max int; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_HIGHEST_2: 0 <= extHighest < max int
 		if extHighest < 0 || extHighest >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -11310,7 +11310,7 @@ func (v *HOReport) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 	toleranceMark_candidatecelllist := bb.EnterComponent("CandidateCellList")
 	v.CandidateCellList = make(s21.CandidateCellList, 0)
 	_, errCollection_candidatecelllist := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, true, func(fragmentOffset_candidatecelllist, fragmentLength_candidatecelllist int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_candidatecelllist < 0 || fragmentLength_candidatecelllist < 0 || fragmentLength_candidatecelllist > int64(^uint(0)>>1) || fragmentOffset_candidatecelllist > int64(^uint(0)>>1)-fragmentLength_candidatecelllist {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -11340,7 +11340,7 @@ func (v *HOReport) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 		}
 		v.extCount = extCount
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_1: 0 <= extCount < max int; gen/codegen_aper.go:570
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -11356,7 +11356,7 @@ func (v *HOReport) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 			return err
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_2: 0 <= extCount < max int; gen/codegen_aper.go:572
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -11381,7 +11381,7 @@ func (v *HOReport) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 				toleranceMark_candidatepcilist := extBB.EnterComponent("CandidatePCIList")
 				tmp_candidatepcilist := make(s17.CandidatePCIList, 0)
 				_, errCollection_candidatepcilist := aper.DecodeCollection(extBB, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, true, func(fragmentOffset_candidatepcilist, fragmentLength_candidatepcilist int64) error {
-					// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+					// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 					if fragmentOffset_candidatepcilist < 0 || fragmentLength_candidatepcilist < 0 || fragmentLength_candidatepcilist > int64(^uint(0)>>1) || fragmentOffset_candidatepcilist > int64(^uint(0)>>1)-fragmentLength_candidatepcilist {
 						return fmt.Errorf("collection fragment count out of range")
 					}
@@ -11416,7 +11416,7 @@ func (v *HOReport) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_COUNT_LOOP_1: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -11506,7 +11506,7 @@ func (v *CellActivationResponse) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool
 		return err
 	}
 	if err := aper.EncodeCollection(bb, int64(len(v.ActivatedCellsList)), aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_activatedcellslist, fragmentLength_activatedcellslist int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_activatedcellslist < 0 || fragmentOffset_activatedcellslist > int64(len(v.ActivatedCellsList)) || fragmentLength_activatedcellslist < 0 || fragmentLength_activatedcellslist > int64(len(v.ActivatedCellsList[fragmentOffset_activatedcellslist:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -11522,14 +11522,14 @@ func (v *CellActivationResponse) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:459
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:463
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -11539,7 +11539,7 @@ func (v *CellActivationResponse) marshalAPERTo(bb *aper.BitBuffer, fresh ...bool
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:470
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -11594,7 +11594,7 @@ func (v *CellActivationResponse) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 	toleranceMark_activatedcellslist := bb.EnterComponent("ActivatedCellsList")
 	v.ActivatedCellsList = make(s16.ActivatedCellsList, 0)
 	_, errCollection_activatedcellslist := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 0, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_activatedcellslist, fragmentLength_activatedcellslist int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1169
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_activatedcellslist < 0 || fragmentLength_activatedcellslist < 0 || fragmentLength_activatedcellslist > int64(^uint(0)>>1) || fragmentOffset_activatedcellslist > int64(^uint(0)>>1)-fragmentLength_activatedcellslist {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -11623,7 +11623,7 @@ func (v *CellActivationResponse) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:645
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -11640,7 +11640,7 @@ func (v *CellActivationResponse) unmarshalAPERFrom(bb *aper.BitBuffer) error {
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:648
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}

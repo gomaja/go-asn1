@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/generated_context.go; SHA-256 38a8a9540ddd6b9e2456876e58931f46e7745e41419970154eb1dba989d87b9d.
+// Runtime source: runtime/ber/generated_context.go; SHA-256 b3e7a4335d59c1a9ede35fe66d800e25436ba8ff445846f3e4ac35f848fcac8a.
 package ber
 
 import (
@@ -142,6 +142,27 @@ func ChildDecodeIndexOptions(options []DecodeOption, index int) []DecodeOption {
 func isGeneratedDecodeContext(option DecodeOption) bool {
 	_, ok := option.(*generatedDecodeOption)
 	return ok
+}
+
+func hasGeneratedDecodeContext(options []DecodeOption) bool {
+	if len(options) == 1 {
+		if ctx, ok := options[0].(*generatedDecodeOption); ok {
+			return ctx != nil
+		}
+	}
+	for _, option := range options {
+		switch opt := option.(type) {
+		case *generatedDecodeOption:
+			if opt != nil {
+				return true
+			}
+		case diagnosticChildOption:
+			if hasGeneratedDecodeContext(opt.options) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func (option *generatedDecodeOption) validate() error {

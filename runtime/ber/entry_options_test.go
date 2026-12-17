@@ -51,6 +51,7 @@ var berOptionEntries = map[string]any{
 	"DecodeExternalValue":                DecodeExternalValue,
 	"DecodeTaggedCollectionElement":      DecodeTaggedCollectionElement,
 	"DecodeDualTaggedChoiceElement":      DecodeDualTaggedChoiceElement,
+	"ReconstructImplicitBERElement":      ReconstructImplicitBERElement,
 	"ValidateBERElement":                 ValidateBERElement,
 	"DiagnosePreflight":                  DiagnosePreflight,
 	"ValidateDecodeOptions":              ValidateDecodeOptions,
@@ -60,11 +61,15 @@ var berOptionEntries = map[string]any{
 	"MarkBERSetOrder":                    MarkBERSetOrder,
 	"EncodeExternal":                     EncodeExternal,
 	"EncodeBERReal":                      EncodeBERReal,
+	"EncodeBERUTF8String":                EncodeBERUTF8String,
 	"ValidateEncodeOptions":              ValidateEncodeOptions,
 	"CheckEncodedLength":                 CheckEncodedLength,
 	"CheckEncodedValue":                  CheckEncodedValue,
 	"CheckEncodedCollectionLength":       CheckEncodedCollectionLength,
+	"CheckEncodedIA5Controls":            CheckEncodedIA5Controls,
 	"CheckBEROpaqueReplay":               CheckBEROpaqueReplay,
+	"ValidateBEROpaqueElement":           ValidateBEROpaqueElement,
+	"ValidateBEROpaqueElementIndex":      ValidateBEROpaqueElementIndex,
 }
 
 // These generated-code orchestration helpers consume options after the public

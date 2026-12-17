@@ -1628,7 +1628,7 @@ func TestSelectedEnGNBENDCX2RemovalReqAckIEValue(t *testing.T) {
 		v := EnGNBENDCX2RemovalReqAckIEValue{}
 		v.id = s00.ProtocolIEID(252)
 		selectedAssert(t, &v)
-		v.rowGlobalenGNBID = new(s03.GlobalGNBID)
+		v.rowGlobalenGNBID = new(s02.GlobalGNBID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
@@ -1659,7 +1659,7 @@ func TestSelectedEnGNBENDCX2RemovalReqIEValue(t *testing.T) {
 		v := EnGNBENDCX2RemovalReqIEValue{}
 		v.id = s00.ProtocolIEID(252)
 		selectedAssert(t, &v)
-		v.rowGlobalenGNBID = new(s03.GlobalGNBID)
+		v.rowGlobalenGNBID = new(s02.GlobalGNBID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque

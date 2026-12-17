@@ -111,13 +111,94 @@ func TestSelectedCPCCancelIEValue(t *testing.T) {
 		v := CPCCancelIEValue{}
 		v.id = s00.ProtocolIEID(239)
 		selectedAssert(t, &v)
-		v.rowTargetSgNBID = new(s03.GlobalGNBID)
+		v.rowTargetSgNBID = new(s02.GlobalGNBID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
 		selectedAssert(t, &v)
 	}
 	t.Logf("union CPCCancelIEValue: 5 synthetic rows")
+}
+func TestSelectedCellTrafficTraceIEValue(t *testing.T) {
+	var absent *CellTrafficTraceIEValue
+	selectedAssert(t, absent)
+	v := CellTrafficTraceIEValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := CellTrafficTraceIEValue{}
+		v.id = s00.ProtocolIEID(111)
+		selectedAssert(t, &v)
+		v.rowMeNBUEX2APID = new(UEX2APID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := CellTrafficTraceIEValue{}
+		v.id = s00.ProtocolIEID(207)
+		selectedAssert(t, &v)
+		v.rowSgNBUEX2APID = new(s05.SgNBUEX2APID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := CellTrafficTraceIEValue{}
+		v.id = s00.ProtocolIEID(333)
+		selectedAssert(t, &v)
+		v.rowEUTRANTraceID = new(s00.EUTRANTraceID)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := CellTrafficTraceIEValue{}
+		v.id = s00.ProtocolIEID(377)
+		selectedAssert(t, &v)
+		v.rowTraceCollectionEntityIPAddress = new(s06.TraceCollectionEntityIPAddress)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := CellTrafficTraceIEValue{}
+		v.id = s00.ProtocolIEID(376)
+		selectedAssert(t, &v)
+		v.rowPrivacyIndicator = new(s00.PrivacyIndicator)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := CellTrafficTraceIEValue{}
+		v.id = s00.ProtocolIEID(157)
+		selectedAssert(t, &v)
+		v.rowMeNBUEX2APIDExtension = new(UEX2APIDExtension)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union CellTrafficTraceIEValue: 6 synthetic rows")
 }
 func TestSelectedERABsAdmittedToBeAddedItemIEValue(t *testing.T) {
 	var absent *ERABsAdmittedToBeAddedItemIEValue

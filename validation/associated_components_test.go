@@ -69,7 +69,7 @@ func TestAssociatedComponentsNestedOpenValues(t *testing.T) {
 					t.Fatalf("MAP tolerance records: %+v", log.Snapshot())
 				}
 				if row.invalid {
-					wantPath := "child[0].child[0].child[0].child[0].child[2].child[0].child[0].child[1]"
+					wantPath := "subscriberInfo.ps-SubscriberState.ps-PDP-ActiveReachableForPaging.element[0].extensionContainer.privateExtensionList.element[0].extType"
 					switch row.value {
 					case "2b06a00286008200", "3d06a00286008200":
 						wantPath += ".child[0]"

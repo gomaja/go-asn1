@@ -813,14 +813,6 @@ func (v *AuthorityKeyIdentifier) marshalBER(opts ...ber.EncodeOption) ([]byte, e
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *AuthorityKeyIdentifier) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes AuthorityKeyIdentifier to DER format.
 func (v *AuthorityKeyIdentifier) MarshalDER() ([]byte, error) {
@@ -878,23 +870,22 @@ func (v *AuthorityKeyIdentifier) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *AuthorityKeyIdentifier) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes AuthorityKeyIdentifier from BER/DER format.
 func (v *AuthorityKeyIdentifier) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: AuthorityKeyIdentifier destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *AuthorityKeyIdentifier, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_AuthorityKeyIdentifier)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -909,15 +900,6 @@ func (v *AuthorityKeyIdentifier) UnmarshalBER(data []byte, opts ...ber.DecodeOpt
 	}
 	data, opts = preparedData, preparedOptions
 	*v = AuthorityKeyIdentifier{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *AuthorityKeyIdentifier, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding AuthorityKeyIdentifier SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -974,7 +956,7 @@ func (v *AuthorityKeyIdentifier) UnmarshalBER(data []byte, opts ...ber.DecodeOpt
 					return fmt.Errorf("invalid BER content window")
 				}
 
-				reconstructed_authoritycertissuer, reconstructionErr_authoritycertissuer := ber.EncodeImplicitTagWithClass(tag.ClassUniversal, tag.TagSequence, content[offset:offset+n_authoritycertissuer])
+				reconstructed_authoritycertissuer, reconstructionErr_authoritycertissuer := ber.ReconstructImplicitBERElement(tag.ClassUniversal, tag.TagSequence, content[offset:offset+n_authoritycertissuer], opts...)
 				if reconstructionErr_authoritycertissuer != nil {
 					return qualifyBERError(reconstructionErr_authoritycertissuer, "authorityCertIssuer", "decoding", false)
 				}
@@ -1099,14 +1081,6 @@ func (v *PrivateKeyUsagePeriod) marshalBER(opts ...ber.EncodeOption) ([]byte, er
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *PrivateKeyUsagePeriod) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes PrivateKeyUsagePeriod to DER format.
 func (v *PrivateKeyUsagePeriod) MarshalDER() ([]byte, error) {
@@ -1147,23 +1121,22 @@ func (v *PrivateKeyUsagePeriod) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *PrivateKeyUsagePeriod) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes PrivateKeyUsagePeriod from BER/DER format.
 func (v *PrivateKeyUsagePeriod) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: PrivateKeyUsagePeriod destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *PrivateKeyUsagePeriod, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_PrivateKeyUsagePeriod)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -1178,15 +1151,6 @@ func (v *PrivateKeyUsagePeriod) UnmarshalBER(data []byte, opts ...ber.DecodeOpti
 	}
 	data, opts = preparedData, preparedOptions
 	*v = PrivateKeyUsagePeriod{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *PrivateKeyUsagePeriod, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding PrivateKeyUsagePeriod SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -1308,15 +1272,6 @@ func marshalBERCertificatePolicies(collection *CertificatePolicies, opts ...ber.
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearCertificatePolicies(encoder *ber.LinearEncoder, collection *CertificatePolicies, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERCertificatePolicies(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERCertificatePolicies encodes a CertificatePolicies list to DER.
 func MarshalDERCertificatePolicies(collection *CertificatePolicies) ([]byte, error) {
 	if collection == nil {
@@ -1351,20 +1306,10 @@ func MarshalDERCertificatePolicies(collection *CertificatePolicies) ([]byte, err
 	return encoded, nil
 }
 
-func appendDERLinearCertificatePolicies(encoder *ber.LinearEncoder, collection *CertificatePolicies) ([]byte, error) {
-	encoded, err := MarshalDERCertificatePolicies(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERCertificatePolicies decodes a CertificatePolicies list from BER.
 func UnmarshalBERCertificatePolicies(data []byte, opts ...ber.DecodeOption) (returnValue *CertificatePolicies, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -1424,7 +1369,7 @@ func UnmarshalBERCertificatePolicies(data []byte, opts ...ber.DecodeOption) (ret
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *CertificatePolicies, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERCertificatePolicies(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_CertificatePolicies); replayErr != nil {
 			return nil, replayErr
 		}
 	}
@@ -1481,14 +1426,6 @@ func (v *PolicyInformation) marshalBER(opts ...ber.EncodeOption) ([]byte, error)
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *PolicyInformation) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes PolicyInformation to DER format.
 func (v *PolicyInformation) MarshalDER() ([]byte, error) {
@@ -1522,23 +1459,22 @@ func (v *PolicyInformation) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *PolicyInformation) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes PolicyInformation from BER/DER format.
 func (v *PolicyInformation) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: PolicyInformation destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *PolicyInformation, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_PolicyInformation)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -1553,15 +1489,6 @@ func (v *PolicyInformation) UnmarshalBER(data []byte, opts ...ber.DecodeOption) 
 	}
 	data, opts = preparedData, preparedOptions
 	*v = PolicyInformation{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *PolicyInformation, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding PolicyInformation SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -1676,20 +1603,12 @@ func (v *PolicyQualifierInfo) marshalBER(opts ...ber.EncodeOption) ([]byte, erro
 	if err := ber.CheckBEROpaqueReplay(opts...); err != nil {
 		return nil, qualifyBERError(err, "qualifier", "encoding", false)
 	}
-	if rawErr := ber.ValidateBEREncodedElement(enc_qualifier); rawErr != nil {
+	if rawErr := ber.ValidateBEROpaqueElement(enc_qualifier, "qualifier", opts...); rawErr != nil {
 		return nil, qualifyBERError(rawErr, "qualifier", "encoding", false)
 	}
 	children = append(children, enc_qualifier...)
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
-}
-func (v *PolicyQualifierInfo) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
 }
 
 // MarshalDER encodes PolicyQualifierInfo to DER format.
@@ -1717,23 +1636,22 @@ func (v *PolicyQualifierInfo) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *PolicyQualifierInfo) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes PolicyQualifierInfo from BER/DER format.
 func (v *PolicyQualifierInfo) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: PolicyQualifierInfo destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *PolicyQualifierInfo, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_PolicyQualifierInfo)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -1748,15 +1666,6 @@ func (v *PolicyQualifierInfo) UnmarshalBER(data []byte, opts ...ber.DecodeOption
 	}
 	data, opts = preparedData, preparedOptions
 	*v = PolicyQualifierInfo{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *PolicyQualifierInfo, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding PolicyQualifierInfo SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -1860,14 +1769,6 @@ func (v *UserNotice) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *UserNotice) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes UserNotice to DER format.
 func (v *UserNotice) MarshalDER() ([]byte, error) {
@@ -1898,23 +1799,22 @@ func (v *UserNotice) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *UserNotice) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes UserNotice from BER/DER format.
 func (v *UserNotice) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: UserNotice destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *UserNotice, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_UserNotice)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -1929,15 +1829,6 @@ func (v *UserNotice) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (return
 	}
 	data, opts = preparedData, preparedOptions
 	*v = UserNotice{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *UserNotice, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding UserNotice SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -2059,14 +1950,6 @@ func (v *NoticeReference) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *NoticeReference) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes NoticeReference to DER format.
 func (v *NoticeReference) MarshalDER() ([]byte, error) {
@@ -2096,23 +1979,22 @@ func (v *NoticeReference) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *NoticeReference) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes NoticeReference from BER/DER format.
 func (v *NoticeReference) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: NoticeReference destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *NoticeReference, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_NoticeReference)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -2127,15 +2009,6 @@ func (v *NoticeReference) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 	}
 	data, opts = preparedData, preparedOptions
 	*v = NoticeReference{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *NoticeReference, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding NoticeReference SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -2236,14 +2109,7 @@ func (v *DisplayText) MarshalBER(opts ...ber.EncodeOption) (returnBytes []byte, 
 	}
 	return ber.PreserveEncodedBERNode(encoded, v.berReplayNode_, opts), nil
 }
-func (v *DisplayText) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
+
 func (v *DisplayText) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	if err := ber.ValidateEncodeOptions(opts...); err != nil {
 		return nil, err
@@ -2253,9 +2119,12 @@ func (v *DisplayText) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if v.Ia5String == nil {
 			return nil, fmt.Errorf("%w: choice DisplayText: ia5String is nil", ber.ErrInvalidValue)
 		}
-		enc_0, stringErr := ber.EncodeStringTagChecked(22, *v.Ia5String)
+		enc_0, stringErr := ber.EncodeTLV(tag.Tag{Number: 22}, []byte(*v.Ia5String))
 		if stringErr != nil {
 			return nil, qualifyBERError(stringErr, "ia5String", "encoding", false)
+		}
+		if constraintErr := ber.CheckEncodedIA5Controls(opts, "ia5String", string(*v.Ia5String)); constraintErr != nil {
+			return nil, constraintErr
 		}
 		for _, character := range []byte(*v.Ia5String) {
 			if !(character >= 0x0 && character <= 0x7f) {
@@ -2275,7 +2144,7 @@ func (v *DisplayText) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if v.VisibleString == nil {
 			return nil, fmt.Errorf("%w: choice DisplayText: visibleString is nil", ber.ErrInvalidValue)
 		}
-		enc_1, stringErr := ber.EncodeStringTagChecked(26, *v.VisibleString)
+		enc_1, stringErr := ber.EncodeTLV(tag.Tag{Number: 26}, []byte(*v.VisibleString))
 		if stringErr != nil {
 			return nil, qualifyBERError(stringErr, "visibleString", "encoding", false)
 		}
@@ -2311,7 +2180,7 @@ func (v *DisplayText) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if v.Utf8String == nil {
 			return nil, fmt.Errorf("%w: choice DisplayText: utf8String is nil", ber.ErrInvalidValue)
 		}
-		enc_3, stringErr := ber.EncodeStringTagChecked(12, *v.Utf8String)
+		enc_3, stringErr := ber.EncodeBERUTF8String(*v.Utf8String, ber.ChildEncodeOptions(opts, "utf8String")...)
 		if stringErr != nil {
 			return nil, qualifyBERError(stringErr, "utf8String", "encoding", false)
 		}
@@ -2351,37 +2220,26 @@ func (v *DisplayText) MarshalDER() ([]byte, error) {
 	return encoded, nil
 }
 
-func (v *DisplayText) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBER decodes DisplayText from BER/DER format.
 func (v *DisplayText) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: DisplayText destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *DisplayText, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_DisplayText)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
 	}
 	data = ownedData
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *DisplayText, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	preparedData, preparedOptions, prepareErr := ber.PrepareGeneratedBERInput(data, opts)
 	if prepareErr != nil {
 		return ber.DiagnosePreflight(prepareErr, data, opts, "child", func(probeOpts []ber.DecodeOption) error {
@@ -2411,7 +2269,7 @@ func (v *DisplayText) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 	if peekTag.Class == tag.ClassUniversal && peekTag.Number == 22 {
 		v.Choice = DisplayTextChoiceIa5String
 		ber.MarkPreflightTarget(opts, "ia5String", choiceData)
-		decVal, _, strErr := ber.DecodeString(choiceData, 22, opts...)
+		decVal, _, strErr := ber.DecodeString(choiceData, 22, ber.ChildDecodeOptions(opts, "ia5String")...)
 		if strErr != nil {
 			return qualifyBERError(strErr, "ia5String", "decoding", false)
 		}
@@ -2432,7 +2290,7 @@ func (v *DisplayText) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 	} else if peekTag.Class == tag.ClassUniversal && peekTag.Number == 26 {
 		v.Choice = DisplayTextChoiceVisibleString
 		ber.MarkPreflightTarget(opts, "visibleString", choiceData)
-		decVal, _, strErr := ber.DecodeString(choiceData, 26, opts...)
+		decVal, _, strErr := ber.DecodeString(choiceData, 26, ber.ChildDecodeOptions(opts, "visibleString")...)
 		if strErr != nil {
 			return qualifyBERError(strErr, "visibleString", "decoding", false)
 		}
@@ -2453,7 +2311,7 @@ func (v *DisplayText) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 	} else if peekTag.Class == tag.ClassUniversal && peekTag.Number == 30 {
 		v.Choice = DisplayTextChoiceBmpString
 		ber.MarkPreflightTarget(opts, "bmpString", choiceData)
-		decVal, _, strErr := ber.DecodeString(choiceData, 30, opts...)
+		decVal, _, strErr := ber.DecodeString(choiceData, 30, ber.ChildDecodeOptions(opts, "bmpString")...)
 		if strErr != nil {
 			return qualifyBERError(strErr, "bmpString", "decoding", false)
 		}
@@ -2466,7 +2324,7 @@ func (v *DisplayText) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 	} else if peekTag.Class == tag.ClassUniversal && peekTag.Number == 12 {
 		v.Choice = DisplayTextChoiceUtf8String
 		ber.MarkPreflightTarget(opts, "utf8String", choiceData)
-		decVal, _, strErr := ber.DecodeString(choiceData, 12, opts...)
+		decVal, _, strErr := ber.DecodeString(choiceData, 12, ber.ChildDecodeOptions(opts, "utf8String")...)
 		if strErr != nil {
 			return qualifyBERError(strErr, "utf8String", "decoding", false)
 		}
@@ -2536,15 +2394,6 @@ func marshalBERPolicyMappings(collection *PolicyMappings, opts ...ber.EncodeOpti
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearPolicyMappings(encoder *ber.LinearEncoder, collection *PolicyMappings, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERPolicyMappings(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERPolicyMappings encodes a PolicyMappings list to DER.
 func MarshalDERPolicyMappings(collection *PolicyMappings) ([]byte, error) {
 	if collection == nil {
@@ -2579,20 +2428,10 @@ func MarshalDERPolicyMappings(collection *PolicyMappings) ([]byte, error) {
 	return encoded, nil
 }
 
-func appendDERLinearPolicyMappings(encoder *ber.LinearEncoder, collection *PolicyMappings) ([]byte, error) {
-	encoded, err := MarshalDERPolicyMappings(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERPolicyMappings decodes a PolicyMappings list from BER.
 func UnmarshalBERPolicyMappings(data []byte, opts ...ber.DecodeOption) (returnValue *PolicyMappings, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -2652,11 +2491,26 @@ func UnmarshalBERPolicyMappings(data []byte, opts ...ber.DecodeOption) (returnVa
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *PolicyMappings, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERPolicyMappings(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_PolicyMappings); replayErr != nil {
 			return nil, replayErr
 		}
 	}
 	return decoded, nil
+}
+
+// MarshalBERSubjectAltName encodes the standalone collection alias SubjectAltName.
+func MarshalBERSubjectAltName(value *SubjectAltName, opts ...ber.EncodeOption) ([]byte, error) {
+	return MarshalBERGeneralNames(value, opts...)
+}
+
+// MarshalDERSubjectAltName encodes the standalone collection alias SubjectAltName using DER.
+func MarshalDERSubjectAltName(value *SubjectAltName) ([]byte, error) {
+	return MarshalDERGeneralNames(value)
+}
+
+// UnmarshalBERSubjectAltName decodes the standalone collection alias SubjectAltName.
+func UnmarshalBERSubjectAltName(data []byte, opts ...ber.DecodeOption) (*SubjectAltName, error) {
+	return UnmarshalBERGeneralNames(data, opts...)
 }
 
 // MarshalBERGeneralNames encodes a GeneralNames list to BER.
@@ -2713,15 +2567,6 @@ func marshalBERGeneralNames(collection *GeneralNames, opts ...ber.EncodeOption) 
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearGeneralNames(encoder *ber.LinearEncoder, collection *GeneralNames, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERGeneralNames(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERGeneralNames encodes a GeneralNames list to DER.
 func MarshalDERGeneralNames(collection *GeneralNames) ([]byte, error) {
 	if collection == nil {
@@ -2756,20 +2601,10 @@ func MarshalDERGeneralNames(collection *GeneralNames) ([]byte, error) {
 	return encoded, nil
 }
 
-func appendDERLinearGeneralNames(encoder *ber.LinearEncoder, collection *GeneralNames) ([]byte, error) {
-	encoded, err := MarshalDERGeneralNames(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERGeneralNames decodes a GeneralNames list from BER.
 func UnmarshalBERGeneralNames(data []byte, opts ...ber.DecodeOption) (returnValue *GeneralNames, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -2829,7 +2664,7 @@ func UnmarshalBERGeneralNames(data []byte, opts ...ber.DecodeOption) (returnValu
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *GeneralNames, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERGeneralNames(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_GeneralNames); replayErr != nil {
 			return nil, replayErr
 		}
 	}
@@ -2860,14 +2695,7 @@ func (v *GeneralName) MarshalBER(opts ...ber.EncodeOption) (returnBytes []byte, 
 	}
 	return ber.PreserveEncodedBERNode(encoded, v.berReplayNode_, opts), nil
 }
-func (v *GeneralName) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
+
 func (v *GeneralName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	if err := ber.ValidateEncodeOptions(opts...); err != nil {
 		return nil, err
@@ -2891,9 +2719,12 @@ func (v *GeneralName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if v.Rfc822Name == nil {
 			return nil, fmt.Errorf("%w: choice GeneralName: rfc822Name is nil", ber.ErrInvalidValue)
 		}
-		enc_1, stringErr := ber.EncodeStringTagChecked(22, *v.Rfc822Name)
+		enc_1, stringErr := ber.EncodeTLV(tag.Tag{Number: 22}, []byte(*v.Rfc822Name))
 		if stringErr != nil {
 			return nil, qualifyBERError(stringErr, "rfc822Name", "encoding", false)
+		}
+		if constraintErr := ber.CheckEncodedIA5Controls(opts, "rfc822Name", string(*v.Rfc822Name)); constraintErr != nil {
+			return nil, constraintErr
 		}
 		for _, character := range []byte(*v.Rfc822Name) {
 			if !(character >= 0x0 && character <= 0x7f) {
@@ -2913,9 +2744,12 @@ func (v *GeneralName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if v.DNSName == nil {
 			return nil, fmt.Errorf("%w: choice GeneralName: dNSName is nil", ber.ErrInvalidValue)
 		}
-		enc_2, stringErr := ber.EncodeStringTagChecked(22, *v.DNSName)
+		enc_2, stringErr := ber.EncodeTLV(tag.Tag{Number: 22}, []byte(*v.DNSName))
 		if stringErr != nil {
 			return nil, qualifyBERError(stringErr, "dNSName", "encoding", false)
+		}
+		if constraintErr := ber.CheckEncodedIA5Controls(opts, "dNSName", string(*v.DNSName)); constraintErr != nil {
+			return nil, constraintErr
 		}
 		for _, character := range []byte(*v.DNSName) {
 			if !(character >= 0x0 && character <= 0x7f) {
@@ -2979,9 +2813,12 @@ func (v *GeneralName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if v.UniformResourceIdentifier == nil {
 			return nil, fmt.Errorf("%w: choice GeneralName: uniformResourceIdentifier is nil", ber.ErrInvalidValue)
 		}
-		enc_6, stringErr := ber.EncodeStringTagChecked(22, *v.UniformResourceIdentifier)
+		enc_6, stringErr := ber.EncodeTLV(tag.Tag{Number: 22}, []byte(*v.UniformResourceIdentifier))
 		if stringErr != nil {
 			return nil, qualifyBERError(stringErr, "uniformResourceIdentifier", "encoding", false)
+		}
+		if constraintErr := ber.CheckEncodedIA5Controls(opts, "uniformResourceIdentifier", string(*v.UniformResourceIdentifier)); constraintErr != nil {
+			return nil, constraintErr
 		}
 		for _, character := range []byte(*v.UniformResourceIdentifier) {
 			if !(character >= 0x0 && character <= 0x7f) {
@@ -3134,37 +2971,26 @@ func (v *GeneralName) MarshalDER() ([]byte, error) {
 	return encoded, nil
 }
 
-func (v *GeneralName) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBER decodes GeneralName from BER/DER format.
 func (v *GeneralName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: GeneralName destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *GeneralName, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_GeneralName)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
 	}
 	data = ownedData
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *GeneralName, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	preparedData, preparedOptions, prepareErr := ber.PrepareGeneratedBERInput(data, opts)
 	if prepareErr != nil {
 		return ber.DiagnosePreflight(prepareErr, data, opts, "child", func(probeOpts []ber.DecodeOption) error {
@@ -3214,7 +3040,7 @@ func (v *GeneralName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 			return qualifyBERError(tlvErr, "otherName", "decoding", false)
 		}
 		_ = rawVal
-		reconstructed, reconstructionErr := ber.EncodeImplicitTagWithClass(tag.ClassUniversal, tag.TagSequence, choiceData)
+		reconstructed, reconstructionErr := ber.ReconstructImplicitBERElement(tag.ClassUniversal, tag.TagSequence, choiceData, opts...)
 		if reconstructionErr != nil {
 			return reconstructionErr
 		}
@@ -3231,7 +3057,7 @@ func (v *GeneralName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 			return qualifyBERError(tlvErr, "rfc822Name", "decoding", false)
 		}
 		_ = rawVal
-		decVal, stringErr := ber.DecodeImplicitStringValue(22, peekTag.Constructed, rawVal, opts...)
+		decVal, stringErr := ber.DecodeImplicitStringValue(22, peekTag.Constructed, rawVal, ber.ChildDecodeOptions(opts, "rfc822Name")...)
 		if stringErr != nil {
 			return qualifyBERError(stringErr, "rfc822Name", "decoding", false)
 		}
@@ -3252,7 +3078,7 @@ func (v *GeneralName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 			return qualifyBERError(tlvErr, "dNSName", "decoding", false)
 		}
 		_ = rawVal
-		decVal, stringErr := ber.DecodeImplicitStringValue(22, peekTag.Constructed, rawVal, opts...)
+		decVal, stringErr := ber.DecodeImplicitStringValue(22, peekTag.Constructed, rawVal, ber.ChildDecodeOptions(opts, "dNSName")...)
 		if stringErr != nil {
 			return qualifyBERError(stringErr, "dNSName", "decoding", false)
 		}
@@ -3273,7 +3099,7 @@ func (v *GeneralName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 			return qualifyBERError(tlvErr, "x400Address", "decoding", false)
 		}
 		_ = rawVal
-		reconstructed, reconstructionErr := ber.EncodeImplicitTagWithClass(tag.ClassUniversal, tag.TagSequence, choiceData)
+		reconstructed, reconstructionErr := ber.ReconstructImplicitBERElement(tag.ClassUniversal, tag.TagSequence, choiceData, opts...)
 		if reconstructionErr != nil {
 			return reconstructionErr
 		}
@@ -3310,7 +3136,7 @@ func (v *GeneralName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 			return qualifyBERError(tlvErr, "ediPartyName", "decoding", false)
 		}
 		_ = rawVal
-		reconstructed, reconstructionErr := ber.EncodeImplicitTagWithClass(tag.ClassUniversal, tag.TagSequence, choiceData)
+		reconstructed, reconstructionErr := ber.ReconstructImplicitBERElement(tag.ClassUniversal, tag.TagSequence, choiceData, opts...)
 		if reconstructionErr != nil {
 			return reconstructionErr
 		}
@@ -3327,7 +3153,7 @@ func (v *GeneralName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 			return qualifyBERError(tlvErr, "uniformResourceIdentifier", "decoding", false)
 		}
 		_ = rawVal
-		decVal, stringErr := ber.DecodeImplicitStringValue(22, peekTag.Constructed, rawVal, opts...)
+		decVal, stringErr := ber.DecodeImplicitStringValue(22, peekTag.Constructed, rawVal, ber.ChildDecodeOptions(opts, "uniformResourceIdentifier")...)
 		if stringErr != nil {
 			return qualifyBERError(stringErr, "uniformResourceIdentifier", "decoding", false)
 		}
@@ -3410,7 +3236,7 @@ func (v *AnotherName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	if err := ber.CheckBEROpaqueReplay(opts...); err != nil {
 		return nil, qualifyBERError(err, "value", "encoding", false)
 	}
-	if rawErr := ber.ValidateBEREncodedElement(enc_value); rawErr != nil {
+	if rawErr := ber.ValidateBEROpaqueElement(enc_value, "value", opts...); rawErr != nil {
 		return nil, qualifyBERError(rawErr, "value", "encoding", false)
 	}
 	{
@@ -3423,14 +3249,6 @@ func (v *AnotherName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	children = append(children, enc_value...)
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
-}
-func (v *AnotherName) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
 }
 
 // MarshalDER encodes AnotherName to DER format.
@@ -3465,23 +3283,22 @@ func (v *AnotherName) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *AnotherName) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes AnotherName from BER/DER format.
 func (v *AnotherName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: AnotherName destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *AnotherName, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_AnotherName)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -3496,15 +3313,6 @@ func (v *AnotherName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 	}
 	data, opts = preparedData, preparedOptions
 	*v = AnotherName{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *AnotherName, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding AnotherName SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -3557,6 +3365,7 @@ func (v *AnotherName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 		}
 		// Decode inner value from explicit tag wrapper
 		ber.MarkPreflightTarget(opts, "value", innerData_value)
+		ber.MarkPreflightOpaque(opts, "value", innerData_value, len(innerData_value))
 		v.Value = runtime.RawValue{Bytes: append([]byte(nil), innerData_value...)}
 		if offset < 0 || offset >
 			len(content) || n_value < 0 || n_value > len(content[offset:]) {
@@ -3631,14 +3440,6 @@ func (v *EDIPartyName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *EDIPartyName) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes EDIPartyName to DER format.
 func (v *EDIPartyName) MarshalDER() ([]byte, error) {
@@ -3681,23 +3482,22 @@ func (v *EDIPartyName) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *EDIPartyName) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes EDIPartyName from BER/DER format.
 func (v *EDIPartyName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: EDIPartyName destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *EDIPartyName, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_EDIPartyName)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -3712,15 +3512,6 @@ func (v *EDIPartyName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retu
 	}
 	data, opts = preparedData, preparedOptions
 	*v = EDIPartyName{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *EDIPartyName, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding EDIPartyName SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -3808,6 +3599,21 @@ func (v *EDIPartyName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retu
 	return nil
 }
 
+// MarshalBERIssuerAltName encodes the standalone collection alias IssuerAltName.
+func MarshalBERIssuerAltName(value *IssuerAltName, opts ...ber.EncodeOption) ([]byte, error) {
+	return MarshalBERGeneralNames(value, opts...)
+}
+
+// MarshalDERIssuerAltName encodes the standalone collection alias IssuerAltName using DER.
+func MarshalDERIssuerAltName(value *IssuerAltName) ([]byte, error) {
+	return MarshalDERGeneralNames(value)
+}
+
+// UnmarshalBERIssuerAltName decodes the standalone collection alias IssuerAltName.
+func UnmarshalBERIssuerAltName(data []byte, opts ...ber.DecodeOption) (*IssuerAltName, error) {
+	return UnmarshalBERGeneralNames(data, opts...)
+}
+
 // MarshalBERSubjectDirectoryAttributes encodes a SubjectDirectoryAttributes list to BER.
 func MarshalBERSubjectDirectoryAttributes(collection *SubjectDirectoryAttributes, opts ...ber.EncodeOption) (returnBytes []byte, returnErr error) {
 	opts, commitReports := ber.StageEncodeReports(opts)
@@ -3862,15 +3668,6 @@ func marshalBERSubjectDirectoryAttributes(collection *SubjectDirectoryAttributes
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearSubjectDirectoryAttributes(encoder *ber.LinearEncoder, collection *SubjectDirectoryAttributes, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERSubjectDirectoryAttributes(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERSubjectDirectoryAttributes encodes a SubjectDirectoryAttributes list to DER.
 func MarshalDERSubjectDirectoryAttributes(collection *SubjectDirectoryAttributes) ([]byte, error) {
 	if collection == nil {
@@ -3905,20 +3702,10 @@ func MarshalDERSubjectDirectoryAttributes(collection *SubjectDirectoryAttributes
 	return encoded, nil
 }
 
-func appendDERLinearSubjectDirectoryAttributes(encoder *ber.LinearEncoder, collection *SubjectDirectoryAttributes) ([]byte, error) {
-	encoded, err := MarshalDERSubjectDirectoryAttributes(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERSubjectDirectoryAttributes decodes a SubjectDirectoryAttributes list from BER.
 func UnmarshalBERSubjectDirectoryAttributes(data []byte, opts ...ber.DecodeOption) (returnValue *SubjectDirectoryAttributes, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -3978,7 +3765,7 @@ func UnmarshalBERSubjectDirectoryAttributes(data []byte, opts ...ber.DecodeOptio
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *SubjectDirectoryAttributes, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERSubjectDirectoryAttributes(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_SubjectDirectoryAttributes); replayErr != nil {
 			return nil, replayErr
 		}
 	}
@@ -4038,14 +3825,6 @@ func (v *BasicConstraints) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *BasicConstraints) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes BasicConstraints to DER format.
 func (v *BasicConstraints) MarshalDER() ([]byte, error) {
@@ -4080,23 +3859,22 @@ func (v *BasicConstraints) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *BasicConstraints) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes BasicConstraints from BER/DER format.
 func (v *BasicConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: BasicConstraints destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *BasicConstraints, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_BasicConstraints)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -4111,15 +3889,6 @@ func (v *BasicConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (
 	}
 	data, opts = preparedData, preparedOptions
 	*v = BasicConstraints{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *BasicConstraints, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding BasicConstraints SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -4277,14 +4046,6 @@ func (v *NameConstraints) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *NameConstraints) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes NameConstraints to DER format.
 func (v *NameConstraints) MarshalDER() ([]byte, error) {
@@ -4335,23 +4096,22 @@ func (v *NameConstraints) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *NameConstraints) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes NameConstraints from BER/DER format.
 func (v *NameConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: NameConstraints destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *NameConstraints, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_NameConstraints)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -4366,15 +4126,6 @@ func (v *NameConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 	}
 	data, opts = preparedData, preparedOptions
 	*v = NameConstraints{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *NameConstraints, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding NameConstraints SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -4402,7 +4153,7 @@ func (v *NameConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 					return fmt.Errorf("invalid BER content window")
 				}
 
-				reconstructed_permittedsubtrees, reconstructionErr_permittedsubtrees := ber.EncodeImplicitTagWithClass(tag.ClassUniversal, tag.TagSequence, content[offset:offset+n_permittedsubtrees])
+				reconstructed_permittedsubtrees, reconstructionErr_permittedsubtrees := ber.ReconstructImplicitBERElement(tag.ClassUniversal, tag.TagSequence, content[offset:offset+n_permittedsubtrees], opts...)
 				if reconstructionErr_permittedsubtrees != nil {
 					return qualifyBERError(reconstructionErr_permittedsubtrees, "permittedSubtrees", "decoding", false)
 				}
@@ -4455,7 +4206,7 @@ func (v *NameConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 					return fmt.Errorf("invalid BER content window")
 				}
 
-				reconstructed_excludedsubtrees, reconstructionErr_excludedsubtrees := ber.EncodeImplicitTagWithClass(tag.ClassUniversal, tag.TagSequence, content[offset:offset+n_excludedsubtrees])
+				reconstructed_excludedsubtrees, reconstructionErr_excludedsubtrees := ber.ReconstructImplicitBERElement(tag.ClassUniversal, tag.TagSequence, content[offset:offset+n_excludedsubtrees], opts...)
 				if reconstructionErr_excludedsubtrees != nil {
 					return qualifyBERError(reconstructionErr_excludedsubtrees, "excludedSubtrees", "decoding", false)
 				}
@@ -4550,15 +4301,6 @@ func marshalBERGeneralSubtrees(collection *GeneralSubtrees, opts ...ber.EncodeOp
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearGeneralSubtrees(encoder *ber.LinearEncoder, collection *GeneralSubtrees, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERGeneralSubtrees(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERGeneralSubtrees encodes a GeneralSubtrees list to DER.
 func MarshalDERGeneralSubtrees(collection *GeneralSubtrees) ([]byte, error) {
 	if collection == nil {
@@ -4593,20 +4335,10 @@ func MarshalDERGeneralSubtrees(collection *GeneralSubtrees) ([]byte, error) {
 	return encoded, nil
 }
 
-func appendDERLinearGeneralSubtrees(encoder *ber.LinearEncoder, collection *GeneralSubtrees) ([]byte, error) {
-	encoded, err := MarshalDERGeneralSubtrees(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERGeneralSubtrees decodes a GeneralSubtrees list from BER.
 func UnmarshalBERGeneralSubtrees(data []byte, opts ...ber.DecodeOption) (returnValue *GeneralSubtrees, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -4666,7 +4398,7 @@ func UnmarshalBERGeneralSubtrees(data []byte, opts ...ber.DecodeOption) (returnV
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *GeneralSubtrees, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERGeneralSubtrees(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_GeneralSubtrees); replayErr != nil {
 			return nil, replayErr
 		}
 	}
@@ -4745,14 +4477,6 @@ func (v *GeneralSubtree) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *GeneralSubtree) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes GeneralSubtree to DER format.
 func (v *GeneralSubtree) MarshalDER() ([]byte, error) {
@@ -4810,23 +4534,22 @@ func (v *GeneralSubtree) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *GeneralSubtree) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes GeneralSubtree from BER/DER format.
 func (v *GeneralSubtree) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: GeneralSubtree destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *GeneralSubtree, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_GeneralSubtree)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -4841,15 +4564,6 @@ func (v *GeneralSubtree) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (re
 	}
 	data, opts = preparedData, preparedOptions
 	*v = GeneralSubtree{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *GeneralSubtree, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding GeneralSubtree SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -5018,14 +4732,6 @@ func (v *PolicyConstraints) marshalBER(opts ...ber.EncodeOption) ([]byte, error)
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *PolicyConstraints) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes PolicyConstraints to DER format.
 func (v *PolicyConstraints) MarshalDER() ([]byte, error) {
@@ -5076,23 +4782,22 @@ func (v *PolicyConstraints) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *PolicyConstraints) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes PolicyConstraints from BER/DER format.
 func (v *PolicyConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: PolicyConstraints destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *PolicyConstraints, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_PolicyConstraints)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -5107,15 +4812,6 @@ func (v *PolicyConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) 
 	}
 	data, opts = preparedData, preparedOptions
 	*v = PolicyConstraints{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *PolicyConstraints, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding PolicyConstraints SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -5249,15 +4945,6 @@ func marshalBERCRLDistributionPoints(collection *CRLDistributionPoints, opts ...
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearCRLDistributionPoints(encoder *ber.LinearEncoder, collection *CRLDistributionPoints, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERCRLDistributionPoints(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERCRLDistributionPoints encodes a CRLDistributionPoints list to DER.
 func MarshalDERCRLDistributionPoints(collection *CRLDistributionPoints) ([]byte, error) {
 	if collection == nil {
@@ -5292,20 +4979,10 @@ func MarshalDERCRLDistributionPoints(collection *CRLDistributionPoints) ([]byte,
 	return encoded, nil
 }
 
-func appendDERLinearCRLDistributionPoints(encoder *ber.LinearEncoder, collection *CRLDistributionPoints) ([]byte, error) {
-	encoded, err := MarshalDERCRLDistributionPoints(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERCRLDistributionPoints decodes a CRLDistributionPoints list from BER.
 func UnmarshalBERCRLDistributionPoints(data []byte, opts ...ber.DecodeOption) (returnValue *CRLDistributionPoints, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -5365,7 +5042,7 @@ func UnmarshalBERCRLDistributionPoints(data []byte, opts ...ber.DecodeOption) (r
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *CRLDistributionPoints, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERCRLDistributionPoints(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_CRLDistributionPoints); replayErr != nil {
 			return nil, replayErr
 		}
 	}
@@ -5420,7 +5097,7 @@ func (v *DistributionPoint) marshalBER(opts ...ber.EncodeOption) ([]byte, error)
 		if bitStringErr := ber.ValidateBitStringLength(v.Reasons.Bytes, v.Reasons.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "reasons", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:743
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if v.Reasons.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -5471,14 +5148,6 @@ func (v *DistributionPoint) marshalBER(opts ...ber.EncodeOption) ([]byte, error)
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *DistributionPoint) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes DistributionPoint to DER format.
 func (v *DistributionPoint) MarshalDER() ([]byte, error) {
@@ -5507,7 +5176,7 @@ func (v *DistributionPoint) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateDERBitString(v.Reasons.Bytes, v.Reasons.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "reasons", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:743
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if v.Reasons.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -5548,23 +5217,22 @@ func (v *DistributionPoint) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *DistributionPoint) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes DistributionPoint from BER/DER format.
 func (v *DistributionPoint) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: DistributionPoint destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *DistributionPoint, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_DistributionPoint)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -5579,15 +5247,6 @@ func (v *DistributionPoint) UnmarshalBER(data []byte, opts ...ber.DecodeOption) 
 	}
 	data, opts = preparedData, preparedOptions
 	*v = DistributionPoint{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *DistributionPoint, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding DistributionPoint SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -5683,7 +5342,7 @@ func (v *DistributionPoint) UnmarshalBER(data []byte, opts ...ber.DecodeOption) 
 					return fmt.Errorf("invalid BER content window")
 				}
 
-				reconstructed_crlissuer, reconstructionErr_crlissuer := ber.EncodeImplicitTagWithClass(tag.ClassUniversal, tag.TagSequence, content[offset:offset+n_crlissuer])
+				reconstructed_crlissuer, reconstructionErr_crlissuer := ber.ReconstructImplicitBERElement(tag.ClassUniversal, tag.TagSequence, content[offset:offset+n_crlissuer], opts...)
 				if reconstructionErr_crlissuer != nil {
 					return qualifyBERError(reconstructionErr_crlissuer, "cRLIssuer", "decoding", false)
 				}
@@ -5747,14 +5406,7 @@ func (v *DistributionPointName) MarshalBER(opts ...ber.EncodeOption) (returnByte
 	}
 	return ber.PreserveEncodedBERNode(encoded, v.berReplayNode_, opts), nil
 }
-func (v *DistributionPointName) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
+
 func (v *DistributionPointName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	if err := ber.ValidateEncodeOptions(opts...); err != nil {
 		return nil, err
@@ -5858,37 +5510,26 @@ func (v *DistributionPointName) MarshalDER() ([]byte, error) {
 	return encoded, nil
 }
 
-func (v *DistributionPointName) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBER decodes DistributionPointName from BER/DER format.
 func (v *DistributionPointName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: DistributionPointName destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *DistributionPointName, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_DistributionPointName)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
 	}
 	data = ownedData
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *DistributionPointName, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	preparedData, preparedOptions, prepareErr := ber.PrepareGeneratedBERInput(data, opts)
 	if prepareErr != nil {
 		return ber.DiagnosePreflight(prepareErr, data, opts, "child", func(probeOpts []ber.DecodeOption) error {
@@ -5929,7 +5570,7 @@ func (v *DistributionPointName) UnmarshalBER(data []byte, opts ...ber.DecodeOpti
 			return qualifyBERError(tlvErr, "fullName", "decoding", false)
 		}
 		_ = rawVal
-		reconstructed, reconstructionErr := ber.EncodeImplicitTagWithClass(tag.ClassUniversal, tag.TagSequence, choiceData)
+		reconstructed, reconstructionErr := ber.ReconstructImplicitBERElement(tag.ClassUniversal, tag.TagSequence, choiceData, opts...)
 		if reconstructionErr != nil {
 			return reconstructionErr
 		}
@@ -5951,7 +5592,7 @@ func (v *DistributionPointName) UnmarshalBER(data []byte, opts ...ber.DecodeOpti
 			return qualifyBERError(tlvErr, "nameRelativeToCRLIssuer", "decoding", false)
 		}
 		_ = rawVal
-		reconstructed, reconstructionErr := ber.EncodeImplicitTagWithClass(tag.ClassUniversal, tag.TagSet, choiceData)
+		reconstructed, reconstructionErr := ber.ReconstructImplicitBERElement(tag.ClassUniversal, tag.TagSet, choiceData, opts...)
 		if reconstructionErr != nil {
 			return reconstructionErr
 		}
@@ -6023,15 +5664,6 @@ func marshalBERExtKeyUsageSyntax(collection *ExtKeyUsageSyntax, opts ...ber.Enco
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearExtKeyUsageSyntax(encoder *ber.LinearEncoder, collection *ExtKeyUsageSyntax, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERExtKeyUsageSyntax(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERExtKeyUsageSyntax encodes a ExtKeyUsageSyntax list to DER.
 func MarshalDERExtKeyUsageSyntax(collection *ExtKeyUsageSyntax) ([]byte, error) {
 	if collection == nil {
@@ -6065,20 +5697,10 @@ func MarshalDERExtKeyUsageSyntax(collection *ExtKeyUsageSyntax) ([]byte, error) 
 	return encoded, nil
 }
 
-func appendDERLinearExtKeyUsageSyntax(encoder *ber.LinearEncoder, collection *ExtKeyUsageSyntax) ([]byte, error) {
-	encoded, err := MarshalDERExtKeyUsageSyntax(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERExtKeyUsageSyntax decodes a ExtKeyUsageSyntax list from BER.
 func UnmarshalBERExtKeyUsageSyntax(data []byte, opts ...ber.DecodeOption) (returnValue *ExtKeyUsageSyntax, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -6131,11 +5753,26 @@ func UnmarshalBERExtKeyUsageSyntax(data []byte, opts ...ber.DecodeOption) (retur
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *ExtKeyUsageSyntax, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERExtKeyUsageSyntax(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_ExtKeyUsageSyntax); replayErr != nil {
 			return nil, replayErr
 		}
 	}
 	return decoded, nil
+}
+
+// MarshalBERFreshestCRL encodes the standalone collection alias FreshestCRL.
+func MarshalBERFreshestCRL(value *FreshestCRL, opts ...ber.EncodeOption) ([]byte, error) {
+	return MarshalBERCRLDistributionPoints(value, opts...)
+}
+
+// MarshalDERFreshestCRL encodes the standalone collection alias FreshestCRL using DER.
+func MarshalDERFreshestCRL(value *FreshestCRL) ([]byte, error) {
+	return MarshalDERCRLDistributionPoints(value)
+}
+
+// UnmarshalBERFreshestCRL decodes the standalone collection alias FreshestCRL.
+func UnmarshalBERFreshestCRL(data []byte, opts ...ber.DecodeOption) (*FreshestCRL, error) {
+	return UnmarshalBERCRLDistributionPoints(data, opts...)
 }
 
 // MarshalBERAuthorityInfoAccessSyntax encodes a AuthorityInfoAccessSyntax list to BER.
@@ -6192,15 +5829,6 @@ func marshalBERAuthorityInfoAccessSyntax(collection *AuthorityInfoAccessSyntax, 
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearAuthorityInfoAccessSyntax(encoder *ber.LinearEncoder, collection *AuthorityInfoAccessSyntax, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERAuthorityInfoAccessSyntax(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERAuthorityInfoAccessSyntax encodes a AuthorityInfoAccessSyntax list to DER.
 func MarshalDERAuthorityInfoAccessSyntax(collection *AuthorityInfoAccessSyntax) ([]byte, error) {
 	if collection == nil {
@@ -6235,20 +5863,10 @@ func MarshalDERAuthorityInfoAccessSyntax(collection *AuthorityInfoAccessSyntax) 
 	return encoded, nil
 }
 
-func appendDERLinearAuthorityInfoAccessSyntax(encoder *ber.LinearEncoder, collection *AuthorityInfoAccessSyntax) ([]byte, error) {
-	encoded, err := MarshalDERAuthorityInfoAccessSyntax(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERAuthorityInfoAccessSyntax decodes a AuthorityInfoAccessSyntax list from BER.
 func UnmarshalBERAuthorityInfoAccessSyntax(data []byte, opts ...ber.DecodeOption) (returnValue *AuthorityInfoAccessSyntax, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -6308,7 +5926,7 @@ func UnmarshalBERAuthorityInfoAccessSyntax(data []byte, opts ...ber.DecodeOption
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *AuthorityInfoAccessSyntax, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERAuthorityInfoAccessSyntax(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_AuthorityInfoAccessSyntax); replayErr != nil {
 			return nil, replayErr
 		}
 	}
@@ -6358,14 +5976,6 @@ func (v *AccessDescription) marshalBER(opts ...ber.EncodeOption) ([]byte, error)
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *AccessDescription) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes AccessDescription to DER format.
 func (v *AccessDescription) MarshalDER() ([]byte, error) {
@@ -6392,23 +6002,22 @@ func (v *AccessDescription) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *AccessDescription) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes AccessDescription from BER/DER format.
 func (v *AccessDescription) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: AccessDescription destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *AccessDescription, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_AccessDescription)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -6423,15 +6032,6 @@ func (v *AccessDescription) UnmarshalBER(data []byte, opts ...ber.DecodeOption) 
 	}
 	data, opts = preparedData, preparedOptions
 	*v = AccessDescription{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *AccessDescription, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding AccessDescription SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -6545,15 +6145,6 @@ func marshalBERSubjectInfoAccessSyntax(collection *SubjectInfoAccessSyntax, opts
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearSubjectInfoAccessSyntax(encoder *ber.LinearEncoder, collection *SubjectInfoAccessSyntax, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERSubjectInfoAccessSyntax(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERSubjectInfoAccessSyntax encodes a SubjectInfoAccessSyntax list to DER.
 func MarshalDERSubjectInfoAccessSyntax(collection *SubjectInfoAccessSyntax) ([]byte, error) {
 	if collection == nil {
@@ -6588,20 +6179,10 @@ func MarshalDERSubjectInfoAccessSyntax(collection *SubjectInfoAccessSyntax) ([]b
 	return encoded, nil
 }
 
-func appendDERLinearSubjectInfoAccessSyntax(encoder *ber.LinearEncoder, collection *SubjectInfoAccessSyntax) ([]byte, error) {
-	encoded, err := MarshalDERSubjectInfoAccessSyntax(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERSubjectInfoAccessSyntax decodes a SubjectInfoAccessSyntax list from BER.
 func UnmarshalBERSubjectInfoAccessSyntax(data []byte, opts ...ber.DecodeOption) (returnValue *SubjectInfoAccessSyntax, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -6661,7 +6242,7 @@ func UnmarshalBERSubjectInfoAccessSyntax(data []byte, opts ...ber.DecodeOption) 
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *SubjectInfoAccessSyntax, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERSubjectInfoAccessSyntax(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_SubjectInfoAccessSyntax); replayErr != nil {
 			return nil, replayErr
 		}
 	}
@@ -6744,7 +6325,7 @@ func (v *IssuingDistributionPoint) marshalBER(opts ...ber.EncodeOption) ([]byte,
 		if bitStringErr := ber.ValidateBitStringLength(v.OnlySomeReasons.Bytes, v.OnlySomeReasons.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "onlySomeReasons", "encoding", false)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:743
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if v.OnlySomeReasons.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -6789,14 +6370,6 @@ func (v *IssuingDistributionPoint) marshalBER(opts ...ber.EncodeOption) ([]byte,
 	}
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
-}
-func (v *IssuingDistributionPoint) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
 }
 
 // MarshalDER encodes IssuingDistributionPoint to DER format.
@@ -6848,7 +6421,7 @@ func (v *IssuingDistributionPoint) MarshalDER() ([]byte, error) {
 		if bitStringErr := ber.ValidateDERBitString(v.OnlySomeReasons.Bytes, v.OnlySomeReasons.BitLength); bitStringErr != nil {
 			return nil, qualifyBERError(bitStringErr, "onlySomeReasons", "encoding", true)
 		}
-		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction; gen/codegen.go:743
+		// arithmetic pattern BER_BITSTRING_FIELD: 0 <= bit length before modulo and subtraction
 		if v.OnlySomeReasons.BitLength < 0 {
 			return nil, fmt.Errorf("negative bit string length")
 		}
@@ -6894,23 +6467,22 @@ func (v *IssuingDistributionPoint) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *IssuingDistributionPoint) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes IssuingDistributionPoint from BER/DER format.
 func (v *IssuingDistributionPoint) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: IssuingDistributionPoint destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *IssuingDistributionPoint, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_IssuingDistributionPoint)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -6925,15 +6497,6 @@ func (v *IssuingDistributionPoint) UnmarshalBER(data []byte, opts ...ber.DecodeO
 	}
 	data, opts = preparedData, preparedOptions
 	*v = IssuingDistributionPoint{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *IssuingDistributionPoint, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding IssuingDistributionPoint SEQUENCE", qualifyBERError(err, "", "decoding", false))
@@ -7151,6 +6714,21 @@ func (v *IssuingDistributionPoint) UnmarshalBER(data []byte, opts ...ber.DecodeO
 	return nil
 }
 
+// MarshalBERCertificateIssuer encodes the standalone collection alias CertificateIssuer.
+func MarshalBERCertificateIssuer(value *CertificateIssuer, opts ...ber.EncodeOption) ([]byte, error) {
+	return MarshalBERGeneralNames(value, opts...)
+}
+
+// MarshalDERCertificateIssuer encodes the standalone collection alias CertificateIssuer using DER.
+func MarshalDERCertificateIssuer(value *CertificateIssuer) ([]byte, error) {
+	return MarshalDERGeneralNames(value)
+}
+
+// UnmarshalBERCertificateIssuer decodes the standalone collection alias CertificateIssuer.
+func UnmarshalBERCertificateIssuer(data []byte, opts ...ber.DecodeOption) (*CertificateIssuer, error) {
+	return UnmarshalBERGeneralNames(data, opts...)
+}
+
 // MarshalBERPolicyInformationPolicyQualifiers encodes a PolicyInformationPolicyQualifiers list to BER.
 func MarshalBERPolicyInformationPolicyQualifiers(collection *PolicyInformationPolicyQualifiers, opts ...ber.EncodeOption) (returnBytes []byte, returnErr error) {
 	opts, commitReports := ber.StageEncodeReports(opts)
@@ -7205,15 +6783,6 @@ func marshalBERPolicyInformationPolicyQualifiers(collection *PolicyInformationPo
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearPolicyInformationPolicyQualifiers(encoder *ber.LinearEncoder, collection *PolicyInformationPolicyQualifiers, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERPolicyInformationPolicyQualifiers(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERPolicyInformationPolicyQualifiers encodes a PolicyInformationPolicyQualifiers list to DER.
 func MarshalDERPolicyInformationPolicyQualifiers(collection *PolicyInformationPolicyQualifiers) ([]byte, error) {
 	if collection == nil {
@@ -7248,20 +6817,10 @@ func MarshalDERPolicyInformationPolicyQualifiers(collection *PolicyInformationPo
 	return encoded, nil
 }
 
-func appendDERLinearPolicyInformationPolicyQualifiers(encoder *ber.LinearEncoder, collection *PolicyInformationPolicyQualifiers) ([]byte, error) {
-	encoded, err := MarshalDERPolicyInformationPolicyQualifiers(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERPolicyInformationPolicyQualifiers decodes a PolicyInformationPolicyQualifiers list from BER.
 func UnmarshalBERPolicyInformationPolicyQualifiers(data []byte, opts ...ber.DecodeOption) (returnValue *PolicyInformationPolicyQualifiers, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -7321,7 +6880,7 @@ func UnmarshalBERPolicyInformationPolicyQualifiers(data []byte, opts ...ber.Deco
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *PolicyInformationPolicyQualifiers, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERPolicyInformationPolicyQualifiers(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_PolicyInformationPolicyQualifiers); replayErr != nil {
 			return nil, replayErr
 		}
 	}
@@ -7378,15 +6937,6 @@ func marshalBERNoticeReferenceNoticeNumbers(collection *NoticeReferenceNoticeNum
 	return ber.EncodeSequence(children)
 }
 
-func appendBERLinearNoticeReferenceNoticeNumbers(encoder *ber.LinearEncoder, collection *NoticeReferenceNoticeNumbers, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := MarshalBERNoticeReferenceNoticeNumbers(collection, opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // MarshalDERNoticeReferenceNoticeNumbers encodes a NoticeReferenceNoticeNumbers list to DER.
 func MarshalDERNoticeReferenceNoticeNumbers(collection *NoticeReferenceNoticeNumbers) ([]byte, error) {
 	if collection == nil {
@@ -7418,20 +6968,10 @@ func MarshalDERNoticeReferenceNoticeNumbers(collection *NoticeReferenceNoticeNum
 	return encoded, nil
 }
 
-func appendDERLinearNoticeReferenceNoticeNumbers(encoder *ber.LinearEncoder, collection *NoticeReferenceNoticeNumbers) ([]byte, error) {
-	encoded, err := MarshalDERNoticeReferenceNoticeNumbers(collection)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
-
 // UnmarshalBERNoticeReferenceNoticeNumbers decodes a NoticeReferenceNoticeNumbers list from BER.
 func UnmarshalBERNoticeReferenceNoticeNumbers(data []byte, opts ...ber.DecodeOption) (returnValue *NoticeReferenceNoticeNumbers, returnErr error) {
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() { decodeStage.Finish(returnErr == nil) }()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return nil, ownErr
@@ -7479,7 +7019,7 @@ func UnmarshalBERNoticeReferenceNoticeNumbers(data []byte, opts ...ber.DecodeOpt
 		decoded.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
 		if replayErr := ber.CompleteGeneratedBERDecode(opts, decoded, func(base *NoticeReferenceNoticeNumbers, replayOpts ...ber.EncodeOption) ([]byte, error) {
 			return MarshalBERNoticeReferenceNoticeNumbers(base, replayOpts...)
-		}); replayErr != nil {
+		}, compareBERReplay_NoticeReferenceNoticeNumbers); replayErr != nil {
 			return nil, replayErr
 		}
 	}
@@ -7528,14 +7068,6 @@ func (v *PolicyMappingsElem) marshalBER(opts ...ber.EncodeOption) ([]byte, error
 	ber.RecordGeneratedBERContainer(opts, children)
 	return ber.EncodeSequence(children)
 }
-func (v *PolicyMappingsElem) appendBERLinear(encoder *ber.LinearEncoder, opts ...ber.EncodeOption) ([]byte, error) {
-	encoded, err := v.MarshalBER(opts...)
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // MarshalDER encodes PolicyMappingsElem to DER format.
 func (v *PolicyMappingsElem) MarshalDER() ([]byte, error) {
@@ -7562,23 +7094,22 @@ func (v *PolicyMappingsElem) MarshalDER() ([]byte, error) {
 	}
 	return encoded, nil
 }
-func (v *PolicyMappingsElem) appendDERLinear(encoder *ber.LinearEncoder) ([]byte, error) {
-	encoded, err := v.MarshalDER()
-	if err != nil {
-		return nil, err
-	}
-	encoder.Append(encoded)
-	return nil, nil
-}
 
 // UnmarshalBER decodes PolicyMappingsElem from BER/DER format.
 func (v *PolicyMappingsElem) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnErr error) {
 	if v == nil {
 		return fmt.Errorf("%w: PolicyMappingsElem destination is nil", ber.ErrInvalidValue)
 	}
-	opts, commitReports := ber.StageDecodeReports(opts)
-	defer func() { commitReports(returnErr == nil) }()
-	opts = ber.TrackBERForm(opts)
+	opts, decodeStage := ber.StageGeneratedBERDecode(opts)
+	defer func() {
+		if returnErr == nil && ber.BERNeedsPreservation(opts) {
+			v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
+			returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *PolicyMappingsElem, replayOpts ...ber.EncodeOption) ([]byte, error) {
+				return base.MarshalBER(replayOpts...)
+			}, compareBERReplay_PolicyMappingsElem)
+		}
+		decodeStage.Finish(returnErr == nil)
+	}()
 	ownedData, ownErr := ber.OwnGeneratedBERInput(data, opts)
 	if ownErr != nil {
 		return ownErr
@@ -7593,15 +7124,6 @@ func (v *PolicyMappingsElem) UnmarshalBER(data []byte, opts ...ber.DecodeOption)
 	}
 	data, opts = preparedData, preparedOptions
 	*v = PolicyMappingsElem{}
-	defer func() {
-		if returnErr != nil || !ber.BERNeedsPreservation(opts) {
-			return
-		}
-		v.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
-		returnErr = ber.CompleteGeneratedBERDecode(opts, v, func(base *PolicyMappingsElem, replayOpts ...ber.EncodeOption) ([]byte, error) {
-			return base.MarshalBER(replayOpts...)
-		})
-	}()
 	content, total, err := ber.DecodeSequenceContent(data, opts...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", "decoding PolicyMappingsElem SEQUENCE", qualifyBERError(err, "", "decoding", false))

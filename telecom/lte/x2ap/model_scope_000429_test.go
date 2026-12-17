@@ -3,10 +3,10 @@
 package x2ap
 
 import (
-	s03 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s03"
+	s02 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s02"
 )
 
-func globalGNBIDreplayBoundCodecOps(c s03.GlobalGNBIDValueCodec, raw []byte) replayBoundOps {
+func globalGNBIDreplayBoundCodecOps(c s02.GlobalGNBIDValueCodec, raw []byte) replayBoundOps {
 	v, _, _ := c.DecodeAPER(raw)
 	return replayBoundOps{decode: func() error { _, _, err := c.DecodeAPER(raw); return err }, encode: func() ([]byte, error) { return c.EncodeAPER(v) }}
 }

@@ -138,13 +138,30 @@ func DecodeLength(data []byte) (length int, indefinite bool, consumed int, err e
 // that DER would change, so every typed decoder built on it reports the same
 // forms as ValidateBERElement.
 func DecodeTLV(data []byte, options ...DecodeOption) (tag.Tag, int, []byte, error) {
+	if len(options) == 1 {
+		switch opt := options[0].(type) {
+		case *generatedDecodeOption:
+			if opt != nil && opt.validated {
+				form := opt.formState()
+				limits := opt.decodeLimits()
+				if !opt.light {
+					if decodedTag, total, value, err, handled := decodeValidatedTLV(data, opt, limits, form); handled {
+						return decodedTag, total, value, err
+					}
+				}
+				return decodeTLV(data, limits, form)
+			}
+		case berFormOption:
+			return decodeTLV(data, defaultDecodeConfig.limits, opt.state)
+		}
+	}
 	config, configErr := decodeOptions(options)
 	if configErr != nil {
 		return tag.Tag{}, 0, nil, configErr
 	}
 	if len(options) != 0 {
 		if context, ok := options[0].(*generatedDecodeOption); ok && context != nil {
-			if decodedTag, total, value, err, handled := decodeValidatedTLV(data, context, config.form); handled {
+			if decodedTag, total, value, err, handled := decodeValidatedTLV(data, context, config.limits, config.form); handled {
 				return decodedTag, total, value, err
 			}
 		}
@@ -281,14 +298,18 @@ func ValidateDERElement(data []byte) error {
 }
 
 // ValidateDERTLV verifies one definite-length DER TLV and returns its size.
+// It rejects universal SETs that satisfy neither SET nor SET OF order
+// (X.690 (02/2021) §§10.3, 11.6). Byte offsets are relative to data.
 func ValidateDERTLV(data []byte) (int, error) {
-	return validateDERTLV(data, 0, DefaultDecodeLimits().MaxDepth)
+	return validateDERTLV(data, 0, DefaultDecodeLimits().MaxDepth, 0)
 }
 
 // ValidateDEREncodedElement validates a caller-supplied encoding without
 // imposing the depth budget used when examining untrusted DER input.
+// It rejects universal SETs that satisfy neither SET nor SET OF order
+// (X.690 (02/2021) §§10.3, 11.6). Byte offsets are relative to data.
 func ValidateDEREncodedElement(data []byte) error {
-	n, err := validateDERTLV(data, 0, len(data))
+	n, err := validateDERTLV(data, 0, len(data), 0)
 	if err != nil {
 		return err
 	}
@@ -298,7 +319,7 @@ func ValidateDEREncodedElement(data []byte) error {
 	return nil
 }
 
-func validateDERTLV(data []byte, depth, maxDepth int) (int, error) {
+func validateDERTLV(data []byte, depth, maxDepth, baseOffset int) (int, error) {
 	if depth > maxDepth {
 		return 0, fmt.Errorf("%w: DER nesting depth exceeded", ErrResourceLimit)
 	}
@@ -347,6 +368,12 @@ func validateDERTLV(data []byte, depth, maxDepth int) (int, error) {
 		}
 		value := data[headerLen:end]
 		if len(value) != 0 && value[0]&0xc0 == 0 {
+			// X.690 (02/2021) §8.5.8 reserves every decimal form except
+			// NR1 to NR3 in BER too, before §11.3.2 normalization.
+			if value[0] < 1 || value[0] > 3 {
+				_, err := decodeRealContents(value)
+				return 0, err
+			}
 			// X.690 (02/2021) §11.3.2 and ISO 6093 NR3 determine
 			// canonical decimal REALs by spelling; no numeric conversion.
 			if !canonicalDecimalRealContents(value) {
@@ -367,22 +394,45 @@ func validateDERTLV(data []byte, depth, maxDepth int) (int, error) {
 		}
 	}
 	if t.Constructed {
-		// SET and SET OF have the same universal tag but different DER
-		// ordering rules (X.690 10.3 and 11.6). Only a schema-aware caller
-		// can validate that ordering; this generic pass validates each child.
+		// X.690 (02/2021) §10.3 orders SET components by class and tag
+		// number (X.680 (02/2021) §8.6), with distinct tags (§27.3).
+		// X.690 §11.6 orders SET OF by zero-padded complete encodings.
+		// UNIVERSAL 17 does not distinguish them: retain both possibilities
+		// across the entire container, and reject only if neither survives.
+		isSet := t.Class == tag.ClassUniversal && t.Number == tag.TagSet
+		setOrder, setOfOrder := true, true
+		var previous []byte
+		var previousTag tag.Tag
 		offset := headerLen
 		for offset < end {
 			if depth >= maxDepth {
 				return 0, fmt.Errorf("%w: DER nesting depth exceeded", ErrResourceLimit)
 			}
-			n, err := validateDERTLV(data[offset:end], depth+1, maxDepth)
+			n, err := validateDERTLV(data[offset:end], depth+1, maxDepth, baseOffset+offset)
 			if err != nil {
 				return 0, err
 			}
 			if n <= 0 || n > end-offset {
 				return 0, ErrInvalidLength
 			}
+			if isSet {
+				child := data[offset : offset+n]
+				childTag, _, err := DecodeTag(child)
+				if err != nil {
+					return 0, err
+				}
+				if previous != nil {
+					// The primitive/constructed bit is not part of tag identity.
+					setOrder = setOrder && (previousTag.Class < childTag.Class ||
+						previousTag.Class == childTag.Class && previousTag.Number < childTag.Number)
+					setOfOrder = setOfOrder && compareDEROctetStrings(previous, child) <= 0
+				}
+				previous, previousTag = child, childTag
+			}
 			offset += n
+		}
+		if isSet && !setOrder && !setOfOrder {
+			return 0, fmt.Errorf("%w: DER universal SET at byte %d follows neither SET nor SET OF order", ErrInvalidValue, baseOffset)
 		}
 	}
 	return end, nil
@@ -462,8 +512,12 @@ func validateDERUniversalValue(t tag.Tag, value []byte) error {
 			return invalid(err.Error())
 		}
 	case tag.TagUTF8String:
-		if !utf8.Valid(value) {
-			return invalid("UTF8String is not shortest-form UTF-8 scalar text")
+		if !validUTF8Contents(value) {
+			return invalid("UTF8String violates its encoding or repertoire rules")
+		}
+	case tag.TagNumericString, tag.TagPrintableString, tag.TagIA5String, tag.TagVisibleString, tag.TagBMPString, tag.TagUniversalString:
+		if err := validateRestrictedStringContents(t.Number, value); err != nil {
+			return invalid(err.Error())
 		}
 	case tag.TagEmbeddedPDV:
 		if err := validateDEREmbeddedPDV(value); err != nil {
@@ -925,9 +979,16 @@ func decodeStringSegments(data []byte, expectedTag, depth int, budget *berWorkBu
 			return 0, 0, fmt.Errorf("%w: BER string destination limit exceeded", ErrResourceLimit)
 		}
 		if depth == 0 {
-			*result = contents // clean primitive values retain the borrowed fast path
-			if unused != 0 && len(contents) != 0 && contents[len(contents)-1]&byte((1<<unused)-1) != 0 {
+			if budget.form.hasFlag(formFlagPooledOwned) {
 				*result = bytes.Clone(contents)
+			} else {
+				*result = contents[:len(contents):len(contents)] // clean primitive values retain the borrowed fast path with bounded capacity
+				if (expectedTag == tag.TagOctetString || expectedTag == tag.TagBitString) && budget.form.hasFlag(formFlagLightActive) {
+					budget.form.setFlag(formFlagAliasedInput)
+				}
+				if unused != 0 && len(contents) != 0 && contents[len(contents)-1]&byte((1<<unused)-1) != 0 {
+					*result = bytes.Clone(contents)
+				}
 			}
 		} else {
 			*result = append(*result, contents...)
@@ -1179,8 +1240,8 @@ func DecodeImplicitBitStringValue(constructed bool, value []byte, options ...Dec
 		MarkBERNonCanonical(options)
 	}
 	decoded, unused, err := decodeBitStringValue(constructed, value, options...)
-	if err == nil && !constructed && len(options) != 0 && isGeneratedDecodeContext(options[0]) {
-		decoded = bytes.Clone(decoded)
+	if err == nil && !constructed && len(options) != 0 {
+		decoded = detachImplicitDecodedBytesForOptions(decoded, options)
 	}
 	return decoded, unused, err
 }
@@ -1193,10 +1254,10 @@ func DecodeImplicitOctetStringValue(constructed bool, value []byte, options ...D
 		if err := ValidateDecodeOptions(options...); err != nil {
 			return nil, err
 		}
-		if len(options) != 0 && isGeneratedDecodeContext(options[0]) {
-			return bytes.Clone(value), nil
+		if len(options) != 0 {
+			return detachImplicitDecodedBytesForOptions(value, options), nil
 		}
-		return value, nil
+		return value[:len(value):len(value)], nil
 	}
 	MarkBERNonCanonical(options)
 	budget, err := newBERWorkBudget(options)
@@ -1204,6 +1265,87 @@ func DecodeImplicitOctetStringValue(constructed bool, value []byte, options ...D
 		return nil, err
 	}
 	return decodeStringContents(value, tag.TagOctetString, &budget)
+}
+
+func detachImplicitDecodedBytesForOptions(value []byte, options []DecodeOption) []byte {
+	if len(options) == 1 {
+		switch opt := options[0].(type) {
+		case *generatedDecodeOption:
+			if opt != nil {
+				return detachImplicitDecodedBytes(value, opt)
+			}
+		case berFormOption:
+			return detachImplicitDecodedBytesForForm(value, opt.state)
+		}
+	}
+	if ctx, form := findGeneratedDecodeOptionOrForm(options); ctx != nil {
+		return detachImplicitDecodedBytes(value, ctx)
+	} else if form != nil {
+		return detachImplicitDecodedBytesForForm(value, form)
+	}
+	return value[:len(value):len(value)]
+}
+
+func findGeneratedDecodeOptionOrForm(options []DecodeOption) (*generatedDecodeOption, *berFormState) {
+	var ctx *generatedDecodeOption
+	var form *berFormState
+	for _, option := range options {
+		switch opt := option.(type) {
+		case *generatedDecodeOption:
+			if opt != nil {
+				ctx = opt
+			}
+		case berFormOption:
+			if opt.state != nil {
+				form = opt.state
+			}
+		case diagnosticChildOption:
+			if c, f := findGeneratedDecodeOptionOrForm(opt.options); c != nil {
+				ctx = c
+			} else if f != nil {
+				form = f
+			}
+		}
+	}
+	return ctx, form
+}
+
+func detachImplicitDecodedBytesForForm(value []byte, form *berFormState) []byte {
+	if form != nil {
+		if form.hasFlag(formFlagLightActive) {
+			if len(value) == 0 {
+				return value[:0:0]
+			}
+			if _, ok := byteOffsetInSlice(form.lightOwnedSlice(), &value[0]); ok {
+				form.setFlag(formFlagAliasedInput)
+				return value[:len(value):len(value)]
+			}
+			return bytes.Clone(value)
+		}
+		if form.hasFlag(formFlagPooledOwned) || form.hasFlag(formFlagProofNeeded) || form.proof != nil {
+			return bytes.Clone(value)
+		}
+	}
+	return value[:len(value):len(value)]
+}
+
+// detachImplicitDecodedBytes isolates a primitive implicit slice from both
+// caller mutations and replay buffers. Slices already inside the runtime's
+// private owned copy cap their capacity instead of allocating; if preservation
+// is later triggered, CaptureGeneratedBERReplay isolates the replay bytes.
+func detachImplicitDecodedBytes(value []byte, ctx *generatedDecodeOption) []byte {
+	if len(value) == 0 {
+		return value[:0:0]
+	}
+	if ctx.light {
+		if form := ctx.formState(); form != nil {
+			if _, ok := byteOffsetInSlice(form.lightOwnedSlice(), &value[0]); ok {
+				form.setFlag(formFlagAliasedInput)
+				return value[:len(value):len(value)]
+			}
+		}
+	}
+	return bytes.Clone(value)
 }
 
 // decodeStringContents handles an implicit constructor without allocating
@@ -1280,7 +1422,7 @@ func decodePrimitiveBitStringValue(value []byte) ([]byte, int, error) {
 	if err := validatePrimitiveBitStringContents(value); err != nil {
 		return nil, 0, err
 	}
-	decoded, unused := value[1:], int(value[0])
+	decoded, unused := value[1:len(value):len(value)], int(value[0])
 	// X.690 (02/2021) §§8.6.2.1–8.6.2.2: unused positions are
 	// not part of the abstract value. BER accepts their received bits;
 	// copy before clearing them so the wire bytes remain available for replay.
@@ -1307,11 +1449,6 @@ func validatePrimitiveBitStringContents(value []byte) error {
 	return nil
 }
 
-// DecodeStringValue returns raw value bytes as a string.
-func DecodeStringValue(value []byte) string {
-	return string(value)
-}
-
 // DecodeStringValueTag decodes restricted-character-string contents according
 // to the supplied UNIVERSAL tag number. X.690 (02/2021) sections 8.23.7 and
 // 8.23.8 require four-octet UniversalString and two-octet BMPString forms.
@@ -1322,18 +1459,37 @@ func DecodeStringValueTag(tagNum int, value []byte) (string, error) {
 			return "", err
 		}
 		return string(value), nil
+	case tag.TagNumericString, tag.TagPrintableString, tag.TagIA5String, tag.TagVisibleString:
+		if err := validateRestrictedStringContents(tagNum, value); err != nil {
+			return "", err
+		}
+		return string(value), nil
+	case tag.TagUTCTime:
+		if _, err := parseUTCTime(string(value)); err != nil {
+			return "", err
+		}
+		return string(value), nil
+	case tag.TagGeneralizedTime:
+		if _, err := parseGeneralizedTime(string(value)); err != nil {
+			return "", err
+		}
+		return string(value), nil
 	case tag.TagBMPString:
 		if len(value)%2 != 0 {
 			return "", fmt.Errorf("%w: BMPString content length %d is not divisible by 2", ErrInvalidValue, len(value))
 		}
 		runes := make([]rune, 0, len(value)/2)
+		var controls stringControlState
 		for offset := 0; offset < len(value); {
 			if len(value)-offset < 2 {
 				return "", ErrTruncated
 			}
 			r := rune(binary.BigEndian.Uint16(value[offset : offset+2]))
-			if !utf8.ValidRune(r) {
+			if r > 0xfffd || !validUCSCharacter(r) {
 				return "", fmt.Errorf("%w: BMPString contains invalid code point U+%04X", ErrInvalidValue, r)
+			}
+			if controls.consume(tagNum, r) {
+				return "", invalidStringControl(tagNum)
 			}
 			runes = append(runes, r)
 			offset += 2
@@ -1344,6 +1500,7 @@ func DecodeStringValueTag(tagNum int, value []byte) (string, error) {
 			return "", fmt.Errorf("%w: UniversalString content length %d is not divisible by 4", ErrInvalidValue, len(value))
 		}
 		runes := make([]rune, 0, len(value)/4)
+		var controls stringControlState
 		for offset := 0; offset < len(value); {
 			if len(value)-offset < 4 {
 				return "", ErrTruncated
@@ -1353,8 +1510,11 @@ func DecodeStringValueTag(tagNum int, value []byte) (string, error) {
 				return "", fmt.Errorf("%w: UniversalString code point exceeds Unicode range", ErrInvalidValue)
 			}
 			r := rune(codePoint)
-			if !utf8.ValidRune(r) {
+			if !validUCSCharacter(r) {
 				return "", fmt.Errorf("%w: UniversalString contains invalid code point U+%04X", ErrInvalidValue, r)
+			}
+			if controls.consume(tagNum, r) {
+				return "", invalidStringControl(tagNum)
 			}
 			runes = append(runes, r)
 			offset += 4
@@ -1413,6 +1573,22 @@ func DecodeImplicitGeneralizedTimeValue(constructed bool, value []byte, options 
 	return parseGeneralizedTime(decoded)
 }
 
+func checkRealDecimalDigits(value []byte, limit int) error {
+	if limit <= 0 || len(value) == 0 || value[0]&0xc0 != 0 {
+		return nil
+	}
+	digits := 0
+	for _, character := range value[1:] {
+		if character >= '0' && character <= '9' {
+			if digits == limit {
+				return fmt.Errorf("%w: REAL decimal digit limit %d exceeded", ErrResourceLimit, limit)
+			}
+			digits++
+		}
+	}
+	return nil
+}
+
 // DecodeRealValue decodes X.690 (02/2021), clause 8.5 REAL contents octets.
 func DecodeRealValue(value []byte, options ...DecodeOption) (runtime.Real, error) {
 	config, err := decodeOptions(options)
@@ -1422,16 +1598,8 @@ func DecodeRealValue(value []byte, options ...DecodeOption) (runtime.Real, error
 	// X.690 (02/2021) §8.5.8 permits arbitrary decimal field lengths.
 	// Apply the caller's operational budget before copying the field or
 	// converting either the exponent or mantissa to a big.Int.
-	if limit := config.limits.MaxRealDecimalDigits; limit > 0 && len(value) != 0 && value[0]&0xc0 == 0 {
-		digits := 0
-		for _, character := range value[1:] {
-			if character >= '0' && character <= '9' {
-				if digits == limit {
-					return runtime.Real{}, fmt.Errorf("%w: REAL decimal digit limit %d exceeded", ErrResourceLimit, limit)
-				}
-				digits++
-			}
-		}
+	if err := checkRealDecimalDigits(value, config.limits.MaxRealDecimalDigits); err != nil {
+		return runtime.Real{}, err
 	}
 	decoded, err := decodeRealContents(value)
 	if err != nil {

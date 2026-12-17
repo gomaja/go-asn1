@@ -342,7 +342,7 @@ var AdditionalMeasurementTimingConfigurationListCodec func() AdditionalMeasureme
 
 // AdditionalMeasurementTimingConfigurationListComplete carries a complete AdditionalMeasurementTimingConfigurationList encoding, including observed terminal bits.
 // ITU-T X.691 (02/2021) 11.1.4 require new encodings to pad with zero bits.
-type AdditionalMeasurementTimingConfigurationListComplete = s10.AdditionalMeasurementTimingConfigurationListComplete
+type AdditionalMeasurementTimingConfigurationListComplete = s09.AdditionalMeasurementTimingConfigurationListComplete
 
 // AdditionalMeasurementTimingConfigurationListValueCodec is the concrete ValueCodec[AdditionalMeasurementTimingConfigurationList].
 type AdditionalMeasurementTimingConfigurationListValueCodec = s03.AdditionalMeasurementTimingConfigurationListValueCodec
@@ -2690,37 +2690,37 @@ var CellTrafficTraceCodec func() CellTrafficTraceValueCodec = s15.CellTrafficTra
 type CellTrafficTraceDescriptor = s15.CellTrafficTraceDescriptor
 
 // CellTrafficTraceEUTRANTraceIDIEBinding binds EUTRANTraceID to ProtocolIE-Field {{CellTrafficTraceIEs}} of TS 36.423 §9.3.8.
-type CellTrafficTraceEUTRANTraceIDIEBinding = s08.CellTrafficTraceEUTRANTraceIDIEBinding
+type CellTrafficTraceEUTRANTraceIDIEBinding = s07.CellTrafficTraceEUTRANTraceIDIEBinding
 
 // CellTrafficTraceIEContainer is ProtocolIE-Container {{CellTrafficTraceIEs}} of TS 36.423 §9.3.8: a list of CellTrafficTraceIEField values.
-type CellTrafficTraceIEContainer = s08.CellTrafficTraceIEContainer
+type CellTrafficTraceIEContainer = s07.CellTrafficTraceIEContainer
 
 // CellTrafficTraceIEField is ProtocolIE-Field {{CellTrafficTraceIEs}} of TS 36.423 §9.3.8: an information element field.
-type CellTrafficTraceIEField = s08.CellTrafficTraceIEField
-type CellTrafficTraceIETable = s08.CellTrafficTraceIETable
-type CellTrafficTraceIEValue = s08.CellTrafficTraceIEValue
+type CellTrafficTraceIEField = s07.CellTrafficTraceIEField
+type CellTrafficTraceIETable = s07.CellTrafficTraceIETable
+type CellTrafficTraceIEValue = s07.CellTrafficTraceIEValue
 
-var CellTrafficTraceIEs func() CellTrafficTraceIETable = s08.CellTrafficTraceIEs
+var CellTrafficTraceIEs func() CellTrafficTraceIETable = s07.CellTrafficTraceIEs
 
 // CellTrafficTraceInitiatingBinding is the concrete InitiatingBinding[CellTrafficTrace].
 type CellTrafficTraceInitiatingBinding = s15.CellTrafficTraceInitiatingBinding
 
 // CellTrafficTracePrivacyIndicatorIEBinding binds PrivacyIndicator to ProtocolIE-Field {{CellTrafficTraceIEs}} of TS 36.423 §9.3.8.
-type CellTrafficTracePrivacyIndicatorIEBinding = s08.CellTrafficTracePrivacyIndicatorIEBinding
+type CellTrafficTracePrivacyIndicatorIEBinding = s07.CellTrafficTracePrivacyIndicatorIEBinding
 
 var CellTrafficTraceProcedure func() CellTrafficTraceDescriptor = s15.CellTrafficTraceProcedure
 
 // CellTrafficTraceSgNBUEX2APIDIEBinding binds SgNBUEX2APID to ProtocolIE-Field {{CellTrafficTraceIEs}} of TS 36.423 §9.3.8.
-type CellTrafficTraceSgNBUEX2APIDIEBinding = s08.CellTrafficTraceSgNBUEX2APIDIEBinding
+type CellTrafficTraceSgNBUEX2APIDIEBinding = s07.CellTrafficTraceSgNBUEX2APIDIEBinding
 
 // CellTrafficTraceTraceCollectionEntityIPAddressIEBinding binds TraceCollectionEntityIPAddress to ProtocolIE-Field {{CellTrafficTraceIEs}} of TS 36.423 §9.3.8.
-type CellTrafficTraceTraceCollectionEntityIPAddressIEBinding = s08.CellTrafficTraceTraceCollectionEntityIPAddressIEBinding
+type CellTrafficTraceTraceCollectionEntityIPAddressIEBinding = s07.CellTrafficTraceTraceCollectionEntityIPAddressIEBinding
 
 // CellTrafficTraceUEX2APIDExtensionIEBinding binds UEX2APIDExtension to ProtocolIE-Field {{CellTrafficTraceIEs}} of TS 36.423 §9.3.8.
-type CellTrafficTraceUEX2APIDExtensionIEBinding = s08.CellTrafficTraceUEX2APIDExtensionIEBinding
+type CellTrafficTraceUEX2APIDExtensionIEBinding = s07.CellTrafficTraceUEX2APIDExtensionIEBinding
 
 // CellTrafficTraceUEX2APIDIEBinding binds UEX2APID to ProtocolIE-Field {{CellTrafficTraceIEs}} of TS 36.423 §9.3.8.
-type CellTrafficTraceUEX2APIDIEBinding = s08.CellTrafficTraceUEX2APIDIEBinding
+type CellTrafficTraceUEX2APIDIEBinding = s07.CellTrafficTraceUEX2APIDIEBinding
 
 // CellTrafficTraceValueCodec is the concrete ValueCodec[CellTrafficTrace].
 type CellTrafficTraceValueCodec = s15.CellTrafficTraceValueCodec
@@ -2791,9 +2791,9 @@ type CoMPHypothesisSetItemAPERValue = s02.CoMPHypothesisSetItemAPERValue
 // CoMPHypothesisSetItemCodec binds the complete source value type.
 var CoMPHypothesisSetItemCodec func() CoMPHypothesisSetItemValueCodec = s02.CoMPHypothesisSetItemCodec
 
-type CoMPHypothesisSetItemExtIETable = s04.CoMPHypothesisSetItemExtIETable
+type CoMPHypothesisSetItemExtIETable = s03.CoMPHypothesisSetItemExtIETable
 
-var CoMPHypothesisSetItemExtIEs func() CoMPHypothesisSetItemExtIETable = s04.CoMPHypothesisSetItemExtIEs
+var CoMPHypothesisSetItemExtIEs func() CoMPHypothesisSetItemExtIETable = s03.CoMPHypothesisSetItemExtIEs
 
 // CoMPHypothesisSetItemExtIEsExtContainer is ProtocolExtensionContainer {{CoMPHypothesisSetItem-ExtIEs}} of TS 36.423 §9.3.8: a list of CoMPHypothesisSetItemExtIEsExtField values.
 type CoMPHypothesisSetItemExtIEsExtContainer = s01.CoMPHypothesisSetItemExtIEsExtContainer
@@ -2817,9 +2817,9 @@ type CoMPInformationAPERValue = s04.CoMPInformationAPERValue
 // CoMPInformationCodec binds the complete APER value type.
 var CoMPInformationCodec func() CoMPInformationValueCodec = s08.CoMPInformationCodec
 
-type CoMPInformationExtIETable = s04.CoMPInformationExtIETable
+type CoMPInformationExtIETable = s03.CoMPInformationExtIETable
 
-var CoMPInformationExtIEs func() CoMPInformationExtIETable = s04.CoMPInformationExtIEs
+var CoMPInformationExtIEs func() CoMPInformationExtIETable = s03.CoMPInformationExtIEs
 
 // CoMPInformationExtIEsExtContainer is ProtocolExtensionContainer {{CoMPInformation-ExtIEs}} of TS 36.423 §9.3.8: a list of CoMPInformationExtIEsExtField values.
 type CoMPInformationExtIEsExtContainer = s01.CoMPInformationExtIEsExtContainer
@@ -2827,10 +2827,10 @@ type CoMPInformationExtIEsExtContainer = s01.CoMPInformationExtIEsExtContainer
 // CoMPInformationExtIEsExtField is ProtocolExtensionField {{CoMPInformation-ExtIEs}} of TS 36.423 §9.3.8: an extension field.
 type CoMPInformationExtIEsExtField = s01.CoMPInformationExtIEsExtField
 type CoMPInformationExtIEsValue = s01.CoMPInformationExtIEsValue
-type CoMPInformationItem = s04.CoMPInformationItem
+type CoMPInformationItem = s03.CoMPInformationItem
 
 // CoMPInformationItemAPERValue is the concrete APERValue[CoMPInformationItem].
-type CoMPInformationItemAPERValue = s04.CoMPInformationItemAPERValue
+type CoMPInformationItemAPERValue = s03.CoMPInformationItemAPERValue
 
 // CoMPInformationItemCodec binds the complete source value type.
 var CoMPInformationItemCodec func() CoMPInformationItemValueCodec = s10.CoMPInformationItemCodec
@@ -2850,9 +2850,9 @@ var CoMPInformationItemElemCodec func() CoMPInformationItemElemValueCodec = s03.
 
 // CoMPInformationItemElemValueCodec is the concrete ValueCodec[CoMPInformationItemElem].
 type CoMPInformationItemElemValueCodec = s03.CoMPInformationItemElemValueCodec
-type CoMPInformationItemExtIETable = s04.CoMPInformationItemExtIETable
+type CoMPInformationItemExtIETable = s03.CoMPInformationItemExtIETable
 
-var CoMPInformationItemExtIEs func() CoMPInformationItemExtIETable = s04.CoMPInformationItemExtIEs
+var CoMPInformationItemExtIEs func() CoMPInformationItemExtIETable = s03.CoMPInformationItemExtIEs
 
 // CoMPInformationItemExtIEsExtContainer is ProtocolExtensionContainer {{CoMPInformationItem-ExtIEs}} of TS 36.423 §9.3.8: a list of CoMPInformationItemExtIEsExtField values.
 type CoMPInformationItemExtIEsExtContainer = s01.CoMPInformationItemExtIEsExtContainer
@@ -2862,11 +2862,11 @@ type CoMPInformationItemExtIEsExtField = s01.CoMPInformationItemExtIEsExtField
 type CoMPInformationItemExtIEsValue = s01.CoMPInformationItemExtIEsValue
 
 // CoMPInformationItemValueCodec is the concrete ValueCodec[CoMPInformationItem].
-type CoMPInformationItemValueCodec = s04.CoMPInformationItemValueCodec
-type CoMPInformationStartTime = s04.CoMPInformationStartTime
+type CoMPInformationItemValueCodec = s03.CoMPInformationItemValueCodec
+type CoMPInformationStartTime = s03.CoMPInformationStartTime
 
 // CoMPInformationStartTimeAPERValue is the concrete APERValue[CoMPInformationStartTime].
-type CoMPInformationStartTimeAPERValue = s04.CoMPInformationStartTimeAPERValue
+type CoMPInformationStartTimeAPERValue = s03.CoMPInformationStartTimeAPERValue
 
 // CoMPInformationStartTimeCodec binds the complete source value type.
 var CoMPInformationStartTimeCodec func() CoMPInformationStartTimeValueCodec = s10.CoMPInformationStartTimeCodec
@@ -2898,7 +2898,7 @@ type CoMPInformationStartTimeExtIEsExtField = s01.CoMPInformationStartTimeExtIEs
 type CoMPInformationStartTimeExtIEsValue = s01.CoMPInformationStartTimeExtIEsValue
 
 // CoMPInformationStartTimeValueCodec is the concrete ValueCodec[CoMPInformationStartTime].
-type CoMPInformationStartTimeValueCodec = s04.CoMPInformationStartTimeValueCodec
+type CoMPInformationStartTimeValueCodec = s03.CoMPInformationStartTimeValueCodec
 
 // CoMPInformationValueCodec is the concrete ValueCodec[CoMPInformation].
 type CoMPInformationValueCodec = s04.CoMPInformationValueCodec
@@ -5801,7 +5801,7 @@ var ERABsAdmittedToBeReleasedModAckListCodec func() ERABsAdmittedToBeReleasedMod
 
 // ERABsAdmittedToBeReleasedModAckListComplete carries a complete ERABsAdmittedToBeReleasedModAckList encoding, including observed terminal bits.
 // ITU-T X.691 (02/2021) 11.1.4 require new encodings to pad with zero bits.
-type ERABsAdmittedToBeReleasedModAckListComplete = s11.ERABsAdmittedToBeReleasedModAckListComplete
+type ERABsAdmittedToBeReleasedModAckListComplete = s10.ERABsAdmittedToBeReleasedModAckListComplete
 
 // ERABsAdmittedToBeReleasedModAckListValueCodec is the concrete ValueCodec[ERABsAdmittedToBeReleasedModAckList].
 type ERABsAdmittedToBeReleasedModAckListValueCodec = s05.ERABsAdmittedToBeReleasedModAckListValueCodec
@@ -7476,10 +7476,10 @@ type ERABsToBeReleasedSgNBChaConfItem = s09.ERABsToBeReleasedSgNBChaConfItem
 type ERABsToBeReleasedSgNBChaConfItemAPERValue = s09.ERABsToBeReleasedSgNBChaConfItemAPERValue
 
 // ERABsToBeReleasedSgNBChaConfItemCodec binds the complete APER value type.
-var ERABsToBeReleasedSgNBChaConfItemCodec func() ERABsToBeReleasedSgNBChaConfItemValueCodec = s10.ERABsToBeReleasedSgNBChaConfItemCodec
+var ERABsToBeReleasedSgNBChaConfItemCodec func() ERABsToBeReleasedSgNBChaConfItemValueCodec = s09.ERABsToBeReleasedSgNBChaConfItemCodec
 
 // ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding binds ERABsToBeReleasedSgNBChaConfItem to ProtocolIE-Field {{E-RABs-ToBeReleased-SgNBChaConf-ItemIEs}} of TS 36.423 §9.3.8.
-type ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding = s10.ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding
+type ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding = s09.ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding
 type ERABsToBeReleasedSgNBChaConfItemExtIETable = s04.ERABsToBeReleasedSgNBChaConfItemExtIETable
 
 var ERABsToBeReleasedSgNBChaConfItemExtIEs func() ERABsToBeReleasedSgNBChaConfItemExtIETable = s04.ERABsToBeReleasedSgNBChaConfItemExtIEs
@@ -7492,17 +7492,17 @@ type ERABsToBeReleasedSgNBChaConfItemExtIEsExtField = s01.ERABsToBeReleasedSgNBC
 type ERABsToBeReleasedSgNBChaConfItemExtIEsValue = s01.ERABsToBeReleasedSgNBChaConfItemExtIEsValue
 
 // ERABsToBeReleasedSgNBChaConfItemIEContainer is ProtocolIE-Container {{E-RABs-ToBeReleased-SgNBChaConf-ItemIEs}} of TS 36.423 §9.3.8: a list of ERABsToBeReleasedSgNBChaConfItemIEField values.
-type ERABsToBeReleasedSgNBChaConfItemIEContainer = s10.ERABsToBeReleasedSgNBChaConfItemIEContainer
+type ERABsToBeReleasedSgNBChaConfItemIEContainer = s09.ERABsToBeReleasedSgNBChaConfItemIEContainer
 
 // ERABsToBeReleasedSgNBChaConfItemIEField is ProtocolIE-Field {{E-RABs-ToBeReleased-SgNBChaConf-ItemIEs}} of TS 36.423 §9.3.8: an information element field.
-type ERABsToBeReleasedSgNBChaConfItemIEField = s10.ERABsToBeReleasedSgNBChaConfItemIEField
-type ERABsToBeReleasedSgNBChaConfItemIETable = s10.ERABsToBeReleasedSgNBChaConfItemIETable
-type ERABsToBeReleasedSgNBChaConfItemIEValue = s10.ERABsToBeReleasedSgNBChaConfItemIEValue
+type ERABsToBeReleasedSgNBChaConfItemIEField = s09.ERABsToBeReleasedSgNBChaConfItemIEField
+type ERABsToBeReleasedSgNBChaConfItemIETable = s09.ERABsToBeReleasedSgNBChaConfItemIETable
+type ERABsToBeReleasedSgNBChaConfItemIEValue = s09.ERABsToBeReleasedSgNBChaConfItemIEValue
 
 // ERABsToBeReleasedSgNBChaConfItemIEValueProtocolIESingleContainer is ProtocolIE-Single-Container {{E-RABs-ToBeReleased-SgNBChaConf-ItemIEs}} of TS 36.423 §9.3.8: one information element field.
-type ERABsToBeReleasedSgNBChaConfItemIEValueProtocolIESingleContainer = s10.ERABsToBeReleasedSgNBChaConfItemIEValueProtocolIESingleContainer
+type ERABsToBeReleasedSgNBChaConfItemIEValueProtocolIESingleContainer = s09.ERABsToBeReleasedSgNBChaConfItemIEValueProtocolIESingleContainer
 
-var ERABsToBeReleasedSgNBChaConfItemIEs func() ERABsToBeReleasedSgNBChaConfItemIETable = s10.ERABsToBeReleasedSgNBChaConfItemIEs
+var ERABsToBeReleasedSgNBChaConfItemIEs func() ERABsToBeReleasedSgNBChaConfItemIETable = s09.ERABsToBeReleasedSgNBChaConfItemIEs
 
 // ERABsToBeReleasedSgNBChaConfItemResourceConfiguration represents the ASN.1 CHOICE type E-RABs-ToBeReleased-SgNBChaConf-Item-resource-configuration.
 type ERABsToBeReleasedSgNBChaConfItemResourceConfiguration = s09.ERABsToBeReleasedSgNBChaConfItemResourceConfiguration
@@ -7573,10 +7573,10 @@ type ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentValueCodec = s09.ERABsToBeRe
 
 // ERABsToBeReleasedSgNBChaConfItemValueCodec is the concrete ValueCodec[ERABsToBeReleasedSgNBChaConfItem].
 type ERABsToBeReleasedSgNBChaConfItemValueCodec = s09.ERABsToBeReleasedSgNBChaConfItemValueCodec
-type ERABsToBeReleasedSgNBChaConfList = s10.ERABsToBeReleasedSgNBChaConfList
+type ERABsToBeReleasedSgNBChaConfList = s09.ERABsToBeReleasedSgNBChaConfList
 
 // ERABsToBeReleasedSgNBChaConfListAPERValue is the concrete APERValue[ERABsToBeReleasedSgNBChaConfList].
-type ERABsToBeReleasedSgNBChaConfListAPERValue = s10.ERABsToBeReleasedSgNBChaConfListAPERValue
+type ERABsToBeReleasedSgNBChaConfListAPERValue = s09.ERABsToBeReleasedSgNBChaConfListAPERValue
 
 // ERABsToBeReleasedSgNBChaConfListCodec binds the complete APER value type.
 var ERABsToBeReleasedSgNBChaConfListCodec func() ERABsToBeReleasedSgNBChaConfListValueCodec = s11.ERABsToBeReleasedSgNBChaConfListCodec
@@ -7586,7 +7586,7 @@ var ERABsToBeReleasedSgNBChaConfListCodec func() ERABsToBeReleasedSgNBChaConfLis
 type ERABsToBeReleasedSgNBChaConfListComplete = s11.ERABsToBeReleasedSgNBChaConfListComplete
 
 // ERABsToBeReleasedSgNBChaConfListValueCodec is the concrete ValueCodec[ERABsToBeReleasedSgNBChaConfList].
-type ERABsToBeReleasedSgNBChaConfListValueCodec = s10.ERABsToBeReleasedSgNBChaConfListValueCodec
+type ERABsToBeReleasedSgNBChaConfListValueCodec = s09.ERABsToBeReleasedSgNBChaConfListValueCodec
 type ERABsToBeReleasedSgNBModAckItemExtIETable = s04.ERABsToBeReleasedSgNBModAckItemExtIETable
 
 var ERABsToBeReleasedSgNBModAckItemExtIEs func() ERABsToBeReleasedSgNBModAckItemExtIETable = s04.ERABsToBeReleasedSgNBModAckItemExtIEs
@@ -8289,7 +8289,7 @@ type EUTRANTraceID = s00.EUTRANTraceID
 type EUTRANTraceIDAPERValue = s00.EUTRANTraceIDAPERValue
 
 // EUTRANTraceIDCodec binds the complete APER value type.
-var EUTRANTraceIDCodec func() EUTRANTraceIDValueCodec = s08.EUTRANTraceIDCodec
+var EUTRANTraceIDCodec func() EUTRANTraceIDValueCodec = s07.EUTRANTraceIDCodec
 
 // EUTRANTraceIDValueCodec is the concrete ValueCodec[EUTRANTraceID].
 type EUTRANTraceIDValueCodec = s00.EUTRANTraceIDValueCodec
@@ -8471,19 +8471,19 @@ type EnGNBEUTRANRCellResourceCoordinationReqListofNRCellsinNRCoordinationReqIEBi
 
 // EnGNBEUTRANRCellResourceCoordinationReqSpectrumSharingGroupIDIEBinding binds SpectrumSharingGroupID to ProtocolIE-Field {{En-gNB-EUTRA-NRCellResourceCoordinationReqIEs}} of TS 36.423 §9.3.8.
 type EnGNBEUTRANRCellResourceCoordinationReqSpectrumSharingGroupIDIEBinding = s11.EnGNBEUTRANRCellResourceCoordinationReqSpectrumSharingGroupIDIEBinding
-type EnGNBServedCellsExtIETable = s13.EnGNBServedCellsExtIETable
+type EnGNBServedCellsExtIETable = s12.EnGNBServedCellsExtIETable
 
-var EnGNBServedCellsExtIEs func() EnGNBServedCellsExtIETable = s13.EnGNBServedCellsExtIEs
+var EnGNBServedCellsExtIEs func() EnGNBServedCellsExtIETable = s12.EnGNBServedCellsExtIEs
 
 // EnGNBServedCellsExtIEsExtContainer is ProtocolExtensionContainer {{En-gNBServedCells-ExtIEs}} of TS 36.423 §9.3.8: a list of EnGNBServedCellsExtIEsExtField values.
-type EnGNBServedCellsExtIEsExtContainer = s13.EnGNBServedCellsExtIEsExtContainer
+type EnGNBServedCellsExtIEsExtContainer = s12.EnGNBServedCellsExtIEsExtContainer
 
 // EnGNBServedCellsExtIEsExtField is ProtocolExtensionField {{En-gNBServedCells-ExtIEs}} of TS 36.423 §9.3.8: an extension field.
-type EnGNBServedCellsExtIEsExtField = s13.EnGNBServedCellsExtIEsExtField
+type EnGNBServedCellsExtIEsExtField = s12.EnGNBServedCellsExtIEsExtField
 
 // EnGNBServedCellsExtIEsServedCellSpecificInfoReqNRExtBinding binds ServedCellSpecificInfoReqNR to ProtocolExtensionField {{En-gNBServedCells-ExtIEs}} of TS 36.423 §9.3.8.
-type EnGNBServedCellsExtIEsServedCellSpecificInfoReqNRExtBinding = s13.EnGNBServedCellsExtIEsServedCellSpecificInfoReqNRExtBinding
-type EnGNBServedCellsExtIEsValue = s13.EnGNBServedCellsExtIEsValue
+type EnGNBServedCellsExtIEsServedCellSpecificInfoReqNRExtBinding = s12.EnGNBServedCellsExtIEsServedCellSpecificInfoReqNRExtBinding
+type EnGNBServedCellsExtIEsValue = s12.EnGNBServedCellsExtIEsValue
 type EncodePayload[T any] = s00.EncodePayload[T]
 
 // EncryptionAlgorithms represents the ASN.1 type EncryptionAlgorithms (BIT_STRING).
@@ -9458,10 +9458,10 @@ type GlobalENBIDExtIEsValue = s01.GlobalENBIDExtIEsValue
 type GlobalENBIDValueCodec = s02.GlobalENBIDValueCodec
 
 // GlobalGNBID represents the ASN.1 type GlobalGNB-ID (SEQUENCE).
-type GlobalGNBID = s03.GlobalGNBID
+type GlobalGNBID = s02.GlobalGNBID
 
 // GlobalGNBIDAPERValue is the concrete APERValue[GlobalGNBID].
-type GlobalGNBIDAPERValue = s03.GlobalGNBIDAPERValue
+type GlobalGNBIDAPERValue = s02.GlobalGNBIDAPERValue
 
 // GlobalGNBIDCodec binds the complete APER value type.
 var GlobalGNBIDCodec func() GlobalGNBIDValueCodec = s07.GlobalGNBIDCodec
@@ -9478,7 +9478,7 @@ type GlobalGNBIDExtIEsExtField = s01.GlobalGNBIDExtIEsExtField
 type GlobalGNBIDExtIEsValue = s01.GlobalGNBIDExtIEsValue
 
 // GlobalGNBIDValueCodec is the concrete ValueCodec[GlobalGNBID].
-type GlobalGNBIDValueCodec = s03.GlobalGNBIDValueCodec
+type GlobalGNBIDValueCodec = s02.GlobalGNBIDValueCodec
 
 // GlobalRANNODEID represents the ASN.1 CHOICE type Global-RAN-NODE-ID.
 type GlobalRANNODEID = s03.GlobalRANNODEID
@@ -11660,7 +11660,7 @@ type IntendedTDDDLULConfigurationNR = s00.IntendedTDDDLULConfigurationNR
 type IntendedTDDDLULConfigurationNRAPERValue = s00.IntendedTDDDLULConfigurationNRAPERValue
 
 // IntendedTDDDLULConfigurationNRCodec binds the complete APER value type.
-var IntendedTDDDLULConfigurationNRCodec func() IntendedTDDDLULConfigurationNRValueCodec = s12.IntendedTDDDLULConfigurationNRCodec
+var IntendedTDDDLULConfigurationNRCodec func() IntendedTDDDLULConfigurationNRValueCodec = s11.IntendedTDDDLULConfigurationNRCodec
 
 // IntendedTDDDLULConfigurationNRValueCodec is the concrete ValueCodec[IntendedTDDDLULConfigurationNR].
 type IntendedTDDDLULConfigurationNRValueCodec = s00.IntendedTDDDLULConfigurationNRValueCodec
@@ -12345,10 +12345,10 @@ const M5periodMs5120 = s00.M5periodMs5120
 type M5periodValueCodec = s00.M5periodValueCodec
 
 // M6Configuration represents the ASN.1 type M6Configuration (SEQUENCE).
-type M6Configuration = s05.M6Configuration
+type M6Configuration = s04.M6Configuration
 
 // M6ConfigurationAPERValue is the concrete APERValue[M6Configuration].
-type M6ConfigurationAPERValue = s05.M6ConfigurationAPERValue
+type M6ConfigurationAPERValue = s04.M6ConfigurationAPERValue
 
 // M6ConfigurationCodec binds the complete APER value type.
 var M6ConfigurationCodec func() M6ConfigurationValueCodec = s11.M6ConfigurationCodec
@@ -12368,7 +12368,7 @@ type M6ConfigurationExtIEsM6ReportAmountMDTExtBinding = s04.M6ConfigurationExtIE
 type M6ConfigurationExtIEsValue = s04.M6ConfigurationExtIEsValue
 
 // M6ConfigurationValueCodec is the concrete ValueCodec[M6Configuration].
-type M6ConfigurationValueCodec = s05.M6ConfigurationValueCodec
+type M6ConfigurationValueCodec = s04.M6ConfigurationValueCodec
 
 // M6ReportAmountMDT represents the ASN.1 ENUMERATED type M6ReportAmountMDT.
 type M6ReportAmountMDT = s00.M6ReportAmountMDT
@@ -12747,7 +12747,7 @@ var MarshalAPERActivatedNRCellList func(v ActivatedNRCellListComplete, options .
 var MarshalAPERAdditionalListofForwardingGTPTunnelEndpoint func(v AdditionalListofForwardingGTPTunnelEndpointComplete, options ...aper.EncodeOption) ([]byte, error) = s09.MarshalAPERAdditionalListofForwardingGTPTunnelEndpoint
 
 // MarshalAPERAdditionalMeasurementTimingConfigurationList encodes a complete named list.
-var MarshalAPERAdditionalMeasurementTimingConfigurationList func(v AdditionalMeasurementTimingConfigurationListComplete, options ...aper.EncodeOption) ([]byte, error) = s10.MarshalAPERAdditionalMeasurementTimingConfigurationList
+var MarshalAPERAdditionalMeasurementTimingConfigurationList func(v AdditionalMeasurementTimingConfigurationListComplete, options ...aper.EncodeOption) ([]byte, error) = s09.MarshalAPERAdditionalMeasurementTimingConfigurationList
 
 // MarshalAPERAdditionalPLMNsItem encodes a complete named list.
 var MarshalAPERAdditionalPLMNsItem func(v AdditionalPLMNsItemComplete, options ...aper.EncodeOption) ([]byte, error) = s10.MarshalAPERAdditionalPLMNsItem
@@ -12888,7 +12888,7 @@ var MarshalAPERERABsAdmittedToBeModifiedSgNBModAckList func(v ERABsAdmittedToBeM
 var MarshalAPERERABsAdmittedToBeModifiedSgNBModConfList func(v ERABsAdmittedToBeModifiedSgNBModConfListComplete, options ...aper.EncodeOption) ([]byte, error) = s10.MarshalAPERERABsAdmittedToBeModifiedSgNBModConfList
 
 // MarshalAPERERABsAdmittedToBeReleasedModAckList encodes a complete named list.
-var MarshalAPERERABsAdmittedToBeReleasedModAckList func(v ERABsAdmittedToBeReleasedModAckListComplete, options ...aper.EncodeOption) ([]byte, error) = s11.MarshalAPERERABsAdmittedToBeReleasedModAckList
+var MarshalAPERERABsAdmittedToBeReleasedModAckList func(v ERABsAdmittedToBeReleasedModAckListComplete, options ...aper.EncodeOption) ([]byte, error) = s10.MarshalAPERERABsAdmittedToBeReleasedModAckList
 
 // MarshalAPERERABsAdmittedToBeReleasedSgNBModAckList encodes a complete named list.
 var MarshalAPERERABsAdmittedToBeReleasedSgNBModAckList func(v ERABsAdmittedToBeReleasedSgNBModAckListComplete, options ...aper.EncodeOption) ([]byte, error) = s11.MarshalAPERERABsAdmittedToBeReleasedSgNBModAckList
@@ -13481,9 +13481,9 @@ type MeNBinitiatedSgNBModificationPreparationDescriptor = s15.MeNBinitiatedSgNBM
 
 var MeNBinitiatedSgNBModificationPreparationProcedure func() MeNBinitiatedSgNBModificationPreparationDescriptor = s15.MeNBinitiatedSgNBModificationPreparationProcedure
 
-type MeNBinitiatedSgNBReleaseDescriptor = s16.MeNBinitiatedSgNBReleaseDescriptor
+type MeNBinitiatedSgNBReleaseDescriptor = s15.MeNBinitiatedSgNBReleaseDescriptor
 
-var MeNBinitiatedSgNBReleaseProcedure func() MeNBinitiatedSgNBReleaseDescriptor = s16.MeNBinitiatedSgNBReleaseProcedure
+var MeNBinitiatedSgNBReleaseProcedure func() MeNBinitiatedSgNBReleaseDescriptor = s15.MeNBinitiatedSgNBReleaseProcedure
 
 // MeNBtoSeNBContainer represents the ASN.1 type MeNBtoSeNBContainer (OCTET_STRING).
 type MeNBtoSeNBContainer = s00.MeNBtoSeNBContainer
@@ -14293,7 +14293,7 @@ type NRNeighbourInformation = s12.NRNeighbourInformation
 type NRNeighbourInformationAPERValue = s12.NRNeighbourInformationAPERValue
 
 // NRNeighbourInformationCodec binds the complete APER value type.
-var NRNeighbourInformationCodec func() NRNeighbourInformationValueCodec = s13.NRNeighbourInformationCodec
+var NRNeighbourInformationCodec func() NRNeighbourInformationValueCodec = s12.NRNeighbourInformationCodec
 
 // NRNeighbourInformationComplete carries a complete NRNeighbourInformation encoding, including observed terminal bits.
 // ITU-T X.691 (02/2021) 11.1.4 require new encodings to pad with zero bits.
@@ -15029,10 +15029,10 @@ var NewERABsToBeReleasedRelReqItemSplitBearer func(v ERABsToBeReleasedRelReqItem
 var NewERABsToBeReleasedRelReqItemUnknownExtension func(index uint64, contents []byte, options ...aper.BuildOption) (ERABsToBeReleasedRelReqItem, error) = s06.NewERABsToBeReleasedRelReqItemUnknownExtension
 
 // NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent constructs a checked complete value.
-var NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent func(v ERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresent, options ...aper.BuildOption) (ERABsToBeReleasedSgNBChaConfItemResourceConfiguration, error) = s10.NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent
+var NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent func(v ERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresent, options ...aper.BuildOption) (ERABsToBeReleasedSgNBChaConfItemResourceConfiguration, error) = s09.NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent
 
 // NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent constructs a checked complete value.
-var NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent func(v ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresent, options ...aper.BuildOption) (ERABsToBeReleasedSgNBChaConfItemResourceConfiguration, error) = s10.NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent
+var NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent func(v ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresent, options ...aper.BuildOption) (ERABsToBeReleasedSgNBChaConfItemResourceConfiguration, error) = s09.NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent
 
 // NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationUnknownExtension builds a checked, owned unknown CHOICE alternative.
 var NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationUnknownExtension func(index uint64, contents []byte, options ...aper.BuildOption) (ERABsToBeReleasedSgNBChaConfItemResourceConfiguration, error) = s09.NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationUnknownExtension
@@ -15342,9 +15342,9 @@ var NewSgNBModificationRequired func(fields SgNBModificationRequiredIEContainer,
 var NewSgNBReconfigurationComplete func(fields SgNBReconfigurationCompleteIEContainer, options ...aper.BuildOption) (SgNBReconfigurationComplete, error) = s15.NewSgNBReconfigurationComplete
 var NewSgNBReleaseConfirm func(fields SgNBReleaseConfirmIEContainer, options ...aper.BuildOption) (SgNBReleaseConfirm, error) = s15.NewSgNBReleaseConfirm
 var NewSgNBReleaseRequest func(fields SgNBReleaseRequestIEContainer, options ...aper.BuildOption) (SgNBReleaseRequest, error) = s15.NewSgNBReleaseRequest
-var NewSgNBReleaseRequestAcknowledge func(fields SgNBReleaseRequestAcknowledgeIEContainer, options ...aper.BuildOption) (SgNBReleaseRequestAcknowledge, error) = s16.NewSgNBReleaseRequestAcknowledge
+var NewSgNBReleaseRequestAcknowledge func(fields SgNBReleaseRequestAcknowledgeIEContainer, options ...aper.BuildOption) (SgNBReleaseRequestAcknowledge, error) = s15.NewSgNBReleaseRequestAcknowledge
 var NewSgNBReleaseRequestReject func(fields SgNBReleaseRequestRejectIEContainer, options ...aper.BuildOption) (SgNBReleaseRequestReject, error) = s10.NewSgNBReleaseRequestReject
-var NewSgNBReleaseRequired func(fields SgNBReleaseRequiredIEContainer, options ...aper.BuildOption) (SgNBReleaseRequired, error) = s16.NewSgNBReleaseRequired
+var NewSgNBReleaseRequired func(fields SgNBReleaseRequiredIEContainer, options ...aper.BuildOption) (SgNBReleaseRequired, error) = s15.NewSgNBReleaseRequired
 
 // NewSharedResourceTypeULOnlySharing constructs a checked complete value.
 var NewSharedResourceTypeULOnlySharing func(v ULOnlySharing, options ...aper.BuildOption) (SharedResourceType, error) = s08.NewSharedResourceTypeULOnlySharing
@@ -16043,7 +16043,7 @@ type PrivacyIndicator = s00.PrivacyIndicator
 type PrivacyIndicatorAPERValue = s00.PrivacyIndicatorAPERValue
 
 // PrivacyIndicatorCodec binds the complete APER value type.
-var PrivacyIndicatorCodec func() PrivacyIndicatorValueCodec = s08.PrivacyIndicatorCodec
+var PrivacyIndicatorCodec func() PrivacyIndicatorValueCodec = s07.PrivacyIndicatorCodec
 
 const PrivacyIndicatorImmediateMDT = s00.PrivacyIndicatorImmediateMDT
 const PrivacyIndicatorLoggedMDT = s00.PrivacyIndicatorLoggedMDT
@@ -18360,22 +18360,22 @@ type SULInformationAPERValue = s12.SULInformationAPERValue
 // SULInformationCodec binds the complete source value type.
 var SULInformationCodec func() SULInformationValueCodec = s12.SULInformationCodec
 
-type SULInformationExtIETable = s12.SULInformationExtIETable
+type SULInformationExtIETable = s11.SULInformationExtIETable
 
-var SULInformationExtIEs func() SULInformationExtIETable = s12.SULInformationExtIEs
+var SULInformationExtIEs func() SULInformationExtIETable = s11.SULInformationExtIEs
 
 // SULInformationExtIEsExtContainer is ProtocolExtensionContainer {{SULInformation-ExtIEs}} of TS 36.423 §9.3.8: a list of SULInformationExtIEsExtField values.
-type SULInformationExtIEsExtContainer = s12.SULInformationExtIEsExtContainer
+type SULInformationExtIEsExtContainer = s11.SULInformationExtIEsExtContainer
 
 // SULInformationExtIEsExtField is ProtocolExtensionField {{SULInformation-ExtIEs}} of TS 36.423 §9.3.8: an extension field.
-type SULInformationExtIEsExtField = s12.SULInformationExtIEsExtField
+type SULInformationExtIEsExtField = s11.SULInformationExtIEsExtField
 
 // SULInformationExtIEsFrequencyShift7p5khzExtBinding binds FrequencyShift7p5khz to ProtocolExtensionField {{SULInformation-ExtIEs}} of TS 36.423 §9.3.8.
-type SULInformationExtIEsFrequencyShift7p5khzExtBinding = s12.SULInformationExtIEsFrequencyShift7p5khzExtBinding
+type SULInformationExtIEsFrequencyShift7p5khzExtBinding = s11.SULInformationExtIEsFrequencyShift7p5khzExtBinding
 
 // SULInformationExtIEsNRCarrierListExtBinding binds NRCarrierList to ProtocolExtensionField {{SULInformation-ExtIEs}} of TS 36.423 §9.3.8.
-type SULInformationExtIEsNRCarrierListExtBinding = s12.SULInformationExtIEsNRCarrierListExtBinding
-type SULInformationExtIEsValue = s12.SULInformationExtIEsValue
+type SULInformationExtIEsNRCarrierListExtBinding = s11.SULInformationExtIEsNRCarrierListExtBinding
+type SULInformationExtIEsValue = s11.SULInformationExtIEsValue
 
 // SULInformationValueCodec is the concrete ValueCodec[SULInformation].
 type SULInformationValueCodec = s12.SULInformationValueCodec
@@ -18684,41 +18684,41 @@ type SeNBModificationRequestAcknowledgeAPERValue = s14.SeNBModificationRequestAc
 var SeNBModificationRequestAcknowledgeCodec func() SeNBModificationRequestAcknowledgeValueCodec = s15.SeNBModificationRequestAcknowledgeCodec
 
 // SeNBModificationRequestAcknowledgeCriticalityDiagnosticsIEBinding binds CriticalityDiagnostics to ProtocolIE-Field {{SeNBModificationRequestAcknowledge-IEs}} of TS 36.423 §9.3.8.
-type SeNBModificationRequestAcknowledgeCriticalityDiagnosticsIEBinding = s11.SeNBModificationRequestAcknowledgeCriticalityDiagnosticsIEBinding
+type SeNBModificationRequestAcknowledgeCriticalityDiagnosticsIEBinding = s10.SeNBModificationRequestAcknowledgeCriticalityDiagnosticsIEBinding
 
 // SeNBModificationRequestAcknowledgeERABListIEBinding binds ERABList to ProtocolIE-Field {{SeNBModificationRequestAcknowledge-IEs}} of TS 36.423 §9.3.8.
-type SeNBModificationRequestAcknowledgeERABListIEBinding = s11.SeNBModificationRequestAcknowledgeERABListIEBinding
+type SeNBModificationRequestAcknowledgeERABListIEBinding = s10.SeNBModificationRequestAcknowledgeERABListIEBinding
 
 // SeNBModificationRequestAcknowledgeERABsAdmittedToBeAddedModAckListIEBinding binds ERABsAdmittedToBeAddedModAckList to ProtocolIE-Field {{SeNBModificationRequestAcknowledge-IEs}} of TS 36.423 §9.3.8.
-type SeNBModificationRequestAcknowledgeERABsAdmittedToBeAddedModAckListIEBinding = s11.SeNBModificationRequestAcknowledgeERABsAdmittedToBeAddedModAckListIEBinding
+type SeNBModificationRequestAcknowledgeERABsAdmittedToBeAddedModAckListIEBinding = s10.SeNBModificationRequestAcknowledgeERABsAdmittedToBeAddedModAckListIEBinding
 
 // SeNBModificationRequestAcknowledgeERABsAdmittedToBeModifiedModAckListIEBinding binds ERABsAdmittedToBeModifiedModAckList to ProtocolIE-Field {{SeNBModificationRequestAcknowledge-IEs}} of TS 36.423 §9.3.8.
-type SeNBModificationRequestAcknowledgeERABsAdmittedToBeModifiedModAckListIEBinding = s11.SeNBModificationRequestAcknowledgeERABsAdmittedToBeModifiedModAckListIEBinding
+type SeNBModificationRequestAcknowledgeERABsAdmittedToBeModifiedModAckListIEBinding = s10.SeNBModificationRequestAcknowledgeERABsAdmittedToBeModifiedModAckListIEBinding
 
 // SeNBModificationRequestAcknowledgeERABsAdmittedToBeReleasedModAckListIEBinding binds ERABsAdmittedToBeReleasedModAckList to ProtocolIE-Field {{SeNBModificationRequestAcknowledge-IEs}} of TS 36.423 §9.3.8.
-type SeNBModificationRequestAcknowledgeERABsAdmittedToBeReleasedModAckListIEBinding = s11.SeNBModificationRequestAcknowledgeERABsAdmittedToBeReleasedModAckListIEBinding
+type SeNBModificationRequestAcknowledgeERABsAdmittedToBeReleasedModAckListIEBinding = s10.SeNBModificationRequestAcknowledgeERABsAdmittedToBeReleasedModAckListIEBinding
 
 // SeNBModificationRequestAcknowledgeIEContainer is ProtocolIE-Container {{SeNBModificationRequestAcknowledge-IEs}} of TS 36.423 §9.3.8: a list of SeNBModificationRequestAcknowledgeIEField values.
-type SeNBModificationRequestAcknowledgeIEContainer = s11.SeNBModificationRequestAcknowledgeIEContainer
+type SeNBModificationRequestAcknowledgeIEContainer = s10.SeNBModificationRequestAcknowledgeIEContainer
 
 // SeNBModificationRequestAcknowledgeIEField is ProtocolIE-Field {{SeNBModificationRequestAcknowledge-IEs}} of TS 36.423 §9.3.8: an information element field.
-type SeNBModificationRequestAcknowledgeIEField = s11.SeNBModificationRequestAcknowledgeIEField
+type SeNBModificationRequestAcknowledgeIEField = s10.SeNBModificationRequestAcknowledgeIEField
 type SeNBModificationRequestAcknowledgeIETable = s11.SeNBModificationRequestAcknowledgeIETable
-type SeNBModificationRequestAcknowledgeIEValue = s11.SeNBModificationRequestAcknowledgeIEValue
+type SeNBModificationRequestAcknowledgeIEValue = s10.SeNBModificationRequestAcknowledgeIEValue
 
 var SeNBModificationRequestAcknowledgeIEs func() SeNBModificationRequestAcknowledgeIETable = s11.SeNBModificationRequestAcknowledgeIEs
 
 // SeNBModificationRequestAcknowledgeSeNBtoMeNBContainerIEBinding binds SeNBtoMeNBContainer to ProtocolIE-Field {{SeNBModificationRequestAcknowledge-IEs}} of TS 36.423 §9.3.8.
-type SeNBModificationRequestAcknowledgeSeNBtoMeNBContainerIEBinding = s11.SeNBModificationRequestAcknowledgeSeNBtoMeNBContainerIEBinding
+type SeNBModificationRequestAcknowledgeSeNBtoMeNBContainerIEBinding = s10.SeNBModificationRequestAcknowledgeSeNBtoMeNBContainerIEBinding
 
 // SeNBModificationRequestAcknowledgeSuccessfulBinding is the concrete SuccessfulBinding[SeNBModificationRequestAcknowledge].
 type SeNBModificationRequestAcknowledgeSuccessfulBinding = s14.SeNBModificationRequestAcknowledgeSuccessfulBinding
 
 // SeNBModificationRequestAcknowledgeUEX2APIDExtensionIEBinding binds UEX2APIDExtension to ProtocolIE-Field {{SeNBModificationRequestAcknowledge-IEs}} of TS 36.423 §9.3.8.
-type SeNBModificationRequestAcknowledgeUEX2APIDExtensionIEBinding = s11.SeNBModificationRequestAcknowledgeUEX2APIDExtensionIEBinding
+type SeNBModificationRequestAcknowledgeUEX2APIDExtensionIEBinding = s10.SeNBModificationRequestAcknowledgeUEX2APIDExtensionIEBinding
 
 // SeNBModificationRequestAcknowledgeUEX2APIDIEBinding binds UEX2APID to ProtocolIE-Field {{SeNBModificationRequestAcknowledge-IEs}} of TS 36.423 §9.3.8.
-type SeNBModificationRequestAcknowledgeUEX2APIDIEBinding = s11.SeNBModificationRequestAcknowledgeUEX2APIDIEBinding
+type SeNBModificationRequestAcknowledgeUEX2APIDIEBinding = s10.SeNBModificationRequestAcknowledgeUEX2APIDIEBinding
 
 // SeNBModificationRequestAcknowledgeValueCodec is the concrete ValueCodec[SeNBModificationRequestAcknowledge].
 type SeNBModificationRequestAcknowledgeValueCodec = s14.SeNBModificationRequestAcknowledgeValueCodec
@@ -19272,22 +19272,22 @@ var SensorNameConfigExtIEs func() SensorNameConfigExtIETable = s05.SensorNameCon
 
 // SensorNameConfigValueCodec is the concrete ValueCodec[SensorNameConfig].
 type SensorNameConfigValueCodec = s03.SensorNameConfigValueCodec
-type ServedCellExtIETable = s13.ServedCellExtIETable
+type ServedCellExtIETable = s12.ServedCellExtIETable
 
-var ServedCellExtIEs func() ServedCellExtIETable = s13.ServedCellExtIEs
+var ServedCellExtIEs func() ServedCellExtIETable = s12.ServedCellExtIEs
 
 // ServedCellExtIEsExtContainer is ProtocolExtensionContainer {{ServedCell-ExtIEs}} of TS 36.423 §9.3.8: a list of ServedCellExtIEsExtField values.
-type ServedCellExtIEsExtContainer = s13.ServedCellExtIEsExtContainer
+type ServedCellExtIEsExtContainer = s12.ServedCellExtIEsExtContainer
 
 // ServedCellExtIEsExtField is ProtocolExtensionField {{ServedCell-ExtIEs}} of TS 36.423 §9.3.8: an extension field.
-type ServedCellExtIEsExtField = s13.ServedCellExtIEsExtField
+type ServedCellExtIEsExtField = s12.ServedCellExtIEsExtField
 
 // ServedCellExtIEsNRNeighbourInformationExtBinding binds NRNeighbourInformation to ProtocolExtensionField {{ServedCell-ExtIEs}} of TS 36.423 §9.3.8.
-type ServedCellExtIEsNRNeighbourInformationExtBinding = s13.ServedCellExtIEsNRNeighbourInformationExtBinding
+type ServedCellExtIEsNRNeighbourInformationExtBinding = s12.ServedCellExtIEsNRNeighbourInformationExtBinding
 
 // ServedCellExtIEsServedCellSpecificInfoReqNRExtBinding binds ServedCellSpecificInfoReqNR to ProtocolExtensionField {{ServedCell-ExtIEs}} of TS 36.423 §9.3.8.
-type ServedCellExtIEsServedCellSpecificInfoReqNRExtBinding = s13.ServedCellExtIEsServedCellSpecificInfoReqNRExtBinding
-type ServedCellExtIEsValue = s13.ServedCellExtIEsValue
+type ServedCellExtIEsServedCellSpecificInfoReqNRExtBinding = s12.ServedCellExtIEsServedCellSpecificInfoReqNRExtBinding
+type ServedCellExtIEsValue = s12.ServedCellExtIEsValue
 
 // ServedCellInformation represents the ASN.1 type ServedCell-Information (SEQUENCE).
 type ServedCellInformation = s11.ServedCellInformation
@@ -19353,7 +19353,7 @@ type ServedCellSpecificInfoReqNR = s05.ServedCellSpecificInfoReqNR
 type ServedCellSpecificInfoReqNRAPERValue = s05.ServedCellSpecificInfoReqNRAPERValue
 
 // ServedCellSpecificInfoReqNRCodec binds the complete APER value type.
-var ServedCellSpecificInfoReqNRCodec func() ServedCellSpecificInfoReqNRValueCodec = s13.ServedCellSpecificInfoReqNRCodec
+var ServedCellSpecificInfoReqNRCodec func() ServedCellSpecificInfoReqNRValueCodec = s12.ServedCellSpecificInfoReqNRCodec
 
 // ServedCellSpecificInfoReqNRComplete carries a complete ServedCellSpecificInfoReqNR encoding, including observed terminal bits.
 // ITU-T X.691 (02/2021) 11.1.4 require new encodings to pad with zero bits.
@@ -20718,7 +20718,7 @@ type SgNBReleaseRequestAcknowledge = s14.SgNBReleaseRequestAcknowledge
 type SgNBReleaseRequestAcknowledgeAPERValue = s14.SgNBReleaseRequestAcknowledgeAPERValue
 
 // SgNBReleaseRequestAcknowledgeCodec binds the complete APER value type.
-var SgNBReleaseRequestAcknowledgeCodec func() SgNBReleaseRequestAcknowledgeValueCodec = s16.SgNBReleaseRequestAcknowledgeCodec
+var SgNBReleaseRequestAcknowledgeCodec func() SgNBReleaseRequestAcknowledgeValueCodec = s15.SgNBReleaseRequestAcknowledgeCodec
 
 // SgNBReleaseRequestAcknowledgeCriticalityDiagnosticsIEBinding binds CriticalityDiagnostics to ProtocolIE-Field {{SgNBReleaseRequestAcknowledge-IEs}} of TS 36.423 §9.3.8.
 type SgNBReleaseRequestAcknowledgeCriticalityDiagnosticsIEBinding = s12.SgNBReleaseRequestAcknowledgeCriticalityDiagnosticsIEBinding
@@ -20758,7 +20758,7 @@ type SgNBReleaseRequestAcknowledgeValueCodec = s14.SgNBReleaseRequestAcknowledge
 type SgNBReleaseRequestCauseIEBinding = s11.SgNBReleaseRequestCauseIEBinding
 
 // SgNBReleaseRequestCodec binds the complete APER value type.
-var SgNBReleaseRequestCodec func() SgNBReleaseRequestValueCodec = s16.SgNBReleaseRequestCodec
+var SgNBReleaseRequestCodec func() SgNBReleaseRequestValueCodec = s15.SgNBReleaseRequestCodec
 
 // SgNBReleaseRequestERABListIEBinding binds ERABList to ProtocolIE-Field {{SgNBReleaseRequest-IEs}} of TS 36.423 §9.3.8.
 type SgNBReleaseRequestERABListIEBinding = s11.SgNBReleaseRequestERABListIEBinding
@@ -20792,7 +20792,7 @@ type SgNBReleaseRequestRejectAPERValue = s10.SgNBReleaseRequestRejectAPERValue
 type SgNBReleaseRequestRejectCauseIEBinding = s08.SgNBReleaseRequestRejectCauseIEBinding
 
 // SgNBReleaseRequestRejectCodec binds the complete APER value type.
-var SgNBReleaseRequestRejectCodec func() SgNBReleaseRequestRejectValueCodec = s16.SgNBReleaseRequestRejectCodec
+var SgNBReleaseRequestRejectCodec func() SgNBReleaseRequestRejectValueCodec = s15.SgNBReleaseRequestRejectCodec
 
 // SgNBReleaseRequestRejectCriticalityDiagnosticsIEBinding binds CriticalityDiagnostics to ProtocolIE-Field {{SgNBReleaseRequestReject-IEs}} of TS 36.423 §9.3.8.
 type SgNBReleaseRequestRejectCriticalityDiagnosticsIEBinding = s08.SgNBReleaseRequestRejectCriticalityDiagnosticsIEBinding
@@ -21385,13 +21385,13 @@ type TABasedMDTExtIEsValue = s02.TABasedMDTExtIEsValue
 type TABasedMDTValueCodec = s05.TABasedMDTValueCodec
 
 // TABasedQMC represents the ASN.1 type TABasedQMC (SEQUENCE).
-type TABasedQMC = s06.TABasedQMC
+type TABasedQMC = s05.TABasedQMC
 
 // TABasedQMCAPERValue is the concrete APERValue[TABasedQMC].
-type TABasedQMCAPERValue = s06.TABasedQMCAPERValue
+type TABasedQMCAPERValue = s05.TABasedQMCAPERValue
 
 // TABasedQMCCodec binds the complete source value type.
-var TABasedQMCCodec func() TABasedQMCValueCodec = s06.TABasedQMCCodec
+var TABasedQMCCodec func() TABasedQMCValueCodec = s05.TABasedQMCCodec
 
 type TABasedQMCExtIETable = s05.TABasedQMCExtIETable
 
@@ -21405,7 +21405,7 @@ type TABasedQMCExtIEsExtField = s02.TABasedQMCExtIEsExtField
 type TABasedQMCExtIEsValue = s02.TABasedQMCExtIEsValue
 
 // TABasedQMCValueCodec is the concrete ValueCodec[TABasedQMC].
-type TABasedQMCValueCodec = s06.TABasedQMCValueCodec
+type TABasedQMCValueCodec = s05.TABasedQMCValueCodec
 
 // TAC represents the ASN.1 type TAC (OCTET_STRING).
 type TAC = s05.TAC
@@ -21588,25 +21588,25 @@ type TDDInfoNeighbourServedNRCellInformationAPERValue = s12.TDDInfoNeighbourServ
 // TDDInfoNeighbourServedNRCellInformationCodec binds the complete source value type.
 var TDDInfoNeighbourServedNRCellInformationCodec func() TDDInfoNeighbourServedNRCellInformationValueCodec = s12.TDDInfoNeighbourServedNRCellInformationCodec
 
-type TDDInfoNeighbourServedNRCellInformationExtIETable = s12.TDDInfoNeighbourServedNRCellInformationExtIETable
+type TDDInfoNeighbourServedNRCellInformationExtIETable = s11.TDDInfoNeighbourServedNRCellInformationExtIETable
 
-var TDDInfoNeighbourServedNRCellInformationExtIEs func() TDDInfoNeighbourServedNRCellInformationExtIETable = s12.TDDInfoNeighbourServedNRCellInformationExtIEs
+var TDDInfoNeighbourServedNRCellInformationExtIEs func() TDDInfoNeighbourServedNRCellInformationExtIETable = s11.TDDInfoNeighbourServedNRCellInformationExtIEs
 
 // TDDInfoNeighbourServedNRCellInformationExtIEsExtContainer is ProtocolExtensionContainer {{TDD-InfoNeighbourServedNRCell-Information-ExtIEs}} of TS 36.423 §9.3.8: a list of TDDInfoNeighbourServedNRCellInformationExtIEsExtField values.
-type TDDInfoNeighbourServedNRCellInformationExtIEsExtContainer = s12.TDDInfoNeighbourServedNRCellInformationExtIEsExtContainer
+type TDDInfoNeighbourServedNRCellInformationExtIEsExtContainer = s11.TDDInfoNeighbourServedNRCellInformationExtIEsExtContainer
 
 // TDDInfoNeighbourServedNRCellInformationExtIEsExtField is ProtocolExtensionField {{TDD-InfoNeighbourServedNRCell-Information-ExtIEs}} of TS 36.423 §9.3.8: an extension field.
-type TDDInfoNeighbourServedNRCellInformationExtIEsExtField = s12.TDDInfoNeighbourServedNRCellInformationExtIEsExtField
+type TDDInfoNeighbourServedNRCellInformationExtIEsExtField = s11.TDDInfoNeighbourServedNRCellInformationExtIEsExtField
 
 // TDDInfoNeighbourServedNRCellInformationExtIEsIntendedTDDDLULConfigurationNRExtBinding binds IntendedTDDDLULConfigurationNR to ProtocolExtensionField {{TDD-InfoNeighbourServedNRCell-Information-ExtIEs}} of TS 36.423 §9.3.8.
-type TDDInfoNeighbourServedNRCellInformationExtIEsIntendedTDDDLULConfigurationNRExtBinding = s12.TDDInfoNeighbourServedNRCellInformationExtIEsIntendedTDDDLULConfigurationNRExtBinding
+type TDDInfoNeighbourServedNRCellInformationExtIEsIntendedTDDDLULConfigurationNRExtBinding = s11.TDDInfoNeighbourServedNRCellInformationExtIEsIntendedTDDDLULConfigurationNRExtBinding
 
 // TDDInfoNeighbourServedNRCellInformationExtIEsNRCarrierListExtBinding binds NRCarrierList to ProtocolExtensionField {{TDD-InfoNeighbourServedNRCell-Information-ExtIEs}} of TS 36.423 §9.3.8.
-type TDDInfoNeighbourServedNRCellInformationExtIEsNRCarrierListExtBinding = s12.TDDInfoNeighbourServedNRCellInformationExtIEsNRCarrierListExtBinding
+type TDDInfoNeighbourServedNRCellInformationExtIEsNRCarrierListExtBinding = s11.TDDInfoNeighbourServedNRCellInformationExtIEsNRCarrierListExtBinding
 
 // TDDInfoNeighbourServedNRCellInformationExtIEsTDDULDLConfigurationCommonNRExtBinding binds TDDULDLConfigurationCommonNR to ProtocolExtensionField {{TDD-InfoNeighbourServedNRCell-Information-ExtIEs}} of TS 36.423 §9.3.8.
-type TDDInfoNeighbourServedNRCellInformationExtIEsTDDULDLConfigurationCommonNRExtBinding = s12.TDDInfoNeighbourServedNRCellInformationExtIEsTDDULDLConfigurationCommonNRExtBinding
-type TDDInfoNeighbourServedNRCellInformationExtIEsValue = s12.TDDInfoNeighbourServedNRCellInformationExtIEsValue
+type TDDInfoNeighbourServedNRCellInformationExtIEsTDDULDLConfigurationCommonNRExtBinding = s11.TDDInfoNeighbourServedNRCellInformationExtIEsTDDULDLConfigurationCommonNRExtBinding
+type TDDInfoNeighbourServedNRCellInformationExtIEsValue = s11.TDDInfoNeighbourServedNRCellInformationExtIEsValue
 
 // TDDInfoNeighbourServedNRCellInformationValueCodec is the concrete ValueCodec[TDDInfoNeighbourServedNRCellInformation].
 type TDDInfoNeighbourServedNRCellInformationValueCodec = s12.TDDInfoNeighbourServedNRCellInformationValueCodec
@@ -21653,7 +21653,7 @@ type TDDULDLConfigurationCommonNR = s06.TDDULDLConfigurationCommonNR
 type TDDULDLConfigurationCommonNRAPERValue = s06.TDDULDLConfigurationCommonNRAPERValue
 
 // TDDULDLConfigurationCommonNRCodec binds the complete APER value type.
-var TDDULDLConfigurationCommonNRCodec func() TDDULDLConfigurationCommonNRValueCodec = s12.TDDULDLConfigurationCommonNRCodec
+var TDDULDLConfigurationCommonNRCodec func() TDDULDLConfigurationCommonNRValueCodec = s11.TDDULDLConfigurationCommonNRCodec
 
 // TDDULDLConfigurationCommonNRValueCodec is the concrete ValueCodec[TDDULDLConfigurationCommonNR].
 type TDDULDLConfigurationCommonNRValueCodec = s06.TDDULDLConfigurationCommonNRValueCodec
@@ -21770,13 +21770,13 @@ type TNLAToAddListComplete = s13.TNLAToAddListComplete
 type TNLAToAddListValueCodec = s07.TNLAToAddListValueCodec
 
 // TNLAToRemoveItem represents the ASN.1 type TNLA-To-Remove-Item (SEQUENCE).
-type TNLAToRemoveItem = s07.TNLAToRemoveItem
+type TNLAToRemoveItem = s06.TNLAToRemoveItem
 
 // TNLAToRemoveItemAPERValue is the concrete APERValue[TNLAToRemoveItem].
-type TNLAToRemoveItemAPERValue = s07.TNLAToRemoveItemAPERValue
+type TNLAToRemoveItemAPERValue = s06.TNLAToRemoveItemAPERValue
 
 // TNLAToRemoveItemCodec binds the complete source value type.
-var TNLAToRemoveItemCodec func() TNLAToRemoveItemValueCodec = s07.TNLAToRemoveItemCodec
+var TNLAToRemoveItemCodec func() TNLAToRemoveItemValueCodec = s06.TNLAToRemoveItemCodec
 
 type TNLAToRemoveItemExtIETable = s06.TNLAToRemoveItemExtIETable
 
@@ -21790,7 +21790,7 @@ type TNLAToRemoveItemExtIEsExtField = s02.TNLAToRemoveItemExtIEsExtField
 type TNLAToRemoveItemExtIEsValue = s02.TNLAToRemoveItemExtIEsValue
 
 // TNLAToRemoveItemValueCodec is the concrete ValueCodec[TNLAToRemoveItem].
-type TNLAToRemoveItemValueCodec = s07.TNLAToRemoveItemValueCodec
+type TNLAToRemoveItemValueCodec = s06.TNLAToRemoveItemValueCodec
 type TNLAToRemoveList = s07.TNLAToRemoveList
 
 // TNLAToRemoveListAPERValue is the concrete APERValue[TNLAToRemoveList].
@@ -22064,7 +22064,7 @@ type TraceCollectionEntityIPAddress = s06.TraceCollectionEntityIPAddress
 type TraceCollectionEntityIPAddressAPERValue = s06.TraceCollectionEntityIPAddressAPERValue
 
 // TraceCollectionEntityIPAddressCodec binds the complete APER value type.
-var TraceCollectionEntityIPAddressCodec func() TraceCollectionEntityIPAddressValueCodec = s08.TraceCollectionEntityIPAddressCodec
+var TraceCollectionEntityIPAddressCodec func() TraceCollectionEntityIPAddressValueCodec = s07.TraceCollectionEntityIPAddressCodec
 
 // TraceCollectionEntityIPAddressValueCodec is the concrete ValueCodec[TraceCollectionEntityIPAddress].
 type TraceCollectionEntityIPAddressValueCodec = s06.TraceCollectionEntityIPAddressValueCodec
@@ -23209,7 +23209,7 @@ var UnmarshalAPERActivatedNRCellList func(data []byte, options ...aper.DecodeOpt
 var UnmarshalAPERAdditionalListofForwardingGTPTunnelEndpoint func(data []byte, options ...aper.DecodeOption) (AdditionalListofForwardingGTPTunnelEndpointComplete, aper.DecodeReport, error) = s09.UnmarshalAPERAdditionalListofForwardingGTPTunnelEndpoint
 
 // UnmarshalAPERAdditionalMeasurementTimingConfigurationList decodes a complete named list.
-var UnmarshalAPERAdditionalMeasurementTimingConfigurationList func(data []byte, options ...aper.DecodeOption) (AdditionalMeasurementTimingConfigurationListComplete, aper.DecodeReport, error) = s10.UnmarshalAPERAdditionalMeasurementTimingConfigurationList
+var UnmarshalAPERAdditionalMeasurementTimingConfigurationList func(data []byte, options ...aper.DecodeOption) (AdditionalMeasurementTimingConfigurationListComplete, aper.DecodeReport, error) = s09.UnmarshalAPERAdditionalMeasurementTimingConfigurationList
 
 // UnmarshalAPERAdditionalPLMNsItem decodes a complete named list.
 var UnmarshalAPERAdditionalPLMNsItem func(data []byte, options ...aper.DecodeOption) (AdditionalPLMNsItemComplete, aper.DecodeReport, error) = s10.UnmarshalAPERAdditionalPLMNsItem
@@ -23350,7 +23350,7 @@ var UnmarshalAPERERABsAdmittedToBeModifiedSgNBModAckList func(data []byte, optio
 var UnmarshalAPERERABsAdmittedToBeModifiedSgNBModConfList func(data []byte, options ...aper.DecodeOption) (ERABsAdmittedToBeModifiedSgNBModConfListComplete, aper.DecodeReport, error) = s10.UnmarshalAPERERABsAdmittedToBeModifiedSgNBModConfList
 
 // UnmarshalAPERERABsAdmittedToBeReleasedModAckList decodes a complete named list.
-var UnmarshalAPERERABsAdmittedToBeReleasedModAckList func(data []byte, options ...aper.DecodeOption) (ERABsAdmittedToBeReleasedModAckListComplete, aper.DecodeReport, error) = s11.UnmarshalAPERERABsAdmittedToBeReleasedModAckList
+var UnmarshalAPERERABsAdmittedToBeReleasedModAckList func(data []byte, options ...aper.DecodeOption) (ERABsAdmittedToBeReleasedModAckListComplete, aper.DecodeReport, error) = s10.UnmarshalAPERERABsAdmittedToBeReleasedModAckList
 
 // UnmarshalAPERERABsAdmittedToBeReleasedSgNBModAckList decodes a complete named list.
 var UnmarshalAPERERABsAdmittedToBeReleasedSgNBModAckList func(data []byte, options ...aper.DecodeOption) (ERABsAdmittedToBeReleasedSgNBModAckListComplete, aper.DecodeReport, error) = s11.UnmarshalAPERERABsAdmittedToBeReleasedSgNBModAckList
@@ -23859,7 +23859,7 @@ var ValidateSgNBModificationRequired func(v *SgNBModificationRequired, options .
 var ValidateSgNBReconfigurationComplete func(v *SgNBReconfigurationComplete, options ...aper.ValidationOption) (ValidationReport, error) = s15.ValidateSgNBReconfigurationComplete
 var ValidateSgNBReleaseConfirm func(v *SgNBReleaseConfirm, options ...aper.ValidationOption) (ValidationReport, error) = s15.ValidateSgNBReleaseConfirm
 var ValidateSgNBReleaseRequest func(v *SgNBReleaseRequest, options ...aper.ValidationOption) (ValidationReport, error) = s15.ValidateSgNBReleaseRequest
-var ValidateSgNBReleaseRequestAcknowledge func(v *SgNBReleaseRequestAcknowledge, options ...aper.ValidationOption) (ValidationReport, error) = s16.ValidateSgNBReleaseRequestAcknowledge
+var ValidateSgNBReleaseRequestAcknowledge func(v *SgNBReleaseRequestAcknowledge, options ...aper.ValidationOption) (ValidationReport, error) = s15.ValidateSgNBReleaseRequestAcknowledge
 var ValidateSgNBReleaseRequestReject func(v *SgNBReleaseRequestReject, options ...aper.ValidationOption) (ValidationReport, error) = s10.ValidateSgNBReleaseRequestReject
 var ValidateSgNBReleaseRequired func(v *SgNBReleaseRequired, options ...aper.ValidationOption) (ValidationReport, error) = s16.ValidateSgNBReleaseRequired
 var ValidateTraceStart func(v *TraceStart, options ...aper.ValidationOption) (ValidationReport, error) = s16.ValidateTraceStart

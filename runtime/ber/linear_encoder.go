@@ -146,6 +146,15 @@ func (e *LinearEncoder) BeginDERSetOf(t tag.Tag) LinearFrame {
 }
 
 func (e *LinearEncoder) beginSorted(t tag.Tag, setOf bool) LinearFrame {
+	// ITU-T X.690 (02/2021) §10.1 forbids indefinite lengths in DER.
+	if e.hasNextTag && e.nextIndefinite {
+		e.hasNextTag = false
+		e.nextIndefinite = false
+		if e.err == nil {
+			e.err = fmt.Errorf("%w: DER requires definite length encoding", ErrInvalidValue)
+		}
+		return LinearFrame{}
+	}
 	frame := e.Begin(t)
 	e.sortFrames = append(e.sortFrames, linearSortFrame{position: frame.lengthAt - frame.tagSize, setOf: setOf})
 	return frame
@@ -188,6 +197,14 @@ func (e *LinearEncoder) Append(encoded []byte) {
 		indefinite := e.nextIndefinite
 		e.hasNextTag = false
 		e.nextIndefinite = false
+		// ITU-T X.690 (02/2021) §§8.1.3.2 a), 8.1.3.6 permit the indefinite
+		// length form only for constructed encodings.
+		if indefinite && !t.Constructed {
+			if e.err == nil {
+				e.err = fmt.Errorf("%w: indefinite length requires constructed encoding", ErrInvalidValue)
+			}
+			return
+		}
 		identifier := t.Encode()
 		e.Append(identifier)
 		if indefinite {
@@ -391,6 +408,12 @@ func (e *LinearEncoder) sortDERFrames(result []byte) error {
 				}
 				return cmp.Compare(a.tag.Number, b.tag.Number)
 			})
+			for j := 1; j < len(e.sortElements); j++ {
+				// X.680 (02/2021) §27.3 and X.690 (02/2021) §10.3 require distinct SET tags.
+				if e.sortElements[j-1].tag.Class == e.sortElements[j].tag.Class && e.sortElements[j-1].tag.Number == e.sortElements[j].tag.Number {
+					return fmt.Errorf("%w: duplicate DER SET component tag %s", ErrInvalidValue, e.sortElements[j].tag)
+				}
+			}
 		}
 		if scratch == nil {
 			scratch = make([]byte, len(result))

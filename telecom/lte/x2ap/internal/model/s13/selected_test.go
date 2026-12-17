@@ -860,7 +860,7 @@ func TestSelectedEnGNBENDCX2SetupReqAckIEValue(t *testing.T) {
 		v := EnGNBENDCX2SetupReqAckIEValue{}
 		v.id = s00.ProtocolIEID(252)
 		selectedAssert(t, &v)
-		v.rowGlobalenGNBID = new(s03.GlobalGNBID)
+		v.rowGlobalenGNBID = new(s02.GlobalGNBID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
@@ -911,7 +911,7 @@ func TestSelectedEnGNBENDCX2SetupReqIEValue(t *testing.T) {
 		v := EnGNBENDCX2SetupReqIEValue{}
 		v.id = s00.ProtocolIEID(252)
 		selectedAssert(t, &v)
-		v.rowGlobalenGNBID = new(s03.GlobalGNBID)
+		v.rowGlobalenGNBID = new(s02.GlobalGNBID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
@@ -938,37 +938,6 @@ func TestSelectedEnGNBENDCX2SetupReqIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	t.Logf("union EnGNBENDCX2SetupReqIEValue: 3 synthetic rows")
-}
-func TestSelectedEnGNBServedCellsExtIEsValue(t *testing.T) {
-	var absent *EnGNBServedCellsExtIEsValue
-	selectedAssert(t, absent)
-	v := EnGNBServedCellsExtIEsValue{}
-	selectedAssert(t, &v)
-	opaqueBudget, err := aper.BuildBudget()
-	if err != nil {
-		t.Fatal(err)
-	}
-	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
-	if err != nil {
-		t.Fatal(err)
-	}
-	v.isOpaque = true
-	v.opaque = opaque
-	if _, ok := v.Opaque(); !ok {
-		t.Fatal("opaque arm not selected")
-	}
-	selectedAssert(t, &v)
-	{
-		v := EnGNBServedCellsExtIEsValue{}
-		v.id = s00.ProtocolIEID(434)
-		selectedAssert(t, &v)
-		v.rowServedCellSpecificInfoReqNR = new(s05.ServedCellSpecificInfoReqNR)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union EnGNBServedCellsExtIEsValue: 1 synthetic rows")
 }
 func TestSelectedHandoverRequestIEValue(t *testing.T) {
 	var absent *HandoverRequestIEValue
@@ -1250,47 +1219,6 @@ func TestSelectedHandoverRequestIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	t.Logf("union HandoverRequestIEValue: 26 synthetic rows")
-}
-func TestSelectedServedCellExtIEsValue(t *testing.T) {
-	var absent *ServedCellExtIEsValue
-	selectedAssert(t, absent)
-	v := ServedCellExtIEsValue{}
-	selectedAssert(t, &v)
-	opaqueBudget, err := aper.BuildBudget()
-	if err != nil {
-		t.Fatal(err)
-	}
-	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
-	if err != nil {
-		t.Fatal(err)
-	}
-	v.isOpaque = true
-	v.opaque = opaque
-	if _, ok := v.Opaque(); !ok {
-		t.Fatal("opaque arm not selected")
-	}
-	selectedAssert(t, &v)
-	{
-		v := ServedCellExtIEsValue{}
-		v.id = s00.ProtocolIEID(327)
-		selectedAssert(t, &v)
-		v.rowNRNeighbourInfoToAdd = new(s12.NRNeighbourInformation)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := ServedCellExtIEsValue{}
-		v.id = s00.ProtocolIEID(434)
-		selectedAssert(t, &v)
-		v.rowServedCellSpecificInfoReqNR = new(s05.ServedCellSpecificInfoReqNR)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union ServedCellExtIEsValue: 2 synthetic rows")
 }
 func TestSelectedSgNBAdditionRequestIEValue(t *testing.T) {
 	var absent *SgNBAdditionRequestIEValue

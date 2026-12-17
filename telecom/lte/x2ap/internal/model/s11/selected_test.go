@@ -13,7 +13,6 @@ import (
 	s07 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s07"
 	s08 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s08"
 	s09 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s09"
-	s10 "github.com/gomaja/go-asn1/telecom/lte/x2ap/internal/model/s10"
 	aper "github.com/gomaja/go-asn1/telecom/lte/x2ap/runtime/aper"
 	reflect "reflect"
 	strings "strings"
@@ -605,7 +604,7 @@ func TestSelectedMDTConfigurationExtIEsValue(t *testing.T) {
 		v := MDTConfigurationExtIEsValue{}
 		v.id = s00.ProtocolIEID(161)
 		selectedAssert(t, &v)
-		v.rowM6Configuration = new(s05.M6Configuration)
+		v.rowM6Configuration = new(s04.M6Configuration)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
@@ -794,6 +793,47 @@ func TestSelectedSNStatusTransferIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	t.Logf("union SNStatusTransferIEValue: 6 synthetic rows")
+}
+func TestSelectedSULInformationExtIEsValue(t *testing.T) {
+	var absent *SULInformationExtIEsValue
+	selectedAssert(t, absent)
+	v := SULInformationExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := SULInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(386)
+		selectedAssert(t, &v)
+		v.rowCarrierList = new(s05.NRCarrierList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := SULInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(388)
+		selectedAssert(t, &v)
+		v.rowFrequencyShift7p5khz = new(s00.FrequencyShift7p5khz)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union SULInformationExtIEsValue: 2 synthetic rows")
 }
 func TestSelectedSeNBAdditionRequestIEValue(t *testing.T) {
 	var absent *SeNBAdditionRequestIEValue
@@ -1006,127 +1046,6 @@ func TestSelectedSeNBCounterCheckRequestIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	t.Logf("union SeNBCounterCheckRequestIEValue: 5 synthetic rows")
-}
-func TestSelectedSeNBModificationRequestAcknowledgeIEValue(t *testing.T) {
-	var absent *SeNBModificationRequestAcknowledgeIEValue
-	selectedAssert(t, absent)
-	v := SeNBModificationRequestAcknowledgeIEValue{}
-	selectedAssert(t, &v)
-	opaqueBudget, err := aper.BuildBudget()
-	if err != nil {
-		t.Fatal(err)
-	}
-	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
-	if err != nil {
-		t.Fatal(err)
-	}
-	v.isOpaque = true
-	v.opaque = opaque
-	if _, ok := v.Opaque(); !ok {
-		t.Fatal("opaque arm not selected")
-	}
-	selectedAssert(t, &v)
-	{
-		v := SeNBModificationRequestAcknowledgeIEValue{}
-		v.id = s00.ProtocolIEID(111)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APID = new(s07.UEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestAcknowledgeIEValue{}
-		v.id = s00.ProtocolIEID(112)
-		selectedAssert(t, &v)
-		v.rowSeNBUEX2APID = new(s07.UEX2APID)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestAcknowledgeIEValue{}
-		v.id = s00.ProtocolIEID(128)
-		selectedAssert(t, &v)
-		v.rowERABsAdmittedToBeAddedModAckList = new(s07.ERABsAdmittedToBeAddedModAckList)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestAcknowledgeIEValue{}
-		v.id = s00.ProtocolIEID(129)
-		selectedAssert(t, &v)
-		v.rowERABsAdmittedToBeModifiedModAckList = new(s07.ERABsAdmittedToBeModifiedModAckList)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestAcknowledgeIEValue{}
-		v.id = s00.ProtocolIEID(130)
-		selectedAssert(t, &v)
-		v.rowERABsAdmittedToBeReleasedModAckList = new(s05.ERABsAdmittedToBeReleasedModAckList)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestAcknowledgeIEValue{}
-		v.id = s00.ProtocolIEID(3)
-		selectedAssert(t, &v)
-		v.rowERABsNotAdmittedList = new(s05.ERABList)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestAcknowledgeIEValue{}
-		v.id = s00.ProtocolIEID(122)
-		selectedAssert(t, &v)
-		v.rowSeNBtoMeNBContainer = new(s05.SeNBtoMeNBContainer)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestAcknowledgeIEValue{}
-		v.id = s00.ProtocolIEID(17)
-		selectedAssert(t, &v)
-		v.rowCriticalityDiagnostics = new(s04.CriticalityDiagnostics)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestAcknowledgeIEValue{}
-		v.id = s00.ProtocolIEID(157)
-		selectedAssert(t, &v)
-		v.rowMeNBUEX2APIDExtension = new(s07.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SeNBModificationRequestAcknowledgeIEValue{}
-		v.id = s00.ProtocolIEID(158)
-		selectedAssert(t, &v)
-		v.rowSeNBUEX2APIDExtension = new(s07.UEX2APIDExtension)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union SeNBModificationRequestAcknowledgeIEValue: 10 synthetic rows")
 }
 func TestSelectedSeNBModificationRequiredIEValue(t *testing.T) {
 	var absent *SeNBModificationRequiredIEValue
@@ -1595,7 +1514,7 @@ func TestSelectedSgNBChangeConfirmIEValue(t *testing.T) {
 		v := SgNBChangeConfirmIEValue{}
 		v.id = s00.ProtocolIEID(229)
 		selectedAssert(t, &v)
-		v.rowERABsToBeReleasedSgNBChaConfList = new(s10.ERABsToBeReleasedSgNBChaConfList)
+		v.rowERABsToBeReleasedSgNBChaConfList = new(s09.ERABsToBeReleasedSgNBChaConfList)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
@@ -1875,6 +1794,57 @@ func TestSelectedSgNBReleaseRequestIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	t.Logf("union SgNBReleaseRequestIEValue: 8 synthetic rows")
+}
+func TestSelectedTDDInfoNeighbourServedNRCellInformationExtIEsValue(t *testing.T) {
+	var absent *TDDInfoNeighbourServedNRCellInformationExtIEsValue
+	selectedAssert(t, absent)
+	v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(399)
+		selectedAssert(t, &v)
+		v.rowIntendedTDDDLULConfigurationNR = new(s00.IntendedTDDDLULConfigurationNR)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(385)
+		selectedAssert(t, &v)
+		v.rowTDDULDLConfigurationCommonNR = new(s06.TDDULDLConfigurationCommonNR)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
+		v.id = s00.ProtocolIEID(386)
+		selectedAssert(t, &v)
+		v.rowCarrierList = new(s05.NRCarrierList)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union TDDInfoNeighbourServedNRCellInformationExtIEsValue: 3 synthetic rows")
 }
 func TestSelectedTraceActivationExtIEsValue(t *testing.T) {
 	var absent *TraceActivationExtIEsValue

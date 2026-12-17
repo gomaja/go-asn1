@@ -628,6 +628,22 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValuecompa
 	}
 	s.End(f, aper.Snapshot{}, false)
 }
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValuecaptureX2APProtocolIESingleContainer(v *ERABsToBeReleasedSgNBChaConfItemIEValueProtocolIESingleContainer, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	X2apInternalERABsToBeReleasedSgNBChaConfItemIEValuecaptureX2APProtocolIEField(v, s)
+	s.End(f, nil, false)
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValuecompareX2APProtocolIESingleContainer(v *ERABsToBeReleasedSgNBChaConfItemIEValueProtocolIESingleContainer, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	X2apInternalERABsToBeReleasedSgNBChaConfItemIEValuecompareX2APProtocolIEField(v, s)
+	s.End(f, aper.Snapshot{}, false)
+}
 func X2apInternalX2APMessageTransferIEValuecaptureX2APProtocolIEContainer(v *X2APMessageTransferIEContainer, s *aper.SemanticCapture) {
 	f := s.Begin()
 	if s.Failed() {
@@ -1047,6 +1063,50 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsExtFieldUn
 	return nil
 }
 
+// ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding binds ERABsToBeReleasedSgNBChaConfItem to ProtocolIE-Field {{E-RABs-ToBeReleased-SgNBChaConf-ItemIEs}} of TS 36.423 §9.3.8.
+type ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding struct {
+	info   s04.FieldInfo
+	codec  ERABsToBeReleasedSgNBChaConfItemValueCodec
+	inject func(ERABsToBeReleasedSgNBChaConfItem) ERABsToBeReleasedSgNBChaConfItemIEValue
+	get    func(*ERABsToBeReleasedSgNBChaConfItemIEValue) (*ERABsToBeReleasedSgNBChaConfItem, bool)
+}
+
+// Info returns the source metadata for this binding.
+func (b ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding) Info() s04.FieldInfo {
+	return b.info
+}
+
+// Codec returns the complete APER codec for the bound source value.
+func (b ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding) Codec() ERABsToBeReleasedSgNBChaConfItemValueCodec {
+	return b.codec
+}
+
+// New validates the source value and constructs a value without received replay state.
+func (b ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding) New(value ERABsToBeReleasedSgNBChaConfItem) (ERABsToBeReleasedSgNBChaConfItemIEField, error) {
+	if b.inject == nil {
+		return ERABsToBeReleasedSgNBChaConfItemIEField{}, aper.OperationError(fmt.Errorf("unbound IE binding"), "Value.New")
+	}
+	budget, err := aper.BuildBudget()
+	if err != nil {
+		return ERABsToBeReleasedSgNBChaConfItemIEField{}, aper.OperationError(err, "Value.New")
+	}
+	if _, err := b.codec.encode(value, false, budget); err != nil {
+		return ERABsToBeReleasedSgNBChaConfItemIEField{}, aper.OperationError(fmt.Errorf("IE %d: %w", b.info.ID, err), "Value.New")
+	}
+	if err := aper.ChargeValue(aper.NewBudgetBuffer(budget), value); err != nil {
+		return ERABsToBeReleasedSgNBChaConfItemIEField{}, aper.OperationError(err, "Value.New")
+	}
+	return ERABsToBeReleasedSgNBChaConfItemIEField{Id: b.info.ID, Criticality: b.info.Criticality, Value: b.inject(value)}, aper.OperationError(nil, "Value.New")
+}
+
+// Get returns the selected value when the field matches this binding.
+func (b ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding) Get(field *ERABsToBeReleasedSgNBChaConfItemIEField) (*ERABsToBeReleasedSgNBChaConfItem, bool) {
+	if field == nil || field.Id != b.info.ID || b.get == nil {
+		return nil, false
+	}
+	return b.get(&field.Value)
+}
+
 // ERABsToBeReleasedSgNBChaConfItemValueCodec is the concrete ValueCodec[ERABsToBeReleasedSgNBChaConfItem].
 type ERABsToBeReleasedSgNBChaConfItemValueCodec struct {
 	context s00.X2apInternalCodecContext
@@ -1133,6 +1193,124 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemValueCodecEncodeChanged(c ERABs
 		err = failure
 	}
 	return out, aper.OperationError(err, c.path)
+}
+
+// ERABsToBeReleasedSgNBChaConfItemIEField is ProtocolIE-Field {{E-RABs-ToBeReleased-SgNBChaConf-ItemIEs}} of TS 36.423 §9.3.8: an information element field.
+type ERABsToBeReleasedSgNBChaConfItemIEField struct {
+	Id            s00.ProtocolIEID
+	Criticality   s00.Criticality
+	Value         ERABsToBeReleasedSgNBChaConfItemIEValue
+	replay        aper.Snapshot
+	stream        aper.WireSpan
+	withoutReplay bool
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v ERABsToBeReleasedSgNBChaConfItemIEField) WithoutReplay() ERABsToBeReleasedSgNBChaConfItemIEField {
+	v.withoutReplay = true
+	v.stream = aper.WireSpan{}
+	return v
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v *ERABsToBeReleasedSgNBChaConfItemIEField) ReceivedForm() aper.ReceivedForm {
+	if v == nil || v.withoutReplay {
+		return aper.ReceivedForm{}
+	}
+	location := v.stream.ContentLocation()
+	location.Path = "ProtocolIEField"
+	return aper.NewReceivedSpanForm(v.stream.Present(), v.stream, location, nil)
+}
+
+// MarshalAPERTo encodes the field into the enclosing APER buffer.
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEFieldMarshalAPERTo(v *ERABsToBeReleasedSgNBChaConfItemIEField, bb *aper.BitBuffer, fresh ...bool) error {
+	if v != nil && v.withoutReplay {
+		fresh = []bool{true}
+	}
+	if len(fresh) > 0 && fresh[0] {
+		previous := bb.SuspendReplayPlan()
+		defer bb.RestoreReplayPlan(previous)
+	}
+	if v !=
+		nil && bb.
+		ReplayPlan() != nil && bb.ReplayPlan().Unchanged(v.replay) && !v.withoutReplay {
+		if ok, err := v.stream.ReplayTo(bb); ok || err !=
+			nil {
+			return err
+		}
+	}
+
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolIEField")
+	}
+	// TS 36.423 V19.1.0 §9.3.8 binds the table-selected value to @id.
+	if !X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueMatchesID(v.Value, v.Id, bb.Budget()) {
+		return runtime.WrapDecodePath(fmt.Errorf("%w: field id %d does not match its value selector", aper.ErrInvalidValue, v.Id), "ProtocolIEField.Id")
+	}
+	data, err := X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueEncodeFresh(v.Value, len(fresh) != 0 && fresh[0],
+
+		bb.Budget())
+	if err != nil {
+		return err
+	}
+	if err := bb.ChargeWork(uint64(len(data))); err != nil {
+		return err
+	}
+	if err := aper.EncodeIntegerAligned(bb, int64(v.Id), s00.X2apInternalInt64Ptr(0), s00.X2apInternalInt64Ptr(65535), false); err != nil {
+		return fmt.Errorf("encoding id: %w", err)
+	}
+	if err := aper.EncodeEnumeratedAligned(bb, int64(v.Criticality), 3, false); err != nil {
+		return fmt.Errorf("encoding criticality: %w", err)
+	}
+	if err := aper.EncodeOpenTypeAligned(bb, data); err != nil {
+		return fmt.Errorf("encoding value: %w", err)
+	}
+	return nil
+}
+
+// UnmarshalAPERFrom decodes the field from the enclosing APER buffer.
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEFieldUnmarshalAPERFrom(v *ERABsToBeReleasedSgNBChaConfItemIEField, bb *aper.BitBuffer) error {
+	replayStart := bb.BitPos()
+
+	if v == nil {
+		return fmt.Errorf("nil ProtocolIEField")
+	}
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+	*v = ERABsToBeReleasedSgNBChaConfItemIEField{}
+	id, err := aper.DecodeIntegerAligned(bb, s00.X2apInternalInt64Ptr(0), s00.X2apInternalInt64Ptr(65535), false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Id")
+	}
+	v.Id = s00.ProtocolIEID(id)
+	criticality, err := aper.DecodeEnumeratedAligned(bb, 3, false)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Criticality")
+	}
+	v.Criticality = s00.Criticality(criticality)
+	var zero ERABsToBeReleasedSgNBChaConfItemIEValue
+	raw, err := aper.DecodeOpaqueOpenTypeAligned(bb, X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueReason(zero, v.Id), X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueRule(zero))
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Value")
+	}
+	raw = raw.WithPath("ProtocolIEField.Value")
+	paddingMark := bb.EnterComponent("Value")
+	value, err := X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueDecode(zero, v.Id, raw)
+	bb.LeaveComponent(paddingMark)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "Value")
+	}
+	v.Value = value
+	v.stream = bb.CaptureWireSpan(replayStart)
+
+	return nil
 }
 
 // ENDCCellActivationResponseActivatedNRCellListIEBinding binds ActivatedNRCellList to ProtocolIE-Field {{ENDCCellActivationResponse-IEs}} of TS 36.423 §9.3.8.
@@ -1386,6 +1564,94 @@ func X2apInternalUEContextReferenceAtWTValueCodecEncodeUnplanned(c UEContextRefe
 	return out, aper.OperationError(err, c.path)
 }
 func X2apInternalUEContextReferenceAtWTValueCodecEncodeChanged(c UEContextReferenceAtWTValueCodec, value UEContextReferenceAtWT, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
+	budget := plan.EncodingBudget()
+	aper.NewBudgetBuffer(&budget).SetReplayPlan(&plan)
+	out, err := c.encode(value, fresh, &budget)
+	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
+		err = failure
+	}
+	return out, aper.OperationError(err, c.path)
+}
+
+// ERABsToBeReleasedSgNBChaConfListValueCodec is the concrete ValueCodec[ERABsToBeReleasedSgNBChaConfList].
+type ERABsToBeReleasedSgNBChaConfListValueCodec struct {
+	context s00.X2apInternalCodecContext
+	capture func(ERABsToBeReleasedSgNBChaConfList, aper.DecodeState) (ERABsToBeReleasedSgNBChaConfList, aper.Snapshot)
+	compare func(ERABsToBeReleasedSgNBChaConfList, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan
+	path    aper.Path
+	decode  func([]byte, aper.DecodeState) (ERABsToBeReleasedSgNBChaConfList, error)
+	encode  func(ERABsToBeReleasedSgNBChaConfList, bool, *aper.DecodeBudget) ([]byte, error)
+}
+
+// New validates the source value and constructs a value without received replay state.
+func (c ERABsToBeReleasedSgNBChaConfListValueCodec) New(value ERABsToBeReleasedSgNBChaConfList) (ERABsToBeReleasedSgNBChaConfListAPERValue, error) {
+	if c.encode == nil {
+		return ERABsToBeReleasedSgNBChaConfListAPERValue{}, aper.OperationError(fmt.Errorf("%w: unbound value codec", aper.ErrInvalidValue), "Value.New")
+	}
+	budget, err := aper.BuildBudget()
+	if err != nil {
+		return ERABsToBeReleasedSgNBChaConfListAPERValue{}, aper.OperationError(err, "Value.New")
+	}
+	if _, err := c.encode(value, false, budget); err != nil {
+		return ERABsToBeReleasedSgNBChaConfListAPERValue{}, aper.OperationError(err, "Value.New")
+	}
+	return ERABsToBeReleasedSgNBChaConfListAPERValue{Value: value}, aper.OperationError(nil, "Value.New")
+}
+
+// DecodeAPER decodes one complete APER value and retains its received representation.
+func (c ERABsToBeReleasedSgNBChaConfListValueCodec) DecodeAPER(data []byte, options ...aper.DecodeOption) (ERABsToBeReleasedSgNBChaConfListAPERValue, aper.DecodeReport, error) {
+	if c.decode == nil || c.encode == nil {
+		return ERABsToBeReleasedSgNBChaConfListAPERValue{}, aper.DecodeReport{}, fmt.Errorf("%w: unbound value codec", aper.ErrInvalidValue)
+	}
+	data, settings := aper.OwnDecodeOptions(data, options...)
+	value, err := c.decode(data, settings)
+	if err == nil {
+		if c.capture == nil {
+			err = fmt.Errorf("%w: missing semantic visitor", aper.ErrInvalidValue)
+		} else {
+			value, replay := c.capture(value, settings)
+			report, err := aper.FinishDecode(settings, nil)
+			if err != nil {
+				return ERABsToBeReleasedSgNBChaConfListAPERValue{}, report, aper.OperationError(err, c.path)
+			}
+			return ERABsToBeReleasedSgNBChaConfListAPERValue{Value: value, received: aper.OriginalWire(data), replay: replay, context: c.context}, report, nil
+		}
+	}
+	report, err := aper.FinishDecode(settings, aper.OperationError(err, c.path))
+	return ERABsToBeReleasedSgNBChaConfListAPERValue{}, report, aper.OperationError(err, c.path)
+}
+
+// EncodeAPER encodes the value, preserving unchanged received contents unless replay is disabled.
+func (c ERABsToBeReleasedSgNBChaConfListValueCodec) EncodeAPER(value ERABsToBeReleasedSgNBChaConfListAPERValue, options ...aper.EncodeOption) ([]byte, error) {
+	if c.encode == nil {
+		return nil, aper.ErrInvalidValue
+	}
+	fresh := value.withoutReplay || aper.EncodeWithoutReplay(options...)
+	budget, err := aper.EncodeBudgetValue(options...)
+	if err != nil {
+		return nil, aper.OperationError(err, c.path)
+	}
+	if !fresh && value.context == c.context && value.replay.Present() {
+		plan := c.compare(value.Value, value.replay, budget)
+		if err := plan.Error(); err != nil {
+			return nil, aper.OperationError(err, c.path)
+		}
+		if plan.Unchanged(value.replay) {
+			out, err := value.received.EncodePlanBytes(plan)
+			return out, aper.OperationError(err, c.path)
+		}
+		return X2apInternalERABsToBeReleasedSgNBChaConfListValueCodecEncodeChanged(c, value.Value, fresh, plan)
+	}
+	return X2apInternalERABsToBeReleasedSgNBChaConfListValueCodecEncodeUnplanned(c, value.Value, fresh, budget)
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfListValueCodecEncodeUnplanned(c ERABsToBeReleasedSgNBChaConfListValueCodec, value ERABsToBeReleasedSgNBChaConfList, fresh bool, budget aper.DecodeBudget) ([]byte, error) {
+	out, err := c.encode(value, fresh, &budget)
+	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
+		err = failure
+	}
+	return out, aper.OperationError(err, c.path)
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfListValueCodecEncodeChanged(c ERABsToBeReleasedSgNBChaConfListValueCodec, value ERABsToBeReleasedSgNBChaConfList, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
 	budget := plan.EncodingBudget()
 	aper.NewBudgetBuffer(&budget).SetReplayPlan(&plan)
 	out, err := c.encode(value, fresh, &budget)
@@ -4891,160 +5157,6 @@ func X2apInternalRRCTransferIEValuevalidateX2APIEContainer(fields s08.RRCTransfe
 // TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
 // presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
 // not determine the order of known rows.
-func X2apInternalENDCX2SetupFailureIEValuevalidateX2APIEContainer(fields s04.ENDCX2SetupFailureIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s04.X2apInternalENDCX2SetupFailureIEValueMatchesID(field.Value, field.Id, budget) {
-			rule := s04.X2apInternalENDCX2SetupFailureIEValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalENDCX2SetupFailureIEValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalENDCConfigurationUpdateFailureIEValuevalidateX2APIEContainer(fields s04.ENDCConfigurationUpdateFailureIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s04.X2apInternalENDCConfigurationUpdateFailureIEValueMatchesID(field.Value, field.Id, budget) {
-			rule := s04.X2apInternalENDCConfigurationUpdateFailureIEValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalENDCConfigurationUpdateFailureIEValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
 func X2apInternalENDCCellActivationResponseIEValuevalidateX2APIEContainer(fields ENDCCellActivationResponseIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
 
 ) s08.ValidationReport {
@@ -5122,314 +5234,6 @@ func X2apInternalENDCCellActivationResponseIEValuevalidateX2APIEContainer(fields
 // TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
 // presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
 // not determine the order of known rows.
-func X2apInternalENDCCellActivationFailureIEValuevalidateX2APIEContainer(fields s04.ENDCCellActivationFailureIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s04.X2apInternalENDCCellActivationFailureIEValueMatchesID(field.Value, field.Id, budget) {
-			rule := s04.X2apInternalENDCCellActivationFailureIEValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalENDCCellActivationFailureIEValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalENDCX2RemovalRequestIEValuevalidateX2APIEContainer(fields s04.ENDCX2RemovalRequestIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s04.X2apInternalENDCX2RemovalRequestIEValueMatchesID(field.Value, field.Id, budget) {
-			rule := s04.X2apInternalENDCX2RemovalRequestIEValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalENDCX2RemovalRequestIEValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalENDCX2RemovalResponseIEValuevalidateX2APIEContainer(fields s04.ENDCX2RemovalResponseIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s04.X2apInternalENDCX2RemovalResponseIEValueMatchesID(field.Value, field.Id, budget) {
-			rule := s04.X2apInternalENDCX2RemovalResponseIEValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalENDCX2RemovalResponseIEValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalENDCX2RemovalFailureIEValuevalidateX2APIEContainer(fields s04.ENDCX2RemovalFailureIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s04.X2apInternalENDCX2RemovalFailureIEValueMatchesID(field.Value, field.Id, budget) {
-			rule := s04.X2apInternalENDCX2RemovalFailureIEValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalENDCX2RemovalFailureIEValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
 func X2apInternalGNBStatusIndicationIEValuevalidateX2APIEContainer(fields s04.GNBStatusIndicationIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
 
 ) s08.ValidationReport {
@@ -5461,83 +5265,6 @@ func X2apInternalGNBStatusIndicationIEValuevalidateX2APIEContainer(fields s04.GN
 		}
 		rank, allowed := byID[field.Id]
 		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalGNBStatusIndicationIEValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalENDCConfigurationTransferIEValuevalidateX2APIEContainer(fields s04.ENDCConfigurationTransferIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s04.X2apInternalENDCConfigurationTransferIEValueMatchesID(field.Value, field.Id, budget) {
-			rule := s04.X2apInternalENDCConfigurationTransferIEValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalENDCConfigurationTransferIEValueRule(field.Value).Assignment)
 		var sourceRules []aper.SourceRule
 		if allowed {
 			table = rows[rank].Table
@@ -5692,160 +5419,6 @@ func X2apInternalEarlyStatusTransferIEValuevalidateX2APIEContainer(fields s08.Ea
 		}
 		rank, allowed := byID[field.Id]
 		table := s00.X2apInternalConstructT7TableIDF6source(s08.X2apInternalEarlyStatusTransferIEValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalENDCResourceStatusResponseIEValuevalidateX2APIEContainer(fields s04.ENDCResourceStatusResponseIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s04.X2apInternalENDCResourceStatusResponseIEValueMatchesID(field.Value, field.Id, budget) {
-			rule := s04.X2apInternalENDCResourceStatusResponseIEValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalENDCResourceStatusResponseIEValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalENDCResourceStatusFailureIEValuevalidateX2APIEContainer(fields s04.ENDCResourceStatusFailureIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s04.X2apInternalENDCResourceStatusFailureIEValueMatchesID(field.Value, field.Id, budget) {
-			rule := s04.X2apInternalENDCResourceStatusFailureIEValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalENDCResourceStatusFailureIEValueRule(field.Value).Assignment)
 		var sourceRules []aper.SourceRule
 		if allowed {
 			table = rows[rank].Table
@@ -6273,45 +5846,6 @@ func X2apInternalSCGFailureTransferIEValuevalidateX2APIEContainer(fields s07.SCG
 	}
 	return report
 }
-func X2apInternalENDCResourceConfigurationExtIEsValuevalidateX2APExtensionContainer(fields s01.ENDCResourceConfigurationExtIEsExtContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget) s08.ValidationReport {
-	bb := aper.NewBudgetBuffer(budget)
-	if err := aper.ChargeSlice[s01.ENDCResourceConfigurationExtIEsIEField](bb, uint64(len(fields))); err != nil {
-		return s08.X2apInternalConstructT16ValidationReportF3errF6budget(err, budget)
-	}
-	asIE := make(s01.ENDCResourceConfigurationExtIEsIEContainer, len(fields))
-	for i := range fields {
-		asIE[i].Id = fields[i].Id
-		asIE[i].Criticality = fields[i].Criticality
-		asIE[i].Value = fields[i].ExtensionValue
-	}
-	return X2apInternalENDCResourceConfigurationExtIEsValuevalidateX2APIEContainer(asIE, rows, path, budget)
-}
-func X2apInternalERABActivityNotifyItemExtIEsValuevalidateX2APExtensionContainer(fields s01.ERABActivityNotifyItemExtIEsExtContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget) s08.ValidationReport {
-	bb := aper.NewBudgetBuffer(budget)
-	if err := aper.ChargeSlice[s01.ERABActivityNotifyItemExtIEsIEField](bb, uint64(len(fields))); err != nil {
-		return s08.X2apInternalConstructT16ValidationReportF3errF6budget(err, budget)
-	}
-	asIE := make(s01.ERABActivityNotifyItemExtIEsIEContainer, len(fields))
-	for i := range fields {
-		asIE[i].Id = fields[i].Id
-		asIE[i].Criticality = fields[i].Criticality
-		asIE[i].Value = fields[i].ExtensionValue
-	}
-	return X2apInternalERABActivityNotifyItemExtIEsValuevalidateX2APIEContainer(asIE, rows, path, budget)
-}
-func X2apInternalERABItemExtIEsValuevalidateX2APExtensionContainer(fields s01.ERABItemExtIEsExtContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget) s08.ValidationReport {
-	bb := aper.NewBudgetBuffer(budget)
-	if err := aper.ChargeSlice[s01.ERABItemExtIEsIEField](bb, uint64(len(fields))); err != nil {
-		return s08.X2apInternalConstructT16ValidationReportF3errF6budget(err, budget)
-	}
-	asIE := make(s01.ERABItemExtIEsIEContainer, len(fields))
-	for i := range fields {
-		asIE[i].Id = fields[i].Id
-		asIE[i].Criticality = fields[i].Criticality
-		asIE[i].Value = fields[i].ExtensionValue
-	}
-	return X2apInternalERABItemExtIEsValuevalidateX2APIEContainer(asIE, rows, path, budget)
-}
 func X2apInternalERABLevelQoSParametersExtIEsValuevalidateX2APExtensionContainer(fields s04.ERABLevelQoSParametersExtIEsExtContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget) s08.ValidationReport {
 	bb := aper.NewBudgetBuffer(budget)
 	if err := aper.ChargeSlice[s04.ERABLevelQoSParametersExtIEsIEField](bb, uint64(len(fields))); err != nil {
@@ -6324,83 +5858,6 @@ func X2apInternalERABLevelQoSParametersExtIEsValuevalidateX2APExtensionContainer
 		asIE[i].Value = fields[i].ExtensionValue
 	}
 	return X2apInternalERABLevelQoSParametersExtIEsValuevalidateX2APIEContainer(asIE, rows, path, budget)
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalERABItemIEValuevalidateX2APIEContainer(fields s04.ERABItemIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s04.X2apInternalERABItemIEValueMatchesID(field.Value, field.Id, budget) {
-			rule := s04.X2apInternalERABItemIEValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s04.X2apInternalERABItemIEValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
 }
 func X2apInternalERABUsageReportItemExtIEsValuevalidateX2APExtensionContainer(fields s01.ERABUsageReportItemExtIEsExtContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget) s08.ValidationReport {
 	bb := aper.NewBudgetBuffer(budget)
@@ -9248,6 +8705,100 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresentExtIEsValueva
 	}
 	return X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresentExtIEsValuevalidateX2APIEContainer(asIE, rows, path, budget)
 }
+func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValuevalidateX2APExtensionContainer(fields ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsExtContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget) s08.ValidationReport {
+	bb := aper.NewBudgetBuffer(budget)
+	if err := aper.ChargeSlice[ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsIEField](bb, uint64(len(fields))); err != nil {
+		return s08.X2apInternalConstructT16ValidationReportF3errF6budget(err, budget)
+	}
+	asIE := make(ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsIEContainer, len(fields))
+	for i := range fields {
+		asIE[i].Id = fields[i].Id
+		asIE[i].Criticality = fields[i].Criticality
+		asIE[i].Value = fields[i].ExtensionValue
+	}
+	return X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValuevalidateX2APIEContainer(asIE, rows, path, budget)
+}
+
+// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
+// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
+// not determine the order of known rows.
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValuevalidateX2APIEContainer(fields ERABsToBeReleasedSgNBChaConfItemIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
+
+) s08.ValidationReport {
+	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
+	bb := aper.NewBudgetBuffer(budget)
+	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
+		*s08.X2apInternalValidationReportFieldErr(&report) = err
+		return report
+	}
+	byID := make(map[s00.ProtocolIEID]int, len(rows))
+	counts := make(map[s00.ProtocolIEID]int, len(fields))
+	for i, row := range rows {
+		byID[row.ID] = i
+	}
+	lastRank := -1
+	for i, field := range fields {
+		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
+			return report
+		}
+		if err := bb.ChargeWork(1); err != nil {
+			*s08.X2apInternalValidationReportFieldErr(&report) = err
+			return report
+		}
+		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
+		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
+		if !X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueMatchesID(field.Value, field.Id, budget) {
+			rule := X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueRule(field.Value)
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
+		}
+		rank, allowed := byID[field.Id]
+		table := s00.X2apInternalConstructT7TableIDF6source(X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueRule(field.Value).Assignment)
+		var sourceRules []aper.SourceRule
+		if allowed {
+			table = rows[rank].Table
+			sourceRules = append(sourceRules, rows[rank].Rule)
+		}
+		aper.IncrementCount(counts, field.Id)
+		if counts[field.Id] > 1 {
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
+		}
+		if !allowed {
+			severity := s00.ValidationSeverityUnrecognized
+			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
+				severity = s00.ValidationSeverityError
+			}
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
+			continue
+		}
+		row := rows[rank]
+		if field.Criticality != row.Criticality {
+			expected, received := row.Criticality, field.Criticality
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
+		}
+		if rank < lastRank {
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
+		} else {
+			lastRank = rank
+		}
+	}
+	for _, row := range rows {
+		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
+		}
+		if row.Presence == s00.PresenceConditional {
+			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
+			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
+				return report
+			}
+			report.Complete = false
+		}
+	}
+	return report
+}
+
+// ERABsToBeReleasedSgNBChaConfItemIEContainer is ProtocolIE-Container {{E-RABs-ToBeReleased-SgNBChaConf-ItemIEs}} of TS 36.423 §9.3.8: a list of ERABsToBeReleasedSgNBChaConfItemIEField values.
+type ERABsToBeReleasedSgNBChaConfItemIEContainer []ERABsToBeReleasedSgNBChaConfItemIEField
+
 func X2apInternalERABsToBeReleasedSgNBModReqItemExtIEsValuevalidateX2APExtensionContainer(fields s01.ERABsToBeReleasedSgNBModReqItemExtIEsExtContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget) s08.ValidationReport {
 	bb := aper.NewBudgetBuffer(budget)
 	if err := aper.ChargeSlice[s01.ERABsToBeReleasedSgNBModReqItemExtIEsIEField](bb, uint64(len(fields))); err != nil {
@@ -12431,6 +11982,9 @@ func X2apInternalWidebandCQIExtIEsValuevalidateX2APExtensionContainer(fields s02
 	return X2apInternalWidebandCQIExtIEsValuevalidateX2APIEContainer(asIE, rows, path, budget)
 }
 
+// ERABsToBeReleasedSgNBChaConfItemIEValueProtocolIESingleContainer is ProtocolIE-Single-Container {{E-RABs-ToBeReleased-SgNBChaConf-ItemIEs}} of TS 36.423 §9.3.8: one information element field.
+type ERABsToBeReleasedSgNBChaConfItemIEValueProtocolIESingleContainer = ERABsToBeReleasedSgNBChaConfItemIEField
+
 // ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsExtContainer is ProtocolExtensionContainer {{E-RABs-ToBeReleased-SgNBChaConf-Item-SgNBPDCPpresentExtIEs}} of TS 36.423 §9.3.8: a list of ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsExtField values.
 type ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsExtContainer []ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsExtField
 
@@ -12567,6 +12121,43 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValuecompa
 	*s = X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValueCompareSemantics(v.ExtensionValue, *s)
 	s.End(f, v.replay, v.withoutReplay)
 }
+
+// eRABsToBeReleasedSgNBChaConfItemIEValueprotocolOpenValue is the concrete protocolOpenValue[ERABsToBeReleasedSgNBChaConfItemIEValue].
+type X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueprotocolOpenValue interface {
+	captureSemantics(aper.SemanticCapture) ERABsToBeReleasedSgNBChaConfItemIEValue
+	compareSemantics(aper.SemanticComparison) aper.SemanticComparison
+	decode(s00.ProtocolIEID, aper.OpaqueOpenType) (ERABsToBeReleasedSgNBChaConfItemIEValue, error)
+	encode() ([]byte, error)
+	encodeFresh(bool, *aper.DecodeBudget) ([]byte, error)
+	matchesID(s00.ProtocolIEID, *aper.DecodeBudget) bool
+	reason(s00.ProtocolIEID) aper.OpaqueReason
+	rule() aper.SourceRule
+}
+
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValuecaptureX2APProtocolIEField(v *ERABsToBeReleasedSgNBChaConfItemIEField, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	s00.X2apInternalCaptureX2APProtocolIEID(&v.Id, s)
+	s00.X2apInternalCaptureX2APCriticality(&v.Criticality, s)
+	v.Value = X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueCaptureSemantics(v.Value, *s)
+	s.End(f, &v.replay, v.withoutReplay)
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValuecompareX2APProtocolIEField(v *ERABsToBeReleasedSgNBChaConfItemIEField, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	s00.X2apInternalCompareX2APProtocolIEID(&v.Id, s)
+	s00.X2apInternalCompareX2APCriticality(&v.Criticality, s)
+	*s = X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueCompareSemantics(v.Value, *s)
+	s.End(f, v.replay, v.withoutReplay)
+}
 func X2apInternalX2APMessageTransferIEValuecaptureX2APProtocolIEField(v *X2APMessageTransferIEField, s *aper.SemanticCapture) {
 	f := s.Begin()
 	if s.Failed() {
@@ -12676,6 +12267,28 @@ func (v UEContextReferenceAtWTAPERValue) ReceivedForm() aper.ReceivedForm {
 
 // WithoutReplay returns a copy that encodes without received replay state.
 func (v UEContextReferenceAtWTAPERValue) WithoutReplay() UEContextReferenceAtWTAPERValue {
+	v.received = aper.WireSpan{}
+	v.replay = aper.Snapshot{}
+	v.withoutReplay = true
+	return v
+}
+
+// ERABsToBeReleasedSgNBChaConfListAPERValue is the concrete APERValue[ERABsToBeReleasedSgNBChaConfList].
+type ERABsToBeReleasedSgNBChaConfListAPERValue struct {
+	context       s00.X2apInternalCodecContext
+	Value         ERABsToBeReleasedSgNBChaConfList
+	received      aper.WireSpan
+	replay        aper.Snapshot
+	withoutReplay bool
+}
+
+// ReceivedForm returns the retained wire representation, if present.
+func (v ERABsToBeReleasedSgNBChaConfListAPERValue) ReceivedForm() aper.ReceivedForm {
+	return aper.NewReceivedSpanForm(v.received.Present(), v.received, aper.Location{}, nil)
+}
+
+// WithoutReplay returns a copy that encodes without received replay state.
+func (v ERABsToBeReleasedSgNBChaConfListAPERValue) WithoutReplay() ERABsToBeReleasedSgNBChaConfListAPERValue {
 	v.received = aper.WireSpan{}
 	v.replay = aper.Snapshot{}
 	v.withoutReplay = true
@@ -12878,237 +12491,6 @@ func (v WTUEXwAPIDAPERValue) WithoutReplay() WTUEXwAPIDAPERValue {
 	v.replay = aper.Snapshot{}
 	v.withoutReplay = true
 	return v
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalENDCResourceConfigurationExtIEsValuevalidateX2APIEContainer(fields s01.ENDCResourceConfigurationExtIEsIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s01.X2apInternalENDCResourceConfigurationExtIEsValueMatchesID(field.Value, field.Id, budget) {
-			rule := s01.X2apInternalENDCResourceConfigurationExtIEsValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s01.X2apInternalENDCResourceConfigurationExtIEsValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalERABActivityNotifyItemExtIEsValuevalidateX2APIEContainer(fields s01.ERABActivityNotifyItemExtIEsIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s01.X2apInternalERABActivityNotifyItemExtIEsValueMatchesID(field.Value, field.Id, budget) {
-			rule := s01.X2apInternalERABActivityNotifyItemExtIEsValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s01.X2apInternalERABActivityNotifyItemExtIEsValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
-}
-
-// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
-// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
-// not determine the order of known rows.
-func X2apInternalERABItemExtIEsValuevalidateX2APIEContainer(fields s01.ERABItemExtIEsIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
-
-) s08.ValidationReport {
-	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
-	bb := aper.NewBudgetBuffer(budget)
-	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
-		*s08.X2apInternalValidationReportFieldErr(&report) = err
-		return report
-	}
-	byID := make(map[s00.ProtocolIEID]int, len(rows))
-	counts := make(map[s00.ProtocolIEID]int, len(fields))
-	for i, row := range rows {
-		byID[row.ID] = i
-	}
-	lastRank := -1
-	for i, field := range fields {
-		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-			return report
-		}
-		if err := bb.ChargeWork(1); err != nil {
-			*s08.X2apInternalValidationReportFieldErr(&report) = err
-			return report
-		}
-		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
-		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
-		if !s01.X2apInternalERABItemExtIEsValueMatchesID(field.Value, field.Id, budget) {
-			rule := s01.X2apInternalERABItemExtIEsValueRule(field.Value)
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
-		}
-		rank, allowed := byID[field.Id]
-		table := s00.X2apInternalConstructT7TableIDF6source(s01.X2apInternalERABItemExtIEsValueRule(field.Value).Assignment)
-		var sourceRules []aper.SourceRule
-		if allowed {
-			table = rows[rank].Table
-			sourceRules = append(sourceRules, rows[rank].Rule)
-		}
-		aper.IncrementCount(counts, field.Id)
-		if counts[field.Id] > 1 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
-		}
-		if !allowed {
-			severity := s00.ValidationSeverityUnrecognized
-			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
-				severity = s00.ValidationSeverityError
-			}
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
-			continue
-		}
-		row := rows[rank]
-		if field.Criticality != row.Criticality {
-			expected, received := row.Criticality, field.Criticality
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
-		}
-		if rank < lastRank {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
-		} else {
-			lastRank = rank
-		}
-	}
-	for _, row := range rows {
-		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
-			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
-		}
-		if row.Presence == s00.PresenceConditional {
-			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
-			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
-				return report
-			}
-			report.Complete = false
-		}
-	}
-	return report
 }
 
 // TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
@@ -17851,6 +17233,83 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsIEFieldUnm
 
 // ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsIEContainer uses the ProtocolIE-Container shape for object set E-RABs-ToBeReleased-SgNBChaConf-Item-SgNBPDCPpresentExtIEs of TS 36.423: a list of ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsIEField values.
 type ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsIEContainer []ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsIEField
+
+// TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
+// presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
+// not determine the order of known rows.
+func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValuevalidateX2APIEContainer(fields ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsIEContainer, rows []s04.FieldInfo, path string, budget *aper.DecodeBudget,
+
+) s08.ValidationReport {
+	report := s08.X2apInternalConstructT16ValidationReportF8CompleteF6budget(true, budget)
+	bb := aper.NewBudgetBuffer(budget)
+	if err := bb.ChargeAllocation(uint64(len(rows))+uint64(len(fields)), 32); err != nil {
+		*s08.X2apInternalValidationReportFieldErr(&report) = err
+		return report
+	}
+	byID := make(map[s00.ProtocolIEID]int, len(rows))
+	counts := make(map[s00.ProtocolIEID]int, len(fields))
+	for i, row := range rows {
+		byID[row.ID] = i
+	}
+	lastRank := -1
+	for i, field := range fields {
+		if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
+			return report
+		}
+		if err := bb.ChargeWork(1); err != nil {
+			*s08.X2apInternalValidationReportFieldErr(&report) = err
+			return report
+		}
+		location := aper.Location{Path: aper.Path(fmt.Sprintf("%s[%d]{id=%d}", path, i, field.Id))}
+		// TS 36.423 V19.1.0 §9.3.8 binds the selected value to @id.
+		if !X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValueMatchesID(field.Value, field.Id, budget) {
+			rule := X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValueRule(field.Value)
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.ValueIDMismatch, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.id", location.Path))}, Table: s00.X2apInternalConstructT7TableIDF6source(rule.Assignment), IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.ValueIDMismatch), RelatedRules: []aper.SourceRule{rule}})
+		}
+		rank, allowed := byID[field.Id]
+		table := s00.X2apInternalConstructT7TableIDF6source(X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValueRule(field.Value).Assignment)
+		var sourceRules []aper.SourceRule
+		if allowed {
+			table = rows[rank].Table
+			sourceRules = append(sourceRules, rows[rank].Rule)
+		}
+		aper.IncrementCount(counts, field.Id)
+		if counts[field.Id] > 1 {
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.RepeatedIE, Severity: s00.ValidationSeverityError, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.RepeatedIE), RelatedRules: append([]aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.RepeatedIE)}, sourceRules...)})
+		}
+		if !allowed {
+			severity := s00.ValidationSeverityUnrecognized
+			if _, globallyKnown := s00.X2apInternalKnownX2APIEIDs[field.Id]; globallyKnown {
+				severity = s00.ValidationSeverityError
+			}
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.NotAllowed, Severity: severity, Location: location, Table: table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.NotAllowed), RelatedRules: s00.X2apInternalX2apHandlingRules(s00.NotAllowed)})
+			continue
+		}
+		row := rows[rank]
+		if field.Criticality != row.Criticality {
+			expected, received := row.Criticality, field.Criticality
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongCriticality, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(fmt.Sprintf("%s.criticality", location.Path))}, Table: row.Table, IEID: field.Id, HasIEID: true, ExpectedCriticality: &expected, ReceivedCriticality: &received, Rule: s00.X2apInternalX2apValidationRule(s00.WrongCriticality), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongCriticality), row.Rule}})
+		}
+		if rank < lastRank {
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.WrongOrder, Severity: s00.ValidationSeverityError, Location: location, Table: row.Table, IEID: field.Id, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.WrongOrder), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.WrongOrder), row.Rule}})
+		} else {
+			lastRank = rank
+		}
+	}
+	for _, row := range rows {
+		if row.Presence == s00.PresenceMandatory && counts[row.ID] == 0 {
+			s08.X2apInternalValidationReportAddIssue(&report, s08.ValidationIssue{Code: s00.MissingMandatory, Severity: s00.ValidationSeverityError, Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, HasIEID: true, Rule: s00.X2apInternalX2apValidationRule(s00.MissingMandatory), RelatedRules: []aper.SourceRule{s00.X2apInternalX2apAdoptedRule(s00.MissingMandatory), row.Rule}})
+		}
+		if row.Presence == s00.PresenceConditional {
+			s08.X2apInternalValidationReportAddDeferred(&report, s04.DeferredCondition{Location: aper.Location{Path: aper.Path(path)}, Table: row.Table, IEID: row.ID, Rule: row.Rule})
+			if *s08.X2apInternalValidationReportFieldErr(&report) != nil {
+				return report
+			}
+			report.Complete = false
+		}
+	}
+	return report
+}
 
 // TS 36.423 V19.1.0 §§9.3.4–9.3.5 supply the selected object-set order and
 // presence. Its §10 adopts TS 36.413 V19.2.0 §§10.3.1–10.3.6. Unknown IEs do
@@ -29461,6 +28920,26 @@ func X2apInternalCompareX2APAdditionalListofForwardingGTPTunnelEndpointComplete(
 	s07.X2apInternalCompareX2APAdditionalListofForwardingGTPTunnelEndpoint(&v.Value, s)
 	s.End(f, v.replay, v.withoutReplay)
 }
+func X2apInternalCaptureX2APAdditionalMeasurementTimingConfigurationListComplete(v *AdditionalMeasurementTimingConfigurationListComplete, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	s03.X2apInternalCaptureX2APAdditionalMeasurementTimingConfigurationList(&v.Value, s)
+	s.End(f, &v.replay, v.withoutReplay)
+}
+func X2apInternalCompareX2APAdditionalMeasurementTimingConfigurationListComplete(v *AdditionalMeasurementTimingConfigurationListComplete, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	s03.X2apInternalCompareX2APAdditionalMeasurementTimingConfigurationList(&v.Value, s)
+	s.End(f, v.replay, v.withoutReplay)
+}
 func X2apInternalCaptureX2APCellActivationResponseIEValue(v *CellActivationResponseIEValue, s *aper.SemanticCapture) {
 	f := s.Begin()
 	if s.Failed() {
@@ -29691,6 +29170,70 @@ func X2apInternalCompareX2APERABsToBeReleasedSgNBChaConfItem(v *ERABsToBeRelease
 	s.ExtensionData(v.extData, v.extWire)
 	s.End(f, v.replay, v.withoutReplay)
 }
+func X2apInternalCaptureX2APERABsToBeReleasedSgNBChaConfItemIEValue(v *ERABsToBeReleasedSgNBChaConfItemIEValue, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	if !v.isOpaque {
+		s.Open(v.received)
+	}
+	s00.X2apInternalCaptureX2APProtocolIEID(&v.id, s)
+	if v.isOpaque {
+		s.Opaque(v.opaque)
+	}
+	s.Bool(v.isOpaque)
+	if !(v.isOpaque) {
+		switch v.id {
+		case s00.ProtocolIEID(230):
+			{
+				f := s.Begin()
+				s.Bool(v.rowERABsToBeReleasedSgNBChaConfItem == nil)
+				if v.rowERABsToBeReleasedSgNBChaConfItem != nil {
+					X2apInternalCaptureX2APERABsToBeReleasedSgNBChaConfItem(v.rowERABsToBeReleasedSgNBChaConfItem, s)
+				}
+				s.End(f, nil, false)
+			}
+		}
+	}
+	s.End(f, &v.replay, false)
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueCaptureSemantics(v ERABsToBeReleasedSgNBChaConfItemIEValue, s aper.SemanticCapture) ERABsToBeReleasedSgNBChaConfItemIEValue {
+	X2apInternalCaptureX2APERABsToBeReleasedSgNBChaConfItemIEValue(&v, &s)
+	return v
+}
+func X2apInternalCompareX2APERABsToBeReleasedSgNBChaConfItemIEValue(v *ERABsToBeReleasedSgNBChaConfItemIEValue, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	if !v.isOpaque {
+		s.Open(v.received)
+	}
+	s00.X2apInternalCompareX2APProtocolIEID(&v.id, s)
+	if v.isOpaque {
+		s.Opaque(v.opaque)
+	}
+	s.Bool(v.isOpaque)
+	if !(v.isOpaque) {
+		switch v.id {
+		case s00.ProtocolIEID(230):
+			{
+				f := s.Begin()
+				s.Bool(v.rowERABsToBeReleasedSgNBChaConfItem == nil)
+				if v.rowERABsToBeReleasedSgNBChaConfItem != nil {
+					X2apInternalCompareX2APERABsToBeReleasedSgNBChaConfItem(v.rowERABsToBeReleasedSgNBChaConfItem, s)
+				}
+				s.End(f, aper.Snapshot{}, false)
+			}
+		}
+	}
+	s.End(f, v.replay, false)
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueCompareSemantics(v ERABsToBeReleasedSgNBChaConfItemIEValue, s aper.SemanticComparison) aper.SemanticComparison {
+	X2apInternalCompareX2APERABsToBeReleasedSgNBChaConfItemIEValue(&v, &s)
+	return s
+}
 func X2apInternalCaptureX2APERABsToBeReleasedSgNBChaConfItemResourceConfiguration(v *ERABsToBeReleasedSgNBChaConfItemResourceConfiguration, s *aper.SemanticCapture) {
 	f := s.Begin()
 	if s.Failed() {
@@ -29886,6 +29429,48 @@ func X2apInternalCompareX2APERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIE
 func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValueCompareSemantics(v ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValue, s aper.SemanticComparison) aper.SemanticComparison {
 	X2apInternalCompareX2APERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValue(&v, &s)
 	return s
+}
+func X2apInternalCaptureX2APERABsToBeReleasedSgNBChaConfList(v *ERABsToBeReleasedSgNBChaConfList, s *aper.SemanticCapture) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalERABsToBeReleasedSgNBChaConfItemIEValuecaptureX2APProtocolIESingleContainer(&(*v)[i], s)
+		}
+		s.End(f, nil, false)
+	}
+	s.End(f, nil, false)
+}
+func X2apInternalCompareX2APERABsToBeReleasedSgNBChaConfList(v *ERABsToBeReleasedSgNBChaConfList, s *aper.SemanticComparison) {
+	f := s.Begin()
+	if s.Failed() {
+		return
+	}
+	s.EnterValue()
+	defer s.LeaveValue()
+	{
+		f := s.Begin()
+		s.Uint(uint64(len((*v))))
+		s.Elements(uint64(len((*v))))
+		for i := range *v {
+			if s.Failed() {
+				break
+			}
+			X2apInternalERABsToBeReleasedSgNBChaConfItemIEValuecompareX2APProtocolIESingleContainer(&(*v)[i], s)
+		}
+		s.End(f, aper.Snapshot{}, false)
+	}
+	s.End(f, aper.Snapshot{}, false)
 }
 func X2apInternalCaptureX2APUEContextReferenceAtWT(v *UEContextReferenceAtWT, s *aper.SemanticCapture) {
 	f := s.Begin()
@@ -30642,6 +30227,124 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValueEncod
 		return candidate, nil
 	default:
 		return nil, fmt.Errorf("ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValue: id %d has no value", v.id)
+	}
+}
+
+type ERABsToBeReleasedSgNBChaConfItemIEValue struct {
+	id                                  s00.ProtocolIEID
+	received                            aper.WireSpan
+	replay                              aper.Snapshot
+	opaque                              aper.OpaqueOpenType
+	isOpaque                            bool
+	rowERABsToBeReleasedSgNBChaConfItem *ERABsToBeReleasedSgNBChaConfItem
+}
+
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueMatchesID(v ERABsToBeReleasedSgNBChaConfItemIEValue, id s00.ProtocolIEID, _ *aper.DecodeBudget) bool {
+	if v.id != id {
+		return false
+	}
+	if v.isOpaque {
+		return true
+	}
+	switch id {
+	case s00.ProtocolIEID(230):
+		return v.rowERABsToBeReleasedSgNBChaConfItem != nil
+	default:
+		return false
+	}
+}
+
+// Opaque returns the retained opaque open value of ERABsToBeReleasedSgNBChaConfItemIEValue and reports whether the opaque alternative is selected.
+func (v *ERABsToBeReleasedSgNBChaConfItemIEValue) Opaque() (aper.OpaqueOpenType, bool) {
+	if v == nil || !v.isOpaque {
+		return aper.OpaqueOpenType{}, false
+	}
+	return v.opaque, true
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueRule(internalReceiver ERABsToBeReleasedSgNBChaConfItemIEValue) aper.SourceRule {
+	return aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.4", Assignment: aper.SourceAssignment{Module: "X2AP-PDU-Contents", Assignment: "E-RABs-ToBeReleased-SgNBChaConf-ItemIEs"}}
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueReason(internalReceiver ERABsToBeReleasedSgNBChaConfItemIEValue, id s00.ProtocolIEID) aper.OpaqueReason {
+	switch id {
+	case s00.ProtocolIEID(230):
+		return aper.UnknownSelector
+	default:
+		return s00.X2apInternalNonMemberReason(id)
+	}
+}
+
+// AsERABsToBeReleasedSgNBChaConfItem returns the selected ERABsToBeReleasedSgNBChaConfItem value of ERABsToBeReleasedSgNBChaConfItemIEValue and reports whether that alternative is active.
+func (v *ERABsToBeReleasedSgNBChaConfItemIEValue) AsERABsToBeReleasedSgNBChaConfItem() (*ERABsToBeReleasedSgNBChaConfItem, bool) {
+	if v == nil || v.id != s00.ProtocolIEID(230) || v.rowERABsToBeReleasedSgNBChaConfItem == nil {
+		return nil, false
+	}
+	return v.rowERABsToBeReleasedSgNBChaConfItem, true
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueDecode(v ERABsToBeReleasedSgNBChaConfItemIEValue, id s00.ProtocolIEID, raw aper.OpaqueOpenType) (ERABsToBeReleasedSgNBChaConfItemIEValue, error) {
+	out := ERABsToBeReleasedSgNBChaConfItemIEValue{id: id}
+	switch id {
+	case s00.ProtocolIEID(230):
+		scope := raw.ChildDecodeBuffer()
+		if err := scope.EnterOpenType(); err != nil {
+			return out, err
+		}
+		defer scope.LeaveOpenType()
+		var value ERABsToBeReleasedSgNBChaConfItem
+		child := scope
+		if err := X2apInternalERABsToBeReleasedSgNBChaConfItemUnmarshalAPERFrom(&value, child); err != nil {
+			return out, fmt.Errorf("ERABsToBeReleasedSgNBChaConfItem: %w", err)
+		}
+		padding, err := aper.CaptureFinalBits(child, "ERABsToBeReleasedSgNBChaConfItem")
+		if err != nil {
+			return out, err
+		}
+		value.perPadding = padding
+		value.received = true
+		raw.RetainContents(&value.receivedBytes)
+		value.receivedLocation = raw.CaptureContentLocation()
+		if err := aper.ChargeValue(raw.BudgetBuffer(), value); err != nil {
+			return out, err
+		}
+		out.rowERABsToBeReleasedSgNBChaConfItem = &value
+		raw.RetainContents(&out.received)
+	default:
+		if err := raw.Observe(aper.UnknownIE); err != nil {
+			return out, err
+		}
+		out.opaque = raw.Detached()
+		out.isOpaque = true
+	}
+	return out, nil
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueEncode(v ERABsToBeReleasedSgNBChaConfItemIEValue) ([]byte, error) {
+	budget, err := aper.EncodeBudget()
+	if err != nil {
+		return nil, err
+	}
+	return X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueEncodeFresh(v, false, budget)
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIEValueEncodeFresh(v ERABsToBeReleasedSgNBChaConfItemIEValue, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+	_ = budget
+	if v.isOpaque {
+		return v.opaque.EncodeBytes(budget)
+	}
+	switch v.id {
+	case s00.ProtocolIEID(230):
+		if v.rowERABsToBeReleasedSgNBChaConfItem == nil {
+			return nil, fmt.Errorf("E-RABs-ToBeReleased-SgNBChaConf-ItemIEs.id-E-RABs-ToBeReleased-SgNBChaConf-Item: missing value")
+		}
+		if !fresh {
+			if plan := aper.NewBudgetBuffer(budget).ReplayPlan(); plan != nil && plan.Unchanged(v.replay) {
+				return v.received.EncodeBytes(budget)
+			}
+		}
+		candidate, err := X2apInternalERABsToBeReleasedSgNBChaConfItemMarshalAPERBudget(v.rowERABsToBeReleasedSgNBChaConfItem, budget, fresh)
+		if err != nil {
+			return nil, err
+		}
+		return candidate, nil
+	default:
+		return nil, fmt.Errorf("ERABsToBeReleasedSgNBChaConfItemIEValue: id %d has no value", v.id)
 	}
 }
 
@@ -31504,6 +31207,83 @@ func (t ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIETable) NewOpaque(id 
 	}
 }
 
+type ERABsToBeReleasedSgNBChaConfItemIETable struct{}
+
+func ERABsToBeReleasedSgNBChaConfItemIEs() ERABsToBeReleasedSgNBChaConfItemIETable {
+	return ERABsToBeReleasedSgNBChaConfItemIETable{}
+}
+
+// ID returns the ASN.1 object-set identity of ERABsToBeReleasedSgNBChaConfItemIETable.
+func (ERABsToBeReleasedSgNBChaConfItemIETable) ID() s00.TableID {
+	return s00.X2apInternalConstructT7TableIDF6source(aper.SourceAssignment{Module: "X2AP-PDU-Contents", Assignment: "E-RABs-ToBeReleased-SgNBChaConf-ItemIEs"})
+}
+func X2apInternalERABsToBeReleasedSgNBChaConfItemIETableInfoERABsToBeReleasedSgNBChaConfItem(internalReceiver ERABsToBeReleasedSgNBChaConfItemIETable) s04.FieldInfo {
+	return s04.FieldInfo{Table: ERABsToBeReleasedSgNBChaConfItemIEs().ID(), ID: s00.ProtocolIEID(230), Criticality: s00.CriticalityIgnore, Presence: s00.PresenceMandatory, ValueType: s00.X2apInternalConstructT6TypeIDF6source(aper.SourceAssignment{Module: "X2AP-PDU-Contents", Assignment: "ERABsToBeReleasedSgNBChaConfItem"}), Rule: aper.SourceRule{Document: "3GPP TS 36.423", Edition: "V19.1.0", Clause: "§9.3.4", Assignment: aper.SourceAssignment{Module: "X2AP-PDU-Contents", Assignment: "E-RABs-ToBeReleased-SgNBChaConf-ItemIEs", Row: "id-E-RABs-ToBeReleased-SgNBChaConf-Item"}}}
+}
+
+// ERABsToBeReleasedSgNBChaConfItem returns the typed binding for the ERABsToBeReleasedSgNBChaConfItem row of ERABsToBeReleasedSgNBChaConfItemIETable.
+func (t ERABsToBeReleasedSgNBChaConfItemIETable) ERABsToBeReleasedSgNBChaConfItem() ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding {
+	return ERABsToBeReleasedSgNBChaConfItemERABsToBeReleasedSgNBChaConfItemIEBinding{info: X2apInternalERABsToBeReleasedSgNBChaConfItemIETableInfoERABsToBeReleasedSgNBChaConfItem(t), codec: ERABsToBeReleasedSgNBChaConfItemValueCodec{path: "ERABsToBeReleasedSgNBChaConfItem", decode: func(data []byte, options aper.DecodeState) (ERABsToBeReleasedSgNBChaConfItem, error) {
+		valueScope := aper.DecodeBuffer(options)
+		if err := valueScope.EnterOpenType(); err != nil {
+			var zero ERABsToBeReleasedSgNBChaConfItem
+			return zero, err
+		}
+		defer valueScope.LeaveOpenType()
+		var value ERABsToBeReleasedSgNBChaConfItem
+		if err := X2apInternalERABsToBeReleasedSgNBChaConfItemUnmarshalAPERWithOptions(&value, data, options); err != nil {
+			return ERABsToBeReleasedSgNBChaConfItem{}, err
+		}
+		value.received = true
+		value.receivedAbsolute = true
+		value.receivedBytes = aper.OriginalWire(data)
+		return value, nil
+	}, encode: func(value ERABsToBeReleasedSgNBChaConfItem, fresh bool, budget *aper.DecodeBudget) ([]byte, error) {
+		return X2apInternalERABsToBeReleasedSgNBChaConfItemMarshalAPERBudget((&value), budget, fresh)
+	}, capture: func(v ERABsToBeReleasedSgNBChaConfItem, options aper.DecodeState) (ERABsToBeReleasedSgNBChaConfItem, aper.Snapshot,
+	) {
+		s := aper.SemanticCaptureFor(options)
+		f := s.Begin()
+		X2apInternalCaptureX2APERABsToBeReleasedSgNBChaConfItem(&v, &s)
+		var root aper.Snapshot
+
+		s.End(f, &root, false)
+		return v, root
+	}, compare: func(v ERABsToBeReleasedSgNBChaConfItem, root aper.Snapshot, budget aper.DecodeBudget) aper.ReplayPlan {
+		s := aper.NewSemanticComparison(root, budget)
+		f := s.Begin()
+		X2apInternalCompareX2APERABsToBeReleasedSgNBChaConfItem(&v, &s)
+		s.End(f, root, false)
+		return s.Plan()
+	}, context: s00.X2apInternalConstructT12codecContextF6source("source-value:ERABsToBeReleasedSgNBChaConfItem"),
+	}, inject: func(value ERABsToBeReleasedSgNBChaConfItem) ERABsToBeReleasedSgNBChaConfItemIEValue {
+		return ERABsToBeReleasedSgNBChaConfItemIEValue{id: s00.ProtocolIEID(230), rowERABsToBeReleasedSgNBChaConfItem: &value}
+	}, get: func(value *ERABsToBeReleasedSgNBChaConfItemIEValue) (*ERABsToBeReleasedSgNBChaConfItem, bool) {
+		return value.AsERABsToBeReleasedSgNBChaConfItem()
+	}}
+}
+
+// NewOpaque constructs an owned opaque field for an identifier without a typed row in ERABsToBeReleasedSgNBChaConfItemIETable.
+func (t ERABsToBeReleasedSgNBChaConfItemIETable) NewOpaque(id s00.ProtocolIEID, criticality s00.Criticality, data []byte) (ERABsToBeReleasedSgNBChaConfItemIEField, error) {
+	if id < 0 || id > 65535 || criticality < 0 || criticality > 2 {
+		return ERABsToBeReleasedSgNBChaConfItemIEField{}, aper.OperationError(fmt.Errorf("invalid opaque IE selector or criticality"), "Opaque")
+	}
+	switch id {
+	case s00.ProtocolIEID(230):
+		return ERABsToBeReleasedSgNBChaConfItemIEField{}, aper.OperationError(fmt.Errorf("known IE id-E-RABs-ToBeReleased-SgNBChaConf-Item requires its typed binding"), "Opaque")
+	default:
+		budget, err := aper.BuildBudget()
+		if err != nil {
+			return ERABsToBeReleasedSgNBChaConfItemIEField{}, aper.OperationError(err, "Opaque")
+		}
+		opaque, err := aper.BuildOpaqueOpenType(data, budget)
+		if err != nil {
+			return ERABsToBeReleasedSgNBChaConfItemIEField{}, aper.OperationError(err, "Opaque")
+		}
+		return ERABsToBeReleasedSgNBChaConfItemIEField{Id: id, Criticality: criticality, Value: ERABsToBeReleasedSgNBChaConfItemIEValue{id: id, opaque: opaque, isOpaque: true}}, aper.OperationError(nil, "Opaque")
+	}
+}
+
 type ENDCCellActivationResponseIETable struct{}
 
 func ENDCCellActivationResponseIEs() ENDCCellActivationResponseIETable {
@@ -32010,6 +31790,11 @@ func ActivatedNRCellListCodec() s03.ActivatedNRCellListValueCodec {
 // AdditionalListofForwardingGTPTunnelEndpointCodec binds the complete APER value type.
 func AdditionalListofForwardingGTPTunnelEndpointCodec() s07.AdditionalListofForwardingGTPTunnelEndpointValueCodec {
 	return ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEs().AdditionalListofForwardingGTPTunnelEndpoint().Codec()
+}
+
+// ERABsToBeReleasedSgNBChaConfItemCodec binds the complete APER value type.
+func ERABsToBeReleasedSgNBChaConfItemCodec() ERABsToBeReleasedSgNBChaConfItemValueCodec {
+	return ERABsToBeReleasedSgNBChaConfItemIEs().ERABsToBeReleasedSgNBChaConfItem().Codec()
 }
 
 // ERABsToBeReleasedSgNBChaConfItemResourceConfigurationCodec binds the complete source value type.
@@ -35178,7 +34963,7 @@ func X2apInternalWalkValidationCoMPInformation(v *s04.CoMPInformation, report *s
 		return
 	}
 }
-func X2apInternalWalkValidationCoMPInformationItem(v *s04.CoMPInformationItem, report *s08.ValidationReport, path string, skipRoot bool) {
+func X2apInternalWalkValidationCoMPInformationItem(v *s03.CoMPInformationItem, report *s08.ValidationReport, path string, skipRoot bool) {
 	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
 		return
 	}
@@ -35233,7 +35018,7 @@ func X2apInternalWalkValidationCoMPInformationItemElem(v *s03.CoMPInformationIte
 		return
 	}
 }
-func X2apInternalWalkValidationCoMPInformationStartTime(v *s04.CoMPInformationStartTime, report *s08.ValidationReport, path string, skipRoot bool) {
+func X2apInternalWalkValidationCoMPInformationStartTime(v *s03.CoMPInformationStartTime, report *s08.ValidationReport, path string, skipRoot bool) {
 	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
 		return
 	}
@@ -35912,7 +35697,7 @@ func X2apInternalWalkValidationENDCResourceConfiguration(v *s02.ENDCResourceConf
 			nestedPath := path + ".IEExtensions"
 			if !skipRoot {
 				rows := []s04.FieldInfo{}
-				X2apInternalMergeNestedValidation(report, X2apInternalENDCResourceConfigurationExtIEsValuevalidateX2APExtensionContainer(fields, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
+				X2apInternalMergeNestedValidation(report, s08.X2apInternalENDCResourceConfigurationExtIEsValuevalidateX2APExtensionContainer(fields, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
 			}
 			for i := range fields {
 				if *s08.X2apInternalValidationReportFieldErr(report) != nil {
@@ -35960,7 +35745,7 @@ func X2apInternalWalkValidationERABActivityNotifyItem(v *s02.ERABActivityNotifyI
 			nestedPath := path + ".IEExtensions"
 			if !skipRoot {
 				rows := []s04.FieldInfo{}
-				X2apInternalMergeNestedValidation(report, X2apInternalERABActivityNotifyItemExtIEsValuevalidateX2APExtensionContainer(fields, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
+				X2apInternalMergeNestedValidation(report, s08.X2apInternalERABActivityNotifyItemExtIEsValuevalidateX2APExtensionContainer(fields, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
 			}
 			for i := range fields {
 				if *s08.X2apInternalValidationReportFieldErr(report) != nil {
@@ -36015,7 +35800,7 @@ func X2apInternalWalkValidationERABItem(v *s02.ERABItem, report *s08.ValidationR
 			nestedPath := path + ".IEExtensions"
 			if !skipRoot {
 				rows := []s04.FieldInfo{}
-				X2apInternalMergeNestedValidation(report, X2apInternalERABItemExtIEsValuevalidateX2APExtensionContainer(fields, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
+				X2apInternalMergeNestedValidation(report, s08.X2apInternalERABItemExtIEsValuevalidateX2APExtensionContainer(fields, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
 			}
 			for i := range fields {
 				if *s08.X2apInternalValidationReportFieldErr(report) != nil {
@@ -36091,7 +35876,7 @@ func X2apInternalWalkValidationERABList(v *s05.ERABList, report *s08.ValidationR
 		field := (*v)[i]
 		nestedPath := fmt.Sprintf("%s[%d]", path, i)
 		rows := []s04.FieldInfo{s04.ERABItemIEs().ERABItem().Info()}
-		X2apInternalMergeNestedValidation(report, X2apInternalERABItemIEValuevalidateX2APIEContainer(s04.ERABItemIEContainer{field}, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
+		X2apInternalMergeNestedValidation(report, s08.X2apInternalERABItemIEValuevalidateX2APIEContainer(s04.ERABItemIEContainer{field}, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
 		fields := s04.ERABItemIEContainer{field}
 		for i := range fields {
 			if *s08.X2apInternalValidationReportFieldErr(report) != nil {
@@ -39900,6 +39685,65 @@ func X2apInternalWalkValidationERABsToBeReleasedRelReqItemSplitBearer(v *s06.ERA
 		return
 	}
 }
+func X2apInternalWalkValidationERABsToBeReleasedSgNBChaConfItem(v *ERABsToBeReleasedSgNBChaConfItem, report *s08.ValidationReport, path string, skipRoot bool) {
+	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+	bb := aper.NewBudgetBuffer(*s08.X2apInternalValidationReportFieldBudget(report))
+	if err := bb.EnterDecodeValue(); err != nil {
+		*s08.X2apInternalValidationReportFieldErr(report) = err
+		return
+	}
+	defer bb.LeaveDecodeValue()
+	if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+	X2apInternalWalkValidationENDCResourceConfiguration(&v.EnDCResourceConfiguration, report, path+".en-DC-ResourceConfiguration", false)
+	if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+	X2apInternalWalkValidationERABsToBeReleasedSgNBChaConfItemResourceConfiguration(&v.ResourceConfiguration, report, path+".resource-configuration", false)
+	if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+	if v.IEExtensions != nil {
+		{
+			fields := v.IEExtensions
+			nestedPath := path + ".IEExtensions"
+			if !skipRoot {
+				rows := []s04.FieldInfo{}
+				X2apInternalMergeNestedValidation(report, X2apInternalERABsToBeReleasedSgNBChaConfItemExtIEsValuevalidateX2APExtensionContainer(fields, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
+			}
+			for i := range fields {
+				if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+					return
+				}
+				switch fields[i].Id {
+				}
+			}
+		}
+	}
+	if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+}
+func X2apInternalWalkValidationERABsToBeReleasedSgNBChaConfItemResourceConfiguration(v *ERABsToBeReleasedSgNBChaConfItemResourceConfiguration, report *s08.ValidationReport, path string, skipRoot bool) {
+	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+	bb := aper.NewBudgetBuffer(*s08.X2apInternalValidationReportFieldBudget(report))
+	if err := bb.EnterDecodeValue(); err != nil {
+		*s08.X2apInternalValidationReportFieldErr(report) = err
+		return
+	}
+	defer bb.LeaveDecodeValue()
+	if v.Choice == s00.ERABsToBeReleasedSgNBChaConfItemResourceConfigurationChoiceSgNBPDCPpresent && v.SgNBPDCPpresent != nil {
+		X2apInternalWalkValidationERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresent(v.SgNBPDCPpresent, report, path+".sgNBPDCPpresent", false)
+	}
+	if v.Choice == s00.ERABsToBeReleasedSgNBChaConfItemResourceConfigurationChoiceSgNBPDCPnotpresent && v.SgNBPDCPnotpresent != nil {
+		X2apInternalWalkValidationERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresent(v.SgNBPDCPnotpresent, report, path+".sgNBPDCPnotpresent", false)
+	}
+}
 func X2apInternalWalkValidationERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresent(v *s02.ERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresent, report *s08.ValidationReport, path string, skipRoot bool) {
 	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
 		return
@@ -39929,6 +39773,85 @@ func X2apInternalWalkValidationERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresen
 	}
 	if *s08.X2apInternalValidationReportFieldErr(report) != nil {
 		return
+	}
+}
+func X2apInternalWalkValidationERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresent(v *ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresent, report *s08.ValidationReport, path string, skipRoot bool) {
+	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+	bb := aper.NewBudgetBuffer(*s08.X2apInternalValidationReportFieldBudget(report))
+	if err := bb.EnterDecodeValue(); err != nil {
+		*s08.X2apInternalValidationReportFieldErr(report) = err
+		return
+	}
+	defer bb.LeaveDecodeValue()
+	if v.ULGTPtunnelEndpoint != nil {
+		X2apInternalWalkValidationGTPtunnelEndpoint(v.ULGTPtunnelEndpoint, report, path+".uL-GTPtunnelEndpoint", false)
+	}
+	if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+	if v.DLGTPtunnelEndpoint != nil {
+		X2apInternalWalkValidationGTPtunnelEndpoint(v.DLGTPtunnelEndpoint, report, path+".dL-GTPtunnelEndpoint", false)
+	}
+	if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+	if v.IEExtensions != nil {
+		{
+			fields := v.IEExtensions
+			nestedPath := path + ".IEExtensions"
+			if !skipRoot {
+				rows := []s04.FieldInfo{ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEs().AdditionalListofForwardingGTPTunnelEndpoint().Info()}
+				X2apInternalMergeNestedValidation(report, X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValuevalidateX2APExtensionContainer(fields, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
+			}
+			for i := range fields {
+				if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+					return
+				}
+				switch fields[i].Id {
+				case s00.ProtocolIEID(441):
+					if value, ok := fields[i].ExtensionValue.AsAdditionalListofForwardingGTPTunnelEndpoint(); ok {
+						X2apInternalWalkValidationAdditionalListofForwardingGTPTunnelEndpoint(value, report, fmt.Sprintf("%s[%d]{id=441}", nestedPath, i), false)
+					}
+				}
+			}
+		}
+	}
+	if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+}
+func X2apInternalWalkValidationERABsToBeReleasedSgNBChaConfList(v *ERABsToBeReleasedSgNBChaConfList, report *s08.ValidationReport, path string, skipRoot bool) {
+	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
+		return
+	}
+	bb := aper.NewBudgetBuffer(*s08.X2apInternalValidationReportFieldBudget(report))
+	if err := bb.EnterDecodeValue(); err != nil {
+		*s08.X2apInternalValidationReportFieldErr(report) = err
+		return
+	}
+	defer bb.LeaveDecodeValue()
+	for i := range *v {
+		if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+			return
+		}
+		field := (*v)[i]
+		nestedPath := fmt.Sprintf("%s[%d]", path, i)
+		rows := []s04.FieldInfo{ERABsToBeReleasedSgNBChaConfItemIEs().ERABsToBeReleasedSgNBChaConfItem().Info()}
+		X2apInternalMergeNestedValidation(report, X2apInternalERABsToBeReleasedSgNBChaConfItemIEValuevalidateX2APIEContainer(ERABsToBeReleasedSgNBChaConfItemIEContainer{field}, rows, nestedPath, *s08.X2apInternalValidationReportFieldBudget(report)))
+		fields := ERABsToBeReleasedSgNBChaConfItemIEContainer{field}
+		for i := range fields {
+			if *s08.X2apInternalValidationReportFieldErr(report) != nil {
+				return
+			}
+			switch fields[i].Id {
+			case s00.ProtocolIEID(230):
+				if value, ok := fields[i].Value.AsERABsToBeReleasedSgNBChaConfItem(); ok {
+					X2apInternalWalkValidationERABsToBeReleasedSgNBChaConfItem(value, report, fmt.Sprintf("%s[%d]{id=230}", nestedPath, i), false)
+				}
+			}
+		}
 	}
 }
 func X2apInternalWalkValidationERABsToBeReleasedSgNBModReqItem(v *s06.ERABsToBeReleasedSgNBModReqItem, report *s08.ValidationReport, path string, skipRoot bool) {
@@ -41521,7 +41444,7 @@ func X2apInternalWalkValidationGlobalENBID(v *s02.GlobalENBID, report *s08.Valid
 		return
 	}
 }
-func X2apInternalWalkValidationGlobalGNBID(v *s03.GlobalGNBID, report *s08.ValidationReport, path string, skipRoot bool) {
+func X2apInternalWalkValidationGlobalGNBID(v *s02.GlobalGNBID, report *s08.ValidationReport, path string, skipRoot bool) {
 	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
 		return
 	}
@@ -42076,7 +41999,7 @@ func X2apInternalWalkValidationM5Configuration(v *s04.M5Configuration, report *s
 		return
 	}
 }
-func X2apInternalWalkValidationM6Configuration(v *s05.M6Configuration, report *s08.ValidationReport, path string, skipRoot bool) {
+func X2apInternalWalkValidationM6Configuration(v *s04.M6Configuration, report *s08.ValidationReport, path string, skipRoot bool) {
 	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
 		return
 	}
@@ -45763,7 +45686,7 @@ func X2apInternalWalkValidationTABasedMDT(v *s05.TABasedMDT, report *s08.Validat
 		return
 	}
 }
-func X2apInternalWalkValidationTABasedQMC(v *s06.TABasedQMC, report *s08.ValidationReport, path string, skipRoot bool) {
+func X2apInternalWalkValidationTABasedQMC(v *s05.TABasedQMC, report *s08.ValidationReport, path string, skipRoot bool) {
 	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
 		return
 	}
@@ -46176,7 +46099,7 @@ func X2apInternalWalkValidationTNLAToAddList(v *s07.TNLAToAddList, report *s08.V
 		X2apInternalWalkValidationTNLAToAddItem(&(*v)[i], report, fmt.Sprintf("%s[%d]", path, i), false)
 	}
 }
-func X2apInternalWalkValidationTNLAToRemoveItem(v *s07.TNLAToRemoveItem, report *s08.ValidationReport, path string, skipRoot bool) {
+func X2apInternalWalkValidationTNLAToRemoveItem(v *s06.TNLAToRemoveItem, report *s08.ValidationReport, path string, skipRoot bool) {
 	if v == nil || report == nil || *s08.X2apInternalValidationReportFieldErr(report) != nil {
 		return
 	}
@@ -47501,6 +47424,119 @@ type WTUEXwAPID = []byte
 
 // X2BenefitValue represents the ASN.1 type X2BenefitValue (INTEGER).
 type X2BenefitValue = *big.Int
+type X2apInternalAsn1cAPERAdditionalMeasurementTimingConfigurationListListValue struct {
+	Value s03.AdditionalMeasurementTimingConfigurationList
+}
+
+// AdditionalMeasurementTimingConfigurationListComplete carries a complete AdditionalMeasurementTimingConfigurationList encoding, including observed terminal bits.
+// ITU-T X.691 (02/2021) 11.1.4 require new encodings to pad with zero bits.
+type AdditionalMeasurementTimingConfigurationListComplete struct {
+	replay           aper.Snapshot
+	stream           aper.WireSpan
+	received         bool
+	withoutReplay    bool
+	receivedAbsolute bool
+	receivedBytes    aper.WireSpan
+	receivedLocation aper.Location
+	Value            s03.AdditionalMeasurementTimingConfigurationList
+	perPadding       aper.CompletePadding `json:"-"`
+}
+
+func X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERLegacy(v *AdditionalMeasurementTimingConfigurationListComplete) ([]byte, error) {
+	bb := aper.NewBitBuffer()
+	if err := X2apInternalMarshalAPERAdditionalMeasurementTimingConfigurationListTo(v.Value, bb); err != nil {
+		return nil, err
+	}
+	return bb.CompleteBytesWithPadding(v.perPadding)
+}
+
+// UnmarshalAPER decodes AdditionalMeasurementTimingConfigurationList from APER format.
+func X2apInternalAdditionalMeasurementTimingConfigurationListCompleteUnmarshalAPERLegacy(v *AdditionalMeasurementTimingConfigurationListComplete, data []byte) error {
+	return X2apInternalAdditionalMeasurementTimingConfigurationListCompleteUnmarshalAPERWithOptions(v, data, aper.DecodeState{})
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationListCompleteUnmarshalAPERWithOptions(v *AdditionalMeasurementTimingConfigurationListComplete, data []byte, options aper.DecodeState) error {
+	bb := aper.NewCompleteDecodeBuffer(data, options)
+	if err := bb.SetDecodeOptionsAligned(options); err != nil {
+		return runtime.WrapDecodePath(err, "AdditionalMeasurementTimingConfigurationList")
+	}
+	bb.EnterComponent("AdditionalMeasurementTimingConfigurationList")
+	value, err := X2apInternalUnmarshalAPERAdditionalMeasurementTimingConfigurationListFrom(bb)
+	if err != nil {
+		return runtime.WrapDecodePath(err, "AdditionalMeasurementTimingConfigurationList")
+	}
+	padding, err := aper.CaptureFinalBits(bb, "AdditionalMeasurementTimingConfigurationList")
+	if err != nil {
+		return runtime.WrapDecodePath(err, "AdditionalMeasurementTimingConfigurationList")
+	}
+	v.Value, v.perPadding = value, padding.Padding()
+	return nil
+}
+
+// MarshalAPERAdditionalMeasurementTimingConfigurationListTo appends a AdditionalMeasurementTimingConfigurationList list to bb.
+func X2apInternalMarshalAPERAdditionalMeasurementTimingConfigurationListTo(list s03.AdditionalMeasurementTimingConfigurationList, bb *aper.BitBuffer, fresh ...bool) error {
+	if err := bb.EnterDecodeValue(); err != nil {
+		return err
+	}
+	defer bb.LeaveDecodeValue()
+
+	v := X2apInternalAsn1cAPERAdditionalMeasurementTimingConfigurationListListValue{Value: list}
+	if err := aper.EncodeCollection(bb, int64(len(v.Value)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
+		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
+			return fmt.Errorf("collection fragment outside value")
+		}
+		for _, elem := range v.Value[fragmentOffset_value : fragmentOffset_value+fragmentLength_value] {
+			if err := s03.X2apInternalAdditionalMeasurementTimingConfigurationItemMarshalAPERTo(&elem, bb, len(fresh) != 0 && fresh[0]); err != nil {
+				return fmt.Errorf("encoding value element: %w", err)
+			}
+		}
+		return nil
+	}); err != nil {
+		return fmt.Errorf("encoding value: %w", err)
+	}
+	return nil
+}
+
+// UnmarshalAPERAdditionalMeasurementTimingConfigurationListFrom decodes a AdditionalMeasurementTimingConfigurationList list from bb.
+func X2apInternalUnmarshalAPERAdditionalMeasurementTimingConfigurationListFrom(bb *aper.BitBuffer) (s03.AdditionalMeasurementTimingConfigurationList, error) {
+	if err := bb.EnterDecodeValue(); err != nil {
+		return nil, err
+	}
+	defer bb.LeaveDecodeValue()
+	var v X2apInternalAsn1cAPERAdditionalMeasurementTimingConfigurationListListValue
+	if err := X2apInternalUnmarshalAPERAdditionalMeasurementTimingConfigurationListInto(&v, bb); err != nil {
+		return nil, err
+	}
+	return v.Value, nil
+}
+func X2apInternalUnmarshalAPERAdditionalMeasurementTimingConfigurationListInto(v *X2apInternalAsn1cAPERAdditionalMeasurementTimingConfigurationListListValue, bb *aper.BitBuffer) error {
+	v.Value = make(s03.AdditionalMeasurementTimingConfigurationList, 0)
+	_, errCollection_value := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
+		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
+			return fmt.Errorf("collection fragment count out of range")
+		}
+		for i := int64(0); i < fragmentLength_value; i++ {
+			var elem s03.AdditionalMeasurementTimingConfigurationItem
+			elementMark := bb.EnterIndex(fragmentOffset_value + i)
+			if err := s03.X2apInternalAdditionalMeasurementTimingConfigurationItemUnmarshalAPERFrom(&elem, bb); err != nil {
+				return runtime.WrapDecodePath(err, fmt.Sprintf("[%d]", fragmentOffset_value+i))
+			}
+			bb.LeaveComponent(elementMark)
+			if next, err := aper.AppendValues(bb, v.Value, elem); err != nil {
+				return err
+			} else {
+				v.Value = next
+			}
+		}
+		return nil
+	})
+	if errCollection_value != nil {
+		return errCollection_value
+	}
+	return nil
+}
+
 type X2apInternalAsn1cAPERAdditionalListofForwardingGTPTunnelEndpointListValue struct {
 	Value s07.AdditionalListofForwardingGTPTunnelEndpoint
 }
@@ -47549,6 +47585,11 @@ func X2apInternalAdditionalListofForwardingGTPTunnelEndpointCompleteUnmarshalAPE
 	return nil
 }
 
+// MarshalAPERAdditionalListofForwardingGTPTunnelEndpoint encodes a AdditionalListofForwardingGTPTunnelEndpoint list to APER.
+func X2apInternalMarshalAPERAdditionalListofForwardingGTPTunnelEndpoint(list AdditionalListofForwardingGTPTunnelEndpointComplete) ([]byte, error) {
+	return X2apInternalAdditionalListofForwardingGTPTunnelEndpointCompleteMarshalAPERLegacy(&list)
+}
+
 // MarshalAPERAdditionalListofForwardingGTPTunnelEndpointTo appends a AdditionalListofForwardingGTPTunnelEndpoint list to bb.
 func X2apInternalMarshalAPERAdditionalListofForwardingGTPTunnelEndpointTo(list s07.AdditionalListofForwardingGTPTunnelEndpoint, bb *aper.BitBuffer, fresh ...bool) error {
 	if err := bb.EnterDecodeValue(); err != nil {
@@ -47558,7 +47599,7 @@ func X2apInternalMarshalAPERAdditionalListofForwardingGTPTunnelEndpointTo(list s
 
 	v := X2apInternalAsn1cAPERAdditionalListofForwardingGTPTunnelEndpointListValue{Value: list}
 	if err := aper.EncodeCollection(bb, int64(len(v.Value)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 7, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -47572,6 +47613,15 @@ func X2apInternalMarshalAPERAdditionalListofForwardingGTPTunnelEndpointTo(list s
 		return fmt.Errorf("encoding value: %w", err)
 	}
 	return nil
+}
+
+// UnmarshalAPERAdditionalListofForwardingGTPTunnelEndpoint decodes a AdditionalListofForwardingGTPTunnelEndpoint list from APER.
+func X2apInternalUnmarshalAPERAdditionalListofForwardingGTPTunnelEndpoint(data []byte) (AdditionalListofForwardingGTPTunnelEndpointComplete, error) {
+	var value AdditionalListofForwardingGTPTunnelEndpointComplete
+	if err := X2apInternalAdditionalListofForwardingGTPTunnelEndpointCompleteUnmarshalAPERLegacy(&value, data); err != nil {
+		return value, err
+	}
+	return value, nil
 }
 
 // UnmarshalAPERAdditionalListofForwardingGTPTunnelEndpointFrom decodes a AdditionalListofForwardingGTPTunnelEndpoint list from bb.
@@ -47589,7 +47639,7 @@ func X2apInternalUnmarshalAPERAdditionalListofForwardingGTPTunnelEndpointFrom(bb
 func X2apInternalUnmarshalAPERAdditionalListofForwardingGTPTunnelEndpointInto(v *X2apInternalAsn1cAPERAdditionalListofForwardingGTPTunnelEndpointListValue, bb *aper.BitBuffer) error {
 	v.Value = make(s07.AdditionalListofForwardingGTPTunnelEndpoint, 0)
 	_, errCollection_value := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 7, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -47676,7 +47726,7 @@ func X2apInternalWLANMeasurementConfigurationMarshalAPERTo(v *WLANMeasurementCon
 	}
 	if v.WlanMeasConfigNameList != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.WlanMeasConfigNameList)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, true, func(fragmentOffset_wlanmeasconfignamelist, fragmentLength_wlanmeasconfignamelist int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_wlanmeasconfignamelist < 0 || fragmentOffset_wlanmeasconfignamelist > int64(len(v.WlanMeasConfigNameList)) || fragmentLength_wlanmeasconfignamelist < 0 || fragmentLength_wlanmeasconfignamelist > int64(len(v.WlanMeasConfigNameList[fragmentOffset_wlanmeasconfignamelist:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -47702,7 +47752,7 @@ func X2apInternalWLANMeasurementConfigurationMarshalAPERTo(v *WLANMeasurementCon
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -47719,14 +47769,14 @@ func X2apInternalWLANMeasurementConfigurationMarshalAPERTo(v *WLANMeasurementCon
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -47736,7 +47786,7 @@ func X2apInternalWLANMeasurementConfigurationMarshalAPERTo(v *WLANMeasurementCon
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -47814,7 +47864,7 @@ func X2apInternalWLANMeasurementConfigurationUnmarshalAPERFrom(v *WLANMeasuremen
 		toleranceMark_wlanmeasconfignamelist := bb.EnterComponent("WlanMeasConfigNameList")
 		tmp_wlanmeasconfignamelist := make(WLANMeasConfigNameList, 0)
 		_, errCollection_wlanmeasconfignamelist := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 4, HasUpper: true}, true, func(fragmentOffset_wlanmeasconfignamelist, fragmentLength_wlanmeasconfignamelist int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_5: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1176
+			// arithmetic pattern APER_FRAGMENT_LOOP_5: nonnegative fragment offset and length fit host int
 			if fragmentOffset_wlanmeasconfignamelist < 0 || fragmentLength_wlanmeasconfignamelist < 0 || fragmentLength_wlanmeasconfignamelist > int64(^uint(0)>>1) || fragmentOffset_wlanmeasconfignamelist > int64(^uint(0)>>1)-fragmentLength_wlanmeasconfignamelist {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -47863,7 +47913,7 @@ func X2apInternalWLANMeasurementConfigurationUnmarshalAPERFrom(v *WLANMeasuremen
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(s02.WLANMeasurementConfigurationExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -47894,7 +47944,7 @@ func X2apInternalWLANMeasurementConfigurationUnmarshalAPERFrom(v *WLANMeasuremen
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -47911,7 +47961,7 @@ func X2apInternalWLANMeasurementConfigurationUnmarshalAPERFrom(v *WLANMeasuremen
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -47992,7 +48042,7 @@ func X2apInternalWTIDMarshalAPERTo(v *WTID, bb *aper.BitBuffer, fresh ...bool) e
 	if isExtension {
 		return fmt.Errorf("WTID: extension choice %d not supported", v.Choice)
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation; gen/codegen_aper.go:149
+	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation
 	if v.Choice < 1 {
 		return fmt.Errorf("choice index outside root")
 	}
@@ -48073,7 +48123,7 @@ func X2apInternalWTIDUnmarshalAPERFrom(v *WTID, bb *aper.BitBuffer) error {
 	if err != nil {
 		return err
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation; gen/codegen_aper.go:236
+	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation
 	if idx < 0 || idx >= int64(^uint(0)>>1) {
 		return fmt.Errorf("choice index exceeds host int")
 	}
@@ -48125,6 +48175,29 @@ func (v AdditionalListofForwardingGTPTunnelEndpointComplete) WithoutReplay() Add
 	v.receivedBytes = aper.WireSpan{}
 	v.receivedLocation = aper.Location{}
 	var zero AdditionalListofForwardingGTPTunnelEndpointComplete
+	v.perPadding = zero.perPadding
+	return v
+}
+
+// ReceivedForm returns an owned view of the complete value's original bytes.
+func (v *AdditionalMeasurementTimingConfigurationListComplete) ReceivedForm() aper.ReceivedForm {
+	if v == nil {
+		return aper.ReceivedForm{}
+	}
+	if v.receivedLocation.HasWireLocation {
+		return s00.X2apInternalReceivedFormAt(v.received, v.receivedBytes, "AdditionalMeasurementTimingConfigurationListComplete", v.receivedLocation, v.perPadding)
+	}
+	return aper.NewCompleteReceivedSpanForm(v.received, v.receivedBytes, "AdditionalMeasurementTimingConfigurationListComplete", v.receivedAbsolute, v.perPadding)
+}
+
+// WithoutReplay clears private received framing for a fresh complete encoding.
+func (v AdditionalMeasurementTimingConfigurationListComplete) WithoutReplay() AdditionalMeasurementTimingConfigurationListComplete {
+	v.withoutReplay = true
+	v.received = false
+	v.receivedAbsolute = false
+	v.receivedBytes = aper.WireSpan{}
+	v.receivedLocation = aper.Location{}
+	var zero AdditionalMeasurementTimingConfigurationListComplete
 	v.perPadding = zero.perPadding
 	return v
 }
@@ -48295,6 +48368,98 @@ func X2apInternalAdditionalListofForwardingGTPTunnelEndpointCompleteMarshalAPERP
 		value = &copyValue
 	}
 	if err := X2apInternalMarshalAPERAdditionalListofForwardingGTPTunnelEndpointTo(value.Value, bb, fresh); err != nil {
+		return nil, err
+	}
+	out, err := bb.CompleteBytesWithPadding(value.perPadding)
+	if err != nil {
+		return nil, err
+	}
+	if err := bb.CheckOutput(uint64(len(out))); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// MarshalAPER encodes a complete value using one per-call semantic plan.
+func (v *AdditionalMeasurementTimingConfigurationListComplete) MarshalAPER(options ...aper.EncodeOption) ([]byte, error) {
+	if v == nil {
+		return nil, aper.OperationError(aper.ErrInvalidValue, "AdditionalMeasurementTimingConfigurationListComplete")
+	}
+	budget, err := aper.EncodeBudgetValue(options...)
+	if err != nil {
+		return nil, aper.OperationError(err, "AdditionalMeasurementTimingConfigurationListComplete")
+	}
+	fresh := v.withoutReplay || aper.EncodeWithoutReplay(options...)
+	if !fresh && v.replay.Present() {
+		s := aper.NewSemanticComparison(v.replay, budget)
+		X2apInternalCompareX2APAdditionalMeasurementTimingConfigurationListComplete(v, &s)
+		plan := s.Plan()
+		if err := plan.Error(); err != nil {
+			return nil, aper.OperationError(err, "AdditionalMeasurementTimingConfigurationListComplete")
+		}
+		if plan.Unchanged(v.replay) && v.received {
+			out, err := v.receivedBytes.EncodePlanBytes(plan)
+			return out, aper.OperationError(err, "AdditionalMeasurementTimingConfigurationListComplete")
+		}
+		return X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERWithPlan(v, fresh, plan)
+	}
+	return X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERUnplanned(v, fresh, budget)
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERWithPlan(v *AdditionalMeasurementTimingConfigurationListComplete, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
+	budget := plan.EncodingBudget()
+	bb := aper.NewBudgetBuffer(&budget)
+	bb.SetReplayPlan(&plan)
+	out, err := X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERPlanned(v, &budget, fresh)
+	if failure := bb.CheckOutput(uint64(len(out))); failure != nil {
+		err = failure
+	}
+	return out, aper.OperationError(err, "AdditionalMeasurementTimingConfigurationListComplete")
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERUnplanned(v *AdditionalMeasurementTimingConfigurationListComplete, fresh bool, budget aper.DecodeBudget) ([]byte, error) {
+	out, err := X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERPlanned(v, &budget, fresh)
+	if failure := aper.NewBudgetBuffer(&budget).CheckOutput(uint64(len(out))); failure != nil {
+		err = failure
+	}
+	return out, aper.OperationError(err, "AdditionalMeasurementTimingConfigurationListComplete")
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERBudget(v *AdditionalMeasurementTimingConfigurationListComplete, budget *aper.DecodeBudget, fresh bool) ([]byte, error) {
+	if v == nil {
+		return nil, aper.ErrInvalidValue
+	}
+	fresh = fresh || v.withoutReplay
+	plan := aper.NewBudgetBuffer(budget).ReplayPlan()
+	if !fresh && v.replay.Present() && plan == nil {
+		s := aper.NewSemanticComparison(v.replay, *budget)
+		X2apInternalCompareX2APAdditionalMeasurementTimingConfigurationListComplete(v, &s)
+		decisions := s.Plan()
+		if err := decisions.CommitBudget(budget); err != nil {
+			return nil, err
+		}
+		if decisions.Unchanged(v.replay) && v.received {
+			return v.receivedBytes.EncodeBytes(budget)
+		}
+		return X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERChanged(v, budget, fresh, decisions)
+	}
+	if !fresh && plan != nil && plan.Unchanged(v.replay) && v.received {
+		return v.receivedBytes.EncodeBytes(budget)
+	}
+	return X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERPlanned(v, budget, fresh)
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERChanged(v *AdditionalMeasurementTimingConfigurationListComplete, budget *aper.DecodeBudget, fresh bool, plan aper.ReplayPlan) ([]byte, error) {
+	bb := aper.NewBudgetBuffer(budget)
+	previous := bb.ReplayPlan()
+	bb.SetReplayPlan(&plan)
+	defer bb.SetReplayPlan(previous)
+	return X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERPlanned(v, budget, fresh)
+}
+func X2apInternalAdditionalMeasurementTimingConfigurationListCompleteMarshalAPERPlanned(v *AdditionalMeasurementTimingConfigurationListComplete, budget *aper.DecodeBudget, fresh bool) ([]byte, error) {
+	bb := aper.NewBudgetBuffer(budget)
+	value := v
+	if fresh {
+		copyValue := v.WithoutReplay()
+		value = &copyValue
+	}
+	if err := X2apInternalMarshalAPERAdditionalMeasurementTimingConfigurationListTo(value.Value, bb, fresh); err != nil {
 		return nil, err
 	}
 	out, err := bb.CompleteBytesWithPadding(value.perPadding)
@@ -48516,6 +48681,30 @@ func (v *AdditionalListofForwardingGTPTunnelEndpointComplete) UnmarshalAPER(data
 }
 
 // UnmarshalAPER decodes atomically into one immutable wire owner.
+func (v *AdditionalMeasurementTimingConfigurationListComplete) UnmarshalAPER(data []byte, options ...aper.DecodeOption) (aper.DecodeReport, error) {
+	if v == nil {
+		return aper.DecodeReport{}, aper.OperationError(aper.ErrInvalidValue, "AdditionalMeasurementTimingConfigurationListComplete")
+	}
+	data, settings := aper.OwnDecodeOptions(data, options...)
+	var decoded AdditionalMeasurementTimingConfigurationListComplete
+	err := X2apInternalAdditionalMeasurementTimingConfigurationListCompleteUnmarshalAPERWithOptions(&decoded, data, settings)
+	if err == nil {
+		decoded.received = true
+		decoded.receivedAbsolute = true
+		decoded.receivedBytes = aper.OriginalWire(data)
+		s := aper.SemanticCaptureFor(settings)
+		X2apInternalCaptureX2APAdditionalMeasurementTimingConfigurationListComplete(&decoded, &s)
+	}
+	report, err := aper.FinishDecode(settings, err)
+	if err != nil {
+		*v = AdditionalMeasurementTimingConfigurationListComplete{}
+		return report, aper.OperationError(err, "AdditionalMeasurementTimingConfigurationListComplete")
+	}
+	*v = decoded
+	return report, aper.OperationError(nil, "AdditionalMeasurementTimingConfigurationListComplete")
+}
+
+// UnmarshalAPER decodes atomically into one immutable wire owner.
 func (v *WLANMeasurementConfiguration) UnmarshalAPER(data []byte, options ...aper.DecodeOption) (aper.DecodeReport, error) {
 	if v == nil {
 		return aper.DecodeReport{}, aper.OperationError(aper.ErrInvalidValue, "WLANMeasurementConfiguration")
@@ -48606,9 +48795,21 @@ func NewWTIDUnknownExtension(index uint64, contents []byte, options ...aper.Buil
 	return value, aper.OperationError(nil, "WTIDUnknownExtension")
 }
 
+// MarshalAPERAdditionalMeasurementTimingConfigurationList encodes a complete named list.
+func MarshalAPERAdditionalMeasurementTimingConfigurationList(v AdditionalMeasurementTimingConfigurationListComplete, options ...aper.EncodeOption) ([]byte, error) {
+	return v.MarshalAPER(options...)
+}
+
 // MarshalAPERAdditionalListofForwardingGTPTunnelEndpoint encodes a complete named list.
 func MarshalAPERAdditionalListofForwardingGTPTunnelEndpoint(v AdditionalListofForwardingGTPTunnelEndpointComplete, options ...aper.EncodeOption) ([]byte, error) {
 	return v.MarshalAPER(options...)
+}
+
+// UnmarshalAPERAdditionalMeasurementTimingConfigurationList decodes a complete named list.
+func UnmarshalAPERAdditionalMeasurementTimingConfigurationList(data []byte, options ...aper.DecodeOption) (AdditionalMeasurementTimingConfigurationListComplete, aper.DecodeReport, error) {
+	var v AdditionalMeasurementTimingConfigurationListComplete
+	report, err := v.UnmarshalAPER(data, options...)
+	return v, report, err
 }
 
 // UnmarshalAPERAdditionalListofForwardingGTPTunnelEndpoint decodes a complete named list.
@@ -48642,6 +48843,7 @@ type UEContextReferenceAtWT struct {
 
 // X2APMessage represents the ASN.1 type X2AP-Message (OCTET_STRING).
 type X2APMessage = []byte
+type ERABsToBeReleasedSgNBChaConfList = []ERABsToBeReleasedSgNBChaConfItemIEValueProtocolIESingleContainer
 
 // ERABsToBeReleasedSgNBChaConfItem represents the ASN.1 type E-RABs-ToBeReleased-SgNBChaConf-Item (SEQUENCE).
 type ERABsToBeReleasedSgNBChaConfItem struct {
@@ -48705,6 +48907,22 @@ type ERABsToBeReleasedSgNBChaConfItemResourceConfiguration struct {
 	SgNBPDCPnotpresent *s02.ERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresent `json:"SgNBPDCPnotpresent,omitempty"`
 }
 
+// NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent creates a ERABsToBeReleasedSgNBChaConfItemResourceConfiguration with the sgNBPDCPpresent alternative.
+func X2apInternalNewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresentLegacy(v ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresent) ERABsToBeReleasedSgNBChaConfItemResourceConfiguration {
+	return ERABsToBeReleasedSgNBChaConfItemResourceConfiguration{
+		Choice:          s00.ERABsToBeReleasedSgNBChaConfItemResourceConfigurationChoiceSgNBPDCPpresent,
+		SgNBPDCPpresent: &v,
+	}
+}
+
+// NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent creates a ERABsToBeReleasedSgNBChaConfItemResourceConfiguration with the sgNBPDCPnotpresent alternative.
+func X2apInternalNewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresentLegacy(v s02.ERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresent) ERABsToBeReleasedSgNBChaConfItemResourceConfiguration {
+	return ERABsToBeReleasedSgNBChaConfItemResourceConfiguration{
+		Choice:             s00.ERABsToBeReleasedSgNBChaConfItemResourceConfigurationChoiceSgNBPDCPnotpresent,
+		SgNBPDCPnotpresent: &v,
+	}
+}
+
 // MarshalAPER encodes UEContextReferenceAtWT to APER format.
 func X2apInternalUEContextReferenceAtWTMarshalAPERLegacy(v *UEContextReferenceAtWT) ([]byte, error) {
 	bb := aper.NewBitBuffer()
@@ -48759,7 +48977,7 @@ func X2apInternalUEContextReferenceAtWTMarshalAPERTo(v *UEContextReferenceAtWT, 
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -48776,14 +48994,14 @@ func X2apInternalUEContextReferenceAtWTMarshalAPERTo(v *UEContextReferenceAtWT, 
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -48793,7 +49011,7 @@ func X2apInternalUEContextReferenceAtWTMarshalAPERTo(v *UEContextReferenceAtWT, 
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -48864,7 +49082,7 @@ func X2apInternalUEContextReferenceAtWTUnmarshalAPERFrom(v *UEContextReferenceAt
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(s02.UEContextReferenceAtWTItemExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -48895,7 +49113,7 @@ func X2apInternalUEContextReferenceAtWTUnmarshalAPERFrom(v *UEContextReferenceAt
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -48912,7 +49130,7 @@ func X2apInternalUEContextReferenceAtWTUnmarshalAPERFrom(v *UEContextReferenceAt
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -48998,7 +49216,7 @@ func X2apInternalMarshalAPERActivatedCellListTo(list s03.ActivatedCellList, bb *
 
 	v := X2apInternalAsn1cAPERActivatedCellListListValue{Value: list}
 	if err := aper.EncodeCollection(bb, int64(len(v.Value)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -49038,7 +49256,7 @@ func X2apInternalUnmarshalAPERActivatedCellListFrom(bb *aper.BitBuffer) (s03.Act
 func X2apInternalUnmarshalAPERActivatedCellListInto(v *X2apInternalAsn1cAPERActivatedCellListListValue, bb *aper.BitBuffer) error {
 	v.Value = make(s03.ActivatedCellList, 0)
 	_, errCollection_value := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 256, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -49120,7 +49338,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemMarshalAPERTo(v *ERABsToBeRelea
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -49137,14 +49355,14 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemMarshalAPERTo(v *ERABsToBeRelea
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -49154,7 +49372,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemMarshalAPERTo(v *ERABsToBeRelea
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -49230,7 +49448,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemUnmarshalAPERFrom(v *ERABsToBeR
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(s01.ERABsToBeReleasedSgNBChaConfItemExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -49261,7 +49479,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemUnmarshalAPERFrom(v *ERABsToBeR
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -49278,7 +49496,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemUnmarshalAPERFrom(v *ERABsToBeR
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -49368,7 +49586,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentMarshalAPERTo(v 
 	}
 	if v.IEExtensions != nil {
 		if err := aper.EncodeCollection(bb, int64(len(v.IEExtensions)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+			// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 			if fragmentOffset_ieextensions < 0 || fragmentOffset_ieextensions > int64(len(v.IEExtensions)) || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(len(v.IEExtensions[fragmentOffset_ieextensions:])) {
 				return fmt.Errorf("collection fragment outside value")
 			}
@@ -49385,14 +49603,14 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentMarshalAPERTo(v 
 	if hasExtensions {
 		extCount := extensionCount
 		// ITU-T X.691 (02/2021) 19.8 and 11.9.3.4: bitmap length is extCount+1.
-		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383; gen/codegen_aper.go:443
+		// arithmetic pattern APER_EXT_BITMAP_LENGTH: 0 <= extCount < 16383
 		if extCount < 0 || extCount >= 16383 {
 			return fmt.Errorf("%w: extension bitmap index %d", aper.ErrUnsupportedFragmentedNormallySmallLength, extCount)
 		}
 		if err := aper.EncodeNormallySmallLengthAligned(bb, extCount+1); err != nil {
 			return err
 		}
-		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int; gen/codegen_aper.go:447
+		// arithmetic pattern APER_EXT_VALUE_1: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -49402,7 +49620,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentMarshalAPERTo(v 
 				return err
 			}
 		}
-		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int; gen/codegen_aper.go:454
+		// arithmetic pattern APER_EXT_VALUE_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -49495,7 +49713,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentUnmarshalAPERFro
 		toleranceMark_ieextensions := bb.EnterComponent("IEExtensions")
 		tmp_ieextensions := make(ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsExtContainer, 0)
 		_, errCollection_ieextensions := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 65535, HasUpper: true}, true, func(fragmentOffset_ieextensions, fragmentLength_ieextensions int64) error {
-			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+			// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 			if fragmentOffset_ieextensions < 0 || fragmentLength_ieextensions < 0 || fragmentLength_ieextensions > int64(^uint(0)>>1) || fragmentOffset_ieextensions > int64(^uint(0)>>1)-fragmentLength_ieextensions {
 				return fmt.Errorf("collection fragment count out of range")
 			}
@@ -49526,7 +49744,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentUnmarshalAPERFro
 			return runtime.WrapDecodePath(err, "ExtData_")
 		}
 		v.extCount = extCount
-		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int; gen/codegen_aper.go:629
+		// arithmetic pattern APER_EXT_COUNT_ALLOC_3: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -49543,7 +49761,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentUnmarshalAPERFro
 		}
 		v.extWire = make([]aper.WireSpan, len(v.extData))
 		v.extPresent = extPresent
-		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int; gen/codegen_aper.go:632
+		// arithmetic pattern APER_EXT_COUNT_LOOP_2: 0 <= extCount < max int
 		if extCount < 0 || extCount >= int64(^uint(0)>>1) {
 			return fmt.Errorf("extension count out of range")
 		}
@@ -49629,7 +49847,7 @@ func X2apInternalMarshalAPERActivatedNRCellListTo(list s03.ActivatedNRCellList, 
 
 	v := X2apInternalAsn1cAPERActivatedNRCellListListValue{Value: list}
 	if err := aper.EncodeCollection(bb, int64(len(v.Value)), aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16384, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection; gen/codegen_per_collection.go:56
+		// arithmetic pattern PER_FRAGMENT_SLICE: fragment window lies inside the collection
 		if fragmentOffset_value < 0 || fragmentOffset_value > int64(len(v.Value)) || fragmentLength_value < 0 || fragmentLength_value > int64(len(v.Value[fragmentOffset_value:])) {
 			return fmt.Errorf("collection fragment outside value")
 		}
@@ -49669,7 +49887,7 @@ func X2apInternalUnmarshalAPERActivatedNRCellListFrom(bb *aper.BitBuffer) (s03.A
 func X2apInternalUnmarshalAPERActivatedNRCellListInto(v *X2apInternalAsn1cAPERActivatedNRCellListListValue, bb *aper.BitBuffer) error {
 	v.Value = make(s03.ActivatedNRCellList, 0)
 	_, errCollection_value := aper.DecodeCollection(bb, aper.SizeConstraint{Lower: 1, HasLower: true, Upper: 16384, HasUpper: true}, true, func(fragmentOffset_value, fragmentLength_value int64) error {
-		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int; gen/codegen_aper.go:1115
+		// arithmetic pattern APER_FRAGMENT_LOOP_1: nonnegative fragment offset and length fit host int
 		if fragmentOffset_value < 0 || fragmentLength_value < 0 || fragmentLength_value > int64(^uint(0)>>1) || fragmentOffset_value > int64(^uint(0)>>1)-fragmentLength_value {
 			return fmt.Errorf("collection fragment count out of range")
 		}
@@ -49747,7 +49965,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemResourceConfigurationMarshalAPE
 	if isExtension {
 		return fmt.Errorf("ERABsToBeReleasedSgNBChaConfItemResourceConfiguration: extension choice %d not supported", v.Choice)
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation; gen/codegen_aper.go:149
+	// arithmetic pattern APER_CHOICE_ROOT_ENCODE: choice index fits the emitted representation
 	if v.Choice < 1 {
 		return fmt.Errorf("choice index outside root")
 	}
@@ -49828,7 +50046,7 @@ func X2apInternalERABsToBeReleasedSgNBChaConfItemResourceConfigurationUnmarshalA
 	if err != nil {
 		return err
 	}
-	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation; gen/codegen_aper.go:236
+	// arithmetic pattern APER_CHOICE_ROOT_DECODE: choice index fits the emitted representation
 	if idx < 0 || idx >= int64(^uint(0)>>1) {
 		return fmt.Errorf("choice index exceeds host int")
 	}
@@ -50816,6 +51034,32 @@ func (v *UEContextReferenceAtWT) UnmarshalAPER(data []byte, options ...aper.Deco
 	return report, aper.OperationError(nil, "UEContextReferenceAtWT")
 }
 
+// NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent constructs a checked complete value.
+func NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent(v ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresent, options ...aper.BuildOption) (ERABsToBeReleasedSgNBChaConfItemResourceConfiguration, error) {
+	budget, err := aper.BuildBudget(options...)
+	if err != nil {
+		return ERABsToBeReleasedSgNBChaConfItemResourceConfiguration{}, aper.OperationError(err, "ERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent")
+	}
+	value := X2apInternalNewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresentLegacy(v)
+	if _, err := X2apInternalERABsToBeReleasedSgNBChaConfItemResourceConfigurationMarshalAPERBudget((&value), budget, false); err != nil {
+		return ERABsToBeReleasedSgNBChaConfItemResourceConfiguration{}, aper.OperationError(err, "ERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent")
+	}
+	return value, aper.OperationError(nil, "ERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPpresent")
+}
+
+// NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent constructs a checked complete value.
+func NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent(v s02.ERABsToBeReleasedSgNBChaConfItemSgNBPDCPnotpresent, options ...aper.BuildOption) (ERABsToBeReleasedSgNBChaConfItemResourceConfiguration, error) {
+	budget, err := aper.BuildBudget(options...)
+	if err != nil {
+		return ERABsToBeReleasedSgNBChaConfItemResourceConfiguration{}, aper.OperationError(err, "ERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent")
+	}
+	value := X2apInternalNewERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresentLegacy(v)
+	if _, err := X2apInternalERABsToBeReleasedSgNBChaConfItemResourceConfigurationMarshalAPERBudget((&value), budget, false); err != nil {
+		return ERABsToBeReleasedSgNBChaConfItemResourceConfiguration{}, aper.OperationError(err, "ERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent")
+	}
+	return value, aper.OperationError(nil, "ERABsToBeReleasedSgNBChaConfItemResourceConfigurationSgNBPDCPnotpresent")
+}
+
 // NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationUnknownExtension builds a checked, owned unknown CHOICE alternative.
 func NewERABsToBeReleasedSgNBChaConfItemResourceConfigurationUnknownExtension(index uint64, contents []byte, options ...aper.BuildOption) (ERABsToBeReleasedSgNBChaConfItemResourceConfiguration, error) {
 	budget, err := aper.BuildBudget(options...)
@@ -50856,22 +51100,7 @@ func UnmarshalAPERActivatedNRCellList(data []byte, options ...aper.DecodeOption)
 	report, err := v.UnmarshalAPER(data, options...)
 	return v, report, err
 }
-func X2apInternalERABsToBeReleasedSgNBChaConfItemFieldPerPadding(v *ERABsToBeReleasedSgNBChaConfItem) *aper.FinalPadding {
-	return &v.perPadding
-}
-func X2apInternalERABsToBeReleasedSgNBChaConfItemFieldReceived(v *ERABsToBeReleasedSgNBChaConfItem) *bool {
-	return &v.received
-}
-func X2apInternalERABsToBeReleasedSgNBChaConfItemFieldReceivedAbsolute(v *ERABsToBeReleasedSgNBChaConfItem) *bool {
-	return &v.receivedAbsolute
-}
-func X2apInternalERABsToBeReleasedSgNBChaConfItemFieldReceivedBytes(v *ERABsToBeReleasedSgNBChaConfItem) *aper.WireSpan {
-	return &v.receivedBytes
-}
-func X2apInternalERABsToBeReleasedSgNBChaConfItemFieldReceivedLocation(v *ERABsToBeReleasedSgNBChaConfItem) *aper.Location {
-	return &v.receivedLocation
-}
-func X2apInternalERABsToBeReleasedSgNBChaConfItemValueCodecFieldEncode(v *ERABsToBeReleasedSgNBChaConfItemValueCodec) *func(ERABsToBeReleasedSgNBChaConfItem, bool, *aper.DecodeBudget) ([]byte, error) {
+func X2apInternalERABsToBeReleasedSgNBChaConfListValueCodecFieldEncode(v *ERABsToBeReleasedSgNBChaConfListValueCodec) *func(ERABsToBeReleasedSgNBChaConfList, bool, *aper.DecodeBudget) ([]byte, error) {
 	return &v.encode
 }
 func X2apInternalUEContextReferenceAtWTFieldPerPadding(v *UEContextReferenceAtWT) *aper.FinalPadding {
@@ -50925,8 +51154,8 @@ func X2apInternalConstructT32WLANMeasConfigNameListValueCodecF4pathF6decodeF6enc
 func X2apInternalConstructT38WLANMeasurementConfigurationValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (WLANMeasurementConfiguration, error), v2 func(WLANMeasurementConfiguration, bool, *aper.DecodeBudget) ([]byte, error), v3 func(WLANMeasurementConfiguration, aper.DecodeState) (WLANMeasurementConfiguration, aper.Snapshot), v4 func(WLANMeasurementConfiguration, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 s00.X2apInternalCodecContext) WLANMeasurementConfigurationValueCodec {
 	return WLANMeasurementConfigurationValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
 }
-func X2apInternalConstructT42ERABsToBeReleasedSgNBChaConfItemValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (ERABsToBeReleasedSgNBChaConfItem, error), v2 func(ERABsToBeReleasedSgNBChaConfItem, bool, *aper.DecodeBudget) ([]byte, error), v3 func(ERABsToBeReleasedSgNBChaConfItem, aper.DecodeState) (ERABsToBeReleasedSgNBChaConfItem, aper.Snapshot), v4 func(ERABsToBeReleasedSgNBChaConfItem, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 s00.X2apInternalCodecContext) ERABsToBeReleasedSgNBChaConfItemValueCodec {
-	return ERABsToBeReleasedSgNBChaConfItemValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
+func X2apInternalConstructT42ERABsToBeReleasedSgNBChaConfListValueCodecF4pathF6decodeF6encodeF7captureF7compareF7context(v0 aper.Path, v1 func([]byte, aper.DecodeState) (ERABsToBeReleasedSgNBChaConfList, error), v2 func(ERABsToBeReleasedSgNBChaConfList, bool, *aper.DecodeBudget) ([]byte, error), v3 func(ERABsToBeReleasedSgNBChaConfList, aper.DecodeState) (ERABsToBeReleasedSgNBChaConfList, aper.Snapshot), v4 func(ERABsToBeReleasedSgNBChaConfList, aper.Snapshot, aper.DecodeBudget) aper.ReplayPlan, v5 s00.X2apInternalCodecContext) ERABsToBeReleasedSgNBChaConfListValueCodec {
+	return ERABsToBeReleasedSgNBChaConfListValueCodec{path: v0, decode: v1, encode: v2, capture: v3, compare: v4, context: v5}
 }
 
 // Selected returns the decoded value of the active alternative, as the matching As method returns it, or false when the value is opaque or empty.
@@ -50968,6 +51197,20 @@ func (v *ENDCCellActivationResponseIEValue) Selected() (any, bool) {
 	case s00.ProtocolIEID(335):
 		if v.rowInterfaceInstanceIndication != nil {
 			return v.rowInterfaceInstanceIndication, true
+		}
+	}
+	return nil, false
+}
+
+// Selected returns the decoded value of the active alternative, as the matching As method returns it, or false when the value is opaque or empty.
+func (v *ERABsToBeReleasedSgNBChaConfItemIEValue) Selected() (any, bool) {
+	if v == nil || v.isOpaque {
+		return nil, false
+	}
+	switch v.id {
+	case s00.ProtocolIEID(230):
+		if v.rowERABsToBeReleasedSgNBChaConfItem != nil {
+			return v.rowERABsToBeReleasedSgNBChaConfItem, true
 		}
 	}
 	return nil, false

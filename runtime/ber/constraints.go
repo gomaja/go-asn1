@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"unsafe"
 	"weak"
 
 	"github.com/gomaja/go-asn1/runtime/tag"
@@ -51,6 +52,7 @@ type encodeConfig struct {
 	noReplay              bool
 	violations            *ViolationLog
 	reportScope           *reportScope
+	reportJournal         *stageJournal
 	hasPath               bool
 	collectionSizeChecked bool
 }
@@ -65,6 +67,7 @@ type ToleranceOption interface {
 type toleranceOption struct {
 	violations *ViolationLog
 	scope      *reportScope
+	journal    *stageJournal
 }
 
 // ViolationLog collects constraint violations from concurrent BER codecs.
@@ -84,15 +87,55 @@ type ViolationLog struct {
 // one budget unit even when those passes write into different pending logs.
 type reportScope struct {
 	mu            sync.Mutex
+	nextID        uint64
 	ledger        ViolationLog
+	recordIDs     []uint64
+	recordRefs    []int
+	recordBytes   []int
 	observedBytes int
 }
 
-func (scope *reportScope) reserve(record ConstraintViolation, limits DiagnosticLimits) error {
+type ledgerUndoEntry struct {
+	id         uint64
+	wasReplace bool
+	prev       *ConstraintViolation
+}
+
+type deferredUndoEntry struct {
+	entry       *deferredAlphabetEntry
+	wasClaim    bool
+	prevClaimed bool
+	prevPath    string
+}
+
+type stageJournal struct {
+	parent   *stageJournal
+	entries  []ledgerUndoEntry
+	deferred []deferredUndoEntry
+}
+
+func (scope *reportScope) reserve(record ConstraintViolation, limits DiagnosticLimits, journal *stageJournal) error {
 	scope.mu.Lock()
 	defer scope.mu.Unlock()
 	if index, exists := scope.ledger.findLocked(record); exists {
-		scope.ledger.replaceLocked(index, record)
+		prev := scope.ledger.records[index]
+		replaced := scope.ledger.replaceLocked(index, record)
+		if journal != nil && index < len(scope.recordIDs) {
+			scope.recordRefs[index]++
+			if replaced {
+				prevCopy := prev
+				journal.entries = append(journal.entries, ledgerUndoEntry{
+					id:         scope.recordIDs[index],
+					wasReplace: true,
+					prev:       &prevCopy,
+				})
+			} else {
+				journal.entries = append(journal.entries, ledgerUndoEntry{
+					id:         scope.recordIDs[index],
+					wasReplace: false,
+				})
+			}
+		}
 		return nil
 	}
 	if limits.MaxRecords != 0 && len(scope.ledger.records) >= limits.MaxRecords {
@@ -103,11 +146,102 @@ func (scope *reportScope) reserve(record ConstraintViolation, limits DiagnosticL
 	if limits.MaxObservedBytes != 0 && size > limits.MaxObservedBytes-scope.observedBytes {
 		return fmt.Errorf("%w: BER diagnostic observed-byte limit exceeded", ErrResourceLimit)
 	}
+	scope.nextID++
+	id := scope.nextID
 	scope.ledger.appendLocked(record)
+	scope.recordIDs = append(scope.recordIDs, id)
+	scope.recordRefs = append(scope.recordRefs, 1)
+	addedBytes := 0
 	if limits.MaxObservedBytes != 0 {
 		scope.observedBytes += size
+		addedBytes = size
+	}
+	scope.recordBytes = append(scope.recordBytes, addedBytes)
+	if journal != nil {
+		journal.entries = append(journal.entries, ledgerUndoEntry{
+			id:         id,
+			wasReplace: false,
+		})
 	}
 	return nil
+}
+
+func (scope *reportScope) commitJournal(journal *stageJournal) {
+	if scope == nil || journal == nil {
+		return
+	}
+	scope.mu.Lock()
+	if journal.parent != nil {
+		if len(journal.entries) != 0 {
+			journal.parent.entries = append(journal.parent.entries, journal.entries...)
+		}
+		if len(journal.deferred) != 0 {
+			journal.parent.deferred = append(journal.parent.deferred, journal.deferred...)
+		}
+	}
+	journal.entries = nil
+	journal.deferred = nil
+	scope.mu.Unlock()
+}
+
+func (scope *reportScope) rollbackJournal(journal *stageJournal) {
+	if scope == nil || journal == nil {
+		return
+	}
+	scope.mu.Lock()
+	defer scope.mu.Unlock()
+	for i := len(journal.deferred) - 1; i >= 0; i-- {
+		undo := journal.deferred[i]
+		if undo.entry == nil {
+			continue
+		}
+		if undo.wasClaim {
+			undo.entry.claimed = undo.prevClaimed
+		} else {
+			undo.entry.path = undo.prevPath
+		}
+	}
+	journal.deferred = nil
+	if len(journal.entries) == 0 {
+		return
+	}
+	for i := len(journal.entries) - 1; i >= 0; i-- {
+		entry := journal.entries[i]
+		index := -1
+		for pos := len(scope.recordIDs) - 1; pos >= 0; pos-- {
+			if scope.recordIDs[pos] == entry.id {
+				index = pos
+				break
+			}
+		}
+		if index < 0 || index >= len(scope.ledger.records) {
+			continue
+		}
+		if entry.wasReplace {
+			if entry.prev != nil {
+				scope.ledger.records[index] = *entry.prev
+			}
+			if scope.recordRefs[index] > 1 {
+				scope.recordRefs[index]--
+			}
+			continue
+		}
+		if scope.recordRefs[index] > 1 {
+			scope.recordRefs[index]--
+			continue
+		}
+		if scope.recordBytes[index] <= scope.observedBytes {
+			scope.observedBytes -= scope.recordBytes[index]
+		} else {
+			scope.observedBytes = 0
+		}
+		scope.ledger.records = append(scope.ledger.records[:index], scope.ledger.records[index+1:]...)
+		scope.recordIDs = append(scope.recordIDs[:index], scope.recordIDs[index+1:]...)
+		scope.recordRefs = append(scope.recordRefs[:index], scope.recordRefs[index+1:]...)
+		scope.recordBytes = append(scope.recordBytes[:index], scope.recordBytes[index+1:]...)
+	}
+	journal.entries = nil
+	scope.ledger.rebuildIndexesLocked()
 }
 
 type violationKey struct {
@@ -142,14 +276,14 @@ func reportKey(record ConstraintViolation) violationKey {
 	return key
 }
 
-func (log *ViolationLog) append(record ConstraintViolation, limits DiagnosticLimits) error {
+func (log *ViolationLog) appendWithJournal(record ConstraintViolation, limits DiagnosticLimits, journal *stageJournal) error {
 	// Hash before copying the bounded observation. Distinct long abstract values
 	// that share a prefix still have distinct keys without retaining their tails.
 	record.observedHash = sha256.Sum256([]byte(record.ObservedValue))
 	record.ObservedValueLength = len(record.ObservedValue)
 	record.ObservedValue = strings.Clone(record.ObservedValue[:min(len(record.ObservedValue), MaxObservedValueBytes)])
 	if record.scope != nil {
-		if err := record.scope.reserve(record, limits); err != nil {
+		if err := record.scope.reserve(record, limits, journal); err != nil {
 			return err
 		}
 	}
@@ -202,14 +336,35 @@ func (log *ViolationLog) findLocked(record ConstraintViolation) (int, bool) {
 	return 0, false
 }
 
-func (log *ViolationLog) replaceLocked(index int, record ConstraintViolation) {
-	if log.records[index].preflight && !record.preflight {
-		// Schema-free preflight knows only the enclosing path. Upgrade it with the
-		// typed field path for the same received string and octet. Never reconcile
-		// two different typed paths through a provisional preflight key.
+func (log *ViolationLog) replaceLocked(index int, record ConstraintViolation) bool {
+	if !log.records[index].preflight {
+		return false
+	}
+	if !record.preflight || pathDepth(record.Path) > pathDepth(log.records[index].Path) {
+		// Schema-free preflight knows only the enclosing path. Upgrade it with
+		// a deeper enclosing path or with the typed/opaque field path for the
+		// same received string and octet. Never reconcile two different typed
+		// paths through a provisional preflight key.
 		delete(log.seen, reportKey(log.records[index]))
 		log.records[index] = record
 		log.seen[reportKey(record)] = index
+		return true
+	}
+	return false
+}
+
+func (log *ViolationLog) rebuildIndexesLocked() {
+	log.seen = make(map[violationKey]int, len(log.records))
+	log.wire = nil
+	for index, record := range log.records {
+		log.seen[reportKey(record)] = index
+		if record.source != (weak.Pointer[byte]{}) && record.OctetOffset != nil {
+			if log.wire == nil {
+				log.wire = make(map[wireViolationKey]int)
+			}
+			wireKey := wireViolationKey{record.scope, record.Constraint, record.source, *record.OctetOffset}
+			log.wire[wireKey] = index
+		}
 	}
 }
 
@@ -281,56 +436,195 @@ func WithConstraintTolerance(reports *ViolationLog) ToleranceOption {
 
 func noReportCommit(bool) {}
 
+// GeneratedBERDecodeStage manages the report-staging and root-completion
+// lifecycle of one generated BER UnmarshalBER call. Its Finish method must be
+// deferred on entry and called once before returning.
+type GeneratedBERDecodeStage struct {
+	commit func(bool)
+	form   *berFormState
+	isRoot bool
+}
+
+// Finish commits or rolls back staged reports and releases root decode scratch
+// resources on both successful and failed root exits.
+func (s GeneratedBERDecodeStage) Finish(success bool) {
+	if s.commit != nil {
+		s.commit(success)
+	}
+	if !s.isRoot || s.form == nil {
+		return
+	}
+	s.form.flags &^= formFlagGeneratedStageActive
+	s.form.setFlag(formFlagCompleted)
+	if s.form.hasFlag(formFlagPooledProof) {
+		s.form.flags &^= formFlagPooledProof
+		if s.form.hasFlag(formFlagPooledOwned) {
+			s.form.flags &^= formFlagPooledOwned | formFlagProofOwnsRoot
+			s.form.rootData = nil
+			s.form.rootLen = 0
+		}
+		if p := s.form.proof; p != nil {
+			bp := p.pooled
+			s.form.proof = nil
+			var provCount uint8
+			if bp != nil && s.form.inlineProv == &bp.inlineProv[0] {
+				provCount = s.form.inlineProvCount
+				s.form.inlineProv = nil
+				s.form.inlineProvCount = 0
+				s.form.inlineProvCap = 0
+			}
+			if bp != nil {
+				bp.reset(provCount)
+				berProofPool.Put(bp)
+			}
+		}
+	}
+}
+
+// StageGeneratedBERDecode prepares report staging and form tracking for a
+// generated BER decoder entry point, returning an independent option slice for
+// caller-supplied root options and zero-allocation staging for nested child
+// contexts without tolerance.
+func StageGeneratedBERDecode(options []DecodeOption) ([]DecodeOption, GeneratedBERDecodeStage) {
+	if len(options) == 0 {
+		storage := new(trackedFormStorage)
+		storage.state.flags = formFlagPooledProof | formFlagGeneratedStageActive
+		storage.formOption[0] = berFormOption{state: &storage.state}
+		return storage.formOption[:], GeneratedBERDecodeStage{form: &storage.state, isRoot: true}
+	}
+	if len(options) == 1 {
+		switch opt := options[0].(type) {
+		case generatedModeOption:
+			storage := new(trackedFormStorage)
+			flags := formFlagPooledProof | formFlagGeneratedStageActive
+			switch opt.mode {
+			case generatedModeLight:
+				flags |= formFlagForceLight
+			case generatedModeProof:
+				flags |= formFlagForceProof
+			}
+			storage.state.flags = flags
+			storage.formOption[0] = berFormOption{state: &storage.state}
+			return storage.formOption[:], GeneratedBERDecodeStage{form: &storage.state, isRoot: true}
+		case *generatedDecodeOption:
+			if opt != nil && (opt.config == nil || !opt.config.tolerant || opt.config.violations == nil || opt.config.reportScope == nil) {
+				if opt.isChild {
+					return options, GeneratedBERDecodeStage{}
+				}
+				form := opt.formState()
+				wasActive := form != nil && (form.hasFlag(formFlagGeneratedStageActive) || form.hasFlag(formFlagGeneratedPreflight)) && !form.hasFlag(formFlagCompleted)
+				isRoot := form != nil && !wasActive && !form.hasFlag(formFlagCompleted)
+				if isRoot {
+					form.flags &^= formFlagPreflightValidated | formFlagPreflightTolerant
+					form.setFlag(formFlagGeneratedStageActive)
+				}
+				return []DecodeOption{opt}, GeneratedBERDecodeStage{form: form, isRoot: isRoot}
+			}
+		case berFormOption:
+			if opt.state != nil {
+				wasActive := (opt.state.hasFlag(formFlagGeneratedStageActive) || opt.state.hasFlag(formFlagGeneratedPreflight)) && !opt.state.hasFlag(formFlagCompleted)
+				if opt.state.hasFlag(formFlagCompleted) {
+					forced := opt.state.flags & formFlagsForcedModeMask
+					*opt.state = berFormState{flags: forced}
+				}
+				isRoot := !wasActive
+				if isRoot {
+					opt.state.flags &^= formFlagPreflightValidated | formFlagPreflightTolerant
+					opt.state.setFlag(formFlagGeneratedStageActive)
+				}
+				return []DecodeOption{opt}, GeneratedBERDecodeStage{form: opt.state, isRoot: isRoot}
+			}
+		}
+	}
+	existingForm := decodeFormState(options)
+	wasActive := existingForm != nil && (existingForm.hasFlag(formFlagGeneratedStageActive) || existingForm.hasFlag(formFlagGeneratedPreflight)) && !existingForm.hasFlag(formFlagCompleted)
+	if existingForm != nil && existingForm.hasFlag(formFlagCompleted) && !hasGeneratedDecodeContextOption(options) {
+		forced := existingForm.flags & formFlagsForcedModeMask
+		*existingForm = berFormState{flags: forced}
+	}
+	staged, commit := StageDecodeReports(options)
+	tracked := TrackBERForm(staged)
+	form := decodeFormState(tracked)
+	if existingForm == nil && form != nil {
+		form.setFlag(formFlagPooledProof)
+	}
+	isRoot := !wasActive && form != nil && !form.hasFlag(formFlagCompleted)
+	if isRoot {
+		form.flags &^= formFlagPreflightValidated | formFlagPreflightTolerant
+		form.setFlag(formFlagGeneratedStageActive)
+	}
+	return tracked, GeneratedBERDecodeStage{commit: commit, form: form, isRoot: isRoot}
+}
+
+func hasGeneratedDecodeContextOption(options []DecodeOption) bool {
+	for _, option := range options {
+		switch value := option.(type) {
+		case *generatedDecodeOption:
+			if value != nil {
+				return true
+			}
+		case diagnosticChildOption:
+			if hasGeneratedDecodeContextOption(value.options) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func cloneDecodeOptionSlice(options []DecodeOption) []DecodeOption {
+	if len(options) == 0 {
+		return nil
+	}
+	cloned := append([]DecodeOption(nil), options...)
+	for i, option := range cloned {
+		if diagnostic, ok := option.(diagnosticChildOption); ok {
+			diagnostic.options = cloneDecodeOptionSlice(diagnostic.options)
+			cloned[i] = diagnostic
+		}
+	}
+	return cloned
+}
+
 // StageDecodeReports gives a generated decoder a private report destination.
 // Its finish function publishes the staged reports only on success. Nested
 // generated calls commit into the parent's private destination.
 func StageDecodeReports(options []DecodeOption) ([]DecodeOption, func(bool)) {
 	if len(options) == 1 {
 		if context, ok := options[0].(*generatedDecodeOption); ok && context != nil {
-			return options, noReportCommit
-		}
-		if diagnostic, ok := options[0].(diagnosticChildOption); ok {
-			if !decodeToleranceNeedsStaging(diagnostic.options) {
-				return options, noReportCommit
+			if context.config == nil || !context.config.tolerant || context.config.violations == nil || context.config.reportScope == nil {
+				return []DecodeOption{context}, noReportCommit
 			}
-			staged, commit := StageDecodeReports(diagnostic.options)
-			diagnostic.options = staged
-			return []DecodeOption{diagnostic}, commit
+			destination := context.config.violations
+			scope := context.config.reportScope
+			journal := &stageJournal{parent: context.config.reportJournal}
+			pending := ViolationLog{scope: scope}
+			stagedCfg := *context.config
+			stagedCfg.violations = &pending
+			stagedCfg.reportJournal = journal
+			staged := *context
+			staged.config = &stagedCfg
+			var once sync.Once
+			return []DecodeOption{&staged}, func(success bool) {
+				once.Do(func() {
+					if success {
+						scope.commitJournal(journal)
+						destination.appendBatch(pending.Snapshot())
+					} else {
+						scope.rollbackJournal(journal)
+					}
+				})
+			}
 		}
 	}
-	needsStaging := false
-	for _, option := range options {
-		if tolerance, ok := option.(*toleranceOption); ok && tolerance != nil && tolerance.violations != nil {
-			needsStaging = true
-			break
-		}
-	}
-	if !needsStaging {
+	if !decodeToleranceNeedsStaging(options) {
 		// Nothing to stage, but the caller still gets an independent copy, as
-		// the staged path below returns: later edits to options must not
-		// change the paths, limits or replay policy of this call.
-		return append([]DecodeOption(nil), options...), noReportCommit
+		// the staged path below returns: later edits to options (or nested
+		// diagnostic option slices) must not change this call.
+		return cloneDecodeOptionSlice(options), noReportCommit
 	}
-	staged := append([]DecodeOption(nil), options...)
 	var commits []func(bool)
-	for i, option := range staged {
-		tolerance, ok := option.(*toleranceOption)
-		if !ok || tolerance == nil || tolerance.violations == nil {
-			continue
-		}
-		destination := tolerance.violations
-		scope := destination.scope
-		if scope == nil {
-			scope = new(reportScope)
-		}
-		pending := ViolationLog{scope: scope}
-		staged[i] = &toleranceOption{violations: &pending, scope: scope}
-		commits = append(commits, func(success bool) {
-			if success {
-				destination.appendBatch(pending.Snapshot())
-			}
-		})
-	}
+	staged := stageDecodeOptionSlice(options, &commits)
 	var once sync.Once
 	return staged, func(success bool) {
 		once.Do(func() {
@@ -341,8 +635,75 @@ func StageDecodeReports(options []DecodeOption) ([]DecodeOption, func(bool)) {
 	}
 }
 
+func stageDecodeOptionSlice(options []DecodeOption, commits *[]func(bool)) []DecodeOption {
+	staged := append([]DecodeOption(nil), options...)
+	for i, option := range staged {
+		if context, ok := option.(*generatedDecodeOption); ok && context != nil {
+			if context.config == nil || !context.config.tolerant || context.config.violations == nil || context.config.reportScope == nil {
+				continue
+			}
+			destination := context.config.violations
+			scope := context.config.reportScope
+			journal := &stageJournal{parent: context.config.reportJournal}
+			pending := ViolationLog{scope: scope}
+			copiedCfg := *context.config
+			copiedCfg.violations = &pending
+			copiedCfg.reportJournal = journal
+			copied := *context
+			copied.config = &copiedCfg
+			staged[i] = &copied
+			*commits = append(*commits, func(success bool) {
+				if success {
+					scope.commitJournal(journal)
+					destination.appendBatch(pending.Snapshot())
+				} else {
+					scope.rollbackJournal(journal)
+				}
+			})
+			continue
+		}
+		if diagnostic, ok := option.(diagnosticChildOption); ok {
+			if decodeToleranceNeedsStaging(diagnostic.options) {
+				diagnostic.options = stageDecodeOptionSlice(diagnostic.options, commits)
+			} else {
+				diagnostic.options = cloneDecodeOptionSlice(diagnostic.options)
+			}
+			staged[i] = diagnostic
+			continue
+		}
+		tolerance, ok := option.(*toleranceOption)
+		if !ok || tolerance == nil || tolerance.violations == nil {
+			continue
+		}
+		destination := tolerance.violations
+		scope := destination.scope
+		var journal *stageJournal
+		if scope == nil {
+			scope = new(reportScope)
+		} else {
+			// Only nested stages share an enclosing ledger that survives
+			// child failure; a failed root stage discards its entire scope.
+			journal = &stageJournal{parent: tolerance.journal}
+		}
+		pending := ViolationLog{scope: scope}
+		staged[i] = &toleranceOption{violations: &pending, scope: scope, journal: journal}
+		*commits = append(*commits, func(success bool) {
+			if success {
+				scope.commitJournal(journal)
+				destination.appendBatch(pending.Snapshot())
+			} else {
+				scope.rollbackJournal(journal)
+			}
+		})
+	}
+	return staged
+}
+
 func decodeToleranceNeedsStaging(options []DecodeOption) bool {
 	for _, option := range options {
+		if context, ok := option.(*generatedDecodeOption); ok && context != nil && context.config != nil && context.config.tolerant && context.config.violations != nil && context.config.reportScope != nil {
+			return true
+		}
 		if tolerance, ok := option.(*toleranceOption); ok && tolerance != nil && tolerance.violations != nil {
 			return true
 		}
@@ -385,14 +746,22 @@ func StageEncodeReports(options []EncodeOption) ([]EncodeOption, func(bool)) {
 		}
 		destination := tolerance.violations
 		scope := destination.scope
+		var journal *stageJournal
 		if scope == nil {
 			scope = new(reportScope)
+		} else {
+			// Only nested stages share an enclosing ledger that survives
+			// child failure; a failed root stage discards its entire scope.
+			journal = &stageJournal{parent: tolerance.journal}
 		}
 		pending := ViolationLog{scope: scope}
-		staged[i] = &toleranceOption{violations: &pending, scope: scope}
+		staged[i] = &toleranceOption{violations: &pending, scope: scope, journal: journal}
 		commits = append(commits, func(success bool) {
 			if success {
+				scope.commitJournal(journal)
 				destination.appendBatch(pending.Snapshot())
+			} else {
+				scope.rollbackJournal(journal)
 			}
 		})
 	}
@@ -416,6 +785,7 @@ func (option *toleranceOption) applyDecode(config *decodeConfig) error {
 	config.tolerant = true
 	config.violations = option.violations
 	config.reportScope = option.scope
+	config.reportJournal = option.journal
 	if config.reportScope == nil {
 		config.reportScope = new(reportScope)
 	}
@@ -432,6 +802,7 @@ func (option *toleranceOption) applyEncode(config *encodeConfig) error {
 	config.tolerant = true
 	config.violations = option.violations
 	config.reportScope = option.scope
+	config.reportJournal = option.journal
 	if config.reportScope == nil {
 		config.reportScope = new(reportScope)
 	}
@@ -461,11 +832,26 @@ func encodeOptions(options []EncodeOption) (encodeConfig, error) {
 				config.tolerant = true
 				if value.sink != nil {
 					config.violations = value.sink
-				} else if value.collector != nil && !value.baseline {
+				} else if value.collector != nil {
 					config.violations = &value.collector.sink
 				} else {
-					config.violations = &value.state.sink
+					config.violations = value.state.ensureSink()
 				}
+			}
+		case generatedEncodeMarker:
+		case *toleranceOption:
+			if value == nil || value.violations == nil {
+				return config, fmt.Errorf("%w: nil BER constraint report destination", ErrInvalidValue)
+			}
+			if config.tolerant {
+				return config, fmt.Errorf("%w: duplicate BER constraint tolerance option", ErrInvalidValue)
+			}
+			config.tolerant = true
+			config.violations = value.violations
+			config.reportScope = value.scope
+			config.reportJournal = value.journal
+			if config.reportScope == nil {
+				config.reportScope = new(reportScope)
 			}
 		case parentCollectionSizeOption:
 			config.collectionSizeChecked = true
@@ -516,7 +902,7 @@ func checkDecodedConstraint(options []DecodeOption, violation ConstraintViolatio
 	if !config.tolerant {
 		return &ConstraintError{violation}
 	}
-	return config.violations.append(violation, config.diagnostics)
+	return config.violations.appendWithJournal(violation, config.diagnostics, config.reportJournal)
 }
 
 // CheckEncodedLength enforces a generated SIZE check or records its violation.
@@ -538,7 +924,7 @@ func checkEncodedConstraint(options []EncodeOption, violation ConstraintViolatio
 	violation.Path = qualifyConstraintPath(options, violation.Path)
 	violation.scope = config.reportScope
 	if config.tolerant {
-		return config.violations.append(violation, DiagnosticLimits{})
+		return config.violations.appendWithJournal(violation, DiagnosticLimits{}, config.reportJournal)
 	}
 	return &ConstraintError{violation}
 }
@@ -565,12 +951,22 @@ func qualifyConstraintPath[Option any](options []Option, leaf string) string {
 		}
 		if context, ok := any(option).(*generatedDecodeOption); ok && context != nil {
 			var reverse []string
+			var rootPrefix string
 			for current := context; current != nil; current = current.parent {
+				if !current.isChild {
+					if current.component != "" {
+						rootPrefix = current.component
+					}
+					break
+				}
 				if current.isElement {
 					reverse = append(reverse, fmt.Sprintf("element[%d]", current.element))
 				} else if current.component != "" {
 					reverse = append(reverse, current.component)
 				}
+			}
+			if rootPrefix != "" {
+				components = append(components, strings.Split(rootPrefix, ".")...)
 			}
 			for index := len(reverse); index > 0; index-- {
 				components = append(components, reverse[index-1])
@@ -608,14 +1004,47 @@ func (option constraintPathOption) applyEncode(config *encodeConfig) error {
 	return nil
 }
 
+func validConstraintPathComponent(component string) bool {
+	return component != "" && !strings.Contains(component, ".")
+}
+
 // ChildDecodeOptions qualifies violations reported by a nested BER decoder.
 func ChildDecodeOptions(options []DecodeOption, component string) []DecodeOption {
 	if len(options) == 1 {
-		if context, ok := options[0].(*generatedDecodeOption); ok && context != nil {
-			child := &generatedDecodeOption{source: context.source, config: context.config, parent: context, component: component}
-			child.config.collectionSizeChecked = false
-			child.config.hasPath = true
-			return []DecodeOption{child}
+		switch opt := options[0].(type) {
+		case *generatedDecodeOption:
+			if opt != nil && (opt.formState() == nil || !opt.formState().hasFlag(formFlagCompleted)) {
+				storage := new(generatedDecodeContextStorage)
+				child := &storage.context
+				*child = generatedDecodeOption{
+					source:    opt.source,
+					config:    opt.config,
+					form:      opt.form,
+					parent:    opt,
+					component: component,
+					light:     opt.light,
+					hasPath:   true,
+					validated: opt.validated && validConstraintPathComponent(component),
+					isChild:   true,
+				}
+				storage.options[0] = child
+				return storage.options[:]
+			}
+		case berFormOption:
+			if opt.state != nil && opt.state.hasFlag(formFlagLightActive) && !opt.state.hasFlag(formFlagCompleted) {
+				storage := new(generatedDecodeContextStorage)
+				child := &storage.context
+				*child = generatedDecodeOption{
+					form:      opt.state,
+					component: component,
+					light:     true,
+					hasPath:   true,
+					validated: validConstraintPathComponent(component),
+					isChild:   true,
+				}
+				storage.options[0] = child
+				return storage.options[:]
+			}
 		}
 	}
 	return append(options[:len(options):len(options)], constraintPathOption(component))
@@ -638,34 +1067,382 @@ func ConstraintToleranceEnabled(options []DecodeOption) bool {
 	return err == nil && config.tolerant
 }
 
+type berFormDiagnostics struct {
+	provenance        wireProvenanceTree
+	preflightOffsets  intOffsetTree
+	preflightSeen     map[wireViolationKey]struct{}
+	preflightByOffset map[int][]wireViolationKey
+	deferredOrder     []*deferredAlphabetEntry
+	deferredBySource  map[*byte]*deferredAlphabetEntry
+	deferredOffsets   intOffsetTree
+	deferredByOffset  map[int]*deferredAlphabetEntry
+}
+
+const (
+	formFlagPreserve uint16 = 1 << iota
+	formFlagGeneratedPreflight
+	formFlagPreflightValidated
+	formFlagPreflightTolerant
+	formFlagProofNeeded
+	formFlagLightActive
+	formFlagLightOwnsRoot
+	formFlagProofOwnsRoot
+	formFlagAliasedInput
+	formFlagCompleted
+	formFlagPooledProof
+	formFlagPooledOwned
+	formFlagForceLight
+	formFlagForceProof
+	formFlagGeneratedStageActive
+)
+
+const formFlagsForcedModeMask = formFlagForceLight | formFlagForceProof
+
+const (
+	inlineWireProvCap = 4
+	pooledWireProvCap = 24
+	pooledSubProofCap = 16
+	pooledSubByteMax  = 63
+)
+
+type berSubProof struct {
+	source  validatedBERSource
+	context generatedDecodeOption
+	option  [1]DecodeOption
+	bytes   [128]byte
+}
+
+type berPooledProof struct {
+	proof      berFormProof
+	inlineProv [pooledWireProvCap]inlineWireProvenance
+	ownedBytes [256]byte
+	bytes      [512]byte
+	subProofs  [pooledSubProofCap]berSubProof
+	subUsed    int
+}
+
+func (bp *berPooledProof) allocSubProof() *berSubProof {
+	if bp == nil || bp.subUsed >= len(bp.subProofs) {
+		return nil
+	}
+	sub := &bp.subProofs[bp.subUsed]
+	bp.subUsed++
+	return sub
+}
+
+func (bp *berPooledProof) reset(provCount uint8) {
+	p := &bp.proof
+	rs := &p.rootSource
+	rs.owned = nil
+	rs.validated = nil
+	if rs.spans != nil {
+		rs.spans = nil
+	}
+	if rs.shortSpansPtr != nil {
+		rs.shortSpansPtr = nil
+	}
+	if rs.replay != nil {
+		rs.replay = nil
+	}
+	rs.prepared = false
+	rs.reconstructed = false
+	rs.hasDeferredAlphabet = false
+	rs.hasTinySpans = false
+	if p.replayOwned != nil {
+		p.replayOwned = nil
+	}
+	if p.pending != nil {
+		p.pending = nil
+	}
+	if p.pendingSub != nil {
+		p.pendingSub = nil
+	}
+	p.pooled = nil
+	p.inlineBytes = nil
+	rc := &p.rootConfig
+	rc.form = nil
+	if rc.violations != nil {
+		rc.violations = nil
+	}
+	if rc.reportScope != nil {
+		rc.reportScope = nil
+	}
+	if rc.reportJournal != nil {
+		rc.reportJournal = nil
+	}
+	ctx := &p.rootContext
+	ctx.source = nil
+	ctx.config = nil
+	ctx.form = nil
+	if ctx.parent != nil {
+		ctx.parent = nil
+	}
+	if ctx.component != "" {
+		ctx.component = ""
+	}
+	p.contextOption[0] = nil
+	for i := uint8(0); i < provCount && int(i) < len(bp.inlineProv); i++ {
+		bp.inlineProv[i] = inlineWireProvenance{}
+	}
+	for i := 0; i < bp.subUsed; i++ {
+		bp.subProofs[i].source = validatedBERSource{}
+		bp.subProofs[i].context = generatedDecodeOption{}
+		bp.subProofs[i].option[0] = nil
+	}
+	bp.subUsed = 0
+}
+
+var berProofPool = sync.Pool{
+	New: func() any { return new(berPooledProof) },
+}
+
+type berFormProof struct {
+	rootSource    validatedBERSource
+	replayOwned   []byte
+	pending       *validatedBERSource
+	pendingSub    *berSubProof
+	pooled        *berPooledProof
+	inlineBytes   *[512]byte
+	rootConfig    decodeConfig
+	rootContext   generatedDecodeOption
+	contextOption [1]DecodeOption
+}
+
 type berFormState struct {
-	preserve     bool
-	validated    *validatedBERSource
-	owned        []byte
-	proofNeeded  bool
-	lightInput   []byte
-	lightOwned   []byte
-	lightReplay  *ReplayState
-	lastCaptured *ReplayNode
+	rootData        *byte
+	rootLen         int
+	proof           *berFormProof
+	diag            *berFormDiagnostics
+	inlineProv      *inlineWireProvenance
+	flags           uint16
+	inlineProvCount uint8
+	inlineProvCap   uint8
+}
+
+func (f *berFormState) hasFlag(flag uint16) bool { return f != nil && f.flags&flag != 0 }
+func (f *berFormState) setFlag(flag uint16)      { f.flags |= flag }
+func (f *berFormState) markPreserve()            { f.flags |= formFlagPreserve }
+
+func (f *berFormState) forcedGeneratedMode() generatedDecodeMode {
+	if f == nil {
+		return generatedModeAdaptive
+	}
+	if f.flags&formFlagForceLight != 0 {
+		return generatedModeLight
+	}
+	if f.flags&formFlagForceProof != 0 {
+		return generatedModeProof
+	}
+	return generatedModeAdaptive
+}
+
+func (f *berFormState) rootInputSlice() []byte {
+	if f == nil || f.rootLen == 0 || f.rootData == nil {
+		return nil
+	}
+	return unsafe.Slice(f.rootData, f.rootLen)
+}
+
+func (f *berFormState) setRootInput(data []byte) {
+	if len(data) == 0 {
+		f.rootData = nil
+		f.rootLen = 0
+		return
+	}
+	f.rootData = &data[0]
+	f.rootLen = len(data)
+}
+
+func (f *berFormState) lightOwnedSlice() []byte {
+	if f == nil {
+		return nil
+	}
+	if f.flags&formFlagLightOwnsRoot != 0 {
+		return f.rootInputSlice()
+	}
+	if f.proof != nil && f.flags&formFlagLightActive != 0 {
+		return f.proof.rootSource.owned
+	}
+	return nil
+}
+
+func (f *berFormState) setLightOwned(owned []byte, isRoot bool) {
+	if isRoot {
+		f.setRootInput(owned)
+		f.flags |= formFlagLightOwnsRoot
+		f.flags &^= formFlagProofOwnsRoot
+		if f.proof != nil && f.flags&formFlagLightActive != 0 {
+			f.proof.rootSource.owned = nil
+		}
+		return
+	}
+	f.flags &^= formFlagLightOwnsRoot
+	f.ensureProof().rootSource.owned = owned
+}
+
+func (f *berFormState) lightReplayState() *ReplayState {
+	if f == nil || f.proof == nil || f.flags&formFlagLightActive == 0 {
+		return nil
+	}
+	return f.proof.rootSource.replay
+}
+
+func (f *berFormState) lightReplayOwned() []byte {
+	if f == nil || f.proof == nil || f.flags&formFlagLightActive == 0 {
+		return nil
+	}
+	return f.proof.rootSource.validated
+}
+
+func (f *berFormState) setLightReplayOwned(buf []byte) {
+	f.ensureProof().rootSource.validated = buf
+}
+
+func (f *berFormState) lastCapturedNode() *ReplayNode {
+	if lr := f.lightReplayState(); lr != nil {
+		return lr.lastCaptured
+	}
+	return nil
+}
+
+func (f *berFormState) ensureProof() *berFormProof {
+	if f.proof == nil {
+		if f.hasFlag(formFlagPooledProof) {
+			bp := berProofPool.Get().(*berPooledProof)
+			bp.proof.pooled = bp
+			bp.proof.inlineBytes = &bp.bytes
+			f.proof = &bp.proof
+			if f.inlineProv == nil {
+				f.inlineProv = &bp.inlineProv[0]
+				f.inlineProvCap = pooledWireProvCap
+			}
+		} else {
+			f.proof = new(berFormProof)
+		}
+	}
+	return f.proof
+}
+
+func (f *berFormState) proofOwned() []byte {
+	if f == nil {
+		return nil
+	}
+	if f.flags&formFlagProofOwnsRoot != 0 {
+		return f.rootInputSlice()
+	}
+	if f.proof != nil && f.flags&formFlagLightActive == 0 && !f.proof.rootSource.prepared {
+		return f.proof.rootSource.owned
+	}
+	return nil
+}
+
+func (f *berFormState) setProofOwned(owned []byte) {
+	if f.rootLen == 0 {
+		f.setRootInput(owned)
+		f.flags |= formFlagProofOwnsRoot
+		f.flags &^= formFlagLightOwnsRoot
+		return
+	}
+	if sameBERSlice(f.rootInputSlice(), owned) {
+		f.flags |= formFlagProofOwnsRoot
+		f.flags &^= formFlagLightOwnsRoot
+		return
+	}
+	f.flags &^= formFlagProofOwnsRoot
+	f.ensureProof().rootSource.owned = owned
+}
+
+func (f *berFormState) clearProofOwned() {
+	f.flags &^= formFlagProofOwnsRoot
+}
+
+func (f *berFormState) proofValidated() *validatedBERSource {
+	if f == nil || f.proof == nil || f.flags&formFlagLightActive != 0 || f.proof.rootSource.validated == nil {
+		return nil
+	}
+	return &f.proof.rootSource
+}
+
+func (f *berFormState) ensureDiag() *berFormDiagnostics {
+	if f.diag == nil {
+		f.diag = new(berFormDiagnostics)
+		f.flushInlineProvenance(f.diag)
+	}
+	return f.diag
+}
+
+func (f *berFormState) hasDeferred() bool {
+	return f != nil && f.diag != nil && len(f.diag.deferredOrder) != 0
+}
+
+func (f *berFormState) hasProvenance() bool {
+	if f == nil {
+		return false
+	}
+	if f.diag != nil {
+		return f.diag.provenance.root != nil
+	}
+	return f.inlineProv != nil && f.inlineProvCount != 0
+}
+
+// inlineWireProvenance stores a header+body or full-clone provenance entry
+// lazily on berFormState for the lifetime of a single decode, avoiding
+// red-black tree and weak-pointer allocations in the common shallow case.
+type inlineWireProvenance struct {
+	dst     *byte
+	hdrSrc  *byte
+	bodySrc *byte
+	dstLen  uint32
+	hdrLen  uint32
 }
 
 type berFormOption struct{ state *berFormState }
 
 func (option berFormOption) applyDecode(config *decodeConfig) error {
 	config.form = option.state
+	if mode := option.state.forcedGeneratedMode(); mode != generatedModeAdaptive {
+		config.generatedMode = mode
+	}
 	return nil
+}
+
+// trackedFormStorage colocates a root decode's form tracker and singleton
+// form option slice into one 64-byte allocation.
+type trackedFormStorage struct {
+	state      berFormState
+	formOption [1]DecodeOption
 }
 
 // TrackBERForm shares one form marker across a generated value and its children.
 // X.690 (02/2021) §§8.1.3, 8.7.3 and 10.2 allow BER forms that DER forbids.
 func TrackBERForm(options []DecodeOption) []DecodeOption {
-	for _, option := range options {
+	if len(options) == 0 {
+		storage := new(trackedFormStorage)
+		storage.formOption[0] = berFormOption{state: &storage.state}
+		return storage.formOption[:]
+	}
+	if len(options) == 1 {
+		if mode, ok := options[0].(generatedModeOption); ok {
+			storage := new(trackedFormStorage)
+			switch mode.mode {
+			case generatedModeLight:
+				storage.state.setFlag(formFlagForceLight)
+			case generatedModeProof:
+				storage.state.setFlag(formFlagForceProof)
+			}
+			storage.formOption[0] = berFormOption{state: &storage.state}
+			return storage.formOption[:]
+		}
+	}
+	for i, option := range options {
 		if diagnostic, ok := option.(diagnosticChildOption); ok {
 			if generatedDecodeHasForm(diagnostic.options) {
 				return options
 			}
+			tracked := append([]DecodeOption(nil), options...)
 			diagnostic.options = TrackBERForm(diagnostic.options)
-			return []DecodeOption{diagnostic}
+			tracked[i] = diagnostic
+			return tracked
 		}
 		if _, ok := option.(*generatedDecodeOption); ok {
 			return options
@@ -674,8 +1451,11 @@ func TrackBERForm(options []DecodeOption) []DecodeOption {
 			return options
 		}
 	}
-	tracked := append([]DecodeOption(nil), options...)
-	return append(tracked, berFormOption{state: new(berFormState)})
+	storage := new(trackedFormStorage)
+	tracked := make([]DecodeOption, len(options)+1)
+	copy(tracked, options)
+	tracked[len(options)] = berFormOption{state: &storage.state}
+	return tracked
 }
 
 func generatedDecodeHasForm(options []DecodeOption) bool {
@@ -700,12 +1480,14 @@ func MarkBERNonCanonical(options []DecodeOption) {
 			MarkBERNonCanonical(diagnostic.options)
 			return
 		}
-		if context, ok := option.(*generatedDecodeOption); ok && context != nil && context.config.form != nil {
-			context.config.form.preserve = true
-			return
+		if context, ok := option.(*generatedDecodeOption); ok && context != nil {
+			if form := context.formState(); form != nil {
+				form.markPreserve()
+				return
+			}
 		}
 		if form, ok := option.(berFormOption); ok {
-			form.state.preserve = true
+			form.state.markPreserve()
 			return
 		}
 	}
@@ -714,15 +1496,44 @@ func MarkBERNonCanonical(options []DecodeOption) {
 // BERNeedsPreservation reports whether decoding found a BER form that needs
 // the received bytes for an exact unchanged-value re-encode.
 func BERNeedsPreservation(options []DecodeOption) bool {
+	if len(options) == 1 {
+		if context, ok := options[0].(*generatedDecodeOption); ok && context != nil {
+			form := context.formState()
+			if form.hasFlag(formFlagPreserve) {
+				return true
+			}
+			if !context.isChild && form != nil && form.hasFlag(formFlagGeneratedPreflight) {
+				form.setFlag(formFlagCompleted)
+			}
+			return false
+		}
+		if form, ok := options[0].(berFormOption); ok {
+			if form.state.hasFlag(formFlagPreserve) {
+				return true
+			}
+			if form.state != nil && form.state.hasFlag(formFlagLightActive) {
+				form.state.setFlag(formFlagCompleted)
+			}
+			return false
+		}
+	}
 	for _, option := range options {
 		if diagnostic, ok := option.(diagnosticChildOption); ok {
 			return BERNeedsPreservation(diagnostic.options)
 		}
-		if context, ok := option.(*generatedDecodeOption); ok && context != nil && context.config.form != nil {
-			return context.config.form.preserve
+		if context, ok := option.(*generatedDecodeOption); ok && context != nil {
+			if form := context.formState(); form != nil {
+				if form.hasFlag(formFlagPreserve) {
+					return true
+				}
+				if !context.isChild && form.hasFlag(formFlagGeneratedPreflight) {
+					form.setFlag(formFlagCompleted)
+				}
+				return false
+			}
 		}
 		if form, ok := option.(berFormOption); ok {
-			return form.state.preserve
+			return form.state.hasFlag(formFlagPreserve)
 		}
 	}
 	return false
@@ -742,6 +1553,8 @@ func MarkBERSetOrder(data []byte, schemaPosition func(tag.Tag) int, options ...D
 	if len(options) == 1 {
 		if marker, ok := options[0].(berFormOption); ok {
 			form = marker.state
+		} else if context, ok := options[0].(*generatedDecodeOption); ok && context != nil && context.validated {
+			limits, form = context.decodeLimits(), context.formState()
 		} else {
 			config, err := decodeOptions(options)
 			if err != nil {
@@ -815,10 +1628,46 @@ func (parentCollectionSizeOption) applyEncode(config *encodeConfig) error {
 // ParentCollectionSizeDecodeOptions marks a child whose parent checks its SIZE.
 func ParentCollectionSizeDecodeOptions(options []DecodeOption) []DecodeOption {
 	if len(options) == 1 {
-		if context, ok := options[0].(*generatedDecodeOption); ok && context != nil {
-			child := *context
-			child.config.collectionSizeChecked = true
-			return []DecodeOption{&child}
+		switch opt := options[0].(type) {
+		case *generatedDecodeOption:
+			if opt != nil && (opt.formState() == nil || !opt.formState().hasFlag(formFlagCompleted)) {
+				storage := new(generatedDecodeContextStorage)
+				child := &storage.context
+				if opt.isChild {
+					*child = *opt
+					child.collectionSizeChecked = true
+				} else {
+					*child = generatedDecodeOption{
+						source:                opt.source,
+						config:                opt.config,
+						form:                  opt.form,
+						parent:                opt,
+						light:                 opt.light,
+						hasPath:               opt.hasPath,
+						collectionSizeChecked: true,
+						validated:             opt.validated,
+						isChild:               true,
+						isSizeOnly:            true,
+					}
+				}
+				storage.options[0] = child
+				return storage.options[:]
+			}
+		case berFormOption:
+			if opt.state != nil && opt.state.hasFlag(formFlagLightActive) && !opt.state.hasFlag(formFlagCompleted) {
+				storage := new(generatedDecodeContextStorage)
+				child := &storage.context
+				*child = generatedDecodeOption{
+					form:                  opt.state,
+					light:                 true,
+					collectionSizeChecked: true,
+					validated:             true,
+					isChild:               true,
+					isSizeOnly:            true,
+				}
+				storage.options[0] = child
+				return storage.options[:]
+			}
 		}
 	}
 	return append(append([]DecodeOption(nil), options...), parentCollectionSizeOption{})

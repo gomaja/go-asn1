@@ -195,6 +195,37 @@ func TestSelectedCellMeasurementResultItemIEValue(t *testing.T) {
 	}
 	t.Logf("union CellMeasurementResultItemIEValue: 1 synthetic rows")
 }
+func TestSelectedEnGNBServedCellsExtIEsValue(t *testing.T) {
+	var absent *EnGNBServedCellsExtIEsValue
+	selectedAssert(t, absent)
+	v := EnGNBServedCellsExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := EnGNBServedCellsExtIEsValue{}
+		v.id = s00.ProtocolIEID(434)
+		selectedAssert(t, &v)
+		v.rowServedCellSpecificInfoReqNR = new(s05.ServedCellSpecificInfoReqNR)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union EnGNBServedCellsExtIEsValue: 1 synthetic rows")
+}
 func TestSelectedHandoverRestrictionListExtIEsValue(t *testing.T) {
 	var absent *HandoverRestrictionListExtIEsValue
 	selectedAssert(t, absent)
@@ -600,47 +631,6 @@ func TestSelectedRetrieveUEContextResponseIEValue(t *testing.T) {
 	}
 	t.Logf("union RetrieveUEContextResponseIEValue: 17 synthetic rows")
 }
-func TestSelectedSULInformationExtIEsValue(t *testing.T) {
-	var absent *SULInformationExtIEsValue
-	selectedAssert(t, absent)
-	v := SULInformationExtIEsValue{}
-	selectedAssert(t, &v)
-	opaqueBudget, err := aper.BuildBudget()
-	if err != nil {
-		t.Fatal(err)
-	}
-	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
-	if err != nil {
-		t.Fatal(err)
-	}
-	v.isOpaque = true
-	v.opaque = opaque
-	if _, ok := v.Opaque(); !ok {
-		t.Fatal("opaque arm not selected")
-	}
-	selectedAssert(t, &v)
-	{
-		v := SULInformationExtIEsValue{}
-		v.id = s00.ProtocolIEID(386)
-		selectedAssert(t, &v)
-		v.rowCarrierList = new(s05.NRCarrierList)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := SULInformationExtIEsValue{}
-		v.id = s00.ProtocolIEID(388)
-		selectedAssert(t, &v)
-		v.rowFrequencyShift7p5khz = new(s00.FrequencyShift7p5khz)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union SULInformationExtIEsValue: 2 synthetic rows")
-}
 func TestSelectedSecondaryRATDataUsageReportIEValue(t *testing.T) {
 	var absent *SecondaryRATDataUsageReportIEValue
 	selectedAssert(t, absent)
@@ -701,6 +691,47 @@ func TestSelectedSecondaryRATDataUsageReportIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	t.Logf("union SecondaryRATDataUsageReportIEValue: 4 synthetic rows")
+}
+func TestSelectedServedCellExtIEsValue(t *testing.T) {
+	var absent *ServedCellExtIEsValue
+	selectedAssert(t, absent)
+	v := ServedCellExtIEsValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := ServedCellExtIEsValue{}
+		v.id = s00.ProtocolIEID(327)
+		selectedAssert(t, &v)
+		v.rowNRNeighbourInfoToAdd = new(NRNeighbourInformation)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	{
+		v := ServedCellExtIEsValue{}
+		v.id = s00.ProtocolIEID(434)
+		selectedAssert(t, &v)
+		v.rowServedCellSpecificInfoReqNR = new(s05.ServedCellSpecificInfoReqNR)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union ServedCellExtIEsValue: 2 synthetic rows")
 }
 func TestSelectedServedCellsToModifyItemExtIEsValue(t *testing.T) {
 	var absent *ServedCellsToModifyItemExtIEsValue
@@ -786,7 +817,7 @@ func TestSelectedSgNBChangeRequiredIEValue(t *testing.T) {
 		v := SgNBChangeRequiredIEValue{}
 		v.id = s00.ProtocolIEID(239)
 		selectedAssert(t, &v)
-		v.rowTargetSgNBID = new(s03.GlobalGNBID)
+		v.rowTargetSgNBID = new(s02.GlobalGNBID)
 		selectedAssert(t, &v)
 		v.isOpaque = true
 		v.opaque = opaque
@@ -1678,57 +1709,6 @@ func TestSelectedSgNBReleaseRequiredIEValue(t *testing.T) {
 		selectedAssert(t, &v)
 	}
 	t.Logf("union SgNBReleaseRequiredIEValue: 7 synthetic rows")
-}
-func TestSelectedTDDInfoNeighbourServedNRCellInformationExtIEsValue(t *testing.T) {
-	var absent *TDDInfoNeighbourServedNRCellInformationExtIEsValue
-	selectedAssert(t, absent)
-	v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
-	selectedAssert(t, &v)
-	opaqueBudget, err := aper.BuildBudget()
-	if err != nil {
-		t.Fatal(err)
-	}
-	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
-	if err != nil {
-		t.Fatal(err)
-	}
-	v.isOpaque = true
-	v.opaque = opaque
-	if _, ok := v.Opaque(); !ok {
-		t.Fatal("opaque arm not selected")
-	}
-	selectedAssert(t, &v)
-	{
-		v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
-		v.id = s00.ProtocolIEID(399)
-		selectedAssert(t, &v)
-		v.rowIntendedTDDDLULConfigurationNR = new(s00.IntendedTDDDLULConfigurationNR)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
-		v.id = s00.ProtocolIEID(385)
-		selectedAssert(t, &v)
-		v.rowTDDULDLConfigurationCommonNR = new(s06.TDDULDLConfigurationCommonNR)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	{
-		v := TDDInfoNeighbourServedNRCellInformationExtIEsValue{}
-		v.id = s00.ProtocolIEID(386)
-		selectedAssert(t, &v)
-		v.rowCarrierList = new(s05.NRCarrierList)
-		selectedAssert(t, &v)
-		v.isOpaque = true
-		v.opaque = opaque
-		selectedAssert(t, &v)
-	}
-	t.Logf("union TDDInfoNeighbourServedNRCellInformationExtIEsValue: 3 synthetic rows")
 }
 func TestSelectedTDDInfoServedNRCellInformationExtIEsValue(t *testing.T) {
 	var absent *TDDInfoServedNRCellInformationExtIEsValue

@@ -14,8 +14,9 @@ type preflightProbeState struct {
 	targetOptions []DecodeOption
 	targetName    string
 	targetDepth   int
-	opaquePrefix  string
+	opaquePath    string
 	opaqueDepth   int
+	limits        DecodeLimits
 }
 
 type preflightProbeOption struct{ state *preflightProbeState }
@@ -41,7 +42,8 @@ func (e *preflightPathError) ASN1BERPath() string { return e.path }
 // If a decoder cannot name an opaque or unknown position, child[n] denotes
 // its zero-based BER child index; collections use element[n] at their root.
 func DiagnosePreflight(err error, data []byte, options []DecodeOption, rootChild string, decode func([]DecodeOption) error) error {
-	if optionErr := ValidateDecodeOptions(options...); optionErr != nil {
+	config, optionErr := decodeOptions(options)
+	if optionErr != nil {
 		return optionErr
 	}
 	var located *ElementError
@@ -52,7 +54,7 @@ func DiagnosePreflight(err error, data []byte, options []DecodeOption, rootChild
 	if len(indexes) == 0 {
 		return err
 	}
-	state := &preflightProbeState{active: true}
+	state := &preflightProbeState{active: true, limits: config.limits}
 	if located.Offset() >= 0 && located.Offset() < len(data) {
 		state.target = &data[located.Offset()]
 	}
@@ -70,12 +72,8 @@ func DiagnosePreflight(err error, data []byte, options []DecodeOption, rootChild
 		}
 		path = strings.Join(append(parts, state.targetName), ".")
 	}
-	if state.opaquePrefix != "" {
-		parts := []string{state.opaquePrefix}
-		for _, index := range indexes[min(state.opaqueDepth, len(indexes)):] {
-			parts = append(parts, fmt.Sprintf("child[%d]", index))
-		}
-		path = strings.Join(parts, ".")
+	if state.opaquePath != "" {
+		path = state.opaquePath
 	}
 	if path == "" {
 		var parts []string
@@ -100,12 +98,25 @@ func DiagnosePreflight(err error, data []byte, options []DecodeOption, rootChild
 // evidence that it reached the preflight failure. The options carry the names
 // of ancestors already traversed by the generated decoder.
 func MarkPreflightTarget(options []DecodeOption, name string, raw []byte) {
-	options = expandGeneratedDecodeOptions(options)
 	if len(options) == 0 || len(raw) == 0 {
 		return
 	}
+	if len(options) == 1 {
+		switch options[0].(type) {
+		case *generatedDecodeOption, berFormOption:
+			return
+		}
+	}
+	form := decodeFormState(options)
+	options = expandGeneratedDecodeOptions(options)
+	if len(options) == 0 {
+		return
+	}
 	probe, ok := options[0].(preflightProbeOption)
-	if !ok || probe.state == nil || !probe.state.active || probe.state.target != &raw[0] {
+	if !ok || probe.state == nil || !probe.state.active {
+		return
+	}
+	if probe.state.target != &raw[0] && canonicalWireByte(form, &raw[0]) != probe.state.target {
 		return
 	}
 	if len(options) > probe.state.targetDepth {
@@ -118,21 +129,47 @@ func MarkPreflightTarget(options []DecodeOption, name string, raw []byte) {
 // MarkPreflightElement avoids formatting a collection index during ordinary
 // decoding. Only the diagnostic pass for the failing identifier needs it.
 func MarkPreflightElement(options []DecodeOption, index int, raw []byte) {
-	options = expandGeneratedDecodeOptions(options)
 	if len(options) == 0 || len(raw) == 0 {
 		return
 	}
-	probe, ok := options[0].(preflightProbeOption)
-	if !ok || probe.state == nil || !probe.state.active || probe.state.target != &raw[0] {
+	if len(options) == 1 {
+		switch options[0].(type) {
+		case *generatedDecodeOption, berFormOption:
+			return
+		}
+	}
+	form := decodeFormState(options)
+	options = expandGeneratedDecodeOptions(options)
+	if len(options) == 0 {
 		return
 	}
-	MarkPreflightTarget(options, fmt.Sprintf("element[%d]", index), raw)
+	probe, ok := options[0].(preflightProbeOption)
+	if !ok || probe.state == nil || !probe.state.active {
+		return
+	}
+	if probe.state.target != &raw[0] && canonicalWireByte(form, &raw[0]) != probe.state.target {
+		return
+	}
+	if len(options) > probe.state.targetDepth {
+		probe.state.targetOptions = options
+		probe.state.targetName = fmt.Sprintf("element[%d]", index)
+		probe.state.targetDepth = len(options)
+	}
 }
 
 // MarkPreflightOpaque records the named prefix of an opaque field containing
 // the preflight failure. Remaining positions are reported as child indexes.
-// It scans each opaque field once only during a failed diagnostic decode.
+// During tolerant decoding, it also qualifies pending provisional string
+// reports contained within the opaque value's received span.
 func MarkPreflightOpaque(options []DecodeOption, name string, raw []byte, length int) {
+	qualifyOpaquePreflightReports(options, name, raw, length)
+	if len(options) == 1 {
+		switch options[0].(type) {
+		case *generatedDecodeOption, berFormOption:
+			return
+		}
+	}
+	form := decodeFormState(options)
 	options = expandGeneratedDecodeOptions(options)
 	if len(options) == 0 {
 		return
@@ -153,19 +190,13 @@ func MarkPreflightOpaque(options []DecodeOption, name string, raw []byte, length
 			parts = append(parts, string(value))
 		}
 	}
-	found := false
-	for i := range raw {
-		if &raw[i] == state.target {
-			found = true
-			break
-		}
-	}
+	localOffset, found := wireByteOffsetInSpan(form, raw, state.target)
 	if !found {
 		return
 	}
 	parts = append(parts, name)
 	if len(parts) > state.opaqueDepth {
-		state.opaquePrefix = strings.Join(parts, ".")
+		state.opaquePath = appendOpaqueChildIndexes(strings.Join(parts, "."), raw, localOffset, state.limits)
 		state.opaqueDepth = len(parts)
 	}
 }

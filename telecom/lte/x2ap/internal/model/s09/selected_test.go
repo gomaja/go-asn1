@@ -149,6 +149,37 @@ func TestSelectedENDCCellActivationResponseIEValue(t *testing.T) {
 	}
 	t.Logf("union ENDCCellActivationResponseIEValue: 4 synthetic rows")
 }
+func TestSelectedERABsToBeReleasedSgNBChaConfItemIEValue(t *testing.T) {
+	var absent *ERABsToBeReleasedSgNBChaConfItemIEValue
+	selectedAssert(t, absent)
+	v := ERABsToBeReleasedSgNBChaConfItemIEValue{}
+	selectedAssert(t, &v)
+	opaqueBudget, err := aper.BuildBudget()
+	if err != nil {
+		t.Fatal(err)
+	}
+	opaque, err := aper.BuildOpaqueOpenType([]byte{0xaa}, opaqueBudget)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.isOpaque = true
+	v.opaque = opaque
+	if _, ok := v.Opaque(); !ok {
+		t.Fatal("opaque arm not selected")
+	}
+	selectedAssert(t, &v)
+	{
+		v := ERABsToBeReleasedSgNBChaConfItemIEValue{}
+		v.id = s00.ProtocolIEID(230)
+		selectedAssert(t, &v)
+		v.rowERABsToBeReleasedSgNBChaConfItem = new(ERABsToBeReleasedSgNBChaConfItem)
+		selectedAssert(t, &v)
+		v.isOpaque = true
+		v.opaque = opaque
+		selectedAssert(t, &v)
+	}
+	t.Logf("union ERABsToBeReleasedSgNBChaConfItemIEValue: 1 synthetic rows")
+}
 func TestSelectedERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValue(t *testing.T) {
 	var absent *ERABsToBeReleasedSgNBChaConfItemSgNBPDCPpresentExtIEsValue
 	selectedAssert(t, absent)

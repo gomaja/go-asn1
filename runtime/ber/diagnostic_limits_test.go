@@ -14,7 +14,7 @@ func TestBERDiagnosticDefaultHeapBound(t *testing.T) {
 	for _, entry := range []string{"preflight", "typed", "implicit"} {
 		t.Run(entry, func(t *testing.T) {
 			for _, size := range []int{16 << 10, 64 << 10, 262 << 10} {
-				wire := mustEncode(t)(EncodeUTF8String(string(bytes.Repeat([]byte{255}, size))))
+				wire := mustEncode(t)(EncodeTLV(tag.Tag{Number: tag.TagUTF8String}, bytes.Repeat([]byte{255}, size)))
 				_, _, contents, err := DecodeTLV(wire)
 				if err != nil {
 					t.Fatal(err)
@@ -61,7 +61,7 @@ func TestBERDiagnosticBudgetBoundaries(t *testing.T) {
 	for _, limits := range []DiagnosticLimits{{MaxRecords: 2}, {MaxObservedBytes: 4}} {
 		for _, constructed := range []bool{false, true} {
 			for _, count := range []int{1, 2, 3} {
-				wire := mustEncode(t)(EncodeUTF8String(string(bytes.Repeat([]byte{255}, count))))
+				wire := mustEncode(t)(EncodeTLV(tag.Tag{Number: tag.TagUTF8String}, bytes.Repeat([]byte{255}, count)))
 				if constructed {
 					fragments := mustEncode(t)(EncodeOctetString(wire[2:]))
 					wire = mustEncode(t)(EncodeTLV(tag.Tag{Number: tag.TagUTF8String, Constructed: true}, fragments))
@@ -78,7 +78,7 @@ func TestBERDiagnosticBudgetBoundaries(t *testing.T) {
 					decoded, _, err = DecodeString(wire, tag.TagUTF8String, child...)
 					childFinish(err == nil)
 					if err == nil {
-						canonical := mustEncode(t)(EncodeUTF8String(decoded))
+						canonical := mustEncode(t)(EncodeTLV(tag.Tag{Number: tag.TagUTF8String}, []byte(decoded)))
 						if !bytes.Equal(PreserveEncodedBER(canonical, wire, canonical, nil), wire) {
 							t.Fatal("bounded reporting changed replay")
 						}

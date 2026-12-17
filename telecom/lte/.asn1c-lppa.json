@@ -44,97 +44,97 @@
     },
     {
       "path": "lppa/internal/s05/generated.go",
-      "sha256": "82810b62f1d9aac540df081650401f46b499666474df83734e269483e27993ba",
+      "sha256": "922b55165fcfe25a36c7d2ec6268cbd8fce3c0d05c1287f82bedc102755cc032",
       "role": "source"
     },
     {
       "path": "lppa/internal/s06/generated.go",
-      "sha256": "e187b3c13729ee0e0f013f043191e113d3d98c996d493a23a93a1abe2faace82",
+      "sha256": "c520d4de0325c15440feed690dfa917ca7caf1043418d959336cd7c96fb202ec",
       "role": "source"
     },
     {
       "path": "lppa/internal/s07/generated.go",
-      "sha256": "6831badfaeda26fb46dad7e8b46a78d0568a3d5568edd3b76e9aa73c902367e0",
+      "sha256": "9bdef11a2fd720d88384e5bfeb31269bc3914cd4f3840595b539a44a326a2d85",
       "role": "source"
     },
     {
       "path": "lppa/internal/s08/generated.go",
-      "sha256": "34f24a4e28261b50b419ff830d85d4481bb6e405badff6bedd6684d367c43f0d",
+      "sha256": "97a510a8750539e98f347803f8d1179325e5256d236357a514b1280475be8e01",
       "role": "source"
     },
     {
       "path": "lppa/internal/s09/generated.go",
-      "sha256": "c378f42418e9eadcf5447e3ef8b2bc6669ca69ae5df064ff181a60b5e9c0e45a",
+      "sha256": "b30cbeebd169e173ed83a58a7061b76b38d16af3d1b6af81f3615c26d0cbf973",
       "role": "source"
     },
     {
       "path": "lppa/internal/s10/generated.go",
-      "sha256": "df06f7d269b21f78b03e01557a259938b2bb842bbe9289539162b6c6b5ddcc32",
+      "sha256": "4247033966f840977708f18f4f44382ada695527eacc7e47437d478d430842db",
       "role": "source"
     },
     {
       "path": "lppa/internal/s11/generated.go",
-      "sha256": "9ddbffc6456a50ea18377f83ae91d69315ed1bd23233feedfbefb6d9b2876dbb",
+      "sha256": "411e72f673da5000be96ffaf4052f233767c5f5e46bcac0a3589926929bb8092",
       "role": "source"
     },
     {
       "path": "lppa/internal/s12/generated.go",
-      "sha256": "a26a0aad15f4a2c1586aa25722ef9dab9bccb66d9e44a3e4c8ba96c6643aefc0",
+      "sha256": "0f5cefd86745fb63b07ecbacc320f49202e7bb1b8a55fb649ec96da32bd49e20",
       "role": "source"
     },
     {
       "path": "lppa/internal/s13/generated.go",
-      "sha256": "2356a68ee41b290dbfc393246830506fe41843002adb207bafb2173fbc1691f5",
+      "sha256": "dbe9746be110a161e5b3aaac1ff1dd44e00ae9aa94b1db010401bf8c7a140f0a",
       "role": "source"
     },
     {
       "path": "lppa/internal/s14/generated.go",
-      "sha256": "7a0c43e8b9d745a656ded3cebe318d60033b1a11fa0cf4d42101ec256f78b6a1",
+      "sha256": "700302fc24347cb8fe8f3ec47d22d41c2e0cd014a852666f82e5dc2b399ffd92",
       "role": "source"
     },
     {
       "path": "lppa/internal/s15/generated.go",
-      "sha256": "53ca952b8b07e8790f75c143d12f13800bcf4f7163d8b1c575ed980304e6529f",
+      "sha256": "795c0a7c055c1c1a4660d5dd0b05c215b86918d88fc41d8504a59ca7a256c715",
       "role": "source"
     },
     {
       "path": "lppa/internal/s16/generated.go",
-      "sha256": "596fb73f4e730fcd2d10fa06729749a740101363ba083b98a6011907d66b142c",
+      "sha256": "5cb9bdabf56368614fd0044889bb52fdd17812e527dbf3fae911b8ebd0e1c7ab",
       "role": "source"
     },
     {
       "path": "lppa/internal/s17/generated.go",
-      "sha256": "64747d5a6e5c669b36f9a23ecfd74322ac172e73c8b0433b2dc10a6b0a0ac3d2",
+      "sha256": "3a276288464107ba0fca1ac3618aace20bfb0195996c5dda9be88190f387097e",
       "role": "source"
     },
     {
       "path": "lppa/internal/s18/generated.go",
-      "sha256": "a062deb07a09bc032fe3f170220a2f776704581722abe7426bc5097810033bf3",
+      "sha256": "540bcc8185437de4468e78e31c2e271438535f6badf01f5f4b5a790a11e9bfe7",
       "role": "source"
     },
     {
       "path": "lppa/internal/s19/generated.go",
-      "sha256": "32ca4f5629cae814ac6e773a91f26f0b5ff6542f0903bcf5fc53cb6ddf595381",
+      "sha256": "6daf5275b3150de320bd719ca8d3e96bfc8d5d951850af8da1501402a646f1e4",
       "role": "source"
     },
     {
       "path": "lppa/internal/s20/generated.go",
-      "sha256": "9daf533833b01452f5f33f90e52ee13d5ad46588d7c9d122d55c1253b202c7fb",
+      "sha256": "27556c5992fa5b172521ced602ef1467d04b8d0ce3320426afe84335d7f12bc8",
       "role": "source"
     },
     {
       "path": "lppa/internal/s21/generated.go",
-      "sha256": "1299369dee609b2b691938db88a0082d9f5bcce5d954d2e7feb75bf6bbe3fb09",
+      "sha256": "e2c04218be4a5eb0d3be018db48fef3f2a964c9400dd0523dd8d3835bc1abbcd",
       "role": "source"
     },
     {
       "path": "lppa/internal/s22/generated.go",
-      "sha256": "5fca95f295a4e760ce24699054d8154f6eff0da5e881b625932c171be07bff82",
+      "sha256": "8d387cbe8cdc0f647a1e772774dffad817a492bb2e233021aa665b0ab43fa617",
       "role": "source"
     },
     {
       "path": "lppa/internal/s23/generated.go",
-      "sha256": "03a3a840b09524b8d50f9999bcb4a32dba1def2a7c0537e42099b0bd412c7182",
+      "sha256": "b9ee33aef5ca19dd9f8cc5a8469aa19f7b664102452b5163425e24589fd501ab",
       "role": "source"
     },
     {

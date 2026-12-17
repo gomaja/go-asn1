@@ -47,12 +47,12 @@ func TestBERPreflightTypedUTF8Reports(t *testing.T) {
 					}
 					// The generated snapshot contains the typed octets; replay
 					// retains the original length and fragment spelling as well.
-					snapshot := mustEncode(t)(EncodeUTF8String(text))
-					rebuilt := mustEncode(t)(EncodeUTF8String(text))
+					snapshot := mustEncode(t)(EncodeTLV(tag.Tag{Number: tag.TagUTF8String}, []byte(text)))
+					rebuilt := mustEncode(t)(EncodeTLV(tag.Tag{Number: tag.TagUTF8String}, []byte(text)))
 					if replay := PreserveEncodedBER(rebuilt, wire, snapshot, nil); !bytes.Equal(replay, wire) {
 						t.Fatalf("replay %x want %x", replay, wire)
 					}
-					changed := mustEncode(t)(EncodeUTF8String(text + "A"))
+					changed := mustEncode(t)(EncodeTLV(tag.Tag{Number: tag.TagUTF8String}, []byte(text+"A")))
 					if replay := PreserveEncodedBER(changed, wire, snapshot, nil); !bytes.Equal(replay, changed) {
 						t.Fatal("changed typed text replayed the original")
 					}
@@ -126,7 +126,7 @@ func TestBERPreflightUTF8LinearCost(t *testing.T) {
 				t.Fatal("preflight duplicated its report or lost the received-form marker")
 			}
 		}
-		allocated, _ := allocationCost(t, 5, operation)
+		allocated, _ := allocationCost(t, operation)
 		// Repeated scans can be quadratic without allocating more memory.
 		elapsed := minimumTime(t, operation)
 		if allocated := int64(allocated); allocated > int64(8*len(wire)+8192) {

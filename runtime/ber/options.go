@@ -2,7 +2,6 @@ package ber
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/gomaja/go-asn1/runtime/tag"
 )
@@ -41,6 +40,11 @@ func DefaultDiagnosticLimits() DiagnosticLimits {
 	return DiagnosticLimits{MaxRecords: 1024, MaxObservedBytes: 64 << 10}
 }
 
+const (
+	diagExplicitRecords uint8 = 1 << iota
+	diagExplicitObservedBytes
+)
+
 // WithDiagnosticLimits overrides nonzero diagnostic limits. A generated decode
 // shares the budget across preflight, typed checks and nested calls. Exhaustion
 // returns ErrResourceLimit; diagnostics are never silently dropped.
@@ -48,9 +52,11 @@ func WithDiagnosticLimits(limits DiagnosticLimits) DecodeOption {
 	return decodeOptionFunc(func(config *decodeConfig) error {
 		if limits.MaxRecords != 0 {
 			config.diagnostics.MaxRecords = limits.MaxRecords
+			config.diagnosticsExplicit |= diagExplicitRecords
 		}
 		if limits.MaxObservedBytes != 0 {
 			config.diagnostics.MaxObservedBytes = limits.MaxObservedBytes
+			config.diagnosticsExplicit |= diagExplicitObservedBytes
 		}
 		return nil
 	})
@@ -63,16 +69,34 @@ type decodeOptionFunc func(*decodeConfig) error
 
 func (option decodeOptionFunc) applyDecode(config *decodeConfig) error { return option(config) }
 
+type opaqueEncodeConfig struct {
+	options []EncodeOption
+	path    string
+	index   int
+	active  bool
+}
+
+const (
+	limitExplicitDepth uint8 = 1 << iota
+	limitExplicitElements
+	limitExplicitWork
+	limitExplicitRealDigits
+)
+
 type decodeConfig struct {
 	limits                DecodeLimits
 	diagnostics           DiagnosticLimits
-	tolerant              bool
 	violations            *ViolationLog
 	reportScope           *reportScope
-	hasPath               bool
+	reportJournal         *stageJournal
 	form                  *berFormState
+	limitsExplicit        uint8
+	diagnosticsExplicit   uint8
+	tolerant              bool
+	hasPath               bool
 	collectionSizeChecked bool
 	generatedMode         generatedDecodeMode
+	checkReplayComparator bool
 }
 
 type generatedDecodeMode uint8
@@ -105,45 +129,80 @@ func WithDecodeLimits(limits DecodeLimits) DecodeOption {
 		dst := &config.limits
 		if limits.MaxDepth != 0 {
 			dst.MaxDepth = limits.MaxDepth
+			config.limitsExplicit |= limitExplicitDepth
 		}
 		if limits.MaxElements != 0 {
 			dst.MaxElements = limits.MaxElements
+			config.limitsExplicit |= limitExplicitElements
 		}
 		if limits.MaxWork != 0 {
 			dst.MaxWork = limits.MaxWork
+			config.limitsExplicit |= limitExplicitWork
 		}
 		if limits.MaxRealDecimalDigits != 0 {
 			dst.MaxRealDecimalDigits = limits.MaxRealDecimalDigits
+			config.limitsExplicit |= limitExplicitRealDigits
 		}
 		return nil
 	})
 }
 
+var defaultDecodeConfig = decodeConfig{limits: DefaultDecodeLimits(), diagnostics: DefaultDiagnosticLimits()}
+
 func decodeOptions(options []DecodeOption) (decodeConfig, error) {
+	return resolveDecodeOptions(options, decodeOptionsSlow)
+}
+
+// Keep dispatch small so generated children can read their validated policy
+// directly when option resolution is inlined.
+func resolveDecodeOptions(options []DecodeOption, fallback func([]DecodeOption) (decodeConfig, error)) (decodeConfig, error) {
+	if len(options) == 0 {
+		return defaultDecodeConfig, nil
+	}
+	if len(options) == 1 {
+		if context, _ := options[0].(*generatedDecodeOption); context != nil && context.validated {
+			return context.resolvedConfig(), nil
+		}
+		if form, ok := options[0].(berFormOption); ok {
+			cfg := defaultDecodeConfig
+			cfg.form = form.state
+			if form.state != nil && form.state.flags&formFlagsForcedModeMask != 0 {
+				cfg.generatedMode = form.state.forcedGeneratedMode()
+			}
+			return cfg, nil
+		}
+	}
+	return fallback(options)
+}
+
+func decodeOptionsSlow(options []DecodeOption) (decodeConfig, error) {
 	// Keep the default path separate from the config passed through option
 	// interfaces, whose implementations may retain its address.
 	if len(options) == 0 {
-		return decodeConfig{limits: DefaultDecodeLimits(), diagnostics: DefaultDiagnosticLimits()}, nil
+		return defaultDecodeConfig, nil
 	}
 	if len(options) == 1 {
 		if context, ok := options[0].(*generatedDecodeOption); ok {
 			if err := context.validate(); err != nil {
 				return decodeConfig{}, err
 			}
-			return validateDecodeConfig(context.config)
+			return validateDecodeConfig(context.resolvedConfig())
 		}
 	}
-	config := decodeConfig{limits: DefaultDecodeLimits(), diagnostics: DefaultDiagnosticLimits()}
+	config := defaultDecodeConfig
 	for _, option := range options {
 		switch value := option.(type) {
 		case constraintPathOption:
-			if value == "" || strings.Contains(string(value), ".") {
+			if !validConstraintPathComponent(string(value)) {
 				return config, fmt.Errorf("%w: invalid BER constraint path component", ErrInvalidValue)
 			}
 			config.collectionSizeChecked = false
 			config.hasPath = true
 		case berFormOption:
 			config.form = value.state
+			if mode := value.state.forcedGeneratedMode(); mode != generatedModeAdaptive {
+				config.generatedMode = mode
+			}
 		case parentCollectionSizeOption:
 			config.collectionSizeChecked = true
 		default:
@@ -183,7 +242,18 @@ func validateDecodeConfig(config decodeConfig) (decodeConfig, error) {
 // It uses the runtime's authoritative option validation without reading input
 // or publishing constraint reports.
 func ValidateDecodeOptions(options ...DecodeOption) error {
-	_, err := decodeOptions(options)
+	if len(options) == 0 {
+		return nil
+	}
+	if len(options) == 1 {
+		if context, ok := options[0].(*generatedDecodeOption); ok && context != nil && context.validated {
+			return nil
+		}
+		if _, ok := options[0].(berFormOption); ok {
+			return nil
+		}
+	}
+	_, err := decodeOptionsSlow(options)
 	return err
 }
 
@@ -196,7 +266,7 @@ func decodeLimits(options []DecodeOption) (DecodeLimits, error) {
 // without applying the untrusted-input decode budget to encoding.
 func encodingStructureOption(data []byte) DecodeOption {
 	bound := max(1, len(data))
-	return WithDecodeLimits(DecodeLimits{MaxDepth: bound, MaxElements: bound, MaxWork: bound})
+	return WithDecodeLimits(DecodeLimits{MaxDepth: bound, MaxElements: bound, MaxWork: bound, MaxRealDecimalDigits: bound})
 }
 
 // DecodeEncodedTLV reads one TLV of a value being encoded, such as a retained

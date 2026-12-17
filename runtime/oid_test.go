@@ -241,7 +241,7 @@ func TestOIDDecodeLinearAllocationBound(t *testing.T) {
 				t.Fatal(e)
 			}
 		}
-		allocated, allocations := allocationCost(t, 5, operation)
+		allocated, allocations := allocationCost(t, operation)
 		// Repeated scans can be quadratic without allocating more memory.
 		elapsed := minimumTime(t, operation)
 		if len(got.Encoded()) != size || int64(allocated) > int64(size*2+256) || int64(allocations) > 2 || elapsed.Nanoseconds() > int64(size)*100 {

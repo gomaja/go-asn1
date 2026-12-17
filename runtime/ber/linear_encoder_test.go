@@ -232,3 +232,95 @@ func TestLinearEncoderDEROrdering(t *testing.T) {
 		})
 	}
 }
+
+// ITU-T X.690 (02/2021) §§8.1.3.2 a), 8.1.3.6 permit the indefinite length
+// form only for constructed encodings. OverrideNextTag(t, true) consumed by a
+// primitive child in Append must fail instead of emitting a primitive
+// indefinite-length TLV.
+func TestLinearEncoderRejectsIndefinitePrimitiveOverride(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		tag   tag.Tag
+		child []byte
+	}{
+		{"octet-string", tag.Tag{Class: tag.ClassContextSpecific, Number: 1}, []byte{0x04, 0x01, 0xaa}},
+		{"empty-null", tag.Tag{Class: tag.ClassContextSpecific, Number: 0}, []byte{0x05, 0x00}},
+		{"boolean", tag.Tag{Class: tag.ClassApplication, Number: 2}, []byte{0x01, 0x01, 0xff}},
+		{"high-tag-primitive", tag.Tag{Class: tag.ClassPrivate, Number: 31}, []byte{0x9f, 0x1f, 0x01, 0x07}},
+		{"constructed-flag-ignored-on-primitive-child", tag.Tag{Class: tag.ClassContextSpecific, Number: 4, Constructed: true}, []byte{0x02, 0x01, 0x05}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			encoded, err := EncodeLinear(func(encoder *LinearEncoder) error {
+				encoder.OverrideNextTag(tc.tag, true)
+				encoder.Append(tc.child)
+				return nil
+			})
+			if !errors.Is(err, ErrInvalidValue) || encoded != nil {
+				t.Fatalf("got (%x, %v), want (nil, ErrInvalidValue)", encoded, err)
+			}
+		})
+	}
+
+	// Controls: definite override on primitive child, indefinite override on
+	// constructed child, and indefinite override consumed by Begin remain valid.
+	t.Run("definite-primitive-control", func(t *testing.T) {
+		got, err := EncodeLinear(func(encoder *LinearEncoder) error {
+			encoder.OverrideNextTag(tag.Tag{Class: tag.ClassContextSpecific, Number: 1}, false)
+			encoder.Append([]byte{0x04, 0x01, 0xaa})
+			return nil
+		})
+		if err != nil || !bytes.Equal(got, []byte{0x81, 0x01, 0xaa}) {
+			t.Fatalf("got (%x, %v), want (8101aa, nil)", got, err)
+		}
+	})
+	t.Run("indefinite-constructed-control", func(t *testing.T) {
+		got, err := EncodeLinear(func(encoder *LinearEncoder) error {
+			encoder.OverrideNextTag(tag.Tag{Class: tag.ClassContextSpecific, Number: 1}, true)
+			encoder.Append([]byte{0x30, 0x03, 0x04, 0x01, 0xaa})
+			return nil
+		})
+		want := []byte{0xa1, 0x80, 0x04, 0x01, 0xaa, 0x00, 0x00}
+		if err != nil || !bytes.Equal(got, want) {
+			t.Fatalf("got (%x, %v), want (%x, nil)", got, err, want)
+		}
+	})
+	t.Run("indefinite-begin-control", func(t *testing.T) {
+		got, err := EncodeLinear(func(encoder *LinearEncoder) error {
+			encoder.OverrideNextTag(tag.Tag{Class: tag.ClassContextSpecific, Number: 2}, true)
+			frame := encoder.Begin(tag.Tag{Class: tag.ClassUniversal, Number: tag.TagSequence})
+			encoder.Append([]byte{0x05, 0x00})
+			return encoder.End(frame)
+		})
+		want := []byte{0xa2, 0x80, 0x05, 0x00, 0x00, 0x00}
+		if err != nil || !bytes.Equal(got, want) {
+			t.Fatalf("got (%x, %v), want (%x, nil)", got, err, want)
+		}
+	})
+}
+
+// ITU-T X.690 (02/2021) §10.1 forbids indefinite lengths in DER.
+func TestLinearEncoderRejectsIndefiniteDERSetOverride(t *testing.T) {
+	for _, setOf := range []bool{false, true} {
+		name := "DER-SET"
+		if setOf {
+			name = "DER-SET-OF"
+		}
+		t.Run(name, func(t *testing.T) {
+			encoded, err := EncodeLinear(func(encoder *LinearEncoder) error {
+				encoder.OverrideNextTag(tag.Tag{Class: tag.ClassContextSpecific, Number: 3}, true)
+				setTag := tag.Tag{Class: tag.ClassUniversal, Number: tag.TagSet}
+				var frame LinearFrame
+				if setOf {
+					frame = encoder.BeginDERSetOf(setTag)
+				} else {
+					frame = encoder.BeginDERSet(setTag)
+				}
+				encoder.Append([]byte{0x02, 0x01, 0x01})
+				return encoder.End(frame)
+			})
+			if !errors.Is(err, ErrInvalidValue) || encoded != nil {
+				t.Fatalf("got (%x, %v), want (nil, ErrInvalidValue)", encoded, err)
+			}
+		})
+	}
+}

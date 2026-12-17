@@ -157,8 +157,8 @@ func TestBERReplayLazyBaselineFailureFallsBackToFreshEncode(t *testing.T) {
 	if err != nil {
 		t.Fatalf("fresh encoding blocked by replay baseline: %v", err)
 	}
-	if !state.disabled || len(options) != 0 {
-		t.Fatalf("failed baseline left replay enabled: disabled=%t options=%d", state.disabled, len(options))
+	if !state.disabled.Load() || len(options) != 0 {
+		t.Fatalf("failed baseline left replay enabled: disabled=%t options=%d", state.disabled.Load(), len(options))
 	}
 	encoded := PreserveEncodedBERNode([]byte{4, 1, 'B'}, node, options)
 	if !bytes.Equal(encoded, []byte{4, 1, 'B'}) {
@@ -170,7 +170,7 @@ func TestBERReplayUnprovenRootChangeUsesComparison(t *testing.T) {
 	state := new(ReplayState)
 	node := &ReplayNode{state: state, original: []byte{0x30, 4, 2, 0x81, 1, 1}}
 	state.root = node
-	state.same = func(any, *replayNodeComparisons) berValueComparison { return berValueUnknown }
+	state.setSame(func(any, *replayNodeComparisons) berValueComparison { return berValueUnknown })
 	encode := func(mode EncodeOption) ([]byte, error) {
 		options, err := PrepareBERReplay(node, []EncodeOption{mode}, nil, nil)
 		if err != nil {
@@ -195,7 +195,7 @@ func TestBERReplayComparisonCanonicalizesIndefiniteForm(t *testing.T) {
 	child := &ReplayNode{state: state, original: root.original[6:]}
 	grandchild := &ReplayNode{state: state, original: root.original[8:12]}
 	state.root = root
-	state.same = func(any, *replayNodeComparisons) berValueComparison { return berValueUnknown }
+	state.setSame(func(any, *replayNodeComparisons) berValueComparison { return berValueUnknown })
 	encode := func(mode EncodeOption) ([]byte, error) {
 		options, err := PrepareBERReplay(root, []EncodeOption{mode}, nil, nil)
 		if err != nil {
@@ -241,7 +241,7 @@ func TestBERReplayKnownValueChangeUsesSingleEncode(t *testing.T) {
 	state := new(ReplayState)
 	node := &ReplayNode{state: state, original: []byte{0x30, 4, 2, 0x81, 1, 1}}
 	state.root = node
-	state.same = func(any, *replayNodeComparisons) berValueComparison { return berValueDifferent }
+	state.setSame(func(any, *replayNodeComparisons) berValueComparison { return berValueDifferent })
 	currentCalls := 0
 	encode := func(value byte, mode EncodeOption) ([]byte, error) {
 		if value == 2 {
@@ -325,7 +325,7 @@ func TestBERValueEqualityDetectsNestedMutation(t *testing.T) {
 		t.Fatal(err)
 	}
 	baseline := copyValue.(*value)
-	equal := func() bool { return equalBERValue(reflect.ValueOf(current), reflect.ValueOf(baseline), 0) }
+	equal := func() bool { return equalBERValue(reflect.ValueOf(current), reflect.ValueOf(baseline)) }
 	if !equal() {
 		t.Fatal("equal detached values compared different")
 	}
@@ -345,14 +345,14 @@ func TestBERValueEqualityDetectsNestedMutation(t *testing.T) {
 	type cycle struct{ Next *cycle }
 	one, two := new(cycle), new(cycle)
 	one.Next, two.Next = one, two
-	if equalBERValue(reflect.ValueOf(one), reflect.ValueOf(two), 0) {
+	if equalBERValue(reflect.ValueOf(one), reflect.ValueOf(two)) {
 		t.Fatal("cyclic values claimed equal without proof")
 	}
-	if got := compareBERValue(reflect.ValueOf(one), reflect.ValueOf(two), 0); got != berValueUnknown {
+	if got := compareBERValue(reflect.ValueOf(one), reflect.ValueOf(two)); got != berValueUnknown {
 		t.Fatalf("cyclic value comparison = %v, want unknown", got)
 	}
 	type hidden struct{ data []byte }
-	if equalBERValue(reflect.ValueOf(hidden{[]byte{1}}), reflect.ValueOf(hidden{[]byte{2}}), 0) {
+	if equalBERValue(reflect.ValueOf(hidden{[]byte{1}}), reflect.ValueOf(hidden{[]byte{2}})) {
 		t.Fatal("unexported byte mutation was missed")
 	}
 }
@@ -371,14 +371,14 @@ func TestBERValueEqualityUsesValueRepresentations(t *testing.T) {
 	baseline := cloned.(*value)
 	check := func(want bool) {
 		t.Helper()
-		if got := equalBERValue(reflect.ValueOf(decoded), reflect.ValueOf(baseline), 0); got != want {
+		if got := equalBERValue(reflect.ValueOf(decoded), reflect.ValueOf(baseline)); got != want {
 			t.Fatalf("value equality = %t, want %t", got, want)
 		}
 		wantComparison := berValueDifferent
 		if want {
 			wantComparison = berValueEqual
 		}
-		if got := compareBERValue(reflect.ValueOf(decoded), reflect.ValueOf(baseline), 0); got != wantComparison {
+		if got := compareBERValue(reflect.ValueOf(decoded), reflect.ValueOf(baseline)); got != wantComparison {
 			t.Fatalf("value comparison = %v, want %v", got, wantComparison)
 		}
 	}
@@ -396,10 +396,10 @@ func TestBERValueEqualityUsesValueRepresentations(t *testing.T) {
 
 func TestBERReplayNodeIdentityDoesNotProveValueChange(t *testing.T) {
 	first, second := new(ReplayNode), new(ReplayNode)
-	if got := compareBERValue(reflect.ValueOf(first), reflect.ValueOf(first), 0); got != berValueEqual {
+	if got := compareBERValue(reflect.ValueOf(first), reflect.ValueOf(first)); got != berValueEqual {
 		t.Fatalf("same replay node comparison = %v, want equal", got)
 	}
-	if got := compareBERValue(reflect.ValueOf(first), reflect.ValueOf(second), 0); got != berValueUnknown {
+	if got := compareBERValue(reflect.ValueOf(first), reflect.ValueOf(second)); got != berValueUnknown {
 		t.Fatalf("different replay node comparison = %v, want unknown", got)
 	}
 }
@@ -456,23 +456,23 @@ func TestBERValueComparisonTreatsRepresentationAsUncertain(t *testing.T) {
 	for name, pair := range map[string][2]any{
 		"generated form": {withForm{Value: 1}, withForm{Value: 1, Form: true}},
 	} {
-		if got := compareBERValue(reflect.ValueOf(pair[0]), reflect.ValueOf(pair[1]), 0); got != berValueUnknown {
+		if got := compareBERValue(reflect.ValueOf(pair[0]), reflect.ValueOf(pair[1])); got != berValueUnknown {
 			t.Errorf("%s comparison = %v, want unknown", name, got)
 		}
 	}
-	if got := compareBERValue(reflect.ValueOf(runtime.RawValue{Tag: 2, Bytes: []byte{1}}), reflect.ValueOf(runtime.RawValue{Tag: 2, Bytes: []byte{0, 1}}), 0); got != berValueDifferent {
+	if got := compareBERValue(reflect.ValueOf(runtime.RawValue{Tag: 2, Bytes: []byte{1}}), reflect.ValueOf(runtime.RawValue{Tag: 2, Bytes: []byte{0, 1}})); got != berValueDifferent {
 		t.Errorf("open value bytes comparison = %v, want different", got)
 	}
 	first := runtime.External{Encoding: runtime.ExternalOctetAligned, OctetAligned: []byte{1}}
 	second := first
 	first.RememberBER([]byte{0x28, 3, 0x81, 1, 1})
 	second.RememberBER([]byte{0x28, 0x81, 3, 0x81, 1, 1})
-	if got := compareBERValue(reflect.ValueOf(first), reflect.ValueOf(second), 0); got != berValueUnknown {
+	if got := compareBERValue(reflect.ValueOf(first), reflect.ValueOf(second)); got != berValueUnknown {
 		t.Errorf("EXTERNAL received forms comparison = %v, want unknown", got)
 	}
 	bits1 := runtime.BitString{Bytes: []byte{0xe1}, BitLength: 3}
 	bits2 := runtime.BitString{Bytes: []byte{0xe0}, BitLength: 3}
-	if got := compareBERValue(reflect.ValueOf(bits1), reflect.ValueOf(bits2), 0); got != berValueUnknown {
+	if got := compareBERValue(reflect.ValueOf(bits1), reflect.ValueOf(bits2)); got != berValueUnknown {
 		t.Errorf("BIT STRING unused bits comparison = %v, want unknown", got)
 	}
 }
@@ -500,10 +500,10 @@ func TestBERComparisonEncodingSkipsRetainedForms(t *testing.T) {
 func TestBERValueComparisonDistinguishesRealSpecialValues(t *testing.T) {
 	left := reflect.ValueOf(math.NaN())
 	right := reflect.ValueOf(math.NaN())
-	if got := compareBERValue(left, right, 0); got != berValueEqual {
+	if got := compareBERValue(left, right); got != berValueEqual {
 		t.Fatalf("NaN value comparison = %v, want equal", got)
 	}
-	if got := compareBERValue(reflect.ValueOf(math.Copysign(0, -1)), reflect.ValueOf(float64(0)), 0); got != berValueDifferent {
+	if got := compareBERValue(reflect.ValueOf(math.Copysign(0, -1)), reflect.ValueOf(float64(0))); got != berValueDifferent {
 		t.Fatalf("minus-zero value comparison = %v, want different", got)
 	}
 }
@@ -518,7 +518,7 @@ func TestBERValueEqualityScalesWithInput(t *testing.T) {
 			baseline[index].Bytes = []byte{byte(index)}
 		}
 		check := func() {
-			if !equalBERValue(reflect.ValueOf(current), reflect.ValueOf(baseline), 0) {
+			if !equalBERValue(reflect.ValueOf(current), reflect.ValueOf(baseline)) {
 				t.Fatal("equal values compared different")
 			}
 		}
@@ -601,7 +601,7 @@ func TestGeneratedTolerantDecodeStillChecksStrictEncode(t *testing.T) {
 	state := new(ReplayState)
 	node := &ReplayNode{state: state, original: []byte{4, 1, 'A'}}
 	decoded := &value{Node: node}
-	context := &generatedDecodeOption{source: &validatedBERSource{owned: node.original, replay: state}, config: decodeConfig{tolerant: true}}
+	context := &generatedDecodeOption{source: &validatedBERSource{owned: node.original, replay: state}, config: &decodeConfig{tolerant: true}}
 	encode := func(v *value, options ...EncodeOption) ([]byte, error) {
 		config, err := encodeOptions(options)
 		if err != nil {
@@ -618,7 +618,7 @@ func TestGeneratedTolerantDecodeStillChecksStrictEncode(t *testing.T) {
 	if err := CompleteGeneratedBERDecode([]DecodeOption{context}, decoded, encode); err != nil {
 		t.Fatal(err)
 	}
-	if !state.decodeTolerant || state.same == nil {
+	if !state.decodeTolerant || !state.hasCompare() {
 		t.Fatal("tolerant decode lost its strict validation state")
 	}
 	_, err := PrepareBERReplay(node, nil, func(option EncodeOption) ([]byte, error) { return encode(decoded, option) }, decoded)
@@ -1023,7 +1023,7 @@ func TestBERReplayOptionResolutionDoesNotAllocate(t *testing.T) {
 	state := new(ReplayState)
 	options := []EncodeOption{replayModeOption{state: state, baseline: true}}
 	config, err := encodeOptions(options)
-	if err != nil || !config.tolerant || config.violations != &state.sink {
+	if err != nil || !config.tolerant || state.sink.Load() == nil || config.violations != state.sink.Load() {
 		t.Fatalf("baseline replay policy = %+v, %v", config, err)
 	}
 	collector := new(replayCollector)
@@ -1047,5 +1047,38 @@ func TestBERReplayOptionResolutionDoesNotAllocate(t *testing.T) {
 	})
 	if allocated != 0 {
 		t.Fatalf("replay option resolution allocated %.0f objects", allocated)
+	}
+}
+
+// TestPrepareBERReplayConcurrentDisabledRace guards H6: concurrent first
+// encodes when lazy baseline initialization fails must not race on state.disabled.
+func TestPrepareBERReplayConcurrentDisabledRace(t *testing.T) {
+	state := &ReplayState{}
+	node := &ReplayNode{state: state, original: []byte{0x04, 0x01, 'A'}}
+	state.root = node
+	state.nodeCount = 1
+	state.setBaseline(func(EncodeOption) ([]byte, error) {
+		return nil, errors.New("synthetic baseline failure")
+	})
+
+	var wg sync.WaitGroup
+	start := make(chan struct{})
+	for range 8 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			<-start
+			opts, err := PrepareBERReplay(node, nil, func(EncodeOption) ([]byte, error) {
+				return []byte{0x04, 0x01, 'A'}, nil
+			}, nil)
+			if err != nil || len(opts) != 0 {
+				t.Errorf("PrepareBERReplay = %v, %v", opts, err)
+			}
+		}()
+	}
+	close(start)
+	wg.Wait()
+	if !state.disabled.Load() {
+		t.Fatal("expected state.disabled to be true")
 	}
 }

@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/restricted_tolerance.go; SHA-256 23b3be780890d76f676cdc6c4580449c100d0263a71678449ce6e7dd2f3bcc17.
+// Runtime source: runtime/ber/restricted_tolerance.go; SHA-256 abf75f6f6dcfcd77aa76d4c4269b5c2239927d355c720d50a9b576c76e1c3a97.
 package ber
 
 import (
@@ -13,15 +13,21 @@ func validAlphabetContents(number int, contents []byte) bool {
 	return validAlphabetContentsState(number, contents, &controls)
 }
 
-func validAlphabetContentsState(number int, contents []byte, controls *stringControlState) bool {
-	valid := true
+func inspectAlphabetContentsState(number int, contents []byte, controls *stringControlState) (repertoireInvalid, controlInvalid bool) {
 	for _, b := range contents {
-		forbidden := number == tag.TagIA5String && controls.consume(number, rune(b))
-		if !alphabetOctet(number, b) || forbidden {
-			valid = false
+		if !alphabetOctet(number, b) {
+			repertoireInvalid = true
+		}
+		if number == tag.TagIA5String && controls.consume(number, rune(b)) {
+			controlInvalid = true
 		}
 	}
-	return valid
+	return repertoireInvalid, controlInvalid
+}
+
+func validAlphabetContentsState(number int, contents []byte, controls *stringControlState) bool {
+	repertoireInvalid, controlInvalid := inspectAlphabetContentsState(number, contents, controls)
+	return !repertoireInvalid && !controlInvalid
 }
 
 func checkAlphabetString(number int, contents []byte, source *byte, logicalOffset int, config decodeConfig, options []DecodeOption, preflight bool, position *Violation, initial ...stringControlState) error {
@@ -29,11 +35,15 @@ func checkAlphabetString(number int, contents []byte, source *byte, logicalOffse
 	if len(initial) != 0 {
 		controls = initial[0]
 	}
-	if validAlphabetContentsState(number, contents, &controls) {
+	repertoireInvalid, controlInvalid := inspectAlphabetContentsState(number, contents, &controls)
+	if !repertoireInvalid && !controlInvalid {
 		return nil
 	}
 	if !config.tolerant || config.profile {
-		return fmt.Errorf("%w: %s", ErrInvalidValue, alphabetRule(number))
+		if repertoireInvalid {
+			return fmt.Errorf("%w: %s", ErrInvalidValue, alphabetRule(number))
+		}
+		return invalidStringControl(number)
 	}
 	return reportStringOctets(number, contents, source, logicalOffset, config, options, preflight, position, initial...)
 }
