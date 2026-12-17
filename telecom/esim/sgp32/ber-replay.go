@@ -5,7 +5,7 @@ package sgp32
 import (
 	"bytes"
 
-	"github.com/gomaja/go-asn1/runtime/ber"
+	"github.com/gomaja/go-asn1/telecom/esim/runtime/ber"
 )
 
 func compareBERReplay_ADFRFMAccess(a, b *ADFRFMAccess, nodes *ber.BERReplayComparisons) ber.BERReplayVerdict {
@@ -12080,11 +12080,11 @@ func compareBERReplayVal_PrivateKeyUsagePeriod(a, b *PrivateKeyUsagePeriod, dept
 		return ber.CompareBERReplayStructBoundary(a, b, depth, accessible, nodes)
 	}
 	r := ber.BERReplayEqual
-	if r != ber.BERReplayDifferent || nodes != nil {
-		r = ber.MergeBERReplayVerdict(r, ber.CompareBERReplayFieldReflect(&a.NotBefore, &b.NotBefore, depth, accessible, true, nodes), true)
+	if r != ber.BERReplayDifferent {
+		r = ber.MergeBERReplayVerdict(r, ber.CompareBERReplayFieldPtrGeneralizedTime(a.NotBefore, b.NotBefore, depth, accessible, true), true)
 	}
-	if r != ber.BERReplayDifferent || nodes != nil {
-		r = ber.MergeBERReplayVerdict(r, ber.CompareBERReplayFieldReflect(&a.NotAfter, &b.NotAfter, depth, accessible, true, nodes), true)
+	if r != ber.BERReplayDifferent {
+		r = ber.MergeBERReplayVerdict(r, ber.CompareBERReplayFieldPtrGeneralizedTime(a.NotAfter, b.NotAfter, depth, accessible, true), true)
 	}
 	return ber.FinishBERReplayStruct(a.berReplayNode_, b.berReplayNode_, depth, r, nodes)
 }
@@ -15061,12 +15061,12 @@ func compareBERReplayVal_Time(a, b *Time, depth int, accessible bool, nodes *ber
 	r := ber.BERReplayEqual
 	switch a.Choice {
 	case 1:
-		if r != ber.BERReplayDifferent || nodes != nil {
-			r = ber.MergeBERReplayVerdict(r, ber.CompareBERReplayFieldReflect(&a.UtcTime, &b.UtcTime, depth, accessible, false, nodes), true)
+		if r != ber.BERReplayDifferent {
+			r = ber.MergeBERReplayVerdict(r, ber.CompareBERReplayFieldPtrUTCTime(a.UtcTime, b.UtcTime, depth, accessible, false), true)
 		}
 	case 2:
-		if r != ber.BERReplayDifferent || nodes != nil {
-			r = ber.MergeBERReplayVerdict(r, ber.CompareBERReplayFieldReflect(&a.GeneralTime, &b.GeneralTime, depth, accessible, false, nodes), true)
+		if r != ber.BERReplayDifferent {
+			r = ber.MergeBERReplayVerdict(r, ber.CompareBERReplayFieldPtrGeneralizedTime(a.GeneralTime, b.GeneralTime, depth, accessible, false), true)
 		}
 	}
 	return ber.FinishBERReplayStruct(a.berReplayNode_, b.berReplayNode_, depth, r, nodes)

@@ -6,13 +6,13 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/gomaja/go-asn1/runtime/ber"
+	esimber "github.com/gomaja/go-asn1/telecom/esim/runtime/ber"
 	"github.com/gomaja/go-asn1/telecom/esim/sgp22"
 )
 
 type berValue interface {
-	UnmarshalBER([]byte, ...ber.DecodeOption) error
-	MarshalBER(...ber.EncodeOption) ([]byte, error)
+	UnmarshalBER([]byte, ...esimber.DecodeOption) error
+	MarshalBER(...esimber.EncodeOption) ([]byte, error)
 	MarshalDER() ([]byte, error)
 }
 
@@ -32,11 +32,11 @@ func mustHex(t *testing.T, text string) []byte {
 // complete encoding of the base value).
 func rejectsTrailingInExplicit(t *testing.T, name string, fresh func() berValue, wire []byte) {
 	t.Helper()
-	if err := fresh().UnmarshalBER(wire); !errors.Is(err, ber.ErrExtraData) {
+	if err := fresh().UnmarshalBER(wire); !errors.Is(err, esimber.ErrExtraData) {
 		t.Fatalf("%s strict decode error = %v, want ber.ErrExtraData", name, err)
 	}
-	var violations ber.ViolationLog
-	if err := fresh().UnmarshalBER(wire, ber.WithConstraintTolerance(&violations)); !errors.Is(err, ber.ErrExtraData) {
+	var violations esimber.ViolationLog
+	if err := fresh().UnmarshalBER(wire, esimber.WithTolerance(&violations)); !errors.Is(err, esimber.ErrExtraData) {
 		t.Fatalf("%s tolerant decode error = %v, want ber.ErrExtraData", name, err)
 	}
 	if reports := violations.Snapshot(); len(reports) != 0 {

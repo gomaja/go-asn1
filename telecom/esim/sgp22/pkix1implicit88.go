@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/gomaja/go-asn1/runtime"
-	"github.com/gomaja/go-asn1/runtime/ber"
-	"github.com/gomaja/go-asn1/runtime/tag"
+	"github.com/gomaja/go-asn1/telecom/esim/runtime"
+	"github.com/gomaja/go-asn1/telecom/esim/runtime/ber"
+	"github.com/gomaja/go-asn1/telecom/esim/runtime/tag"
 )
 
 // Ensure imports are used.
@@ -2128,7 +2128,7 @@ func (v *DisplayText) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.Ia5String) {
 			if !(character >= 0x0 && character <= 0x7f) {
-				if constraintErr := ber.CheckEncodedValue(opts, "ia5String", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "ia5String", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -2150,7 +2150,7 @@ func (v *DisplayText) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.VisibleString) {
 			if !(character >= ' ' && character <= '~') {
-				if constraintErr := ber.CheckEncodedValue(opts, "visibleString", "VisibleString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "visibleString", "VisibleString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -2276,7 +2276,7 @@ func (v *DisplayText) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 		v.Ia5String = &decVal
 		for _, character := range []byte(*v.Ia5String) {
 			if !(character >= 0x0 && character <= 0x7f) {
-				if constraintErr := ber.CheckDecodedValue(opts, "ia5String", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "ia5String", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -2297,7 +2297,7 @@ func (v *DisplayText) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 		v.VisibleString = &decVal
 		for _, character := range []byte(*v.VisibleString) {
 			if !(character >= ' ' && character <= '~') {
-				if constraintErr := ber.CheckDecodedValue(opts, "visibleString", "VisibleString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "visibleString", "VisibleString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -2728,7 +2728,7 @@ func (v *GeneralName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.Rfc822Name) {
 			if !(character >= 0x0 && character <= 0x7f) {
-				if constraintErr := ber.CheckEncodedValue(opts, "rfc822Name", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "rfc822Name", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -2753,7 +2753,7 @@ func (v *GeneralName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.DNSName) {
 			if !(character >= 0x0 && character <= 0x7f) {
-				if constraintErr := ber.CheckEncodedValue(opts, "dNSName", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "dNSName", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -2822,7 +2822,7 @@ func (v *GeneralName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.UniformResourceIdentifier) {
 			if !(character >= 0x0 && character <= 0x7f) {
-				if constraintErr := ber.CheckEncodedValue(opts, "uniformResourceIdentifier", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "uniformResourceIdentifier", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -3064,7 +3064,7 @@ func (v *GeneralName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 		v.Rfc822Name = &decVal
 		for _, character := range []byte(*v.Rfc822Name) {
 			if !(character >= 0x0 && character <= 0x7f) {
-				if constraintErr := ber.CheckDecodedValue(opts, "rfc822Name", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "rfc822Name", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -3085,7 +3085,7 @@ func (v *GeneralName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 		v.DNSName = &decVal
 		for _, character := range []byte(*v.DNSName) {
 			if !(character >= 0x0 && character <= 0x7f) {
-				if constraintErr := ber.CheckDecodedValue(opts, "dNSName", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "dNSName", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -3160,7 +3160,7 @@ func (v *GeneralName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 		v.UniformResourceIdentifier = &decVal
 		for _, character := range []byte(*v.UniformResourceIdentifier) {
 			if !(character >= 0x0 && character <= 0x7f) {
-				if constraintErr := ber.CheckDecodedValue(opts, "uniformResourceIdentifier", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "uniformResourceIdentifier", "IA5String character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break

@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"math/big"
 	"reflect"
 	"strconv"
 	"strings"
@@ -48,6 +49,11 @@ func asn1VectorAssertPath(t *testing.T, value any, path, expectedJSON string) {
 	actual, err := asn1VectorValueAtPath(reflect.ValueOf(value), path)
 	if err != nil {
 		t.Fatal(err)
+	}
+	// Immutable arbitrary-width generated integers expose their abstract value
+	// through BigInt, independently of their public text representation.
+	if integer, ok := actual.(interface{ BigInt() *big.Int }); ok {
+		actual = integer.BigInt()
 	}
 	encoded, err := json.Marshal(actual)
 	if err != nil {

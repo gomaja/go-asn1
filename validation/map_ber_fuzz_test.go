@@ -7,7 +7,6 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/gomaja/go-asn1/runtime/ber"
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map"
 	mapber "github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime/ber"
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/v21_map_er_datatypes"
@@ -265,29 +264,4 @@ func mustHexF(f *testing.F, text string) []byte {
 		f.Fatal(err)
 	}
 	return data
-}
-
-func fuzzExtensibleSequence(t *testing.T, data []byte, fresh func() berValue) {
-	strict := fresh()
-	strictErr := strict.UnmarshalBER(data)
-	if strictErr == nil {
-		if replay, err := strict.MarshalBER(); err != nil || !bytes.Equal(replay, data) {
-			t.Fatalf("%T strict replay = %x, %v; want %x", strict, replay, err, data)
-		}
-	}
-	var log ber.ViolationLog
-	option := ber.WithConstraintTolerance(&log)
-	tolerant := fresh()
-	if err := tolerant.UnmarshalBER(data, option); err != nil {
-		if strictErr == nil {
-			t.Fatalf("%T tolerant rejected a strict value: %v", tolerant, err)
-		}
-		return
-	}
-	if strictErr == nil && len(log.Snapshot()) != 0 {
-		t.Fatalf("%T strict value reported %+v", tolerant, log.Snapshot())
-	}
-	if replay, err := tolerant.MarshalBER(option); err != nil || !bytes.Equal(replay, data) {
-		t.Fatalf("%T tolerant replay = %x, %v; want %x", tolerant, replay, err, data)
-	}
 }

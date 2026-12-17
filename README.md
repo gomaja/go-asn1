@@ -115,7 +115,7 @@ interchangeable:
 
 | Packages | Runtime import | Tolerance option | Constraint error |
 |----------|----------------|------------------|------------------|
-| SGP.22, SGP.32 | `github.com/gomaja/go-asn1/runtime/ber` | `WithConstraintTolerance` | `*ConstraintError` |
+| SGP.22, SGP.32 | `github.com/gomaja/go-asn1/telecom/esim/runtime/ber` | `WithTolerance` | `*ValidationError` |
 | TCAP | `github.com/gomaja/go-asn1/telecom/ss7/tcap/runtime/ber` | `WithTolerance` | `*ValidationError` |
 | GSM MAP | `github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime/ber` | `WithTolerance` | `*ValidationError` |
 
@@ -220,11 +220,11 @@ re-encodes as received with the tolerance option.
 
 For IA5String, VisibleString, PrintableString and NumericString, `SIZE`
 counts octets: each character occupies one octet (X.690 (02/2021) §8.23.5,
-Table 3; X.680 (02/2021) §51.5.4). In the shared and MAP runtimes, their
+Table 3; X.680 (02/2021) §51.5.4). In the eSIM and MAP runtimes, their
 character repertoires are enforced on decode and encode (X.680 (02/2021)
 §41, Tables 8–10). Strict BER decode and BER/DER encode reject an outside
 octet; tolerant BER records its `0xNN` value and retains it for tolerant
-replay. UTF8String keeps its code-point SIZE checks. The shared and MAP
+replay. UTF8String keeps its code-point SIZE checks. The eSIM and MAP
 runtimes reject invalid UTF-8 in strict mode; tolerant decoding records the
 invalid octets and preserves them for unchanged replay (X.690 (02/2021)
 §8.23.10). TCAP's generated decoders reject an outside octet or invalid
@@ -244,7 +244,7 @@ limits. The `ber.ForceGeneratedBERLightForTesting` and
 `ber.ForceGeneratedBERProofForTesting` options are test controls;
 applications do not need to select a path.
 
-The shared runtime accepts BER's noncanonical forms in strict mode. TCAP and
+The eSIM runtime accepts BER's noncanonical forms in strict mode. TCAP and
 MAP additionally enforce their encoding profiles (Q.773 (06/1997) §4.1.1; TS
 29.002 V19.1.0 §17.1.1); a form forbidden by the applicable profile requires
 tolerance even when it is valid generic BER.
@@ -264,7 +264,7 @@ tolerance option when encoding.
 In all three runtimes, `ber.WithoutBERReplay()` rebuilds current typed
 values recursively, including unchanged children. Opaque contents differ:
 
-- The shared runtime used by SGP.22 and SGP.32 refuses present opaque open
+- The eSIM runtime used by SGP.22 and SGP.32 refuses present opaque open
   values and unknown extensions, even if their bytes already pass DER checks.
 - MAP copies opaque open values and unknown additions that pass the same
   DER element checks as `MarshalDER`, and refuses those needing repair.
@@ -368,7 +368,7 @@ three runtimes reject them in strict and tolerant modes:
   TCAP have no non-extensible empty aggregate. Extensible empty types in
   SGP.22, SGP.32 and MAP keep their extensions;
 - octets after the base encoding inside an EXPLICIT tag, with
-  `ber.ErrExtraData` in the shared runtime or `ber.ErrUnexpectedElement`
+  `ber.ErrExtraData` in the eSIM runtime or `ber.ErrUnexpectedElement`
   in TCAP and MAP: the contents of an explicitly tagged value are exactly
   one complete encoding (X.690 §8.14.3). Earlier releases accepted and
   dropped them, for example after the application-context-name of a TCAP
@@ -376,7 +376,7 @@ three runtimes reject them in strict and tolerant modes:
 
 #### Unknown SEQUENCE extensions
 
-In the shared and MAP runtimes, an extensible SEQUENCE keeps the TLVs that
+In the eSIM and MAP runtimes, an extensible SEQUENCE keeps the TLVs that
 follow its known components in `ExtData_` and re-encodes them as received.
 The first of them cannot carry the tag of a component in the trailing run of
 OPTIONAL or DEFAULT components of the known type, taking the root and the
@@ -384,7 +384,7 @@ known additions in textual order: ITU-T X.680 (02/2021) §§25.6.1, 25.6.3 and
 52.7.3 NOTE b) keep an unknown addition distinct from those tags. Such a TLV
 is a known component sent out of order or twice (X.690 (02/2021) §§8.9.2,
 8.9.3), and strict decoding now rejects it with `ber.ErrInvalidTag` in the
-shared runtime and `ber.ErrUnexpectedElement` in MAP; earlier releases kept
+eSIM runtime and `ber.ErrUnexpectedElement` in MAP; earlier releases kept
 it silently as an unknown extension. For example, every root component of TS
 24.080 `NotifySS-Arg` is OPTIONAL, so `3006840100810100` (`ss-Status [4]`
 before `ss-Code [1]`) and `3006810100810101` (`ss-Code` twice) are rejected,
@@ -516,10 +516,10 @@ DiameterIdentity types remain OCTET STRING, so the codec is unaffected.
 MAP and all its dependency packages use their own runtime:
 `github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime` and its `ber` and
 `tag` subpackages. Import those packages for MAP options, BIT STRINGs,
-object identifiers and raw values. Values from the shared root runtime
+object identifiers and raw values. Values from another protocol's runtime
 have a different Go type identity.
 
-| Shared selector | MAP selector (with `mapber` imported below) |
+| Former root selector | MAP selector (with `mapber` imported below) |
 | --- | --- |
 | `ber.ConstraintError` | `mapber.ValidationError` |
 | `ber.ConstraintViolation` | `mapber.Violation` |
@@ -715,8 +715,8 @@ documentation explains. The rules that follow from the extension marker,
 which §14.1.4 takes from ISO 8824-1/PDAM 3.2 and X.208 does not have, cite
 X.680 and X.690 (02/2021). The IA5String escape-sequence rule cites X.690
 (02/2021) §8.23.5.3, which states the rule of X.209 (11/1988) §23.5.3,
-because the shared runtime selects its handling by that citation. The
-shared runtime keeps its 2021 citations, DER included; the package
+because the MAP runtime selects its handling by that citation. The
+MAP runtime keeps its 2021 citations, DER included; the package
 documentation gives the 1988 clause of each, or the reason there is none.
 
 This is a historical edition by design. ITU-T withdrew X.208 and X.209 on
@@ -775,7 +775,7 @@ not either. `ber.WithTolerance` records a representable violation instead of
 refusing it, and strict replay of such a value refuses it. Fresh encoding
 checks the source constraints.
 The package's generated diagnostics cite X.208 and X.209 (11/1988). The
-shared runtime's structural diagnostics keep their 2021 citations; the
+MAP runtime's structural diagnostics keep their 2021 citations; the
 package documentation gives the 1988 clause of each, or the reason there is
 none.
 
@@ -800,14 +800,13 @@ superseded, and the edition keeps the 1988 references it was written against.
 
 ### Owned runtimes
 
-S1AP, X2AP, LPPa, LTE RRC, LPP and UMTS RRC carry their own runtimes. None of these packages, nor their runtimes, imports the shared root
-runtime (`github.com/gomaja/go-asn1/runtime` and its subpackages). A shared
-runtime type therefore has a different Go type identity from the package's
-own type of the same name. Take options, errors, BIT STRINGs, object
-identifiers and raw values from the package's own runtime:
+Every generated protocol family in `go-asn1` carries its own owned runtime — there is no shared root `runtime` package. Each runtime's types have distinct Go type identities. Take options, errors, BIT STRINGs, object identifiers, times and raw values from that protocol family's own runtime:
 
 | Package | Runtime | Encoding rules |
 | --- | --- | --- |
+| `telecom/esim/sgp22`, `telecom/esim/sgp32` | `telecom/esim/runtime` | `telecom/esim/runtime/ber` |
+| `telecom/ss7/tcap` | `telecom/ss7/tcap/runtime` | `telecom/ss7/tcap/runtime/ber` |
+| `telecom/ss7/gsm_map` | `telecom/ss7/gsm_map/runtime` | `telecom/ss7/gsm_map/runtime/ber` |
 | `telecom/lte/s1ap` | `telecom/lte/s1ap/runtime` | `telecom/lte/s1ap/runtime/aper` |
 | `telecom/lte/x2ap` | `telecom/lte/x2ap/runtime` | `telecom/lte/x2ap/runtime/aper` |
 | `telecom/lte/lppa` | `telecom/lte/lppa/runtime` | `telecom/lte/lppa/runtime/aper` |
@@ -815,12 +814,17 @@ identifiers and raw values from the package's own runtime:
 | `telecom/lte/lpp` | `telecom/lte/lpp/runtime` | `telecom/lte/lpp/runtime/uper` |
 | `telecom/umts/rrc` | `telecom/umts/rrc/runtime` | `telecom/umts/rrc/runtime/uper` |
 
+The former shared root `runtime/` package and root evidence manifest are removed now that SGP.22 and SGP.32 use their dedicated eSIM runtime (`telecom/esim/runtime`, `telecom/esim/runtime/ber`, `telecom/esim/runtime/tag`) and record release provenance in [telecom/esim/RELEASE-EVIDENCE.json](telecom/esim/RELEASE-EVIDENCE.json). Callers migrating from the former shared runtime should also account for the normalized BER and tag APIs matching TCAP and GSM MAP:
+
+- BER diagnostic and tolerance names: `WithTolerance`, `*ValidationError`, `Violation`, and `RuleRef` replace `WithConstraintTolerance`, `*ConstraintError`, and `ConstraintViolation`.
+- Checked tag encoding: `tag.Tag.Encode()` now returns `([]byte, error)` instead of panicking or dropping invalid tag numbers.
+- Explicit indefinite length encoding: `ber.EncodeLength(n)` returns `nil` for negative `n` instead of `[]byte{0x80}`. Use `ber.EncodeIndefiniteLength()` for BER indefinite lengths (X.690 §8.1.3.6) and `ber.EncodeLengthChecked(n)` to receive an error on negative definite lengths.
+
 The encoding-rules packages keep the names of the former shared `runtime/per`
 for the parts they provide, and the PER sections below qualify them as `aper.`
 or `uper.`. For example, the former `per.ErrExtraData` is `ErrExtraData` from
 `telecom/lte/s1ap/runtime/aper` for S1AP, and the former `per.ErrTruncated` is
-`ErrTruncated` from `telecom/lte/rrc/runtime/uper` for LTE RRC. The shared
-`runtime/per` itself is removed, since no generated package imports it.
+`ErrTruncated` from `telecom/lte/rrc/runtime/uper` for LTE RRC.
 
 #### LPP and UMTS RRC callers
 
@@ -839,7 +843,7 @@ neither uses, such as the APER functions, have no counterpart there:
   `uper.Deferred`. LPP has no `CONTAINING` and so no contained-decoding
   options.
 - Compare tolerance kinds by name. LPP's runtime carries only the kinds LPP
-  can produce, so their numeric values differ from the shared runtime's: for
+  can produce, so their numeric values differ from the former shared runtime's: for
   example, its `ToleratedTruncatedExtension` is 2, where the former shared
   `runtime/per` used 3.
 
@@ -1186,13 +1190,13 @@ and X2AP.
 ### ObjectIdentifier migration
 
 `runtime.ObjectIdentifier` changed from `[]uint64` to an immutable value.
-Replace slice literals with constructors from [runtime/oid.go](runtime/oid.go):
+Replace slice literals with constructors from each protocol's owned `runtime/oid.go`:
 `ObjectIdentifierFromArcs`, `ParseObjectIdentifier` (dotted decimals), or
 `ObjectIdentifierFromEncoded` (encoded contents). Each returns a value and
 an error; `MustObjectIdentifierFromArcs`, `MustObjectIdentifier` and
 `MustObjectIdentifierFromEncoded` panic on invalid input.
 
-With `github.com/gomaja/go-asn1/runtime` imported, replace the old
+With the protocol's owned `runtime` imported (for example, `github.com/gomaja/go-asn1/telecom/esim/runtime`), replace the old
 construction with the second line:
 
 ```go
@@ -1211,6 +1215,7 @@ of `omitzero`. They include `PrivateIEID.Global` in S1AP, X2AP and LPPa,
 SGP.32, and `DefaultSmdpOid` in SGP.32. Construct a CHOICE alternative with
 its generated constructor, such as `NewPrivateIEIDGlobal(oid)` or
 `NewCodeGlobal(oid)`.
+For eSIM (`sgp22`, `sgp32`), use constructors from `github.com/gomaja/go-asn1/telecom/esim/runtime`.
 For MAP’s `ros.Code.Global` and `MAPRefuseInfo.AlternativeApplicationContext`,
 use constructors from `github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime`
 to obtain the required MAP-owned object identifier type.
@@ -1224,7 +1229,7 @@ dotted-decimal string `"1.3.6.1.4.1"`; `UnmarshalJSON` accepts only strings.
 `MarshalJSON` and `MarshalText` on the zero value return `runtime.ErrInvalidOID`.
 Use `IsZero()` to check an absent identifier; `String()` and `StringChecked()`
 return empty text for it. For large valid identifiers, decimal conversion
-can exceed the limits in `runtime/oid.go`: use `StringChecked()` to receive
+can exceed the limits in each owned `runtime/oid.go`: use `StringChecked()` to receive
 the error rather than `String()`, which panics on that limit.
 
 ### UPER trace tolerance
