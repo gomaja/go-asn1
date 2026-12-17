@@ -5,8 +5,8 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/gomaja/go-asn1/runtime/ber"
-	"github.com/gomaja/go-asn1/runtime/tag"
+	"github.com/gomaja/go-asn1/telecom/esim/runtime/ber"
+	"github.com/gomaja/go-asn1/telecom/esim/runtime/tag"
 	"github.com/gomaja/go-asn1/telecom/esim/sgp22"
 )
 

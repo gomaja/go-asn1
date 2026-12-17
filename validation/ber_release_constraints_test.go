@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gomaja/go-asn1/runtime/ber"
+	esimber "github.com/gomaja/go-asn1/telecom/esim/runtime/ber"
 	"github.com/gomaja/go-asn1/telecom/esim/sgp22"
 	"github.com/gomaja/go-asn1/telecom/esim/sgp32"
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map"
@@ -15,21 +15,27 @@ import (
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/v21_map_ss_code"
 )
 
-func requireConstraint(t *testing.T, err error, want ber.ConstraintViolation) {
+func requireConstraint(t *testing.T, err error, want esimber.Violation) {
 	t.Helper()
-	var violation *ber.ConstraintError
-	if !errors.As(err, &violation) || !reflect.DeepEqual(violation.ConstraintViolation, want) {
+	if want.ObservedValueLength == 0 {
+		want.ObservedValueLength = len(want.ObservedValue)
+	}
+	var violation *esimber.ValidationError
+	if !errors.As(err, &violation) {
 		t.Fatalf("constraint = %v, want %+v", err, want)
+	}
+	if !reflect.DeepEqual(violation.Violation, want) {
+		t.Fatalf("constraint = %+v, want %+v", violation.Violation, want)
 	}
 }
 
-func requireViolations(t *testing.T, log *ber.ViolationLog, want ...ber.ConstraintViolation) {
+func requireViolations(t *testing.T, log *esimber.ViolationLog, want ...esimber.Violation) {
 	t.Helper()
 	got := log.Snapshot()
 	if len(got) != len(want) {
 		t.Fatalf("violations = %+v, want %+v", got, want)
 	}
-	remaining := append([]ber.ConstraintViolation(nil), got...)
+	remaining := append([]esimber.Violation(nil), got...)
 	for _, record := range want {
 		// Logged diagnostics retain the original byte length, even without clipping.
 		if record.ObservedValueLength == 0 {
@@ -101,32 +107,45 @@ func TestRestrictedStringOctetSize(t *testing.T) {
 	length := 202
 	for _, c := range []struct {
 		name, path string
-		decode     func([]byte, ...ber.DecodeOption) (berValue, error)
+		decode     func([]byte, ...esimber.DecodeOption) (berValue, error)
 	}{
-		{"SGP.22 DisplayText", "ia5String", func(b []byte, opts ...ber.DecodeOption) (berValue, error) {
+		{"SGP.22 DisplayText", "ia5String", func(b []byte, opts ...esimber.DecodeOption) (berValue, error) {
 			v := new(sgp22.DisplayText)
 			return v, v.UnmarshalBER(b, opts...)
 		}},
-		{"SGP.32 DisplayText", "ia5String", func(b []byte, opts ...ber.DecodeOption) (berValue, error) {
+		{"SGP.32 DisplayText", "ia5String", func(b []byte, opts ...esimber.DecodeOption) (berValue, error) {
 			v := new(sgp32.DisplayText)
 			return v, v.UnmarshalBER(b, opts...)
 		}},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			want := ber.ConstraintViolation{Path: c.path, Constraint: "SIZE (1..200)", ObservedLength: &length}
+			want := esimber.Violation{
+				Kind:           esimber.ASN1Constraint,
+				Rule:           esimber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "51.5"},
+				Path:           c.path,
+				Constraint:     "SIZE (1..200)",
+				ObservedLength: &length,
+			}
+			wantRepertoire := esimber.Violation{
+				Kind:          esimber.ASN1Constraint,
+				Rule:          esimber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"},
+				Path:          c.path,
+				Constraint:    "IA5String character repertoire (X.680 (02/2021) §41)",
+				ObservedValue: "0xC3",
+			}
 			_, err := c.decode(wire)
-			requireConstraint(t, err, ber.ConstraintViolation{Path: c.path, Constraint: "IA5String character repertoire (X.680 (02/2021) §41)", ObservedValue: "0xC3"})
-			var log ber.ViolationLog
-			value, err := c.decode(wire, ber.WithConstraintTolerance(&log))
+			requireConstraint(t, err, wantRepertoire)
+			var log esimber.ViolationLog
+			value, err := c.decode(wire, esimber.WithTolerance(&log))
 			if err != nil {
 				t.Fatal(err)
 			}
-			requireViolations(t, &log, want, ber.ConstraintViolation{Path: c.path, Constraint: "IA5String character repertoire (X.680 (02/2021) §41)", ObservedValue: "0xC3"})
+			requireViolations(t, &log, want, wantRepertoire)
 			log.Reset()
-			if replay, err := value.MarshalBER(ber.WithConstraintTolerance(&log)); err != nil || !bytes.Equal(replay, wire) {
+			if replay, err := value.MarshalBER(esimber.WithTolerance(&log)); err != nil || !bytes.Equal(replay, wire) {
 				t.Fatalf("replay = %x, %v", replay, err)
 			}
-			requireViolations(t, &log, want, ber.ConstraintViolation{Path: c.path, Constraint: "IA5String character repertoire (X.680 (02/2021) §41)", ObservedValue: "0xC3"})
+			requireViolations(t, &log, want, wantRepertoire)
 		})
 	}
 }
@@ -183,12 +202,18 @@ func TestRestrictedStringRepertoires(t *testing.T) {
 		{"PrintableString", "610413024640", "61041302273f", "iso-3166-alpha2-code", "PrintableString character repertoire (X.680 (02/2021) §41)", "0x40", func() berValue { return new(sgp22.CountryName) }},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			want := ber.ConstraintViolation{Path: c.path, Constraint: c.constraint, ObservedValue: c.observed}
+			want := esimber.Violation{
+				Kind:          esimber.ASN1Constraint,
+				Rule:          esimber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"},
+				Path:          c.path,
+				Constraint:    c.constraint,
+				ObservedValue: c.observed,
+			}
 			wire := mustHex(t, c.hex)
 			requireConstraint(t, c.fresh().UnmarshalBER(wire), want)
-			var log ber.ViolationLog
+			var log esimber.ViolationLog
 			value := c.fresh()
-			if err := value.UnmarshalBER(wire, ber.WithConstraintTolerance(&log)); err != nil {
+			if err := value.UnmarshalBER(wire, esimber.WithTolerance(&log)); err != nil {
 				t.Fatal(err)
 			}
 			requireViolations(t, &log, want)
@@ -198,7 +223,7 @@ func TestRestrictedStringRepertoires(t *testing.T) {
 			_, err = value.MarshalDER()
 			requireConstraint(t, err, want)
 			log.Reset()
-			if replay, err := value.MarshalBER(ber.WithConstraintTolerance(&log)); err != nil || !bytes.Equal(replay, wire) {
+			if replay, err := value.MarshalBER(esimber.WithTolerance(&log)); err != nil || !bytes.Equal(replay, wire) {
 				t.Fatalf("replay = %x, %v", replay, err)
 			}
 			requireViolations(t, &log, want)
@@ -342,4 +367,29 @@ func FuzzBERReleaseConstraints(f *testing.F) {
 			fuzzMAPExtensibleSequence(t, wire, fresh)
 		}
 	})
+}
+
+func fuzzExtensibleSequence(t *testing.T, data []byte, fresh func() berValue) {
+	strict := fresh()
+	strictErr := strict.UnmarshalBER(data)
+	if strictErr == nil {
+		if replay, err := strict.MarshalBER(); err != nil || !bytes.Equal(replay, data) {
+			t.Fatalf("%T strict replay = %x, %v; want %x", strict, replay, err, data)
+		}
+	}
+	var log esimber.ViolationLog
+	option := esimber.WithTolerance(&log)
+	tolerant := fresh()
+	if err := tolerant.UnmarshalBER(data, option); err != nil {
+		if strictErr == nil {
+			t.Fatalf("%T tolerant rejected a strict value: %v", tolerant, err)
+		}
+		return
+	}
+	if strictErr == nil && len(log.Snapshot()) != 0 {
+		t.Fatalf("%T strict value reported %+v", tolerant, log.Snapshot())
+	}
+	if replay, err := tolerant.MarshalBER(option); err != nil || !bytes.Equal(replay, data) {
+		t.Fatalf("%T tolerant replay = %x, %v; want %x", tolerant, replay, err, data)
+	}
 }

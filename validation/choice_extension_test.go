@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/gomaja/go-asn1/runtime"
+	esimruntime "github.com/gomaja/go-asn1/telecom/esim/runtime"
 	"github.com/gomaja/go-asn1/telecom/esim/sgp22"
 )
 
@@ -33,7 +33,7 @@ func TestSGP22ActivationCodeRetrievalInfoUnknownExtension(t *testing.T) {
 		t.Fatal("DER accepted nonminimal length")
 	}
 
-	fresh := sgp22.ActivationCodeRetrievalInfo{UnknownExtension: &runtime.BERChoiceExtension{Element: []byte{0x84, 0x01, 0x00}}}
+	fresh := sgp22.ActivationCodeRetrievalInfo{UnknownExtension: &esimruntime.BERChoiceExtension{Element: []byte{0x84, 0x01, 0x00}}}
 	got, err = fresh.MarshalBER()
 	if err != nil || !bytes.Equal(got, []byte{0x84, 0x01, 0x00}) {
 		t.Fatalf("fresh BER = %x, %v", got, err)

@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/primitives.go; SHA-256 7c844e6bf856991df088f5d991f3ef1487be3fe3fe92dfd43b2293309c1659a2.
+// Runtime source: runtime/aper/primitives.go; SHA-256 1997b4f0883d04321cf48de402bbc24eb7e863ada70b02d246f53eeb31901b85.
 package aper
 
 import (
@@ -21,11 +21,10 @@ func EncodeBoolean(bb *BitBuffer, v bool) error {
 // DecodeBoolean decodes a boolean from 1 bit.
 func DecodeBoolean(bb *BitBuffer) (result0 bool, result1 error) {
 	sourceStart := bb.BitPos()
-	defer bb.locateDecodeFailure(sourceStart, "§12", &result1)
 
 	bit, err := bb.ReadBit()
 	if err != nil {
-		return false, err
+		return false, bb.decodeFailure(sourceStart, "§12", err)
 	}
 	return bit != 0, nil
 }
@@ -50,10 +49,9 @@ func EncodeConstrainedWholeNumber(bb *BitBuffer, v, lb, ub int64) error {
 // DecodeConstrainedWholeNumber decodes a value from [lb..ub].
 func DecodeConstrainedWholeNumber(bb *BitBuffer, lb, ub int64) (result0 int64, result1 error) {
 	sourceStart := bb.BitPos()
-	defer bb.locateDecodeFailure(sourceStart, "§11.5.6", &result1)
 
 	if lb > ub {
-		return 0, fmt.Errorf("%w: invalid range [%d..%d]", ErrInvalidValue, lb, ub)
+		return 0, bb.decodeFailure(sourceStart, "§11.5.6", fmt.Errorf("%w: invalid range [%d..%d]", ErrInvalidValue, lb, ub))
 	}
 	rangeValue := uint64(ub) - uint64(lb)
 	if rangeValue == 0 {
@@ -61,12 +59,16 @@ func DecodeConstrainedWholeNumber(bb *BitBuffer, lb, ub int64) (result0 int64, r
 	}
 	offset, err := bb.ReadBits(bits.Len64(rangeValue))
 	if err != nil {
-		return 0, err
+		return 0, bb.decodeFailure(sourceStart, "§11.5.6", err)
 	}
 	if offset > rangeValue {
-		return 0, int64OffsetError(offset, lb, ub)
+		return 0, bb.decodeFailure(sourceStart, "§11.5.6", int64OffsetError(offset, lb, ub))
 	}
-	return addNonNegativeOffset(lb, offset)
+	result0, result1 = addNonNegativeOffset(lb, offset)
+	if result1 != nil {
+		bb.locateDecodeFailure(sourceStart, "§11.5.6", &result1)
+	}
+	return result0, result1
 }
 
 func decodeExtensionBitmapBits(bb *BitBuffer, count int64) (result0 int64, result1 []bool, result2 error) {

@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/gomaja/go-asn1/runtime/ber"
+	esimber "github.com/gomaja/go-asn1/telecom/esim/runtime/ber"
 	"github.com/gomaja/go-asn1/telecom/esim/sgp22"
 	"github.com/gomaja/go-asn1/telecom/esim/sgp32"
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map"
@@ -89,15 +89,17 @@ func TestSGPFirstExtensionTailComponentOrder(t *testing.T) {
 			}
 			replaysExactly(t, "valid", value, valid)
 			wire := mustHex(t, c.invalid)
-			if err := c.fresh().UnmarshalBER(wire); !errors.Is(err, ber.ErrInvalidTag) {
+			if err := c.fresh().UnmarshalBER(wire); !errors.Is(err, esimber.ErrInvalidTag) {
 				t.Fatalf("strict decode: %v", err)
 			}
-			var log ber.ViolationLog
+			var log esimber.ViolationLog
 			value = c.fresh()
-			if err := value.UnmarshalBER(wire, ber.WithConstraintTolerance(&log)); err != nil {
+			if err := value.UnmarshalBER(wire, esimber.WithTolerance(&log)); err != nil {
 				t.Fatalf("tolerant decode: %v", err)
 			}
-			want := []ber.ConstraintViolation{{
+			want := []esimber.Violation{{
+				Kind:          esimber.ASN1Constraint,
+				Rule:          esimber.RuleRef{Document: "ITU-T X.690", Edition: "02/2021", Clause: "8.9.2-8.9.3"},
 				Path:          "ExtData_[0]",
 				Constraint:    "SEQUENCE component order (X.690 (02/2021) §§8.9.2–8.9.3)",
 				ObservedValue: c.observed,
@@ -106,7 +108,7 @@ func TestSGPFirstExtensionTailComponentOrder(t *testing.T) {
 			if got := c.extensions(value); !reflect.DeepEqual(got, [][]byte{mustHex(t, c.tail)}) {
 				t.Fatalf("extensions = %x, want %s", got, c.tail)
 			}
-			if replay, err := value.MarshalBER(ber.WithConstraintTolerance(&log)); err != nil || !bytes.Equal(replay, wire) {
+			if replay, err := value.MarshalBER(esimber.WithTolerance(&log)); err != nil || !bytes.Equal(replay, wire) {
 				t.Fatalf("tolerant replay = %x, %v; want %x", replay, err, wire)
 			}
 		})
@@ -150,13 +152,19 @@ func TestSGPFirstExtensionTailEncoding(t *testing.T) {
 				t.Fatal(err)
 			}
 			*c.extensions(value) = [][]byte{mustHex(t, c.colliding)}
-			want := ber.ConstraintViolation{Path: "ExtData_[0]", Constraint: "SEQUENCE component order (X.690 (02/2021) §§8.9.2–8.9.3)", ObservedValue: c.observed}
+			want := esimber.Violation{
+				Kind:          esimber.ASN1Constraint,
+				Rule:          esimber.RuleRef{Document: "ITU-T X.690", Edition: "02/2021", Clause: "8.9.2-8.9.3"},
+				Path:          "ExtData_[0]",
+				Constraint:    "SEQUENCE component order (X.690 (02/2021) §§8.9.2–8.9.3)",
+				ObservedValue: c.observed,
+			}
 			_, err := value.MarshalBER()
 			requireConstraint(t, err, want)
 			_, err = value.MarshalDER()
 			requireConstraint(t, err, want)
-			var log ber.ViolationLog
-			wire, err := value.MarshalBER(ber.WithConstraintTolerance(&log))
+			var log esimber.ViolationLog
+			wire, err := value.MarshalBER(esimber.WithTolerance(&log))
 			if err != nil || !bytes.Equal(wire, mustHex(t, c.invalid)) {
 				t.Fatalf("tolerant BER = %x, %v", wire, err)
 			}

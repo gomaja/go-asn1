@@ -1,0 +1,716 @@
+{
+  "version": 1,
+  "generator": "esim",
+  "files": [
+    {
+      "path": "esim/RELEASE-EVIDENCE.json",
+      "sha256": "55e6a7e9bb971cc91d7da780eb532aa1ce7f60ecf5b155b5987ef746d6c8aed4",
+      "role": "evidence"
+    },
+    {
+      "path": "esim/runtime/ber/ber_real_validation_test.go",
+      "sha256": "3339a248782faa7e2184a5622f51e8a1963ed54a48ba45493d703a4a1560f474",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/ber_test.go",
+      "sha256": "7cb028f456a77b6a1efcee72474dc434bbdaad12730960c1b29d0176be8960e6",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/bigint_value_test.go",
+      "sha256": "249ece11d5190c7e23fd01426e4cc2821b85024a9de0d4ed195944fc281ac20e",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/bit_length.go",
+      "sha256": "3a4ba6220dc5313ae8a9f67ffa4e9dd0e62d4480d1d3f87c567cf6837791b030",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/bit_length_test.go",
+      "sha256": "044c5bf4dfdea9d26cea110fc7b7a7f3cdfc44a10510018d1ff3245b3545ae1a",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/bit_string_encode_bounds_test.go",
+      "sha256": "a8fd8a174c1e16a5b6c2c32ed189cf2b1260e7814478ef11fbb50b86400a6e4f",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/bitstring_length.go",
+      "sha256": "3729f4b41bef9a6f04eeaf8aa556fbc058035852764c80f8df119ccfb703910e",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/collection_tag.go",
+      "sha256": "e30d02d71c5741d0846629f201d7f1ea62fd48d363f1eeab245eb58339bc6f80",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/collection_tag_test.go",
+      "sha256": "72dbf373ab7205eebee699b3e7ac098d59ccd20a81d0b1ff7f11c8aa84b3c6dd",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/constraints.go",
+      "sha256": "64238f971e88f0ef9a70fb0c93147e14e6b0133e0c2dcc64a6a51519eb30ff76",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/constraints_example_test.go",
+      "sha256": "541b91c1e2d8b27a62ec854dca2fdb8d0de90487d46bd92e3fc4051d338033b2",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/constraints_fuzz_test.go",
+      "sha256": "d468b3098689d2dc641f2cd9aa35be25217e612aadabdb4c63a347c2a0d23b97",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/constraints_test.go",
+      "sha256": "a6bf313213fea3c76d8682fb63a8669e5ef60290a78f152543bca0e13d259ead",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/constructed_bit_string_test.go",
+      "sha256": "d2d54f7f588e14cc4c5ee2ee5620b93fbb57c5033a70fcc7fe3f2711928071b2",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/cost_clock_test.go",
+      "sha256": "6eeae75f9bb5ac20b0a9f9bd5ff72cbd2d9dbc1cee125e0a13a97e37a650e30a",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/cost_test.go",
+      "sha256": "fc0c3e4ef41cfe2c24474c240f011608c03e089ab7fa56949664184b04e23c5e",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/decoder.go",
+      "sha256": "1517086277fc990179090328302276bb596fd7cf034b85004644d2faccd075cc",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/depth_overflow_test.go",
+      "sha256": "ba2bd993aac688b53e03188fa304906d32764b20b45f4aef8f2c5d0a0064f4ce",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/der_real_cost_test.go",
+      "sha256": "90a6e11272abe2dbdea4deaa346806666e3a274351353357d5da2d447a787e12",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/der_set_order_test.go",
+      "sha256": "f661732543bb6fd12dac95876a7ee18994f753c25fcd539a3ca8b00f33f76d34",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/diagnostic_limits_test.go",
+      "sha256": "041f3b97c870e8112f26b75444e6ef791f514de7da3239d3922138bf6b196136",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/diagnostic_retention_test.go",
+      "sha256": "7431b16f39a464887de03fa2bb929e24cbfaa59a09e38a1d2d7fdf13ace0ad6a",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/direct_operation_test.go",
+      "sha256": "fbb0342bca3874ba1be6881593e733ad87d75259a1e2b98e5eb56b26df014fa5",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/dual_tagged_choice_test.go",
+      "sha256": "2e6ea5b5d5892eae4f376b1a048904f147f6a2cd8337b3b50523f8046e47aa17",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/encode_options.go",
+      "sha256": "4f6fe855b8cff806fd00a96df3949ee2fa0422109f5851d9ada3c69f123a3d4c",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/encoder.go",
+      "sha256": "2870610f076a1e72adaacce418029e8881c491da5f6e3b5997b28e5451d80236",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/encoder_limit_test.go",
+      "sha256": "8ae437553fbf1be3b8b73160250a182edb67ada8ba87b432c6160badcd3ba350",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/encoder_test_helpers_test.go",
+      "sha256": "a16cc9e978ff566d27546034e4c6d9db93fafcf35610b6f9d941f98d8f517c7a",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/entry_options_test.go",
+      "sha256": "bcb80947c4e7d28da38bca0cfd8cef055b3d8ad2b90e37bb8bc83b61124df731",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/errors.go",
+      "sha256": "e7fd9dcc0e79aa0e213dabb6e636c08738315f8b03c10691dc2b3c7e04e17fc5",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/external.go",
+      "sha256": "93dfec10091a591a681cc0e1ef0370b6d6f3326f2ade8624fcbbecc7bc90937d",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/external_limits_test.go",
+      "sha256": "13a16866a08baf4b9fa3561a820f9b1964f7440024a56fb5e04eb7947e67797e",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/external_options_test.go",
+      "sha256": "3aea69be01fe1f39844bd803e318e9cbcfe80a7f6207e46322465bda20271d22",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/external_test.go",
+      "sha256": "ed87a6452e473d82063aaf05e2547115625b16e1cb988df500f9dfc6943c8b15",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/form_alloc_test.go",
+      "sha256": "ee77cb2ca84627241f405db28d6af7c6ea0352e26ea5d54a58afe27cf719ec8a",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/form_tracking_test.go",
+      "sha256": "d9e0ebaf590b201390c29a87c2ebe6beb5ab2dd215ff822fc675055f8a34b64f",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/generated_context.go",
+      "sha256": "6b4b3329b4428a2e34337e140815c1e518c01cde7aead5bd117b6e4b70eb9d43",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/generated_context_external_test.go",
+      "sha256": "cc5f4485aa7e2e4141a6570951c16842ef8ac3406aba1c2eb0a1911391140dbf",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/generated_context_test.go",
+      "sha256": "0eaee6333e437486d7404259538018dbc7819781cc833c0ed889de267434897a",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/generated_encode_options.go",
+      "sha256": "62ca3e9cc8de3f8989d832560d7013df0d7710d2d233261d08937463327aebb2",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/generated_encode_options_test.go",
+      "sha256": "9d0514f750be141f839bce39d30e55e1a800c1ee3332b53233c3a45b0fc1f9b5",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/idempotent_reports_test.go",
+      "sha256": "cf07bfd490515c0664e4dd3aa27ab8e32de69c64337b47767e590f48607c956f",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/integer_minimal_test.go",
+      "sha256": "f86f58225006d06dfbc1764a901435c8f55af39bef2f45bb473ce55f48bb9283",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/length_long_form_test.go",
+      "sha256": "7e45e1a67073d7df12ab0f8897c010ed8c999440f8f61f0160877bda68e1fae2",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/linear_encoder.go",
+      "sha256": "0d92b768eca3d120b0dbed20678a818418eaa6f5c0a9813f68da2da5b59120fd",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/linear_encoder_test.go",
+      "sha256": "eeb53f0a37cbd285d79cad05cdaab3d12a0d09a32c78bb55464a43637bfab464",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/named_bit_size.go",
+      "sha256": "ba9efe4e72e3960005774abcc435ad2d7ee926ddcf1d43275000a603be4434a0",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/named_bit_size_test.go",
+      "sha256": "0d3a13aceb5bb55e1566d258288a54ad45471933ade37e9d0ed38cbae945cbc5",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/named_bitstring_test.go",
+      "sha256": "f7d0fdc34494b997c69e582cd9932d873c0075c384db37ed547dba622264ee4b",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/oid_checked_test.go",
+      "sha256": "d131eabf7db38665c9fdfdd8008df0baf7747728f8e4627663bb6d8da15ff645",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/oid_wide_test.go",
+      "sha256": "df68969e56d59c399b078edadf71990fb024358da2ea5d982a877e7a143da5c7",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/option_resolution_fast_path_test.go",
+      "sha256": "d64fe00501ced0a612732aaa11dcfc163e44b376c44191fe393a4910fffba97d",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/options.go",
+      "sha256": "aa760798f48bd6068dbb44284d3bd43f89ef3a184badbe3bb1db15e743df575d",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/preflight_location_test.go",
+      "sha256": "1f557663d38c0d4c3bd15cea12943717b54b6b6e5f7a1d1315e15343c9745830",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/preflight_path.go",
+      "sha256": "11ecc5b11783bc4469e796e39c1eeebbd9d2bb2e821ce6a5bcccf21cff09033a",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/preflight_path_test.go",
+      "sha256": "54410eebd8ee6056bb6d7cec76d2a70798e0a894a2ada09584eac35382ef26ea",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/preflight_reports_test.go",
+      "sha256": "a3394de2cf1999e395f86a3d2455c222796b7df9dfc6f9882d39237ca9b40f14",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/present_empty_test.go",
+      "sha256": "5403e9df8cb09f4fdf3411f376fd32abdbca7f90f84d0d89b8a489b5cb613de9",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/primitive_options_test.go",
+      "sha256": "7412d5087aa66942b735a0a086965f87e818df229dfc7ad613fd658499174ba8",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/provenance.go",
+      "sha256": "5aa45383dc833b84732323a63b72985f1a070c2d9e41eaf41c788fb033d72296",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/provenance_test.go",
+      "sha256": "dfa5773aadfe34a575aa18b853aeb788e950d04abed2d15af9bbb786ee181d85",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/real_capacity_test.go",
+      "sha256": "c934f777f9cc7f68bfc54512cb39c400832f67a7af4314a2d0b2c02beafec6ea",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/real_constraint.go",
+      "sha256": "490aae5849a12b6b66849cd827f578aa13b0367f3222fbc0fcf51b3860c3259a",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/real_constraint_test.go",
+      "sha256": "9224f24f8ecea145885023aac107a8d014c35146d0fe329a1ae66c209e99a2b8",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/real_decimal_fastpath_test.go",
+      "sha256": "a2513d3565b66149a4022812a9b767c271be6c2ae85753902fd8d31bd7b82877",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/real_decimal_test.go",
+      "sha256": "766511044c684a8d37d4da2c5283d50f0cd23c4d9d346d96956e67acd47b0d2a",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/real_default.go",
+      "sha256": "c5452d31291d5b4e07e02df9fa641d435ed8e0c44411d0d42f0eee109c0dc24e",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/real_default_test.go",
+      "sha256": "6a73f46940fc79ebff1b7a9f6550ba27bffce9b7f0d4afde3805f2b233a328ed",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/real_limits_test.go",
+      "sha256": "87dbe7761c74cfd6762bfa599c184febf91a2eb2851543ae2b79fd5b57a13771",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/replay_comparator_plan_test.go",
+      "sha256": "d88d98aa78f02b10b4e2ab6ebb2f441d2d5aaedd6ebc882a5de7182e29d6162c",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/replay_comparator_reference_test.go",
+      "sha256": "3662a3c36203c3fc3bd4452a8de2066091f33ebd2eb90cc232e1be7adf5663cd",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/replay_compare.go",
+      "sha256": "87949c79d4e57619c4b87fd655c641967012b7338be95967067c037f4a658d19",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/replay_compare_test.go",
+      "sha256": "575be27588799a30ebf18ad0eb545da5b8ec75a373267ac680f7dd93bf637b19",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/replay_context.go",
+      "sha256": "169f2bc1850536b98f18237cab7f5c72e33194ab52357b2f7dd5e0a4c5715b90",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/replay_context_test.go",
+      "sha256": "d5ebcfeb712ded45aa783903ed987331fb8ce5ac8a5a6a3f45d8dba7c215a9b6",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/replay_marker_integration_test.go",
+      "sha256": "b54c07d5ab8a34f820a779197cfa57d0293c9f355a9a1eecd391f1fca8e3164b",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/replay_verdict_round15_test.go",
+      "sha256": "4b86655b23089049395e713b1b57db56b8ae88b13cd37f2bdb752539a0d2425b",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/resource_limits_test.go",
+      "sha256": "0a4861e6609a0ca4238b580a930a68cde044aaed415320c7f0a9f7f77b2866a8",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/restricted_string.go",
+      "sha256": "35b3966bcc20c4d5bde7229031d4b8e72ff585a3651abac6c596ac6199f3d8b3",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/restricted_string_contents_test.go",
+      "sha256": "10b51bbba3637e7fa819fec1a610b7c2e8e46285459925d146d979802144f723",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/retag_capacity_test.go",
+      "sha256": "a401bbfd5262f8897d819e51716aa27261ef9e490ebaff8a0e85056c25c1139b",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/review_hardening_test.go",
+      "sha256": "cce3199753f3c66a53328f1fb0f81997c0e1124cf95e4b2b1d9cd3d5d8ae8436",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/set_order_test.go",
+      "sha256": "5a895de128ae76784a0890cc678fc03eb3e8d04a4be530a36b10c8b7f93c0127",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/slice_isolation_test.go",
+      "sha256": "c5659d546db663d9d55783737fb8b1fb0a2068dde87638039cbeb99047c99985",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/stage_fast_path_test.go",
+      "sha256": "f2f2c2a6fe1f4d9c0380bade048d19c485296d0bd6b33d61a186d302b37c195e",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/string_capacity_test.go",
+      "sha256": "3bcca0ca3495236409cc214cb0aec13d6db29532d583c6c882244ee97421a9ad",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/string_controls.go",
+      "sha256": "e363453466df61b467ee0180d76d9de755911688ca884c79d68e6006cf4c9847",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/string_fixed_width_test.go",
+      "sha256": "53285cd03575e9114bbaddebc5b047662ebe3b7cf8c5bc493db3df3737a5d70d",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/time_leap_second_test.go",
+      "sha256": "c5cf43df404ae84606d2b165eda9e179f1dca93d969c8c3d50c357759f09b099",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/time_test.go",
+      "sha256": "c0b44201ee464fbe8e8cedf6df515432cad37d3c8bba48eeb181129bbe6c5e1f",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/triage_encode_policy_test.go",
+      "sha256": "243eca5af3fc4e5b0c1678f992db974c4e21f6908092105f3b83f38a3adaa8a5",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/triage_indefinite_error_test.go",
+      "sha256": "7e711ebed98d27b49db2c73bbf192d4ab59ee86d96edd935cbbe62a23e2ef4da",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/triage_named_bit_size_test.go",
+      "sha256": "21e21b25089c6e1d961562d94156c85200d8c7fdf700895d9103f238a4377330",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/triage_options_test.go",
+      "sha256": "5a8c15764649ca33ff21e40819d4ca864e7a231f732e4b91f1a2ca1bd3f9f503",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/triage_padding_test.go",
+      "sha256": "da71a7c4fa7ec8f6b45fa31627e30e734239ed5ff1bfee13fc9bf1f6ede9b175",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/triage_segmented_test.go",
+      "sha256": "32373d65fac30ff5a71a3fa11163e82cc0b1df7119f32fd9fb77b1202195c359",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/triage_structure_test.go",
+      "sha256": "bfd93387bce30bdec14b802ff596e4c2ce7e42bcd2cc51471fc2a53f771066c8",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/universal_form_test.go",
+      "sha256": "3cca33867d2db5e3772e1b778d4012f2977fc179e9b100e0412d189a4da220c4",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/unused_bits.go",
+      "sha256": "3b88976827e2839253967239239c65495f20c196e7b706fdfbf69b05b0e5b470",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/unused_bits_test.go",
+      "sha256": "31f1d0a439af5300db5996b78ea9985660b41aff37e25487c88675b2ff25cd97",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/utf8.go",
+      "sha256": "11322d7574661734b247274e6a70c6c595141b76ab5718b704f8e93995042df1",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/utf8_encode_test.go",
+      "sha256": "5e62e746da7b02f234adae59925b7c8be2ae8f1082e94ab4124dc9b5036aa388",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/utf8_validation_test.go",
+      "sha256": "34a5d29317bcdcca814113335ff73fd55e55115c94fcfb25163ee1184b5cd038",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/work.go",
+      "sha256": "3b1c2aa01d68a41541ba8fca90e8d789a14f8f7a9e4f7b17f5fc3a5b73ec0aee",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/work_encode_test.go",
+      "sha256": "8c2a09a2b913832117a06eaa8379698aded151a477def1d64b39f9026cde5f2d",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber/work_limit_test.go",
+      "sha256": "808c6afdbd6715b970007996ff0e874e7b187fdfcf025728621014beedc9a362",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/ber_choice.go",
+      "sha256": "72e6111161d24e6f897fc4d83d358bd88ee9e8f2c38754a697af9214eeb69acd",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/cost_test.go",
+      "sha256": "c00dd043642a35acf243a6dd6f40ae95204c15e0929a8eeffc7bb18411d8dba9",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/decode_path.go",
+      "sha256": "3eec16d2861d80b1521ea132bee64a67f2042738ec11a85b11fd04d594229664",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/decode_path_test.go",
+      "sha256": "3cb96f216e5bc208fab636470a6c5c591f9b39169f090e7402050ff1d86826a2",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/external.go",
+      "sha256": "b8d75a16ab30c15aacd252dc5bd6e0d5876dd5dd36074c226980c0baeddb3897",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/external_test.go",
+      "sha256": "2d96f91e934c26ea55d6ec6fa7fbdfb06d16d58f551f0229f091df7ce4ed3265",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/integer_value.go",
+      "sha256": "c8830ce67d4f9cffd7cd52c3fea9eb5e65231950737824e65c0955c1f4312243",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/integer_value_test.go",
+      "sha256": "5146ff37abea8e01afed0f53fefc833ea53f909e41a51a106c2ae477d035637b",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/oid.go",
+      "sha256": "f36e125fce15864b06d797b7003f06308b600bca7c0f2f1c0fa8d0e8d9c2eaf5",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/oid_limits_test.go",
+      "sha256": "94068fc3a209ef299ab5d5999437974d05ca123f3a0a5d512dd4cbb4cb39e642",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/oid_test.go",
+      "sha256": "8891008184f956c4c6d399a0490f89b51145bb26088d25ae0801b892762e944b",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/real.go",
+      "sha256": "ad2e2d10c9504413cd0c26541f7c816030f55bded753b28182463bc1c05e3285",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/real_decimal_complexity_test.go",
+      "sha256": "4e3fd105aa17495fefc2c4a08e85eadec942fc3c5eb43268022b9c897c76844c",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/real_test.go",
+      "sha256": "5a34022f8d9d3a9bf8c9a1c95dc4b33d0201938876ea26f05c7f0053d476fedb",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/tag/tag.go",
+      "sha256": "de7081a958112f446c854ddf989236868c4b8fd356cd23254e2e1d7790e7eff0",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/time.go",
+      "sha256": "3482b422118c5b8d6d4d9b6b823d26e2e0efc27d86b188e89b224aaa34ceb0c8",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/time_leap_second_test.go",
+      "sha256": "173e13cdbda788abc79693c13f38ec5475e0c4ff1e9f2f7cb7e169530c1674a0",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/time_test.go",
+      "sha256": "4545832464f57a5719bd095fae8c9e58f536ea5cf090e868ca34320c0bbd7636",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/types.go",
+      "sha256": "87496d22dc08456f4a541762f7fbf2bdd3782f5dad5d606ab9c773e5b9d541f5",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/runtime/types_test.go",
+      "sha256": "7074724e3524516e3d566f36374d8a0858579e909190d3736de27b23de8dbe06",
+      "role": "runtime"
+    },
+    {
+      "path": "esim/sgp22/asn1_wire_vectors_test.go",
+      "sha256": "8dba1f7d71816a083847b213c6de7ca15d3903693b0cacabef6d4940ab43a4ed",
+      "role": "test"
+    },
+    {
+      "path": "esim/sgp22/ber-error-paths.go",
+      "sha256": "d74553feea7a85480f85e029aa63596fea3e128b147cb09c7ae620addb480f4b",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp22/ber-replay.go",
+      "sha256": "7de8aa869dc0a9f730a3e02c4065b89c2ab4433797968783ee54f8df63164caa",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp22/pedefinitions.go",
+      "sha256": "9bf709e3b9ff71e057178d6477410dbe28aec2f7546ae8b386ad32b1a7a9a228",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp22/pkix1explicit88.go",
+      "sha256": "ef4f30ed3d890b0ff86475a195e55f3669d3448c1ecde44e5290dce7d3017596",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp22/pkix1implicit88.go",
+      "sha256": "ce29d948dde8662145b57ffb0cd25c424c1567adff2e9b159d1c1166c7b7d0d8",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp22/rspdefinitions.go",
+      "sha256": "fa3ea41ff35ea09060d3335cb93acd20a0c43be2ec32c37328cadff46dc7e663",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp32/asn1_wire_vectors_test.go",
+      "sha256": "2783aea915a548ecc8481da8874d9ebb5e1a9339398bb95097a821f271b41b77",
+      "role": "test"
+    },
+    {
+      "path": "esim/sgp32/ber-error-paths.go",
+      "sha256": "17a5b3bced5386980e8095d3aaea92549726090df9779dbb571a118621272101",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp32/ber-replay.go",
+      "sha256": "027e6424c3ab5f33127082f01011eb31b6ee8a6ea5e79308e472224d5a744cb7",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp32/pedefinitions.go",
+      "sha256": "2869fc8b84f40a11ae3aedc8cd9bb488607f40d10d356a8b844a178a15f676b4",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp32/pkix1explicit88.go",
+      "sha256": "95dd2788c57694eaa8560b7e575af9068f6e33da2433297b613a24e76b6b9d44",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp32/pkix1implicit88.go",
+      "sha256": "43345b4582e12539c84eedf13445c9da0d5e4db06940267e78fe0f8dfbcbee87",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp32/rspdefinitions.go",
+      "sha256": "1b407d402a465b701a17793b95b828e69f4243636462c2ca6337578408ace02b",
+      "role": "source"
+    },
+    {
+      "path": "esim/sgp32/sgp32definitions.go",
+      "sha256": "770f5efda7ad6eef27c7de747b9b618354d69541307af6ac81dd32d09bb1bec0",
+      "role": "source"
+    }
+  ]
+}

@@ -2674,7 +2674,7 @@
     },
     {
       "path": "x2ap/runtime/aper/decode_error.go",
-      "sha256": "beb64424fd75a8710d4cbdeb3218f4d9624c7a1faf57e59450cb83c3ef84a8c7",
+      "sha256": "77151b34d2703f6ac0b0acb75a268f0cd63ce50beb975757032794bbfab2ab06",
       "role": "runtime"
     },
     {
@@ -2899,7 +2899,7 @@
     },
     {
       "path": "x2ap/runtime/aper/primitives.go",
-      "sha256": "295909aa6a20eb1b48c95ec211e306d5bea0c84c9a3cb344aff5d1849a676b75",
+      "sha256": "a877f18783fecc364e004afb2c6870347b46ffdbeb1690f2520ae76ddc42368b",
       "role": "runtime"
     },
     {

@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/decode_error.go; SHA-256 0cca6ea5d5b0a3de256e1be7f21a43cada40307344fd00d78ce3eb4874b370f4.
+// Runtime source: runtime/aper/decode_error.go; SHA-256 6a6c99644ce74c2b4a893b410665ef8577521625452450a3287ef89fe7525806.
 package aper
 
 import (
@@ -28,8 +28,14 @@ type DecodeError struct {
 	Err      error
 }
 
-// Error formats the source document, clause, field path and underlying error.
+// Error formats the source document, clause, recorded field path and underlying error; with no path and no document, only the underlying error.
 func (e *DecodeError) Error() string {
+	if e.Location.Path == "" {
+		if e.Rule.Document == "" {
+			return fmt.Sprint(e.Err)
+		}
+		return fmt.Sprintf("%s %s: %v", e.Rule.Document, e.Rule.Clause, e.Err)
+	}
 	return fmt.Sprintf("%s %s at %s: %v", e.Rule.Document, e.Rule.Clause, e.Location.Path, e.Err)
 }
 
@@ -72,6 +78,14 @@ func (e *DecodeError) WithDecodePath(path string) error {
 	copyError.Location = e.Location
 	copyError.Location.Path = Path(path)
 	return &copyError
+}
+
+// decodeFailure wraps only a failing return; successful hot scalar decoders
+// need no deferred locator. The deepest rule and original span remain owned
+// by the decoder that first refused the field.
+func (bb *BitBuffer) decodeFailure(start int, clause string, err error) error {
+	bb.locateDecodeFailure(start, clause, &err)
+	return err
 }
 
 // locateDecodeFailure preserves the innermost rule and original-input span.

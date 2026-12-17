@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/gomaja/go-asn1/runtime"
-	"github.com/gomaja/go-asn1/runtime/ber"
-	"github.com/gomaja/go-asn1/runtime/tag"
+	"github.com/gomaja/go-asn1/telecom/esim/runtime"
+	"github.com/gomaja/go-asn1/telecom/esim/runtime/ber"
+	"github.com/gomaja/go-asn1/telecom/esim/runtime/tag"
 )
 
 // Ensure imports are used.
@@ -2009,7 +2009,7 @@ func (v *X520name) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -2164,7 +2164,7 @@ func (v *X520name) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnEr
 		v.PrintableString = &decVal
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -2274,7 +2274,7 @@ func (v *X520CommonName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -2429,7 +2429,7 @@ func (v *X520CommonName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (re
 		v.PrintableString = &decVal
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -2539,7 +2539,7 @@ func (v *X520LocalityName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 		}
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -2694,7 +2694,7 @@ func (v *X520LocalityName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (
 		v.PrintableString = &decVal
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -2804,7 +2804,7 @@ func (v *X520StateOrProvinceName) marshalBER(opts ...ber.EncodeOption) ([]byte, 
 		}
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -2959,7 +2959,7 @@ func (v *X520StateOrProvinceName) UnmarshalBER(data []byte, opts ...ber.DecodeOp
 		v.PrintableString = &decVal
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -3069,7 +3069,7 @@ func (v *X520OrganizationName) marshalBER(opts ...ber.EncodeOption) ([]byte, err
 		}
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -3224,7 +3224,7 @@ func (v *X520OrganizationName) UnmarshalBER(data []byte, opts ...ber.DecodeOptio
 		v.PrintableString = &decVal
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -3334,7 +3334,7 @@ func (v *X520OrganizationalUnitName) marshalBER(opts ...ber.EncodeOption) ([]byt
 		}
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -3489,7 +3489,7 @@ func (v *X520OrganizationalUnitName) UnmarshalBER(data []byte, opts ...ber.Decod
 		v.PrintableString = &decVal
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -3599,7 +3599,7 @@ func (v *X520Title) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -3754,7 +3754,7 @@ func (v *X520Title) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnE
 		v.PrintableString = &decVal
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -3864,7 +3864,7 @@ func (v *X520Pseudonym) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -4019,7 +4019,7 @@ func (v *X520Pseudonym) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (ret
 		v.PrintableString = &decVal
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -4580,7 +4580,7 @@ func (v *DirectoryString) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -4735,7 +4735,7 @@ func (v *DirectoryString) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		v.PrintableString = &decVal
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printableString", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -7579,7 +7579,7 @@ func (v *BuiltInStandardAttributes) marshalBER(opts ...ber.EncodeOption) ([]byte
 	if v.NetworkAddress != nil {
 		for _, character := range []byte(*v.NetworkAddress) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "network-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "network-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -7604,7 +7604,7 @@ func (v *BuiltInStandardAttributes) marshalBER(opts ...ber.EncodeOption) ([]byte
 	if v.TerminalIdentifier != nil {
 		for _, character := range []byte(*v.TerminalIdentifier) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "terminal-identifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "terminal-identifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -7644,7 +7644,7 @@ func (v *BuiltInStandardAttributes) marshalBER(opts ...ber.EncodeOption) ([]byte
 	if v.OrganizationName != nil {
 		for _, character := range []byte(*v.OrganizationName) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "organization-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "organization-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -7669,7 +7669,7 @@ func (v *BuiltInStandardAttributes) marshalBER(opts ...ber.EncodeOption) ([]byte
 	if v.NumericUserIdentifier != nil {
 		for _, character := range []byte(*v.NumericUserIdentifier) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "numeric-user-identifier", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "numeric-user-identifier", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -7764,7 +7764,7 @@ func (v *BuiltInStandardAttributes) MarshalDER() ([]byte, error) {
 	if v.NetworkAddress != nil {
 		for _, character := range []byte(*v.NetworkAddress) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(nil, "network-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "network-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -7789,7 +7789,7 @@ func (v *BuiltInStandardAttributes) MarshalDER() ([]byte, error) {
 	if v.TerminalIdentifier != nil {
 		for _, character := range []byte(*v.TerminalIdentifier) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(nil, "terminal-identifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "terminal-identifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -7828,7 +7828,7 @@ func (v *BuiltInStandardAttributes) MarshalDER() ([]byte, error) {
 	if v.OrganizationName != nil {
 		for _, character := range []byte(*v.OrganizationName) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(nil, "organization-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "organization-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -7853,7 +7853,7 @@ func (v *BuiltInStandardAttributes) MarshalDER() ([]byte, error) {
 	if v.NumericUserIdentifier != nil {
 		for _, character := range []byte(*v.NumericUserIdentifier) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(nil, "numeric-user-identifier", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "numeric-user-identifier", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -8037,7 +8037,7 @@ func (v *BuiltInStandardAttributes) UnmarshalBER(data []byte, opts ...ber.Decode
 				offset += n_networkaddress
 				for _, character := range []byte(*v.NetworkAddress) {
 					if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-						if constraintErr := ber.CheckDecodedValue(opts, "network-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+						if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "network-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 							return constraintErr
 						}
 						break
@@ -8078,7 +8078,7 @@ func (v *BuiltInStandardAttributes) UnmarshalBER(data []byte, opts ...ber.Decode
 				offset += n_terminalidentifier
 				for _, character := range []byte(*v.TerminalIdentifier) {
 					if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-						if constraintErr := ber.CheckDecodedValue(opts, "terminal-identifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+						if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "terminal-identifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 							return constraintErr
 						}
 						break
@@ -8154,7 +8154,7 @@ func (v *BuiltInStandardAttributes) UnmarshalBER(data []byte, opts ...ber.Decode
 				offset += n_organizationname
 				for _, character := range []byte(*v.OrganizationName) {
 					if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-						if constraintErr := ber.CheckDecodedValue(opts, "organization-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+						if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "organization-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 							return constraintErr
 						}
 						break
@@ -8195,7 +8195,7 @@ func (v *BuiltInStandardAttributes) UnmarshalBER(data []byte, opts ...ber.Decode
 				offset += n_numericuseridentifier
 				for _, character := range []byte(*v.NumericUserIdentifier) {
 					if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-						if constraintErr := ber.CheckDecodedValue(opts, "numeric-user-identifier", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+						if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "numeric-user-identifier", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 							return constraintErr
 						}
 						break
@@ -8348,7 +8348,7 @@ func (v *CountryName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.X121DccCode) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "x121-dcc-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "x121-dcc-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -8377,7 +8377,7 @@ func (v *CountryName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.Iso3166Alpha2Code) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "iso-3166-alpha2-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "iso-3166-alpha2-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -8491,7 +8491,7 @@ func (v *CountryName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 		v.X121DccCode = &decVal
 		for _, character := range []byte(*v.X121DccCode) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "x121-dcc-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "x121-dcc-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -8512,7 +8512,7 @@ func (v *CountryName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 		v.Iso3166Alpha2Code = &decVal
 		for _, character := range []byte(*v.Iso3166Alpha2Code) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "iso-3166-alpha2-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "iso-3166-alpha2-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -8569,7 +8569,7 @@ func (v *AdministrationDomainName) marshalBER(opts ...ber.EncodeOption) ([]byte,
 		}
 		for _, character := range []byte(*v.Numeric) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "numeric", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "numeric", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -8598,7 +8598,7 @@ func (v *AdministrationDomainName) marshalBER(opts ...ber.EncodeOption) ([]byte,
 		}
 		for _, character := range []byte(*v.Printable) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printable", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printable", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -8712,7 +8712,7 @@ func (v *AdministrationDomainName) UnmarshalBER(data []byte, opts ...ber.DecodeO
 		v.Numeric = &decVal
 		for _, character := range []byte(*v.Numeric) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "numeric", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "numeric", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -8733,7 +8733,7 @@ func (v *AdministrationDomainName) UnmarshalBER(data []byte, opts ...ber.DecodeO
 		v.Printable = &decVal
 		for _, character := range []byte(*v.Printable) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printable", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printable", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -8790,7 +8790,7 @@ func (v *PrivateDomainName) marshalBER(opts ...ber.EncodeOption) ([]byte, error)
 		}
 		for _, character := range []byte(*v.Numeric) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "numeric", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "numeric", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -8812,7 +8812,7 @@ func (v *PrivateDomainName) marshalBER(opts ...ber.EncodeOption) ([]byte, error)
 		}
 		for _, character := range []byte(*v.Printable) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printable", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printable", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -8906,7 +8906,7 @@ func (v *PrivateDomainName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) 
 		v.Numeric = &decVal
 		for _, character := range []byte(*v.Numeric) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "numeric", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "numeric", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -8927,7 +8927,7 @@ func (v *PrivateDomainName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) 
 		v.Printable = &decVal
 		for _, character := range []byte(*v.Printable) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printable", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printable", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -8975,7 +8975,7 @@ func (v *PersonalName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	var children []byte
 	for _, character := range []byte(v.Surname) {
 		if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-			if constraintErr := ber.CheckEncodedValue(opts, "surname", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "surname", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 				return nil, constraintErr
 			}
 			break
@@ -8999,7 +8999,7 @@ func (v *PersonalName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	if v.GivenName != nil {
 		for _, character := range []byte(*v.GivenName) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "given-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "given-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -9024,7 +9024,7 @@ func (v *PersonalName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	if v.Initials != nil {
 		for _, character := range []byte(*v.Initials) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "initials", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "initials", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -9049,7 +9049,7 @@ func (v *PersonalName) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	if v.GenerationQualifier != nil {
 		for _, character := range []byte(*v.GenerationQualifier) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "generation-qualifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "generation-qualifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -9083,7 +9083,7 @@ func (v *PersonalName) MarshalDER() ([]byte, error) {
 	var children []byte
 	for _, character := range []byte(v.Surname) {
 		if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-			if constraintErr := ber.CheckEncodedValue(nil, "surname", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "surname", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 				return nil, constraintErr
 			}
 			break
@@ -9107,7 +9107,7 @@ func (v *PersonalName) MarshalDER() ([]byte, error) {
 	if v.GivenName != nil {
 		for _, character := range []byte(*v.GivenName) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(nil, "given-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "given-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -9132,7 +9132,7 @@ func (v *PersonalName) MarshalDER() ([]byte, error) {
 	if v.Initials != nil {
 		for _, character := range []byte(*v.Initials) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(nil, "initials", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "initials", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -9157,7 +9157,7 @@ func (v *PersonalName) MarshalDER() ([]byte, error) {
 	if v.GenerationQualifier != nil {
 		for _, character := range []byte(*v.GenerationQualifier) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(nil, "generation-qualifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "generation-qualifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -9280,7 +9280,7 @@ func (v *PersonalName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retu
 			offset += n_surname
 			for _, character := range []byte(v.Surname) {
 				if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-					if constraintErr := ber.CheckDecodedValue(opts, "surname", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "surname", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 						return constraintErr
 					}
 					break
@@ -9318,7 +9318,7 @@ func (v *PersonalName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retu
 			offset += n_givenname
 			for _, character := range []byte(*v.GivenName) {
 				if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-					if constraintErr := ber.CheckDecodedValue(opts, "given-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "given-name", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 						return constraintErr
 					}
 					break
@@ -9355,7 +9355,7 @@ func (v *PersonalName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retu
 			offset += n_initials
 			for _, character := range []byte(*v.Initials) {
 				if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-					if constraintErr := ber.CheckDecodedValue(opts, "initials", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "initials", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 						return constraintErr
 					}
 					break
@@ -9393,7 +9393,7 @@ func (v *PersonalName) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retu
 			offset += n_generationqualifier
 			for _, character := range []byte(*v.GenerationQualifier) {
 				if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-					if constraintErr := ber.CheckDecodedValue(opts, "generation-qualifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "generation-qualifier", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 						return constraintErr
 					}
 					break
@@ -9456,7 +9456,7 @@ func marshalBEROrganizationalUnitNames(collection *OrganizationalUnitNames, opts
 		_ = elemIndex
 		for _, character := range []byte(elem) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, fmt.Sprintf("element[%d]", elemIndex), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, fmt.Sprintf("element[%d]", elemIndex), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -9496,7 +9496,7 @@ func MarshalDEROrganizationalUnitNames(collection *OrganizationalUnitNames) ([]b
 		_ = elemIndex
 		for _, character := range []byte(elem) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(nil, fmt.Sprintf("element[%d]", elemIndex), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, fmt.Sprintf("element[%d]", elemIndex), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -9566,7 +9566,7 @@ func UnmarshalBEROrganizationalUnitNames(data []byte, opts ...ber.DecodeOption) 
 		}
 		for _, character := range []byte(val) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, fmt.Sprintf("element[%d]", len(result)), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, fmt.Sprintf("element[%d]", len(result)), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -9791,7 +9791,7 @@ func (v *BuiltInDomainDefinedAttribute) marshalBER(opts ...ber.EncodeOption) ([]
 	var children []byte
 	for _, character := range []byte(v.Type) {
 		if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-			if constraintErr := ber.CheckEncodedValue(opts, "type", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "type", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 				return nil, constraintErr
 			}
 			break
@@ -9809,7 +9809,7 @@ func (v *BuiltInDomainDefinedAttribute) marshalBER(opts ...ber.EncodeOption) ([]
 	children = append(children, enc_type...)
 	for _, character := range []byte(v.Value) {
 		if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-			if constraintErr := ber.CheckEncodedValue(opts, "value", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "value", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 				return nil, constraintErr
 			}
 			break
@@ -9837,7 +9837,7 @@ func (v *BuiltInDomainDefinedAttribute) MarshalDER() ([]byte, error) {
 	var children []byte
 	for _, character := range []byte(v.Type) {
 		if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-			if constraintErr := ber.CheckEncodedValue(nil, "type", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "type", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 				return nil, constraintErr
 			}
 			break
@@ -9855,7 +9855,7 @@ func (v *BuiltInDomainDefinedAttribute) MarshalDER() ([]byte, error) {
 	children = append(children, enc_type...)
 	for _, character := range []byte(v.Value) {
 		if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-			if constraintErr := ber.CheckEncodedValue(nil, "value", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "value", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 				return nil, constraintErr
 			}
 			break
@@ -9936,7 +9936,7 @@ func (v *BuiltInDomainDefinedAttribute) UnmarshalBER(data []byte, opts ...ber.De
 		offset += n
 		for _, character := range []byte(v.Type) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "type", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "type", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -9967,7 +9967,7 @@ func (v *BuiltInDomainDefinedAttribute) UnmarshalBER(data []byte, opts ...ber.De
 		offset += n
 		for _, character := range []byte(v.Value) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "value", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "value", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -10938,7 +10938,7 @@ func (v *PhysicalDeliveryCountryName) marshalBER(opts ...ber.EncodeOption) ([]by
 		}
 		for _, character := range []byte(*v.X121DccCode) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "x121-dcc-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "x121-dcc-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -10960,7 +10960,7 @@ func (v *PhysicalDeliveryCountryName) marshalBER(opts ...ber.EncodeOption) ([]by
 		}
 		for _, character := range []byte(*v.Iso3166Alpha2Code) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "iso-3166-alpha2-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "iso-3166-alpha2-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -11054,7 +11054,7 @@ func (v *PhysicalDeliveryCountryName) UnmarshalBER(data []byte, opts ...ber.Deco
 		v.X121DccCode = &decVal
 		for _, character := range []byte(*v.X121DccCode) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "x121-dcc-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "x121-dcc-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -11075,7 +11075,7 @@ func (v *PhysicalDeliveryCountryName) UnmarshalBER(data []byte, opts ...ber.Deco
 		v.Iso3166Alpha2Code = &decVal
 		for _, character := range []byte(*v.Iso3166Alpha2Code) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "iso-3166-alpha2-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "iso-3166-alpha2-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -11132,7 +11132,7 @@ func (v *PostalCode) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.NumericCode) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "numeric-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "numeric-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -11154,7 +11154,7 @@ func (v *PostalCode) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		for _, character := range []byte(*v.PrintableCode) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printable-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printable-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -11248,7 +11248,7 @@ func (v *PostalCode) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (return
 		v.NumericCode = &decVal
 		for _, character := range []byte(*v.NumericCode) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "numeric-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "numeric-code", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -11269,7 +11269,7 @@ func (v *PostalCode) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (return
 		v.PrintableCode = &decVal
 		for _, character := range []byte(*v.PrintableCode) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "printable-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printable-code", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -11547,7 +11547,7 @@ func (v *PDSParameter) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	if v.PrintableString != nil {
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "printable-string", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printable-string", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -11589,7 +11589,7 @@ func (v *PDSParameter) MarshalDER() ([]byte, error) {
 	if v.PrintableString != nil {
 		for _, character := range []byte(*v.PrintableString) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(nil, "printable-string", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printable-string", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -11704,7 +11704,7 @@ func (v *PDSParameter) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retu
 			offset += n
 			for _, character := range []byte(*v.PrintableString) {
 				if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-					if constraintErr := ber.CheckDecodedValue(opts, "printable-string", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "printable-string", "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 						return constraintErr
 					}
 					break
@@ -13200,7 +13200,7 @@ func marshalBERUnformattedPostalAddressPrintableAddress(collection *UnformattedP
 		_ = elemIndex
 		for _, character := range []byte(elem) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(opts, fmt.Sprintf("element[%d]", elemIndex), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, fmt.Sprintf("element[%d]", elemIndex), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -13240,7 +13240,7 @@ func MarshalDERUnformattedPostalAddressPrintableAddress(collection *UnformattedP
 		_ = elemIndex
 		for _, character := range []byte(elem) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckEncodedValue(nil, fmt.Sprintf("element[%d]", elemIndex), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, fmt.Sprintf("element[%d]", elemIndex), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -13310,7 +13310,7 @@ func UnmarshalBERUnformattedPostalAddressPrintableAddress(data []byte, opts ...b
 		}
 		for _, character := range []byte(val) {
 			if !((character >= ' ' && character <= ' ') || (character >= '\'' && character <= ')') || (character >= '+' && character <= ':') || (character >= '=' && character <= '=') || (character >= '?' && character <= '?') || (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
-				if constraintErr := ber.CheckDecodedValue(opts, fmt.Sprintf("element[%d]", len(result)), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, fmt.Sprintf("element[%d]", len(result)), "PrintableString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -13377,7 +13377,7 @@ func (v *ExtendedNetworkAddressE1634Address) marshalBER(opts ...ber.EncodeOption
 	var children []byte
 	for _, character := range []byte(v.Number) {
 		if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-			if constraintErr := ber.CheckEncodedValue(opts, "number", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "number", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 				return nil, constraintErr
 			}
 			break
@@ -13401,7 +13401,7 @@ func (v *ExtendedNetworkAddressE1634Address) marshalBER(opts ...ber.EncodeOption
 	if v.SubAddress != nil {
 		for _, character := range []byte(*v.SubAddress) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(opts, "sub-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "sub-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -13435,7 +13435,7 @@ func (v *ExtendedNetworkAddressE1634Address) MarshalDER() ([]byte, error) {
 	var children []byte
 	for _, character := range []byte(v.Number) {
 		if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-			if constraintErr := ber.CheckEncodedValue(nil, "number", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "number", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 				return nil, constraintErr
 			}
 			break
@@ -13459,7 +13459,7 @@ func (v *ExtendedNetworkAddressE1634Address) MarshalDER() ([]byte, error) {
 	if v.SubAddress != nil {
 		for _, character := range []byte(*v.SubAddress) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckEncodedValue(nil, "sub-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckEncodedRule(nil, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "sub-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return nil, constraintErr
 				}
 				break
@@ -13558,7 +13558,7 @@ func (v *ExtendedNetworkAddressE1634Address) UnmarshalBER(data []byte, opts ...b
 		offset += n_number
 		for _, character := range []byte(v.Number) {
 			if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-				if constraintErr := ber.CheckDecodedValue(opts, "number", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+				if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "number", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 					return constraintErr
 				}
 				break
@@ -13596,7 +13596,7 @@ func (v *ExtendedNetworkAddressE1634Address) UnmarshalBER(data []byte, opts ...b
 				offset += n_subaddress
 				for _, character := range []byte(*v.SubAddress) {
 					if !((character >= ' ' && character <= ' ') || (character >= '0' && character <= '9')) {
-						if constraintErr := ber.CheckDecodedValue(opts, "sub-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
+						if constraintErr := ber.CheckDecodedRule(opts, ber.RuleRef{Document: "ITU-T X.680", Edition: "02/2021", Clause: "41"}, "sub-address", "NumericString character repertoire (X.680 (02/2021) §41)", fmt.Sprintf("0x%02X", character)); constraintErr != nil {
 							return constraintErr
 						}
 						break
