@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/replay_context.go; SHA-256 61979eace018f59b9743e6aed5c0f910ca8f00db060efb77189ba9dacf5b7cf2.
+// Runtime source: runtime/ber/replay_context.go; SHA-256 6729d0a6386107757613430fcfac37a6c5085187e24b3748e90b73d89b2b5b07.
 package ber
 
 import (
@@ -245,12 +245,13 @@ type replayRecord struct {
 }
 
 type replayCollector struct {
-	stack []*replayRecord
-	root  *replayRecord
-	nodes map[*ReplayNode]*replayRecord
-	order []*replayRecord
-	sink  ViolationLog
-	err   error
+	comparison bool // Current placements must never overwrite the shared baseline.
+	stack      []*replayRecord
+	root       *replayRecord
+	nodes      map[*ReplayNode]*replayRecord
+	order      []*replayRecord
+	sink       ViolationLog
+	err        error
 }
 
 func newReplayCollector(wireLength int) *replayCollector {
@@ -282,7 +283,7 @@ func (c *replayCollector) leave(node *ReplayNode, encoded []byte) {
 	record := c.stack[len(c.stack)-1]
 	c.stack = c.stack[:len(c.stack)-1]
 	record.pending = encoded
-	if node.state != nil && node.state.profileIndex != nil && node.state.decodeTolerant {
+	if !c.comparison && node.state != nil && node.state.profileIndex != nil && node.state.decodeTolerant {
 		index := node.state.profileIndex
 		if index.baselines == nil {
 			index.baselines = make(map[*ReplayNode][]byte)
@@ -554,7 +555,7 @@ func PrepareBERReplay(node *ReplayNode, options []EncodeOption, canonical func(E
 		case replayModeOption:
 			if value.state == node.state {
 				hasMode = true
-				if value.collector != nil && !value.comparison {
+				if value.collector != nil {
 					value.collector.enter(node)
 				}
 				if value.fast != nil {
@@ -713,7 +714,12 @@ func PrepareBERReplay(node *ReplayNode, options []EncodeOption, canonical func(E
 	}
 	unchanged := make(map[*ReplayNode]bool, len(state.baselineNodes))
 	var sink ViolationLog
-	_, err := canonical(replayModeOption{state: state, comparison: true, strict: strict, unchanged: unchanged, sink: &sink})
+	var placements *replayCollector
+	if !strict && state.decodeTolerant && (state.root == nil || !state.root.canReplayProfile()) {
+		placements = newReplayCollector(len(node.original))
+		placements.comparison = true
+	}
+	encoded, err := canonical(replayModeOption{state: state, comparison: true, strict: strict, unchanged: unchanged, sink: &sink, collector: placements})
 	if err != nil {
 		if strict {
 			_, diagnosticErr := canonical(replayModeOption{state: state, comparison: true, strict: true, diagnostic: true, unchanged: make(map[*ReplayNode]bool)})
@@ -729,13 +735,20 @@ func PrepareBERReplay(node *ReplayNode, options []EncodeOption, canonical func(E
 	if strict && state.decodeTolerant && !unchanged[node] {
 		rootDirty = true
 	}
-	// Removing a generated child (for example DialoguePortion) can move a
-	// tolerated sibling to a different position. Its received profile finding
-	// no longer describes that position. Rebuild such spans under Q.773
-	// §4.1.1, retaining the original bytes of profile-clean siblings.
-	if !strict && state.decodeTolerant && !unchanged[node] && len(unchanged) < len(state.baselineNodes) {
+	// An insertion can shift a tolerated child without removing a baseline
+	// node. Reuse its received form only at the same identifier offset in
+	// the two canonical streams, relative to this encode's root. Clean
+	// siblings may move freely. Q.773 (06/1997) §4.1.1.
+	if placements != nil && !unchanged[node] {
+		root := state.baselineNodes[node]
+		known := placements.finish(encoded) == nil && root != nil && root.start >= 0
 		for child := range unchanged {
-			if !child.canReplayProfile() {
+			if child.canReplayProfile() {
+				continue
+			}
+			before, after := state.baselineNodes[child], placements.nodes[child]
+			if !known || before == nil || after == nil || after.start < 0 || before.start-root.start != after.start ||
+				!bytes.HasPrefix(encoded[after.start:], state.baselineBytes[before.start:before.end]) {
 				delete(unchanged, child)
 			}
 		}
@@ -861,19 +874,21 @@ func PreserveEncodedBERNode(encoded []byte, node *ReplayNode, options []EncodeOp
 		if mode.fast != nil {
 			return mode.fast.leave(node, encoded, allowReceived)
 		}
-		if mode.comparison {
-			if mode.unchanged != nil {
-				matches := replayNodeMatchesBaseline(node, encoded, mode.state)
-				// For tolerant comparison distinguish a changed child from
-				// a removed child, which never visits this encoder.
-				if matches || !mode.strict && mode.state.decodeTolerant && mode.state.baselineNodes[node] != nil {
-					mode.unchanged[node] = matches
-				}
+		if mode.comparison && mode.unchanged != nil {
+			matches := replayNodeMatchesBaseline(node, encoded, mode.state)
+			if same, seen := mode.unchanged[node]; !mode.strict && seen {
+				// A copied value shares its source's node. Reuse the received
+				// octets only when every occurrence still matches them.
+				matches = matches && same
 			}
-			return encoded
+			if matches || !mode.strict {
+				mode.unchanged[node] = matches
+			}
 		}
 		if mode.collector != nil {
 			mode.collector.leave(node, encoded)
+		}
+		if mode.comparison || mode.collector != nil {
 			return encoded
 		}
 		if mode.typed != nil {

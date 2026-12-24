@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/validation.go; SHA-256 e656bf5abdb17ae62bd5ef81aaea4e56508305dad6b0e0851620fcdc6c4945be.
+// Runtime source: runtime/ber/validation.go; SHA-256 4ed8e741e5ba7e5386eb5751b95356ca9c828b3e3ae4dd709708f68cb7df0334.
 package ber
 
 import (
@@ -419,13 +419,14 @@ func (origin *decodeOrigin) ancestry(target int) ([]int, error) {
 	}
 	search := origin.search
 	search.target, search.indexes, search.visits = target, nil, &origin.ancestryVisits
-	collect := decodeOptionFunc(func(c *decodeConfig) error {
-		c.limits = origin.limits
-		c.positionSearch = search
-		c.collectPositionsOnly = true
-		return nil
+	config, err := validateDecodeConfig(decodeConfig{
+		limits: origin.limits, diagnostics: DefaultDiagnosticLimits(),
+		positionSearch: search, collectPositionsOnly: true,
 	})
-	if err := ValidateBERElement(origin.root, collect); err != nil {
+	if err != nil {
+		return nil, err
+	}
+	if err := validateBERElement(origin.root, nil, config); err != nil {
 		return nil, err
 	}
 	if origin.located == nil {
@@ -556,6 +557,7 @@ func locateUTF8Reports(config decodeConfig, location *decodeLocation, raw []byte
 	if prefix != "" {
 		depth = strings.Count(prefix, ".") + 1
 	}
+	baseDepth := -1
 	for _, offset := range log.locationOffsets[sort.SearchInts(log.locationOffsets, start):] {
 		if offset >= start+length {
 			break
@@ -565,14 +567,14 @@ func locateUTF8Reports(config decodeConfig, location *decodeLocation, raw []byte
 			if !record.preflight || depth < record.schemaDepth || len(root) == 0 || record.origin != weak.Make(&root[0]) {
 				continue
 			}
-			base, err := location.decodeOrigin().ancestry(start)
-			if err != nil {
-				continue
+			if baseDepth < 0 {
+				base, err := location.decodeOrigin().ancestry(start)
+				if err != nil {
+					return
+				}
+				baseDepth = len(base)
 			}
-			path := prefix
-			for _, child := range record.ChildIndexes[min(len(base), len(record.ChildIndexes)):] {
-				path = joinUTF8Path(path, fmt.Sprintf("child[%d]", child))
-			}
+			path := stringChildPath(prefix, record.ChildIndexes[min(baseDepth, len(record.ChildIndexes)):])
 			record.Path, record.Source, record.schemaDepth = path, source, depth
 		}
 	}

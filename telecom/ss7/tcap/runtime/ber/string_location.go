@@ -1,10 +1,12 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/string_location.go; SHA-256 52cd75a2308b824d8823771fea03c535f8361fc5d78720bb8b8757224e2da488.
+// Runtime source: runtime/ber/string_location.go; SHA-256 84a25f68498dcaa2f3551f4d32504685f9d9278359d2ef3b51d5bf0950d3ae04.
 package ber
 
 import (
-	"fmt"
+	"math"
+	"strconv"
+	"strings"
 )
 
 // A structural scan knows the physical identifier before a generated decoder
@@ -14,13 +16,7 @@ func scannedUTF8Location(data []byte, offset int, stack []berScanFrame, index in
 	if !config.tolerant {
 		return v, nil
 	}
-	var relative []int
-	if len(stack) > 1 {
-		for _, ancestor := range stack[2:] {
-			relative = append(relative, ancestor.index)
-		}
-		relative = append(relative, index)
-	}
+	relative := scanChildIndexes(stack, index)
 	v.ChildIndexes = relative
 	if config.location != nil {
 		// Root slices and reconstructed IMPLICIT child buffers map through
@@ -44,18 +40,39 @@ func scannedUTF8Location(data []byte, offset int, stack []berScanFrame, index in
 		v.ChildIndexes = relative
 	}
 	v.Offset = new(offset)
-	for _, child := range relative {
-		v.Path = joinUTF8Path(v.Path, fmt.Sprintf("child[%d]", child))
-	}
+	v.Path = stringChildPath(v.Path, relative)
 	return v, nil
 }
 
-func joinUTF8Path(prefix, leaf string) string {
-	if prefix == "" {
-		return leaf
+func scanChildIndexes(stack []berScanFrame, index int) []int {
+	if len(stack) <= 1 {
+		return nil
 	}
-	if leaf == "" {
+	indexes := make([]int, 0, len(stack)-1)
+	for _, ancestor := range stack[2:] {
+		indexes = append(indexes, ancestor.index)
+	}
+	return append(indexes, index)
+}
+
+// Format one path per finding without copying each intermediate prefix.
+func stringChildPath(prefix string, indexes []int) string {
+	if len(indexes) == 0 {
 		return prefix
 	}
-	return prefix + "." + leaf
+	var path strings.Builder
+	const step = len(".child[0]")
+	if len(indexes) <= (math.MaxInt-len(prefix))/step {
+		path.Grow(len(prefix) + step*len(indexes))
+	}
+	path.WriteString(prefix)
+	for _, index := range indexes {
+		if path.Len() != 0 {
+			path.WriteByte('.')
+		}
+		path.WriteString("child[")
+		path.WriteString(strconv.Itoa(index))
+		path.WriteByte(']')
+	}
+	return path.String()
 }

@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/generated_encode_options.go; SHA-256 78298ef9f06827d7a8c15f627ce66362c6a33d6b2874bdabdfb9ee8f2069c8bf.
+// Runtime source: runtime/ber/generated_encode_options.go; SHA-256 272d059fd6336b8687e5a007e8c10227eb7b8c1ac7c40fbc78df6547730c2f7f.
 package ber
 
 import (
@@ -159,4 +159,19 @@ func BERGeneratedReplayEnabled(options []EncodeOption) bool {
 		}
 	}
 	return true
+}
+
+// BERReplayRebuilds reports that a tolerant encode already decided against the
+// received octets of an equal value, because its tolerated form has moved.
+// Q.773 (06/1997) §4.1.1.
+func BERReplayRebuilds(node *ReplayNode, options []EncodeOption) bool {
+	if node == nil || node.canReplayProfile() {
+		return false
+	}
+	for _, option := range options {
+		if mode, ok := option.(replayModeOption); ok && mode.state == node.state && mode.unchanged != nil {
+			return !mode.unchanged[node]
+		}
+	}
+	return false
 }

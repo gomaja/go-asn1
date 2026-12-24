@@ -2,13 +2,13 @@
   "format": 2,
   "development": false,
   "compiler": {
-    "commit": "545ca3441689661b3183c44c3779f3f3ab3a55b3",
+    "commit": "32687cbb3dd5ff579d841f134ce2f640532d3a8f",
     "dirty": false,
-    "binary_sha256": "dce82e252adb705469457a5f36a34ac5d49936757611c9909f9d4f81d1302daa"
+    "binary_sha256": "9bb9cba4f6bf4d25dde9b97c0dd9c8d714037ecbf348baf5d1ffc6a8ef53c246"
   },
   "checkout": {
-    "commit": "545ca3441689661b3183c44c3779f3f3ab3a55b3",
-    "tree": "30a5e163306431605a2f7d3bc61b26ae7931d36a",
+    "commit": "32687cbb3dd5ff579d841f134ce2f640532d3a8f",
+    "tree": "fc86fee3a813fba80ce0c97a6295c2540d2ecf06",
     "dirty": false,
     "manifest_sha256": "d66440ad4fe8dbcbd9d907c36f894f6c1234c2c79700a5080e41612ea3d2779f"
   },
@@ -521,8 +521,8 @@
     {
       "path": "ber/external.go",
       "mode": "0644",
-      "size": 14437,
-      "sha256": "ee11563633701af1ffb0bd9aae75bb8f169220517b5da8d086b460ec761156c7"
+      "size": 14349,
+      "sha256": "02b2817f1aeb05eba3aec7cd7d7fbd6d8a8f68a837be41962c531ea3f5e557d5"
     },
     {
       "path": "ber/external_context_guard_test.go",
@@ -647,8 +647,14 @@
     {
       "path": "ber/generated_string_contents.go",
       "mode": "0644",
-      "size": 10330,
-      "sha256": "95ff9de3d1535054ce6f6ab6e5372052b1659311c59a5edd150adc24ba416488"
+      "size": 10514,
+      "sha256": "d67d45d452129d77e890f9fda0373f951ccfd0cae142d4837814c083b5a91406"
+    },
+    {
+      "path": "ber/generated_string_cost_test.go",
+      "mode": "0644",
+      "size": 5150,
+      "sha256": "fa887fa444e5653c0c3410fbb20c8908bdace4d68621ce6b15563c70db681d7e"
     },
     {
       "path": "ber/generated_string_failure_test.go",
@@ -977,8 +983,8 @@
     {
       "path": "ber/replay_context.go",
       "mode": "0644",
-      "size": 53954,
-      "sha256": "e2355570b2ef60053000131c755c8c5179b8576c92e181425efdf7d22ec84bd7"
+      "size": 55439,
+      "sha256": "f3fb9588461764ad958dc16537635e663454175d8882d08b4aea3f84cfc5c1c5"
     },
     {
       "path": "ber/replay_context_test.go",
@@ -1055,8 +1061,8 @@
     {
       "path": "ber/restricted_scan.go",
       "mode": "0644",
-      "size": 3373,
-      "sha256": "9c0bd016b02dc36f57625bfd16b7fb9efdadb702134b9b4db05283e1069f3e2f"
+      "size": 3403,
+      "sha256": "cfaf345ee0f774afdce99febabac4ca05b862bb8605eb2cdba8e5790958fdd6b"
     },
     {
       "path": "ber/restricted_string.go",
@@ -1067,8 +1073,8 @@
     {
       "path": "ber/restricted_string_contents_test.go",
       "mode": "0644",
-      "size": 15249,
-      "sha256": "86412ec3e5144896c46fd0e718a4247747fbccdd6a646e4548357784f5f7f1dd"
+      "size": 16291,
+      "sha256": "9519bd2940c759414ed0433260a8cfd7056895c8585c62330627347fcc060e13"
     },
     {
       "path": "ber/restricted_tolerance.go",
@@ -1193,8 +1199,8 @@
     {
       "path": "ber/string_reporting.go",
       "mode": "0644",
-      "size": 4052,
-      "sha256": "979f289e1d1379889e502d523e2fc74c88fcf1c110891aa34f724246864c0874"
+      "size": 4116,
+      "sha256": "7a1dc949e0162785d282eff8cd050552d23244652d1edc646364d20727a99c53"
     },
     {
       "path": "ber/string_reporting_test.go",
@@ -1331,8 +1337,8 @@
     {
       "path": "ber/utf8_location_test.go",
       "mode": "0644",
-      "size": 9322,
-      "sha256": "ea00b5a6263a7e96dee8dbeaafd1091a32c54ef4021ddac7e56c4e5f109bf26a"
+      "size": 10131,
+      "sha256": "afab96d47df93dee1174fadfa08cdde469b419c3139d6a37c2bc259d4862e80f"
     },
     {
       "path": "ber/utf8_reconciliation_test.go",
@@ -1349,14 +1355,14 @@
     {
       "path": "ber/validation.go",
       "mode": "0644",
-      "size": 18619,
-      "sha256": "e656bf5abdb17ae62bd5ef81aaea4e56508305dad6b0e0851620fcdc6c4945be"
+      "size": 18667,
+      "sha256": "4ed8e741e5ba7e5386eb5751b95356ca9c828b3e3ae4dd709708f68cb7df0334"
     },
     {
       "path": "ber/work.go",
       "mode": "0644",
-      "size": 28263,
-      "sha256": "bdb81460033c8620f99a59088a1773e388f3d900551085451d5ac6e3a5bb0da6"
+      "size": 29202,
+      "sha256": "15b757091f8884a8aab1620d992375b04d3cefa411e6c41446fe08819644b4ba"
     },
     {
       "path": "ber/work_encode_test.go",

@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/restricted_string_contents_test.go; SHA-256 86412ec3e5144896c46fd0e718a4247747fbccdd6a646e4548357784f5f7f1dd.
+// Runtime source: runtime/ber/restricted_string_contents_test.go; SHA-256 9519bd2940c759414ed0433260a8cfd7056895c8585c62330627347fcc060e13.
 package ber
 
 import (
@@ -417,5 +417,31 @@ func TestRestrictedContentsKeepLaterStructuralErrors(t *testing.T) {
 		if err := ValidateBERElement(wire); !errors.Is(err, ErrTruncated) {
 			t.Fatalf("bad=%x: %v", bad, err)
 		}
+	}
+}
+
+// X.690 (02/2021) §§8.1.5, 8.23.5. Tolerated siblings share a long path
+// prefix. Building each prefix one component at a time must stay linear.
+func TestNestedVisibleStringReports(t *testing.T) {
+	wire := bytes.Repeat([]byte{0x30, 0x80}, 48)
+	wire = append(wire, bytes.Repeat([]byte{0x1a, 1, 0xff}, 64)...)
+	wire = append(wire, make([]byte, 96)...)
+	var rows []Violation
+	allocated, _ := allocationCost(t, 3, func() {
+		var reports ViolationLog
+		if err := ValidateBERElement(wire, WithTolerance(&reports), WithDiagnosticLimits(DiagnosticLimits{MaxRecords: 64})); err != nil {
+			t.Fatal(err)
+		}
+		rows = reports.Snapshot()
+	})
+	want := strings.Repeat("child[0].", 47) + "child[63]"
+	if len(rows) != 64 {
+		t.Fatalf("got %d reports", len(rows))
+	}
+	if rows[63].Path != want || rows[63].Offset == nil || *rows[63].Offset != 285 || rows[63].ObservedValue != "ff" {
+		t.Fatalf("last of %d reports: %v", len(rows), rows[len(rows)-1:])
+	}
+	if allocated > 512<<10 {
+		t.Errorf("allocated %d bytes for %d reports", allocated, len(rows))
 	}
 }

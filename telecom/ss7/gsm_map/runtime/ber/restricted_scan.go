@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/restricted_scan.go; SHA-256 9c0bd016b02dc36f57625bfd16b7fb9efdadb702134b9b4db05283e1069f3e2f.
+// Runtime source: runtime/ber/restricted_scan.go; SHA-256 cfaf345ee0f774afdce99febabac4ca05b862bb8605eb2cdba8e5790958fdd6b.
 package ber
 
 // Keep the X.690 (02/2021) §§8.23–8.25 accumulator and diagnostic dispatch
@@ -50,7 +50,7 @@ func (s *restrictedScanState) consumePrimitive(data []byte, offset, start, end i
 		if s.depth != 0 {
 			s.value.controls = controls
 		}
-		if (report || config.generatedContents) && !valid {
+		if (report || config.generatedContents) && !valid && config.needsStringReport() {
 			rootOffset, rootIndex, rootStack := offset, index, stack
 			if s.depth != 0 {
 				root := stack[s.depth-1]

@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/utf8_location_test.go; SHA-256 ea00b5a6263a7e96dee8dbeaafd1091a32c54ef4021ddac7e56c4e5f109bf26a.
+// Runtime source: runtime/ber/utf8_location_test.go; SHA-256 afab96d47df93dee1174fadfa08cdde469b419c3139d6a37c2bc259d4862e80f.
 package ber
 
 import (
@@ -235,5 +235,29 @@ func TestUTF8DistinctInputOrigins(t *testing.T) {
 	finish(true)
 	if len(reports.Snapshot()) != 2 {
 		t.Fatalf("different inputs collapsed: %+v", reports.Snapshot())
+	}
+}
+
+func TestUTF8ReportLocationSharesAncestry(t *testing.T) {
+	wire := []byte{0x30, 6, 12, 4, 255, 255, 255, 255}
+	log := new(ViolationLog)
+	opts, finish := StageDecodeReports([]DecodeOption{WithTolerance(log)})
+	opts = LocateDecodedElement(wire, "Module.Message", opts)
+	if err := ValidateBERElement(wire, opts...); err != nil {
+		t.Fatal(err)
+	}
+	config, err := decodeOptions(opts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	allocs := testing.AllocsPerRun(20, func() {
+		locateUTF8Reports(config, config.location, wire[2:], "text", 6, opts)
+	})
+	finish(true)
+	if records := log.Snapshot(); len(records) != 4 || records[3].Path != "text" || records[3].Source != "Module.Message.text" {
+		t.Fatalf("reports: %+v", records)
+	}
+	if allocs > 2 {
+		t.Fatalf("one field with four reports allocated %.0f times", allocs)
 	}
 }
