@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/restricted_string.go; SHA-256 539e33522b572cccfb1454695532641bef3c6091a8052f976f9ddac86333dadd.
+// Runtime source: runtime/ber/restricted_string.go; SHA-256 64f46ca43864bfeed26cac38a5b91d12fed5bc1f8f5a5eb79a84ffa33c7d240e.
 package ber
 
 import (
@@ -57,7 +57,10 @@ func isAlphabetString(number int) bool {
 }
 
 func isCheckedRestrictedString(number int) bool {
-	// X.680 (02/2021) Table 8 and §§46.3–47.3 put these tags in 18–30.
+	if number == tag.TagObjectDesc || number == tag.TagGraphicString {
+		return true
+	}
+	// X.680 (02/2021) Table 8 and §§46.3–47.3 put the remaining tags in 18–30.
 	// Ordinary universal primitives leave before alphabet dispatch.
 	if number < tag.TagNumericString || number > tag.TagBMPString {
 		return false
@@ -75,12 +78,17 @@ type restrictedStringState struct {
 	pending        byte
 	invalid        bool
 	controlInvalid bool
+	graphic        graphicStringState
 	clock          restrictedTimeSyntax
 	controls       stringControlState
 }
 
 func (s *restrictedStringState) consume(contents []byte) {
 	switch s.number {
+	case tag.TagGraphicString, tag.TagObjectDesc:
+		if !s.invalid && !scanGraphicString(&s.graphic, contents, nil) {
+			s.invalid = true
+		}
 	case tag.TagBMPString, tag.TagUniversalString:
 		// X.690 (02/2021) §§8.23.7–8.23.8 require four-octet canonical
 		// UniversalString and two-octet BMP forms, containing scalar values.
@@ -117,6 +125,12 @@ func (s *restrictedStringState) consume(contents []byte) {
 }
 
 func (s *restrictedStringState) finish() error {
+	if s.number == tag.TagGraphicString || s.number == tag.TagObjectDesc {
+		if s.invalid || !s.graphic.complete() {
+			return invalidGraphicString()
+		}
+		return nil
+	}
 	if s.invalid || s.pending != 0 {
 		switch s.number {
 		case tag.TagBMPString:

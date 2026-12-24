@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/diagnostic_limits_test.go; SHA-256 a1161e547714d0e5fed1dec1896ff662b6ed8ffc6c260a2a6dd683090f326fd2.
+// Runtime source: runtime/ber/diagnostic_limits_test.go; SHA-256 6f912c2ca958f9d230c1354088861b31361d19704d5a423e9f54719dd8ec73d9.
 package ber
 
 import (
@@ -187,6 +187,44 @@ func TestBERDiagnosticLimitDefaultsAndValidation(t *testing.T) {
 		}
 		if config.diagnostics != want {
 			t.Fatalf("zero default override: %+v want %+v", config.diagnostics, want)
+		}
+	}
+}
+
+func TestDeferredAlphabetRecordLimit(t *testing.T) {
+	for _, element := range [][]byte{{18, 1, 'A'}, {0x32, 3, 4, 1, 'A'}} {
+		for _, tc := range []struct {
+			count, limit, retained int
+			want                   error
+		}{
+			{1024, 0, 1024, nil},
+			{1025, 0, 1024, ErrResourceLimit},
+			{2, 2, 2, nil},
+			{3, 2, 2, ErrResourceLimit},
+		} {
+			wire := mustEncode(t)(EncodeSequence(bytes.Repeat(element, tc.count)))
+			for _, tolerant := range []bool{false, true} {
+				var log ViolationLog
+				options := []DecodeOption{WithDiagnosticLimits(DiagnosticLimits{MaxRecords: tc.limit})}
+				if tolerant {
+					options = append(options, WithTolerance(&log))
+				}
+				options = TrackBERForm(options)
+				err := validateBERElement(wire, options, true)
+				if !errors.Is(err, tc.want) {
+					t.Errorf("element %x, %d strings, limit %d, tolerant=%t: got %v, want %v", element, tc.count, tc.limit, tolerant, err, tc.want)
+				}
+				config, optionErr := decodeOptions(options)
+				if optionErr != nil {
+					t.Fatal(optionErr)
+				}
+				if got := len(config.form.diag.deferredOrder); got != tc.retained {
+					t.Errorf("retained %d records for %d strings, limit %d, tolerant=%t, want %d", got, tc.count, tc.limit, tolerant, tc.retained)
+				}
+				if got := len(log.Snapshot()); got != 0 {
+					t.Errorf("deferred scan published %d reports", got)
+				}
+			}
 		}
 	}
 }

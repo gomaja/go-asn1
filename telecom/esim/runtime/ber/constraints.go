@@ -1,12 +1,13 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/constraints.go; SHA-256 b93708c156fd9621358873a1d16ebc34e3c487f465bdbabc49ffb038617d0dc9.
+// Runtime source: runtime/ber/constraints.go; SHA-256 ecdf458b6e94f7e16b7e7878fb81375fd694acc26d5646c002a73692a039d9ff.
 package ber
 
 import (
 	"bytes"
 	"crypto/sha256"
 	"fmt"
+	"math/big"
 	"strings"
 	"sync"
 	"unsafe"
@@ -926,6 +927,18 @@ func ValidateEncodeOptions(options ...EncodeOption) error {
 func CheckDecodedLength(options []DecodeOption, path, constraint string, observed int) error {
 	length := observed
 	return checkDecodedConstraint(options, Violation{Path: path, Constraint: constraint, ObservedLength: &length})
+}
+
+// ObserveInteger bounds diagnostic formatting work for arbitrary-width IDs.
+// Small values retain decimal observations. Large values use a sign, bit count
+// and magnitude digest, avoiding a superlinear decimal conversion. This is an
+// operational reporting policy, separate from X.690 (02/2021) §8.3's encoding.
+func ObserveInteger(value any) string {
+	if integer, ok := value.(*big.Int); ok && integer != nil && integer.BitLen() > 1024 {
+		digest := sha256.Sum256(integer.Bytes())
+		return fmt.Sprintf("INTEGER sign=%d bits=%d sha256=%x", integer.Sign(), integer.BitLen(), digest)
+	}
+	return fmt.Sprint(value)
 }
 
 // CheckDecodedValue enforces a generated value-set check or records its violation.

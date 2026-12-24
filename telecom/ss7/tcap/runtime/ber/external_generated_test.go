@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/external_generated_test.go; SHA-256 bdc3854da88f06e38ea7e06796bd57a57a97a379defa571cb1929c11a6c76309.
+// Runtime source: runtime/ber/external_generated_test.go; SHA-256 18ff893571d9e66512687fd39c3bd4511f08cccb409a1962cdf38c0fd5eba7d2.
 package ber
 
 import (
@@ -178,6 +178,71 @@ func TestGeneratedExternalCallerOptions(t *testing.T) {
 		data[len(data)-1] = 0xff
 		if _, _, _, err = DecodeGeneratedExternal(data, context, ""); !errors.Is(err, ErrInvalidValue) {
 			t.Fatalf("changed prepared span=%v", err)
+		}
+	}
+}
+
+func TestGeneratedExternalViewOwnership(t *testing.T) {
+	for _, mode := range [][]DecodeOption{nil, {ForceGeneratedBERLightForTesting()}, {ForceGeneratedBERProofForTesting()}} {
+		for _, tc := range []struct {
+			wire     string
+			payload  string
+			borrowed bool
+		}{
+			{"2808060130a003040141", "040141", true},
+			{"28080601308103616263", "616263", true},
+			{"28080601308203006162", "6162", true},
+			{"28080601308203016163", "6162", false},
+			{"280b060130a106040141040142", "4142", false},
+			{"280d060130a2080302004103020042", "4142", false},
+		} {
+			for _, tagging := range []string{"", "IMPLICIT", "EXPLICIT"} {
+				wire := structureWire(t, tc.wire)
+				if tagging == "EXPLICIT" {
+					wire = append([]byte{0x6b, byte(len(wire))}, wire...)
+				}
+				if tagging == "IMPLICIT" {
+					wire[0] = 0x6b
+				}
+				for _, view := range []bool{false, true} {
+					opts := TrackBERForm(mode[:len(mode):len(mode)])
+					input, err := OwnGeneratedBERInput(wire, opts)
+					if err != nil {
+						t.Fatal(err)
+					}
+					decode := DecodeGeneratedExternal
+					if view {
+						decode = DecodeGeneratedExternalView
+					}
+					value, prepared, _, err := decode(input, opts, tagging)
+					if err != nil {
+						t.Fatalf("%s %s: %v", tc.wire, tagging, err)
+					}
+					data := value.SingleASN1Type.Bytes
+					if value.OctetAligned != nil {
+						data = value.OctetAligned
+					}
+					if value.Arbitrary.Bytes != nil {
+						data = value.Arbitrary.Bytes
+					}
+					if !bytes.Equal(data, structureWire(t, tc.payload)) || !bytes.Equal(prepared, wire) {
+						t.Fatalf("payload %x, wire %x", data, prepared)
+					}
+					_, aliases := berSubsliceOffset(prepared, data)
+					if aliases != (view && tc.borrowed) || aliases && cap(data) != len(data) {
+						t.Errorf("%s view=%t alias=%t cap=%d", tc.wire, view, aliases, cap(data))
+					}
+					if view && value.UnchangedBER() != nil {
+						t.Error("view retained an EXTERNAL replay snapshot")
+					}
+					if !view {
+						clear(prepared)
+						if !bytes.Equal(data, structureWire(t, tc.payload)) {
+							t.Error("owning decoder retained input")
+						}
+					}
+				}
+			}
 		}
 	}
 }

@@ -5340,10 +5340,7 @@ func (v *TBSCertificate) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (re
 				if err != nil {
 					return qualifyBERError(err, "version", "decoding", false)
 				}
-				var named_version Version
-				if namedErr := named_version.UnmarshalText([]byte(val_version.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "version", "decoding", false)
-				}
+				named_version := NewVersion(val_version)
 				v.Version = &named_version
 				if offset > len(content) || n_version < 0 || n_version > len(content[offset:]) {
 					return fmt.Errorf("invalid BER content window")
@@ -6894,10 +6891,7 @@ func (v *TBSCertList) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 				if err != nil {
 					return qualifyBERError(err, "version", "decoding", false)
 				}
-				var named_version Version
-				if namedErr := named_version.UnmarshalText([]byte(val_version.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "version", "decoding", false)
-				}
+				named_version := NewVersion(val_version)
 				v.Version = &named_version
 				if offset > len(content) || n < 0 || n > len(content[offset:]) {
 					return fmt.Errorf("invalid BER content window")
@@ -10176,7 +10170,7 @@ func (v *ExtensionAttribute) marshalBER(opts ...ber.EncodeOption) ([]byte, error
 	}
 	var children []byte
 	if !(int64(v.ExtensionAttributeType) >= 0 && int64(v.ExtensionAttributeType) <= 256) {
-		if constraintErr := ber.CheckEncodedValue(opts, "extension-attribute-type", "(0..256)", fmt.Sprint(int64(v.ExtensionAttributeType))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(opts, "extension-attribute-type", "(0..256)", ber.ObserveInteger(int64(v.ExtensionAttributeType))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -10213,7 +10207,7 @@ func (v *ExtensionAttribute) MarshalDER() ([]byte, error) {
 	}
 	var children []byte
 	if !(int64(v.ExtensionAttributeType) >= 0 && int64(v.ExtensionAttributeType) <= 256) {
-		if constraintErr := ber.CheckEncodedValue(nil, "extension-attribute-type", "(0..256)", fmt.Sprint(int64(v.ExtensionAttributeType))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(nil, "extension-attribute-type", "(0..256)", ber.ObserveInteger(int64(v.ExtensionAttributeType))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -10313,7 +10307,7 @@ func (v *ExtensionAttribute) UnmarshalBER(data []byte, opts ...ber.DecodeOption)
 
 		offset += n_extensionattributetype
 		if !(int64(v.ExtensionAttributeType) >= 0 && int64(v.ExtensionAttributeType) <= 256) {
-			if constraintErr := ber.CheckDecodedValue(opts, "extension-attribute-type", "(0..256)", fmt.Sprint(int64(v.ExtensionAttributeType))); constraintErr != nil {
+			if constraintErr := ber.CheckDecodedValue(opts, "extension-attribute-type", "(0..256)", ber.ObserveInteger(int64(v.ExtensionAttributeType))); constraintErr != nil {
 				return constraintErr
 			}
 		}

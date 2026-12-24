@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/map_profile.go; SHA-256 3877f62c83af2aea2f5987a6a94616293ca39e519f16bb228df6015804904d4d.
+// Runtime source: runtime/ber/map_profile.go; SHA-256 f5a36b25b8a7af4d2e3ce66f18900f9a46a9f7bc27aa04801d426f2213079e5b.
 package ber
 
 import (
@@ -364,7 +364,9 @@ func beginMAPDecode(form *berFormState, location *decodeLocation, options []Deco
 		if form.mapPending == nil {
 			form.mapPending = &mapProfileState{byOffset: make(map[int]*mapProfileElement)}
 		}
-		form.mapPending.failure = &mapProfileFailure{fmt.Errorf("%w: MAP generated-entry depth exceeded", ErrResourceLimit)}
+		if form.mapPending.failure == nil {
+			form.mapPending.failure = &mapProfileFailure{fmt.Errorf("%w: MAP generated-entry depth exceeded", ErrResourceLimit)}
+		}
 		return
 	}
 	form.mapDepth++

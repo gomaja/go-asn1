@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/work.go; SHA-256 769a28ac03ebb7fef70a196829072c3eccfd3ceac1dba1cbaee7d345ff63b6f2.
+// Runtime source: runtime/ber/work.go; SHA-256 39700a4d87897bb01ac16c5e278b1f84b8fd906e921e003a222bead2155f7774.
 package ber
 
 import (
@@ -26,6 +26,9 @@ func ValidateBEREncodedElement(data []byte) error {
 
 // ValidateBERElement checks exactly one complete BER value, including universal
 // contents and recursive string segment rules, with a single linear scan.
+// For TIME, DATE, TIME-OF-DAY, DATE-TIME, DURATION, OID-IRI and RELATIVE-OID-IRI,
+// generic BER and DER validation check only the primitive form (X.690
+// §§8.21–8.22, 8.26). The shipped modules do not use these types.
 // X.690 (02/2021) §§8.1.3 and 8.7 permit indefinite constructed values;
 // the limits are operational safeguards, not restrictions in X.690.
 // Wire failures wrap their original cause in an ElementError; invalid options
@@ -288,6 +291,7 @@ func validateBERElementConfig(data []byte, config decodeConfig, opaque opaqueEnc
 		end              int
 		indefinite       bool
 		segmentTag       int
+		associatedType   berAssociatedState
 		unusedBits       int
 		segmentOffset    int
 		segmentIndex     int
@@ -395,6 +399,11 @@ func validateBERElementConfig(data []byte, config decodeConfig, opaque opaqueEnc
 			}
 		}
 		failureOffset, failureDepth, failureIndex = closed.offset, len(stack)-1, closed.index
+		if closed.associatedType != berNoAssociatedType {
+			if err := closed.associatedType.closeAssociated(closed.nextChild); err != nil {
+				return err
+			}
+		}
 		if closed.utf8Root && !validUTF8Contents(*closed.utf8Contents) {
 			var elemStart *byte
 			if closed.offset < len(data) {
@@ -409,7 +418,9 @@ func validateBERElementConfig(data []byte, config decodeConfig, opaque opaqueEnc
 			if err := restricted.finish(); err != nil {
 				if isAlphabetString(restricted.number) {
 					if deferAlphabet && config.form != nil {
-						deferAlphabetString(config.form, data, closed.offset, pos, closed.restrictedSource, restricted.number, currentChildIndexes(len(stack)-1, closed.index), qualifyConstraintPath(options, ""), config.reportJournal)
+						if err := deferAlphabetString(config, data, closed.offset, pos, closed.restrictedSource, restricted.number, currentChildIndexes(len(stack)-1, closed.index), qualifyConstraintPath(options, "")); err != nil {
+							return err
+						}
 					} else if !config.tolerant {
 						return err
 					} else {
@@ -491,6 +502,18 @@ func validateBERElementConfig(data []byte, config decodeConfig, opaque opaqueEnc
 		if parent.segmentTag != 0 && (t.Class != tag.ClassUniversal || t.Number != parent.segmentTag) {
 			return fmt.Errorf("%w: expected universal string segment tag %d, got %s", ErrInvalidTag, parent.segmentTag, t)
 		}
+		var associatedType berAssociatedState
+		var implicitUniversal int
+		// Ordinary elements have no associated-type grammar. Keep its component
+		// checks off their path (X.690 (02/2021) §§8.17, 8.18, 8.24).
+		if parent.associatedType != berNoAssociatedType || t.Constructed && t.Class == tag.ClassUniversal &&
+			(t.Number == tag.TagExternal || t.Number == tag.TagEmbeddedPDV || t.Number == tag.TagCharacterString) {
+			associatedType, implicitUniversal, err = parent.associatedType.stepAssociated(t, parent.nextChild, indefinite)
+			if err != nil {
+				return err
+			}
+			stack[len(stack)-1].associatedType = parent.associatedType
+		}
 		// Checked before either length branch, so an indefinite length
 		// cannot carry a constructed primitive-only type past it.
 		if err := checkUniversalForm(t); err != nil {
@@ -531,6 +554,10 @@ func validateBERElementConfig(data []byte, config decodeConfig, opaque opaqueEnc
 			}
 		}
 
+		segmentTag := berSegmentTag(t)
+		if implicitUniversal == tag.TagOctetString || implicitUniversal == tag.TagBitString {
+			segmentTag = implicitUniversal
+		}
 		if indefinite {
 			if config.form != nil && !config.form.hasFlag(formFlagLightActive) && config.generatedMode != generatedModeLight {
 				config.form.setFlag(formFlagProofNeeded)
@@ -541,7 +568,7 @@ func validateBERElementConfig(data []byte, config decodeConfig, opaque opaqueEnc
 			if len(stack) > limits.MaxDepth {
 				return fmt.Errorf("%w: BER nesting depth exceeded", ErrResourceLimit)
 			}
-			stack = append(stack, frame{end: parent.end, indefinite: true, segmentTag: berSegmentTag(t), utf8Contents: utf8Contents, utf8Root: utf8Root, utf8Source: utf8Source, restrictedRoot: restrictedRoot, restrictedSource: restrictedSource, offset: pos, index: parent.nextChild})
+			stack = append(stack, frame{end: parent.end, indefinite: true, segmentTag: segmentTag, associatedType: associatedType, utf8Contents: utf8Contents, utf8Root: utf8Root, utf8Source: utf8Source, restrictedRoot: restrictedRoot, restrictedSource: restrictedSource, offset: pos, index: parent.nextChild})
 			pos = start
 			continue
 		}
@@ -552,6 +579,11 @@ func validateBERElementConfig(data []byte, config decodeConfig, opaque opaqueEnc
 			return ErrTruncated
 		}
 		end := start + length
+		if implicitUniversal != 0 && !t.Constructed {
+			if err := validateBERUniversalContents(implicitUniversal, data[start:end], limits.MaxRealDecimalDigits); err != nil {
+				return err
+			}
+		}
 		if !t.Constructed && t.Class == tag.ClassUniversal {
 			if t.Number == tag.TagUTF8String {
 				if !validUTF8Contents(data[start:end]) {
@@ -571,7 +603,9 @@ func validateBERElementConfig(data []byte, config decodeConfig, opaque opaqueEnc
 							source = &data[start]
 						}
 						if deferAlphabet && config.form != nil {
-							deferAlphabetString(config.form, data, pos, end, source, t.Number, currentChildIndexes(len(stack), parent.nextChild), qualifyConstraintPath(options, ""), config.reportJournal)
+							if err := deferAlphabetString(config, data, pos, end, source, t.Number, currentChildIndexes(len(stack), parent.nextChild), qualifyConstraintPath(options, "")); err != nil {
+								return err
+							}
 						} else if err := checkAlphabetString(t.Number, data[start:end], source, &data[pos], config, options, opaqueReportPath(len(stack), parent.nextChild), true); err != nil {
 							return err
 						}
@@ -604,7 +638,7 @@ func validateBERElementConfig(data []byte, config decodeConfig, opaque opaqueEnc
 			if len(stack) > limits.MaxDepth {
 				return fmt.Errorf("%w: BER nesting depth exceeded", ErrResourceLimit)
 			}
-			stack = append(stack, frame{end: end, segmentTag: berSegmentTag(t), utf8Contents: utf8Contents, utf8Root: utf8Root, utf8Source: utf8Source, restrictedRoot: restrictedRoot, restrictedSource: restrictedSource, offset: pos, index: parent.nextChild})
+			stack = append(stack, frame{end: end, segmentTag: segmentTag, associatedType: associatedType, utf8Contents: utf8Contents, utf8Root: utf8Root, utf8Source: utf8Source, restrictedRoot: restrictedRoot, restrictedSource: restrictedSource, offset: pos, index: parent.nextChild})
 			pos = start
 		} else {
 			if tinySpans != nil {

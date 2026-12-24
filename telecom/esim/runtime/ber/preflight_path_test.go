@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/preflight_path_test.go; SHA-256 38e82fb1cb4d2590e0ba1af078152bca72c7b9a15aed6a34b4e9ca56e31217a8.
+// Runtime source: runtime/ber/preflight_path_test.go; SHA-256 7f6d1b256367fcb902ecd4ba42a369a42408c5572ce509ce068a306bc9f06152.
 package ber
 
 import (
@@ -173,3 +173,26 @@ type testWrongPreflightPath struct{}
 func (testWrongPreflightPath) Error() string       { return "earlier tag failure" }
 func (testWrongPreflightPath) Unwrap() error       { return ErrInvalidTag }
 func (testWrongPreflightPath) ASN1BERPath() string { return "wrong-field" }
+
+func TestDiagnosePreflightProbeBounds(t *testing.T) {
+	for _, tc := range []struct {
+		size  int
+		cause error
+		probe bool
+	}{
+		{64 << 10, ErrInvalidValue, true},
+		{64<<10 + 1, ErrInvalidValue, false},
+		{4, ErrResourceLimit, false},
+	} {
+		original := &ElementError{offset: 2, childIndexes: []int{0}, cause: tc.cause}
+		called := false
+		err := DiagnosePreflight(original, make([]byte, tc.size), nil, "element", func([]DecodeOption) error {
+			called = true
+			return nil
+		})
+		var path interface{ ASN1BERPath() string }
+		if called != tc.probe || !errors.Is(err, original) || !errors.As(err, &path) || path.ASN1BERPath() != "element[0]" {
+			t.Errorf("%d bytes, %v: probe=%t, want %t; error=%v", tc.size, tc.cause, called, tc.probe, err)
+		}
+	}
+}

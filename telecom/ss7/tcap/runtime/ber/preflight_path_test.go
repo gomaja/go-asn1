@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/preflight_path_test.go; SHA-256 e9bc74f34a9ec52f4a1cb0fd3cf8ad51c8b9dcb94e2facc79f607b3263e0bf06.
+// Runtime source: runtime/ber/preflight_path_test.go; SHA-256 7aae4bdd3730f26d69fa919a9797d6b5f31de86c3f1c96d45358326ce9234375.
 package ber
 
 import (
@@ -190,5 +190,28 @@ func TestLargePreflightFailureDoesNotDecodeAgain(t *testing.T) {
 	var path interface{ ASN1BERPath() string }
 	if !errors.As(err, &path) || path.ASN1BERPath() != "child[1].child[2]" {
 		t.Fatal(err)
+	}
+}
+
+func TestDiagnosePreflightProbeBounds(t *testing.T) {
+	for _, tc := range []struct {
+		size  int
+		cause error
+		probe bool
+	}{
+		{64 << 10, ErrInvalidValue, true},
+		{64<<10 + 1, ErrInvalidValue, false},
+		{4, ErrResourceLimit, false},
+	} {
+		original := &ElementError{offset: 2, childIndexes: []int{0}, cause: tc.cause}
+		called := false
+		err := DiagnosePreflight(original, make([]byte, tc.size), nil, "element", func([]DecodeOption) error {
+			called = true
+			return nil
+		})
+		var path interface{ ASN1BERPath() string }
+		if called != tc.probe || !errors.Is(err, original) || !errors.As(err, &path) || path.ASN1BERPath() != "element[0]" {
+			t.Errorf("%d bytes, %v: probe=%t, want %t; error=%v", tc.size, tc.cause, called, tc.probe, err)
+		}
 	}
 }

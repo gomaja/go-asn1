@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/generated_string_contents.go; SHA-256 e409c3832a94e22abfaab1a9dce646d92a74b9f7555f47387db505c09c55616c.
+// Runtime source: runtime/ber/generated_string_contents.go; SHA-256 95ff9de3d1535054ce6f6ab6e5372052b1659311c59a5edd150adc24ba416488.
 package ber
 
 import (
@@ -21,10 +21,11 @@ type deferredStringState struct {
 }
 
 type deferredStringContents struct {
-	data     []byte
-	number   int
-	position Violation
-	typed    bool
+	data         []byte
+	number       int
+	position     Violation
+	pathChildren []int
+	typed        bool
 }
 
 func validateGeneratedBERElement(data []byte, options []DecodeOption) error {
@@ -41,11 +42,9 @@ func deferGeneratedStringContents(data []byte, offset int, stack []berScanFrame,
 	if config.form == nil {
 		return nil
 	} // The preliminary ownership scan checks structure only.
-	positionConfig := config
-	positionConfig.tolerant = true
-	position, err := scannedUTF8Location(data, offset, stack, index, positionConfig, options)
-	if err != nil {
-		return err
+	absolute, ok := scannedStringOffset(data, offset, config)
+	if !ok {
+		return ErrInvalidLength
 	}
 	if config.form.mapPending == nil {
 		root := data
@@ -55,7 +54,6 @@ func deferGeneratedStringContents(data []byte, offset int, stack []berScanFrame,
 		config.form.mapPending = &mapProfileState{root: root, byOffset: make(map[int]*mapProfileElement)}
 	}
 	pending := config.form.mapPending
-	absolute := *position.Offset
 	if pending.contents == nil {
 		pending.contents = &deferredStringState{byOffset: make(map[int]*deferredStringContents)}
 	}
@@ -63,7 +61,18 @@ func deferGeneratedStringContents(data []byte, offset int, stack []berScanFrame,
 	if candidates.byOffset[absolute] != nil {
 		return nil
 	}
-	candidates.byOffset[absolute] = &deferredStringContents{data: data[offset:], number: number, position: position}
+	if len(candidates.offsets) >= config.diagnostics.MaxRecords {
+		return ErrResourceLimit
+	}
+	position, err := scannedStringPosition(data, absolute, stack, index, config)
+	if err != nil {
+		return err
+	}
+	position.Path = qualifyConstraintPath(options, "")
+	candidates.byOffset[absolute] = &deferredStringContents{
+		data: data[offset:], number: number, position: position,
+		pathChildren: position.ChildIndexes[max(0, len(position.ChildIndexes)-(len(stack)-1)):],
+	}
 	// Root scans encounter identifiers in increasing order. Reconstructed or
 	// repeated child scans reuse their root entry rather than adding a candidate.
 	i := sort.SearchInts(candidates.offsets, absolute)
@@ -94,21 +103,35 @@ func claimGeneratedAlphabet(config decodeConfig, options []DecodeOption) {
 	}
 }
 
-func locateGeneratedStringContents(config decodeConfig, location *decodeLocation, raw []byte, name string, length int, options []DecodeOption) {
+func locateGeneratedStringContents(config decodeConfig, location *decodeLocation, pathBase, raw []byte, name string, length int, options []DecodeOption) {
 	if config.form == nil || config.form.mapPending == nil || config.form.mapPending.contents == nil || location == nil || length < 0 || length > len(raw) {
 		return
 	}
 	pending := config.form.mapPending
-	start, ok := location.wireOffset(raw)
+	start, ok := location.wireOffset(raw[:length])
 	if !ok {
+		return
+	}
+	offsets := pending.contents.offsets
+	offsets = offsets[sort.SearchInts(offsets, start):]
+	if len(offsets) == 0 || offsets[0]-start >= length {
+		return
+	}
+	baseOffset, ok := location.wireOffset(pathBase)
+	if !ok {
+		return
+	}
+	base, err := location.decodeOrigin().ancestry(baseOffset)
+	if err != nil {
 		return
 	}
 	prefix := qualifyConstraintPath(options, name)
 	depth := 0
 	if prefix != "" {
-		depth = len(strings.Split(prefix, "."))
+		depth = 1 + strings.Count(prefix, ".")
 	}
-	for _, offset := range pending.contents.offsets[sort.SearchInts(pending.contents.offsets, start):] {
+	source := sourceField(location.source, name)
+	for _, offset := range offsets {
 		if offset-start >= length {
 			break
 		}
@@ -116,15 +139,8 @@ func locateGeneratedStringContents(config decodeConfig, location *decodeLocation
 		if candidate == nil || depth < candidate.position.schemaDepth {
 			continue
 		}
-		base, err := location.decodeOrigin().ancestry(start)
-		if err != nil {
-			continue
-		}
-		path := prefix
-		for _, child := range candidate.position.ChildIndexes[min(len(base), len(candidate.position.ChildIndexes)):] {
-			path = joinUTF8Path(path, fmt.Sprintf("child[%d]", child))
-		}
-		candidate.position.Path, candidate.position.Source, candidate.position.schemaDepth = path, sourceField(location.source, name), depth
+		candidate.pathChildren = candidate.position.ChildIndexes[min(len(base), len(candidate.position.ChildIndexes)):]
+		candidate.position.Path, candidate.position.Source, candidate.position.schemaDepth = prefix, source, depth
 	}
 }
 
@@ -139,6 +155,9 @@ func finishGeneratedStringContents(config decodeConfig) error {
 			continue
 		}
 		position := candidate.position
+		for _, child := range candidate.pathChildren {
+			position.Path = joinUTF8Path(position.Path, fmt.Sprintf("child[%d]", child))
+		}
 		// Decoding the already structurally checked element reassembles segments
 		// once, only for a refused or tolerated open string (X.690 §8.23.3).
 		budget, err := newBERWorkBudget(nil)
@@ -180,6 +199,9 @@ func checkGeneratedOpaqueContents(config decodeConfig, raw []byte, length int, o
 	if !generatedContentsPosition(config, options) || !config.form.hasRestrictedContents() || length < 0 || length > len(raw) {
 		return
 	}
+	if pending := config.form.mapPending; pending != nil && pending.failure != nil {
+		return
+	}
 	config.generatedContents = true
 	config.skipRestrictedContents = false
 	if err := validateBERElement(raw[:length], options, config); err != nil {
@@ -213,7 +235,7 @@ func recheckGeneratedRejection(config decodeConfig) error {
 	}
 	for current := location; current != nil; current = current.parent {
 		if current.context != nil {
-			locateGeneratedStringContents(config, current, current.input, "", len(current.input), []DecodeOption{current.context})
+			locateGeneratedStringContents(config, current, current.input, current.input, "", len(current.input), []DecodeOption{current.context})
 		}
 	}
 	return finishGeneratedStringContents(config)
@@ -260,7 +282,8 @@ func CheckGeneratedUnknownContents(options []DecodeOption, raw []byte, length in
 	if config, err := decodeOptions(options); err == nil {
 		checkGeneratedOpaqueContents(config, raw, length, options)
 		if location := config.location; location != nil {
-			locateGeneratedStringContents(config, location, location.input, "", len(location.input), options)
+			// Only this addition moves, but its child index belongs to the container.
+			locateGeneratedStringContents(config, location, location.input, raw, "", length, options)
 		}
 	}
 }

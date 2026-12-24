@@ -3185,7 +3185,7 @@ func (v *PEHeader) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		children = append(children, enc_mandated...)
 	}
 	if !(int64(v.Identification) >= 0 && int64(v.Identification) <= 32767) {
-		if constraintErr := ber.CheckEncodedValue(opts, "identification", "(0..32767)", fmt.Sprint(int64(v.Identification))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(opts, "identification", "(0..32767)", ber.ObserveInteger(int64(v.Identification))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -3232,7 +3232,7 @@ func (v *PEHeader) MarshalDER() ([]byte, error) {
 		children = append(children, enc_mandated...)
 	}
 	if !(int64(v.Identification) >= 0 && int64(v.Identification) <= 32767) {
-		if constraintErr := ber.CheckEncodedValue(nil, "identification", "(0..32767)", fmt.Sprint(int64(v.Identification))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(nil, "identification", "(0..32767)", ber.ObserveInteger(int64(v.Identification))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -3352,7 +3352,7 @@ func (v *PEHeader) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnEr
 
 		offset += n_identification
 		if !(int64(v.Identification) >= 0 && int64(v.Identification) <= 32767) {
-			if constraintErr := ber.CheckDecodedValue(opts, "identification", "(0..32767)", fmt.Sprint(int64(v.Identification))); constraintErr != nil {
+			if constraintErr := ber.CheckDecodedValue(opts, "identification", "(0..32767)", ber.ObserveInteger(int64(v.Identification))); constraintErr != nil {
 				return constraintErr
 			}
 		}
@@ -5549,7 +5549,7 @@ func (v *ProfileHeader) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	}
 	var children []byte
 	if !(int64(v.MajorVersion) >= 0 && int64(v.MajorVersion) <= 255) {
-		if constraintErr := ber.CheckEncodedValue(opts, "major-version", "(0..255)", fmt.Sprint(int64(v.MajorVersion))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(opts, "major-version", "(0..255)", ber.ObserveInteger(int64(v.MajorVersion))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -5561,7 +5561,7 @@ func (v *ProfileHeader) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	enc_majorversion = retagged_enc_majorversion
 	children = append(children, enc_majorversion...)
 	if !(int64(v.MinorVersion) >= 0 && int64(v.MinorVersion) <= 255) {
-		if constraintErr := ber.CheckEncodedValue(opts, "minor-version", "(0..255)", fmt.Sprint(int64(v.MinorVersion))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(opts, "minor-version", "(0..255)", ber.ObserveInteger(int64(v.MinorVersion))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -5742,7 +5742,7 @@ func (v *ProfileHeader) MarshalDER() ([]byte, error) {
 	}
 	var children []byte
 	if !(int64(v.MajorVersion) >= 0 && int64(v.MajorVersion) <= 255) {
-		if constraintErr := ber.CheckEncodedValue(nil, "major-version", "(0..255)", fmt.Sprint(int64(v.MajorVersion))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(nil, "major-version", "(0..255)", ber.ObserveInteger(int64(v.MajorVersion))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -5754,7 +5754,7 @@ func (v *ProfileHeader) MarshalDER() ([]byte, error) {
 	enc_majorversion = retagged_enc_majorversion
 	children = append(children, enc_majorversion...)
 	if !(int64(v.MinorVersion) >= 0 && int64(v.MinorVersion) <= 255) {
-		if constraintErr := ber.CheckEncodedValue(nil, "minor-version", "(0..255)", fmt.Sprint(int64(v.MinorVersion))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(nil, "minor-version", "(0..255)", ber.ObserveInteger(int64(v.MinorVersion))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -5960,7 +5960,7 @@ func (v *ProfileHeader) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (ret
 
 		offset += n_majorversion
 		if !(int64(v.MajorVersion) >= 0 && int64(v.MajorVersion) <= 255) {
-			if constraintErr := ber.CheckDecodedValue(opts, "major-version", "(0..255)", fmt.Sprint(int64(v.MajorVersion))); constraintErr != nil {
+			if constraintErr := ber.CheckDecodedValue(opts, "major-version", "(0..255)", ber.ObserveInteger(int64(v.MajorVersion))); constraintErr != nil {
 				return constraintErr
 			}
 		}
@@ -5996,7 +5996,7 @@ func (v *ProfileHeader) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (ret
 
 		offset += n_minorversion
 		if !(int64(v.MinorVersion) >= 0 && int64(v.MinorVersion) <= 255) {
-			if constraintErr := ber.CheckDecodedValue(opts, "minor-version", "(0..255)", fmt.Sprint(int64(v.MinorVersion))); constraintErr != nil {
+			if constraintErr := ber.CheckDecodedValue(opts, "minor-version", "(0..255)", ber.ObserveInteger(int64(v.MinorVersion))); constraintErr != nil {
 				return constraintErr
 			}
 		}
@@ -53525,7 +53525,7 @@ func (v *AlgoParameter) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	}
 	if v.NumberOfKeccak != nil {
 		if !(int64(*v.NumberOfKeccak) >= 0 && int64(*v.NumberOfKeccak) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(opts, "numberOfKeccak", "(0..255)", fmt.Sprint(int64(*v.NumberOfKeccak))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "numberOfKeccak", "(0..255)", ber.ObserveInteger(int64(*v.NumberOfKeccak))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -53671,7 +53671,7 @@ func (v *AlgoParameter) MarshalDER() ([]byte, error) {
 	}
 	if v.NumberOfKeccak != nil {
 		if !(int64(*v.NumberOfKeccak) >= 0 && int64(*v.NumberOfKeccak) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(nil, "numberOfKeccak", "(0..255)", fmt.Sprint(int64(*v.NumberOfKeccak))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "numberOfKeccak", "(0..255)", ber.ObserveInteger(int64(*v.NumberOfKeccak))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -53770,10 +53770,7 @@ func (v *AlgoParameter) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (ret
 		if intErr != nil {
 			return qualifyBERError(intErr, "algorithmID", "decoding", false)
 		}
-		var named_algorithmid AlgoParameterAlgorithmIDValue
-		if namedErr := named_algorithmid.UnmarshalText([]byte(decVal_algorithmid.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "algorithmID", "decoding", false)
-		}
+		named_algorithmid := NewAlgoParameterAlgorithmIDValue(decVal_algorithmid)
 		v.AlgorithmID = named_algorithmid
 		if offset > len(content) || n_algorithmid < 0 || n_algorithmid > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -54006,7 +54003,7 @@ func (v *AlgoParameter) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (ret
 
 				offset += n_numberofkeccak
 				if !(int64(*v.NumberOfKeccak) >= 0 && int64(*v.NumberOfKeccak) <= 255) {
-					if constraintErr := ber.CheckDecodedValue(opts, "numberOfKeccak", "(0..255)", fmt.Sprint(int64(*v.NumberOfKeccak))); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "numberOfKeccak", "(0..255)", ber.ObserveInteger(int64(*v.NumberOfKeccak))); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -55784,7 +55781,7 @@ func (v *PINConfiguration) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 	}
 	if v.PinAttributes != nil {
 		if !(int64(*v.PinAttributes) >= 0 && int64(*v.PinAttributes) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(opts, "pinAttributes", "(0..255)", fmt.Sprint(int64(*v.PinAttributes))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "pinAttributes", "(0..255)", ber.ObserveInteger(int64(*v.PinAttributes))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -55798,7 +55795,7 @@ func (v *PINConfiguration) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 	}
 	if v.MaxNumOfAttempsRetryNumLeft != nil {
 		if !(int64(*v.MaxNumOfAttempsRetryNumLeft) >= 0 && int64(*v.MaxNumOfAttempsRetryNumLeft) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(opts, "maxNumOfAttemps-retryNumLeft", "(0..255)", fmt.Sprint(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "maxNumOfAttemps-retryNumLeft", "(0..255)", ber.ObserveInteger(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -55881,7 +55878,7 @@ func (v *PINConfiguration) MarshalDER() ([]byte, error) {
 	}
 	if v.PinAttributes != nil {
 		if !(int64(*v.PinAttributes) >= 0 && int64(*v.PinAttributes) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(nil, "pinAttributes", "(0..255)", fmt.Sprint(int64(*v.PinAttributes))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "pinAttributes", "(0..255)", ber.ObserveInteger(int64(*v.PinAttributes))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -55897,7 +55894,7 @@ func (v *PINConfiguration) MarshalDER() ([]byte, error) {
 	}
 	if v.MaxNumOfAttempsRetryNumLeft != nil {
 		if !(int64(*v.MaxNumOfAttempsRetryNumLeft) >= 0 && int64(*v.MaxNumOfAttempsRetryNumLeft) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(nil, "maxNumOfAttemps-retryNumLeft", "(0..255)", fmt.Sprint(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "maxNumOfAttemps-retryNumLeft", "(0..255)", ber.ObserveInteger(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -55996,10 +55993,7 @@ func (v *PINConfiguration) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (
 		if intErr != nil {
 			return qualifyBERError(intErr, "keyReference", "decoding", false)
 		}
-		var named_keyreference PINKeyReferenceValue
-		if namedErr := named_keyreference.UnmarshalText([]byte(decVal_keyreference.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "keyReference", "decoding", false)
-		}
+		named_keyreference := NewPINKeyReferenceValue(decVal_keyreference)
 		v.KeyReference = named_keyreference
 		if offset > len(content) || n_keyreference < 0 || n_keyreference > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -56059,10 +56053,7 @@ func (v *PINConfiguration) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (
 				if intErr != nil {
 					return qualifyBERError(intErr, "unblockingPINReference", "decoding", false)
 				}
-				var named_unblockingpinreference PUKKeyReferenceValue
-				if namedErr := named_unblockingpinreference.UnmarshalText([]byte(decVal_unblockingpinreference.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "unblockingPINReference", "decoding", false)
-				}
+				named_unblockingpinreference := NewPUKKeyReferenceValue(decVal_unblockingpinreference)
 				v.UnblockingPINReference = &named_unblockingpinreference
 				if offset < 0 || offset >
 					len(content) || n_unblockingpinreference < 0 || n_unblockingpinreference >
@@ -56101,7 +56092,7 @@ func (v *PINConfiguration) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (
 
 				offset += n_pinattributes
 				if !(int64(*v.PinAttributes) >= 0 && int64(*v.PinAttributes) <= 255) {
-					if constraintErr := ber.CheckDecodedValue(opts, "pinAttributes", "(0..255)", fmt.Sprint(int64(*v.PinAttributes))); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "pinAttributes", "(0..255)", ber.ObserveInteger(int64(*v.PinAttributes))); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -56135,7 +56126,7 @@ func (v *PINConfiguration) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (
 
 				offset += n_maxnumofattempsretrynumleft
 				if !(int64(*v.MaxNumOfAttempsRetryNumLeft) >= 0 && int64(*v.MaxNumOfAttempsRetryNumLeft) <= 255) {
-					if constraintErr := ber.CheckDecodedValue(opts, "maxNumOfAttemps-retryNumLeft", "(0..255)", fmt.Sprint(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "maxNumOfAttemps-retryNumLeft", "(0..255)", ber.ObserveInteger(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -56489,7 +56480,7 @@ func (v *PUKConfiguration) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 	children = append(children, enc_pukvalue...)
 	if v.MaxNumOfAttempsRetryNumLeft != nil {
 		if !(int64(*v.MaxNumOfAttempsRetryNumLeft) >= 0 && int64(*v.MaxNumOfAttempsRetryNumLeft) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(opts, "maxNumOfAttemps-retryNumLeft", "(0..255)", fmt.Sprint(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "maxNumOfAttemps-retryNumLeft", "(0..255)", ber.ObserveInteger(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -56560,7 +56551,7 @@ func (v *PUKConfiguration) MarshalDER() ([]byte, error) {
 	children = append(children, enc_pukvalue...)
 	if v.MaxNumOfAttempsRetryNumLeft != nil {
 		if !(int64(*v.MaxNumOfAttempsRetryNumLeft) >= 0 && int64(*v.MaxNumOfAttempsRetryNumLeft) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(nil, "maxNumOfAttemps-retryNumLeft", "(0..255)", fmt.Sprint(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "maxNumOfAttemps-retryNumLeft", "(0..255)", ber.ObserveInteger(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -56659,10 +56650,7 @@ func (v *PUKConfiguration) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (
 		if intErr != nil {
 			return qualifyBERError(intErr, "keyReference", "decoding", false)
 		}
-		var named_keyreference PUKKeyReferenceValue
-		if namedErr := named_keyreference.UnmarshalText([]byte(decVal_keyreference.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "keyReference", "decoding", false)
-		}
+		named_keyreference := NewPUKKeyReferenceValue(decVal_keyreference)
 		v.KeyReference = named_keyreference
 		if offset > len(content) || n_keyreference < 0 || n_keyreference > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -56732,7 +56720,7 @@ func (v *PUKConfiguration) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (
 
 				offset += n_maxnumofattempsretrynumleft
 				if !(int64(*v.MaxNumOfAttempsRetryNumLeft) >= 0 && int64(*v.MaxNumOfAttempsRetryNumLeft) <= 255) {
-					if constraintErr := ber.CheckDecodedValue(opts, "maxNumOfAttemps-retryNumLeft", "(0..255)", fmt.Sprint(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "maxNumOfAttemps-retryNumLeft", "(0..255)", ber.ObserveInteger(int64(*v.MaxNumOfAttempsRetryNumLeft))); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -63015,7 +63003,7 @@ func (v *PEStatus) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	children = append(children, enc_status...)
 	if v.Identification != nil {
 		if !(int64(*v.Identification) >= 0 && int64(*v.Identification) <= 32767) {
-			if constraintErr := ber.CheckEncodedValue(opts, "identification", "(0..32767)", fmt.Sprint(int64(*v.Identification))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "identification", "(0..32767)", ber.ObserveInteger(int64(*v.Identification))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -63029,7 +63017,7 @@ func (v *PEStatus) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	}
 	if v.AdditionalInformation != nil {
 		if !(int64(*v.AdditionalInformation) >= 0 && int64(*v.AdditionalInformation) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(opts, "additional-information", "(0..255)", fmt.Sprint(int64(*v.AdditionalInformation))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "additional-information", "(0..255)", ber.ObserveInteger(int64(*v.AdditionalInformation))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -63043,7 +63031,7 @@ func (v *PEStatus) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	}
 	if v.Offset != nil {
 		if !(int64(*v.Offset) >= 0 && int64(*v.Offset) <= 2147483647) {
-			if constraintErr := ber.CheckEncodedValue(opts, "offset", "(0..2147483647)", fmt.Sprint(int64(*v.Offset))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "offset", "(0..2147483647)", ber.ObserveInteger(int64(*v.Offset))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -63099,7 +63087,7 @@ func (v *PEStatus) MarshalDER() ([]byte, error) {
 	children = append(children, enc_status...)
 	if v.Identification != nil {
 		if !(int64(*v.Identification) >= 0 && int64(*v.Identification) <= 32767) {
-			if constraintErr := ber.CheckEncodedValue(nil, "identification", "(0..32767)", fmt.Sprint(int64(*v.Identification))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "identification", "(0..32767)", ber.ObserveInteger(int64(*v.Identification))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -63113,7 +63101,7 @@ func (v *PEStatus) MarshalDER() ([]byte, error) {
 	}
 	if v.AdditionalInformation != nil {
 		if !(int64(*v.AdditionalInformation) >= 0 && int64(*v.AdditionalInformation) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(nil, "additional-information", "(0..255)", fmt.Sprint(int64(*v.AdditionalInformation))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "additional-information", "(0..255)", ber.ObserveInteger(int64(*v.AdditionalInformation))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -63127,7 +63115,7 @@ func (v *PEStatus) MarshalDER() ([]byte, error) {
 	}
 	if v.Offset != nil {
 		if !(int64(*v.Offset) >= 0 && int64(*v.Offset) <= 2147483647) {
-			if constraintErr := ber.CheckEncodedValue(nil, "offset", "(0..2147483647)", fmt.Sprint(int64(*v.Offset))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "offset", "(0..2147483647)", ber.ObserveInteger(int64(*v.Offset))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -63224,10 +63212,7 @@ func (v *PEStatus) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnEr
 		if intErr != nil {
 			return qualifyBERError(intErr, "status", "decoding", false)
 		}
-		var named_status PEStatusStatusValue
-		if namedErr := named_status.UnmarshalText([]byte(decVal_status.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "status", "decoding", false)
-		}
+		named_status := NewPEStatusStatusValue(decVal_status)
 		v.Status = named_status
 		if offset > len(content) || n_status < 0 || n_status > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -63262,7 +63247,7 @@ func (v *PEStatus) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnEr
 
 				offset += n_identification
 				if !(int64(*v.Identification) >= 0 && int64(*v.Identification) <= 32767) {
-					if constraintErr := ber.CheckDecodedValue(opts, "identification", "(0..32767)", fmt.Sprint(int64(*v.Identification))); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "identification", "(0..32767)", ber.ObserveInteger(int64(*v.Identification))); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -63296,7 +63281,7 @@ func (v *PEStatus) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnEr
 
 				offset += n_additionalinformation
 				if !(int64(*v.AdditionalInformation) >= 0 && int64(*v.AdditionalInformation) <= 255) {
-					if constraintErr := ber.CheckDecodedValue(opts, "additional-information", "(0..255)", fmt.Sprint(int64(*v.AdditionalInformation))); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "additional-information", "(0..255)", ber.ObserveInteger(int64(*v.AdditionalInformation))); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -63329,7 +63314,7 @@ func (v *PEStatus) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnEr
 
 				offset += n_offset
 				if !(int64(*v.Offset) >= 0 && int64(*v.Offset) <= 2147483647) {
-					if constraintErr := ber.CheckDecodedValue(opts, "offset", "(0..2147483647)", fmt.Sprint(int64(*v.Offset))); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "offset", "(0..2147483647)", ber.ObserveInteger(int64(*v.Offset))); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -64351,7 +64336,7 @@ func (v *FileElem) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		}
 		enc_2 := ber.EncodeInteger(int64(*v.FillFileOffset))
 		if !(int64(*v.FillFileOffset) >= 0 && int64(*v.FillFileOffset) <= 65535) {
-			if constraintErr := ber.CheckEncodedValue(opts, "fillFileOffset", "(0..65535)", fmt.Sprint(int64(*v.FillFileOffset))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "fillFileOffset", "(0..65535)", ber.ObserveInteger(int64(*v.FillFileOffset))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -64537,7 +64522,7 @@ func (v *FileElem) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnEr
 		tmp := UInt16(decVal)
 		v.FillFileOffset = &tmp
 		if !(int64(*v.FillFileOffset) >= 0 && int64(*v.FillFileOffset) <= 65535) {
-			if constraintErr := ber.CheckDecodedValue(opts, "fillFileOffset", "(0..65535)", fmt.Sprint(int64(*v.FillFileOffset))); constraintErr != nil {
+			if constraintErr := ber.CheckDecodedValue(opts, "fillFileOffset", "(0..65535)", ber.ObserveInteger(int64(*v.FillFileOffset))); constraintErr != nil {
 				return constraintErr
 			}
 		}
@@ -64804,7 +64789,7 @@ func (v *FileManagementElem) marshalBER(opts ...ber.EncodeOption) ([]byte, error
 		}
 		enc_2 := ber.EncodeInteger(int64(*v.FillFileOffset))
 		if !(int64(*v.FillFileOffset) >= 0 && int64(*v.FillFileOffset) <= 65535) {
-			if constraintErr := ber.CheckEncodedValue(opts, "fillFileOffset", "(0..65535)", fmt.Sprint(int64(*v.FillFileOffset))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "fillFileOffset", "(0..65535)", ber.ObserveInteger(int64(*v.FillFileOffset))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -64983,7 +64968,7 @@ func (v *FileManagementElem) UnmarshalBER(data []byte, opts ...ber.DecodeOption)
 		tmp := UInt16(decVal)
 		v.FillFileOffset = &tmp
 		if !(int64(*v.FillFileOffset) >= 0 && int64(*v.FillFileOffset) <= 65535) {
-			if constraintErr := ber.CheckDecodedValue(opts, "fillFileOffset", "(0..65535)", fmt.Sprint(int64(*v.FillFileOffset))); constraintErr != nil {
+			if constraintErr := ber.CheckDecodedValue(opts, "fillFileOffset", "(0..65535)", ber.ObserveInteger(int64(*v.FillFileOffset))); constraintErr != nil {
 				return constraintErr
 			}
 		}
@@ -67174,7 +67159,7 @@ func (v *PESecurityDomainCatTpParameters) marshalBER(opts ...ber.EncodeOption) (
 	}
 	var children []byte
 	if !(int64(v.CatTpMaxSduSize) >= 0 && int64(v.CatTpMaxSduSize) <= 65535) {
-		if constraintErr := ber.CheckEncodedValue(opts, "catTpMaxSduSize", "(0..65535)", fmt.Sprint(int64(v.CatTpMaxSduSize))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(opts, "catTpMaxSduSize", "(0..65535)", ber.ObserveInteger(int64(v.CatTpMaxSduSize))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -67186,7 +67171,7 @@ func (v *PESecurityDomainCatTpParameters) marshalBER(opts ...ber.EncodeOption) (
 	enc_cattpmaxsdusize = retagged_enc_cattpmaxsdusize
 	children = append(children, enc_cattpmaxsdusize...)
 	if !(int64(v.CatTpMaxPduSize) >= 0 && int64(v.CatTpMaxPduSize) <= 65535) {
-		if constraintErr := ber.CheckEncodedValue(opts, "catTpMaxPduSize", "(0..65535)", fmt.Sprint(int64(v.CatTpMaxPduSize))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(opts, "catTpMaxPduSize", "(0..65535)", ber.ObserveInteger(int64(v.CatTpMaxPduSize))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -67224,7 +67209,7 @@ func (v *PESecurityDomainCatTpParameters) MarshalDER() ([]byte, error) {
 	}
 	var children []byte
 	if !(int64(v.CatTpMaxSduSize) >= 0 && int64(v.CatTpMaxSduSize) <= 65535) {
-		if constraintErr := ber.CheckEncodedValue(nil, "catTpMaxSduSize", "(0..65535)", fmt.Sprint(int64(v.CatTpMaxSduSize))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(nil, "catTpMaxSduSize", "(0..65535)", ber.ObserveInteger(int64(v.CatTpMaxSduSize))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -67236,7 +67221,7 @@ func (v *PESecurityDomainCatTpParameters) MarshalDER() ([]byte, error) {
 	enc_cattpmaxsdusize = retagged_enc_cattpmaxsdusize
 	children = append(children, enc_cattpmaxsdusize...)
 	if !(int64(v.CatTpMaxPduSize) >= 0 && int64(v.CatTpMaxPduSize) <= 65535) {
-		if constraintErr := ber.CheckEncodedValue(nil, "catTpMaxPduSize", "(0..65535)", fmt.Sprint(int64(v.CatTpMaxPduSize))); constraintErr != nil {
+		if constraintErr := ber.CheckEncodedValue(nil, "catTpMaxPduSize", "(0..65535)", ber.ObserveInteger(int64(v.CatTpMaxPduSize))); constraintErr != nil {
 			return nil, constraintErr
 		}
 	}
@@ -67329,7 +67314,7 @@ func (v *PESecurityDomainCatTpParameters) UnmarshalBER(data []byte, opts ...ber.
 
 		offset += n_cattpmaxsdusize
 		if !(int64(v.CatTpMaxSduSize) >= 0 && int64(v.CatTpMaxSduSize) <= 65535) {
-			if constraintErr := ber.CheckDecodedValue(opts, "catTpMaxSduSize", "(0..65535)", fmt.Sprint(int64(v.CatTpMaxSduSize))); constraintErr != nil {
+			if constraintErr := ber.CheckDecodedValue(opts, "catTpMaxSduSize", "(0..65535)", ber.ObserveInteger(int64(v.CatTpMaxSduSize))); constraintErr != nil {
 				return constraintErr
 			}
 		}
@@ -67364,7 +67349,7 @@ func (v *PESecurityDomainCatTpParameters) UnmarshalBER(data []byte, opts ...ber.
 
 		offset += n_cattpmaxpdusize
 		if !(int64(v.CatTpMaxPduSize) >= 0 && int64(v.CatTpMaxPduSize) <= 65535) {
-			if constraintErr := ber.CheckDecodedValue(opts, "catTpMaxPduSize", "(0..65535)", fmt.Sprint(int64(v.CatTpMaxPduSize))); constraintErr != nil {
+			if constraintErr := ber.CheckDecodedValue(opts, "catTpMaxPduSize", "(0..65535)", ber.ObserveInteger(int64(v.CatTpMaxPduSize))); constraintErr != nil {
 				return constraintErr
 			}
 		}
@@ -67447,7 +67432,7 @@ func (v *KeyObjectKeyCompontentsElem) marshalBER(opts ...ber.EncodeOption) ([]by
 	children = append(children, enc_keydata...)
 	if v.MacLength != nil {
 		if !(int64(*v.MacLength) >= 0 && int64(*v.MacLength) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(opts, "macLength", "(0..255)", fmt.Sprint(int64(*v.MacLength))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "macLength", "(0..255)", ber.ObserveInteger(int64(*v.MacLength))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -67513,7 +67498,7 @@ func (v *KeyObjectKeyCompontentsElem) MarshalDER() ([]byte, error) {
 	children = append(children, enc_keydata...)
 	if v.MacLength != nil {
 		if !(int64(*v.MacLength) >= 0 && int64(*v.MacLength) <= 255) {
-			if constraintErr := ber.CheckEncodedValue(nil, "macLength", "(0..255)", fmt.Sprint(int64(*v.MacLength))); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "macLength", "(0..255)", ber.ObserveInteger(int64(*v.MacLength))); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -67675,7 +67660,7 @@ func (v *KeyObjectKeyCompontentsElem) UnmarshalBER(data []byte, opts ...ber.Deco
 
 				offset += n_maclength
 				if !(int64(*v.MacLength) >= 0 && int64(*v.MacLength) <= 255) {
-					if constraintErr := ber.CheckDecodedValue(opts, "macLength", "(0..255)", fmt.Sprint(int64(*v.MacLength))); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "macLength", "(0..255)", ber.ObserveInteger(int64(*v.MacLength))); constraintErr != nil {
 						return constraintErr
 					}
 				}

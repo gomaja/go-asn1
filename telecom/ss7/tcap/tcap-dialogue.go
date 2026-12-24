@@ -10,6 +10,7 @@ import (
 	tag "github.com/gomaja/go-asn1/telecom/ss7/tcap/runtime/tag"
 	"math"
 	"math/big"
+	"strings"
 )
 
 // X.690 (02/2021) §8.18 names each EXTERNAL encoding alternative.
@@ -54,7 +55,7 @@ type DialoguePortion struct {
 	originalDialogue    *DialoguePDU
 	originalUniDialogue *UniDialoguePDU
 	originalBER         []byte
-	originalInner       []byte
+	originalDescriptor  *string
 	editable            bool
 	berReplayNode_      *ber.ReplayNode
 }
@@ -134,6 +135,36 @@ func (value *DialoguePortion) ContentKind() DialogueContentKind {
 	return value.kind
 }
 
+// DataValueDescriptor returns the raw ObjectDescriptor octets and reports
+// presence separately so an empty descriptor remains distinguishable.
+func (value *DialoguePortion) DataValueDescriptor() (string, bool) {
+	if value == nil || value.metadata.DataValueDescriptor == nil {
+		return "", false
+	}
+	return *value.metadata.DataValueDescriptor, true
+}
+
+// SetDataValueDescriptor replaces the raw BER ObjectDescriptor octets, or
+// removes the descriptor if raw is nil. A conforming sender leaves it unset.
+// X.680 (02/2021) §37.3(c) requires explicit permission at the use of EXTERNAL.
+// Q.773 (06/1997) DialoguePortion and Tables 33–34 give no such permission.
+// BER permits other registered sets that MarshalDER may reject as unsupported.
+func (value *DialoguePortion) SetDataValueDescriptor(raw *string) error {
+	if value == nil {
+		return fmt.Errorf("%w: nil dialogue portion", ber.ErrInvalidValue)
+	}
+	if raw == nil {
+		value.metadata.DataValueDescriptor = nil
+		return nil
+	}
+	if _, err := ber.EncodeStringValueTagChecked(tag.TagObjectDesc, *raw); err != nil {
+		return err
+	}
+	descriptor := strings.Clone(*raw)
+	value.metadata.DataValueDescriptor = &descriptor
+	return nil
+}
+
 func (value *DialoguePortion) hasTCAPPresenceEdit() bool {
 	if value == nil {
 		return false
@@ -158,6 +189,10 @@ func dialogueContentEqual(left, right any) bool {
 	return false
 }
 func (value *DialoguePortion) dialogueUnchanged() bool {
+	current, original := value.metadata.DataValueDescriptor, value.originalDescriptor
+	if (current == nil) != (original == nil) || current != nil && *current != *original {
+		return false
+	}
 	switch value.kind {
 	case Structured:
 		return value.dialogue != nil && value.originalDialogue != nil && dialogueContentEqual(*value.dialogue, *value.originalDialogue)
@@ -226,16 +261,46 @@ func encodeDialogueExternal(value rt.External, der bool, opts ...ber.EncodeOptio
 	return ber.EncodeExternal(value, opts...)
 }
 
+// dialogueSnapshotInner encodes the current typed APDU without its received
+// form. That form can violate Q.773 (06/1997) §4.1.1 after a tolerant decode,
+// or use an indefinite length that EncodeExternalDER refuses (X.690 (02/2021)
+// §10.1). Open values keep their octets, so WithoutBERReplay does not fit here.
+func (value *DialoguePortion) dialogueSnapshotInner() ([]byte, error) {
+	var log ber.ViolationLog
+	current, err := value.dialogueInner(false, []ber.EncodeOption{ber.WithTolerance(&log)})
+	if err != nil || value.kind != Structured && value.kind != Unstructured {
+		return nil, err
+	}
+	bound := max(1, len(current))
+	opts := []ber.DecodeOption{ber.WithTolerance(&log), ber.WithoutReplayCapture(), ber.WithDecodeLimits(ber.DecodeLimits{MaxDepth: bound, MaxElements: bound, MaxWork: bound, MaxRealDecimalDigits: bound})}
+	if value.kind == Structured {
+		var pdu DialoguePDU
+		if err := pdu.UnmarshalBER(current, opts...); err != nil {
+			return nil, err
+		}
+		return pdu.MarshalBER()
+	}
+	var pdu UniDialoguePDU
+	if err := pdu.UnmarshalBER(current, opts...); err != nil {
+		return nil, err
+	}
+	return pdu.MarshalBER()
+}
+
 // External materializes a detached snapshot from the current typed content.
 func (value *DialoguePortion) External() (rt.External, error) {
 	if value == nil {
 		return rt.External{}, fmt.Errorf("%w: nil dialogue portion", ber.ErrInvalidValue)
 	}
-	inner, err := value.dialogueInner(false, nil)
+	inner, err := value.dialogueSnapshotInner()
 	if err != nil {
 		return rt.External{}, err
 	}
-	return value.dialogueExternal(inner)
+	external, err := value.dialogueExternal(inner)
+	if err != nil {
+		return rt.External{}, err
+	}
+	return copyDialogueExternal(external), nil
 }
 
 func (value *DialoguePortion) dialogueInner(der bool, opts []ber.EncodeOption) ([]byte, error) {
@@ -280,7 +345,7 @@ func (value *DialoguePortion) dialogueExternal(inner []byte) (rt.External, error
 			return rt.External{}, err
 		}
 	}
-	result := copyDialogueExternal(value.metadata)
+	result := value.metadata
 	if value.kind != Structured && value.kind != Unstructured {
 		return result, nil
 	}
@@ -292,11 +357,11 @@ func (value *DialoguePortion) dialogueExternal(inner []byte) (rt.External, error
 		if err != nil {
 			return rt.External{}, err
 		}
-		result.SingleASN1Type = rt.RawValue{Class: int(identifier.Class), Tag: identifier.Number, Constructed: identifier.Constructed, Bytes: bytes.Clone(inner)}
+		result.SingleASN1Type = rt.RawValue{Class: int(identifier.Class), Tag: identifier.Number, Constructed: identifier.Constructed, Bytes: inner}
 	case rt.ExternalOctetAligned:
-		result.OctetAligned = bytes.Clone(inner)
+		result.OctetAligned = inner
 	case rt.ExternalArbitrary:
-		result.Arbitrary = rt.BitString{Bytes: bytes.Clone(inner), BitLength: bitLength}
+		result.Arbitrary = rt.BitString{Bytes: inner, BitLength: bitLength}
 	}
 	return result, nil
 }
@@ -329,8 +394,7 @@ func (value *DialoguePortion) MarshalBER(opts ...ber.EncodeOption) (encoded []by
 	if err != nil {
 		return nil, err
 	}
-	// The private envelope can change only through its typed content accessor,
-	// which detaches that content from the received baseline before publishing it.
+	// Both descriptor and APDU edits participate in the replay comparison.
 	if replay, ok := ber.PreparedBERReplay(value.dialogueReplayNode(), opts, value.dialogueUnchanged); ok {
 		return replay, nil
 	}
@@ -340,9 +404,6 @@ func (value *DialoguePortion) MarshalBER(opts ...ber.EncodeOption) (encoded []by
 	}
 	if ber.BERReplayEnabled(opts) && value.originalBER != nil && value.dialogueUnchanged() {
 		return ber.PreserveEncodedBERNode(bytes.Clone(value.originalBER), value.dialogueReplayNode(), opts), nil
-	}
-	if !value.hasTCAPPresenceEdit() && value.berReplayNode_ == nil && ber.BERReplayEnabled(opts) && value.originalBER != nil && bytes.Equal(inner, value.originalInner) {
-		return bytes.Clone(value.originalBER), nil
 	}
 	external, err := value.dialogueExternal(inner)
 	if err != nil {
@@ -361,6 +422,12 @@ func (value *DialoguePortion) MarshalBER(opts ...ber.EncodeOption) (encoded []by
 	encoded, err = ber.EncodeExplicitTagWithClass(tag.ClassApplication, 11, encoded)
 	if err != nil {
 		return nil, err
+	}
+	// X.690 §8.18.1 places the encoding last. Each freshly encoded choice
+	// ends with the APDU, including [2] after its unused-bits octet. Record
+	// that exact span so a descriptor edit can replay the unchanged child.
+	if inner != nil && len(inner) <= len(encoded) {
+		ber.RecordGeneratedBERChildPlacement(opts, len(encoded)-len(inner), inner)
 	}
 	return ber.PreserveEncodedBERNode(encoded, value.dialogueReplayNode(), opts), nil
 }
@@ -401,7 +468,7 @@ func (value *DialoguePortion) UnmarshalBER(data []byte, opts ...ber.DecodeOption
 		return err
 	}
 	data = owned
-	external, prepared, preparedOpts, externalErr := ber.DecodeGeneratedExternal(data, opts, "EXPLICIT")
+	external, prepared, preparedOpts, externalErr := ber.DecodeGeneratedExternalView(data, opts, "EXPLICIT")
 	if externalErr != nil && prepared == nil {
 		return ber.DiagnosePreflight(externalErr, data, opts, "child", func(probeOpts []ber.DecodeOption) error {
 			var probe DialoguePortion
@@ -424,7 +491,7 @@ func (value *DialoguePortion) UnmarshalBER(data []byte, opts ...ber.DecodeOption
 	if externalErr != nil {
 		return externalErr
 	}
-	result := DialoguePortion{metadata: copyDialogueExternal(external), kind: UnknownSyntax}
+	result := DialoguePortion{kind: UnknownSyntax}
 	if external.IndirectReference != nil {
 		if err = ber.CheckDecodedValue(opts, "indirect-reference", "Q.773 (06/1997) 4.2.3 / X.690 (02/2021) 8.18.4: direct-only abstract syntax identification", "presentation-context-dependent EXTERNAL"); err != nil {
 			return err
@@ -458,17 +525,18 @@ func (value *DialoguePortion) UnmarshalBER(data []byte, opts ...ber.DecodeOption
 			}
 		}
 		if ber.ReplayCaptureEnabled(opts) {
-			result.originalInner = bytes.Clone(inner)
 			result.originalDialogue = result.dialogue
 			result.originalUniDialogue = result.unidialogue
 		}
-		// The typed APDU is authoritative; metadata retains no competing raw copy.
-		result.metadata.SingleASN1Type = rt.RawValue{}
-		result.metadata.OctetAligned = nil
-		result.metadata.Arbitrary = rt.BitString{}
+	}
+	if result.kind == Structured || result.kind == Unstructured {
+		result.metadata = rt.External{DirectReference: external.DirectReference, Encoding: external.Encoding, DataValueDescriptor: external.DataValueDescriptor}
+	} else {
+		result.metadata = copyDialogueExternal(external)
 	}
 	if ber.ReplayCaptureEnabled(opts) {
 		result.originalBER = bytes.Clone(data)
+		result.originalDescriptor = result.metadata.DataValueDescriptor
 	}
 	if ber.BERNeedsPreservation(opts) {
 		result.berReplayNode_ = ber.CaptureGeneratedBERReplay(data, opts)
@@ -671,7 +739,26 @@ func compareTCAPDialoguePortionValue(a, b *DialoguePortion, nodes *ber.BERReplay
 		}
 	}
 	{
-		part := tcapReplayVerdict(equalTCAPReplayBytes(a.originalInner, b.originalInner))
+		part := func() int {
+			if depth+1 > 1024 {
+				return 0
+			}
+			if a.originalDescriptor == nil || b.originalDescriptor == nil {
+				if a.originalDescriptor == b.originalDescriptor {
+					return 1
+				}
+				return 0
+			}
+			return func() int {
+				if a.originalDescriptor == b.originalDescriptor {
+					if source {
+						return 1
+					}
+					return 0
+				}
+				return tcapReplayVerdict((*a.originalDescriptor) == (*b.originalDescriptor))
+			}()
+		}()
 		if part == 2 {
 			if result != 2 {
 				result = 0

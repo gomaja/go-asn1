@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/preflight_path.go; SHA-256 0fd674fa50b5ed4eeb2eb1dddd71858fc02af3595b388b01b7a1ab7b1637785b.
+// Runtime source: runtime/ber/preflight_path.go; SHA-256 0b0f5d7d73b80b50c6591c0524dc888aa838d4e947d29a2ce43cbc1801ca13e4.
 package ber
 
 import (
@@ -38,8 +38,8 @@ func (e *preflightPathError) Unwrap() error       { return e.cause }
 func (e *preflightPathError) ASN1BERPath() string { return e.path }
 
 // DiagnosePreflight adds a generated schema path to a whole-element failure.
-// The callback runs once with nested preflight disabled; generated markers
-// supply the path. Its error is ignored. The original failure, including its
+// For inputs up to 64 KiB within resource limits, the callback can supply
+// a schema path with nested preflight disabled. The original failure, including its
 // ElementError and sentinel, remains the cause. X.680 (02/2021) §§25, 27–29
 // define the named components.
 // If a decoder cannot name an opaque or unknown position, child[n] denotes
@@ -62,7 +62,9 @@ func DiagnosePreflight(err error, data []byte, options []DecodeOption, rootChild
 		state.target = &data[located.Offset()]
 	}
 	probeOptions := append([]DecodeOption{preflightProbeOption{state: state}}, options...)
-	_ = runPreflightProbe(decode, probeOptions)
+	if len(data) <= 64<<10 && !errors.Is(err, ErrResourceLimit) {
+		_ = runPreflightProbe(decode, probeOptions)
+	}
 	state.active = false
 
 	path := ""

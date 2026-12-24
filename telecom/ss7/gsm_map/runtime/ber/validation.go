@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/validation.go; SHA-256 9ddef92b6c49891000a4ae0082c7c04d5403e5342841ab987481c4284f04f032.
+// Runtime source: runtime/ber/validation.go; SHA-256 e656bf5abdb17ae62bd5ef81aaea4e56508305dad6b0e0851620fcdc6c4945be.
 package ber
 
 import (
@@ -534,7 +534,7 @@ func EncodeSource(options []EncodeOption, source string) []EncodeOption {
 // for every successful field; opaque spans are visited once per containing type.
 func locateUTF8Reports(config decodeConfig, location *decodeLocation, raw []byte, name string, length int, options []DecodeOption) {
 	if config.form != nil && config.form.mapPending != nil && config.form.mapPending.contents != nil {
-		locateGeneratedStringContents(config, location, raw, name, length, options)
+		locateGeneratedStringContents(config, location, raw, raw, name, length, options)
 	}
 	if !config.tolerant || config.violations == nil || location == nil || length < 0 || length > len(raw) {
 		return

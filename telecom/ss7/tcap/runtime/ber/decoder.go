@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/decoder.go; SHA-256 8a281d06633e46a19372974e50b55985d03e1661f885b334244b28f42b0da70a.
+// Runtime source: runtime/ber/decoder.go; SHA-256 ad17ef4d85419bf26e01c0979932386c195f3b2446efe6250967f92a4cfe22dd.
 package ber
 
 import (
@@ -12,6 +12,7 @@ import (
 	"github.com/gomaja/go-asn1/telecom/ss7/tcap/runtime/tag"
 	"math"
 	"math/big"
+	"slices"
 	"unicode/utf8"
 )
 
@@ -294,12 +295,12 @@ func ValidateDERTLV(data []byte) (int, error) {
 	return validateDERTLV(data, 0, DefaultDecodeLimits().MaxDepth, 0)
 }
 
-// ValidateDEREncodedElement validates a caller-supplied encoding without
-// imposing the depth budget used when examining untrusted DER input.
+// ValidateDEREncodedElement validates a caller-supplied encoding with a
+// nesting limit of 10,000 levels. ValidateDERElement uses the default limit.
 // It rejects universal SETs that satisfy neither SET nor SET OF order
 // (X.690 (02/2021) §§10.3, 11.6). Byte offsets are relative to data.
 func ValidateDEREncodedElement(data []byte) error {
-	n, err := validateDERTLV(data, 0, len(data), 0)
+	n, err := validateDERTLV(data, 0, maxRecursiveDepth, 0)
 	if err != nil {
 		return err
 	}
@@ -504,9 +505,11 @@ func validateDERUniversalValue(t tag.Tag, value []byte) error {
 		if err := validateBase128Subidentifiers(value); err != nil {
 			return invalid("invalid RELATIVE-OID")
 		}
+	case tag.TagGraphicString, tag.TagObjectDesc:
+		return validateDERGraphicString(value)
 	case tag.TagExternal:
 		if err := validateDERExternal(value); err != nil {
-			return invalid(err.Error())
+			return fmt.Errorf("%w: DER universal tag %d: %w", ErrInvalidValue, t.Number, err)
 		}
 	case tag.TagUTF8String:
 		if !validUTF8Contents(value) {
@@ -545,100 +548,6 @@ func validateDERUniversalValue(t tag.Tag, value []byte) error {
 	return nil
 }
 
-// X.690 (02/2021) §8.17.1 encodes the associated type in X.680
-// (02/2021) §36.5. Automatic tags give identification [0] EXPLICIT,
-// its alternatives [0]–[5], and data-value [2] IMPLICIT OCTET STRING.
-// The associated type forbids data-value-descriptor. DecodeEncodedTLV retains
-// input-sized framing limits without constructing an option for each child.
-func validateDERAssociatedType(value []byte, name string) error {
-	ident, n, choice, err := DecodeEncodedTLV(value)
-	if err != nil {
-		return err
-	}
-	if ident.Class != tag.ClassContextSpecific || ident.Number != 0 || !ident.Constructed {
-		return fmt.Errorf("%s identification must be [0] EXPLICIT", name)
-	}
-	alt, altLen, altValue, err := DecodeEncodedTLV(choice)
-	if err != nil {
-		return err
-	}
-	if altLen != len(choice) || alt.Class != tag.ClassContextSpecific {
-		return fmt.Errorf("%s identification must contain one alternative", name)
-	}
-	checkImplicit := func(number int, constructed bool, contents []byte) error {
-		return validateDERUniversalValue(tag.Tag{Class: tag.ClassUniversal, Number: number, Constructed: constructed}, contents)
-	}
-	checkPair := func(contents []byte, first, second int) error {
-		left, used, leftValue, err := DecodeEncodedTLV(contents)
-		if err != nil {
-			return err
-		}
-		if used < 0 || used > len(contents) {
-			return fmt.Errorf("%s identification pair exceeds contents", name)
-		}
-		right, rightLen, rightValue, err := DecodeEncodedTLV(contents[used:])
-		if err != nil {
-			return err
-		}
-		if rightLen < 0 || rightLen > len(contents)-used {
-			return fmt.Errorf("%s identification pair exceeds contents", name)
-		}
-		if used+rightLen != len(contents) || left.Class != tag.ClassContextSpecific || left.Number != 0 || left.Constructed || right.Class != tag.ClassContextSpecific || right.Number != 1 || right.Constructed {
-			return fmt.Errorf("%s identification pair has invalid components", name)
-		}
-		if err := checkImplicit(first, false, leftValue); err != nil {
-			return err
-		}
-		return checkImplicit(second, false, rightValue)
-	}
-	switch alt.Number {
-	case 0: // syntaxes: SEQUENCE { abstract OID, transfer OID }
-		if !alt.Constructed {
-			return fmt.Errorf("%s syntaxes must be constructed", name)
-		}
-		err = checkPair(altValue, tag.TagObjectID, tag.TagObjectID)
-	case 1, 4: // syntax or transfer-syntax: OID
-		if alt.Constructed {
-			return fmt.Errorf("%s OID identification must be primitive", name)
-		}
-		err = checkImplicit(tag.TagObjectID, false, altValue)
-	case 2: // presentation-context-id: INTEGER
-		if alt.Constructed {
-			return fmt.Errorf("%s context id must be primitive", name)
-		}
-		err = checkImplicit(tag.TagInteger, false, altValue)
-	case 3: // context-negotiation: SEQUENCE { context id, transfer OID }
-		if !alt.Constructed {
-			return fmt.Errorf("%s context negotiation must be constructed", name)
-		}
-		err = checkPair(altValue, tag.TagInteger, tag.TagObjectID)
-	case 5: // fixed: NULL
-		if alt.Constructed {
-			return fmt.Errorf("%s fixed must be primitive", name)
-		}
-		err = checkImplicit(tag.TagNull, false, altValue)
-	default:
-		return fmt.Errorf("%s identification alternative %d", name, alt.Number)
-	}
-	if err != nil {
-		return err
-	}
-	if n < 0 || n > len(value) {
-		return fmt.Errorf("%s data-value exceeds contents", name)
-	}
-	dataTag, dataLen, _, err := DecodeEncodedTLV(value[n:])
-	if err != nil {
-		return err
-	}
-	if dataLen < 0 || dataLen > len(value)-n {
-		return fmt.Errorf("%s data-value exceeds contents", name)
-	}
-	if n+dataLen != len(value) || dataTag.Class != tag.ClassContextSpecific || dataTag.Number != 2 || dataTag.Constructed {
-		return fmt.Errorf("%s requires one primitive [2] data-value", name)
-	}
-	return nil
-}
-
 // validateBase128Subidentifiers checks only X.690 (02/2021) §§8.19–8.20
 // syntax. Neither DER validation nor typed OID decoding limits arc width.
 func validateBase128Subidentifiers(value []byte) error {
@@ -660,49 +569,6 @@ func validateBase128Subidentifiers(value []byte) error {
 			if b&0x80 == 0 {
 				break
 			}
-		}
-	}
-	return nil
-}
-
-func validateDERExternal(value []byte) error {
-	// X.690 (02/2021) §8.18.1 and §§11.2–11.3: the encoding CHOICE
-	// is the final component; DER uses primitive octet-aligned/arbitrary.
-	decoded, err := DecodeExternalValue(value, encodingStructureOption(value))
-	if err != nil {
-		return err
-	}
-	children, err := DecodeSequenceChildren(value, encodingStructureOption(value))
-	if err != nil {
-		return err
-	}
-	choice, _, choiceContents, err := DecodeTLV(children[len(children)-1], encodingStructureOption(children[len(children)-1]))
-	if err != nil {
-		return err
-	}
-	if choice.Constructed && choice.Number != 0 {
-		return fmt.Errorf("EXTERNAL DER encoding choice must be primitive")
-	}
-	if decoded.Encoding == runtime.ExternalArbitrary {
-		// Inspect the received implicit contents before normalization; a typed
-		// value no longer carries nonzero unused wire bits (X.690 §11.2.1).
-		if err := validateDERUniversalValue(tag.Tag{Class: tag.ClassUniversal, Number: tag.TagBitString}, choiceContents); err != nil {
-			return err
-		}
-		bits := decoded.Arbitrary
-		if bits.BitLength < 0 {
-			return fmt.Errorf("%w: invalid EXTERNAL arbitrary bit length", ErrInvalidValue)
-		}
-		unused := (8 - bits.BitLength%8) % 8
-		if unused < 0 || unused > 7 || unused > 0 && len(bits.Bytes) == 0 {
-			return fmt.Errorf("%w: invalid EXTERNAL arbitrary unused-bit count", ErrInvalidValue)
-		}
-		length, err := externalBitLength(len(bits.Bytes), unused)
-		if err != nil || length != bits.BitLength {
-			return fmt.Errorf("%w: invalid EXTERNAL arbitrary bit length", ErrInvalidValue)
-		}
-		if unused > 0 && bits.Bytes[len(bits.Bytes)-1]&byte((1<<unused)-1) != 0 {
-			return fmt.Errorf("EXTERNAL DER arbitrary has nonzero unused bits")
 		}
 	}
 	return nil
@@ -829,7 +695,17 @@ func DecodeBigInt(data []byte, options ...DecodeOption) (*big.Int, int, error) {
 // every leaf directly into one destination. X.690 (02/2021) §§8.6.4.1,
 // 8.7.3.2, 8.23.3: only the last BIT STRING segment may have unused bits;
 // restricted character string fragments retain universal OCTET STRING tags.
-func decodeStringSegments(data []byte, expectedTag, depth int, budget *berWorkBudget, result *[]byte) (total int, unusedBits int, returnErr error) {
+func decodeStringSegments(data []byte, expectedTag, depth int, budget *berWorkBudget, result *[]byte) (int, int, error) {
+	total, unused, err := readStringSegments(data, expectedTag, depth, budget, result)
+	// The recursive walk appends child indexes on the way out. Restore
+	// root-first order once, without copying each intermediate path.
+	if located, ok := err.(*ElementError); ok {
+		slices.Reverse(located.childIndexes)
+	}
+	return total, unused, err
+}
+
+func readStringSegments(data []byte, expectedTag, depth int, budget *berWorkBudget, result *[]byte) (total int, unusedBits int, returnErr error) {
 	defer func() {
 		if returnErr != nil {
 			var located *ElementError
@@ -838,7 +714,7 @@ func decodeStringSegments(data []byte, expectedTag, depth int, budget *berWorkBu
 			}
 		}
 	}()
-	if depth > budget.limits.MaxDepth {
+	if depth > min(budget.limits.MaxDepth, maxRecursiveDepth) {
 		return 0, 0, fmt.Errorf("%w: BER nesting depth exceeded", ErrResourceLimit)
 	}
 	t, tagLen, err := DecodeTag(data)
@@ -924,14 +800,16 @@ func decodeStringSegments(data []byte, expectedTag, depth int, budget *berWorkBu
 			if unused != 0 {
 				return 0, 0, fmt.Errorf("%w: non-final BIT STRING segment has unused bits", ErrInvalidValue)
 			}
-			if depth >= budget.limits.MaxDepth {
+			if depth >= min(budget.limits.MaxDepth, maxRecursiveDepth) {
 				return 0, 0, &ElementError{offset: pos, childIndexes: []int{childIndex}, cause: fmt.Errorf("%w: BER nesting depth exceeded", ErrResourceLimit)}
 			}
-			n, childUnused, err := decodeStringSegments(data[pos:end], childTag, depth+1, budget, result)
+			n, childUnused, err := readStringSegments(data[pos:end], childTag, depth+1, budget, result)
 			if err != nil {
 				var located *ElementError
 				if errors.As(err, &located) {
-					return 0, 0, &ElementError{offset: pos + located.offset, childIndexes: append([]int{childIndex}, located.childIndexes...), cause: located.cause}
+					located.offset += pos
+					located.childIndexes = append(located.childIndexes, childIndex)
+					return 0, 0, located
 				}
 				return 0, 0, err
 			}
@@ -1046,8 +924,8 @@ func DecodeImplicitBitStringValue(constructed bool, value []byte, options ...Dec
 	return decodeImplicitBitStringValue(constructed, value, options, false)
 }
 
-func decodeImplicitBitStringValue(constructed bool, value []byte, options []DecodeOption, preflight bool) ([]byte, int, error) {
-	if !preflight {
+func decodeImplicitBitStringValue(constructed bool, value []byte, options []DecodeOption, external bool) ([]byte, int, error) {
+	if !external {
 		if err := checkTCAPStringForm(constructed, tag.TagBitString, options); err != nil {
 			return nil, 0, err
 		}
@@ -1056,7 +934,7 @@ func decodeImplicitBitStringValue(constructed bool, value []byte, options []Deco
 		MarkBERNonCanonical(options)
 	}
 	decoded, unused, err := decodeBitStringValue(constructed, value, options...)
-	if err == nil && !constructed && hasGeneratedDecodeContext(options) {
+	if err == nil && !constructed && !external && hasGeneratedDecodeContext(options) {
 		decoded = bytes.Clone(decoded)
 	}
 	return decoded, unused, err
@@ -1069,8 +947,8 @@ func DecodeImplicitOctetStringValue(constructed bool, value []byte, options ...D
 	return decodeImplicitOctetStringValue(constructed, value, options, false)
 }
 
-func decodeImplicitOctetStringValue(constructed bool, value []byte, options []DecodeOption, preflight bool) ([]byte, error) {
-	if !preflight {
+func decodeImplicitOctetStringValue(constructed bool, value []byte, options []DecodeOption, external bool) ([]byte, error) {
+	if !external {
 		if err := checkTCAPStringForm(constructed, tag.TagOctetString, options); err != nil {
 			return nil, err
 		}
@@ -1079,7 +957,7 @@ func decodeImplicitOctetStringValue(constructed bool, value []byte, options []De
 		if err := ValidateDecodeOptions(options...); err != nil {
 			return nil, err
 		}
-		if hasGeneratedDecodeContext(options) {
+		if !external && hasGeneratedDecodeContext(options) {
 			return bytes.Clone(value), nil
 		}
 		return value[:len(value):len(value)], nil
@@ -1198,7 +1076,7 @@ func validatePrimitiveBitStringContents(value []byte) error {
 // 8.23.8 require four-octet UniversalString and two-octet BMPString forms.
 func DecodeStringValueTag(tagNum int, value []byte) (string, error) {
 	switch tagNum {
-	case tag.TagNumericString, tag.TagPrintableString, tag.TagIA5String, tag.TagVisibleString:
+	case tag.TagGraphicString, tag.TagObjectDesc, tag.TagNumericString, tag.TagPrintableString, tag.TagIA5String, tag.TagVisibleString:
 		if err := validateRestrictedStringContents(tagNum, value); err != nil {
 			return "", err
 		}

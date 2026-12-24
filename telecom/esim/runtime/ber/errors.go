@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/errors.go; SHA-256 5150fedb52b5f94816f3cc7bbf4fb9bd422c7c8cf92e12b8ea3e42fcdda74127.
+// Runtime source: runtime/ber/errors.go; SHA-256 4fd6a0a7b3bd806a86a5b08847ff3a76598784973b36fbb899aadfc82b2a9d1d.
 // Package ber provides BER/DER encoding and decoding primitives.
 package ber
 
@@ -10,14 +10,19 @@ import (
 )
 
 var (
-	ErrTruncated        = errors.New("ber: unexpected end of data")
-	ErrInvalidTag       = errors.New("ber: invalid tag encoding")
-	ErrInvalidLength    = errors.New("ber: invalid length encoding")
-	ErrIndefiniteLength = errors.New("ber: indefinite length not allowed in DER")
-	ErrExtraData        = errors.New("ber: trailing data after value")
-	ErrInvalidValue     = errors.New("ber: invalid value encoding")
-	ErrUnsupported      = errors.New("ber: unsupported encoding")
-	ErrResourceLimit    = errors.New("ber: resource limit exceeded")
+	ErrTruncated  = errors.New("ber: unexpected end of data")
+	ErrInvalidTag = errors.New("ber: invalid tag encoding")
+	// ErrUnexpectedElement means a complete BER element is not admitted at this
+	// position, or a required element is absent. X.680 (02/2021) §§25.1,
+	// 25.11, 29.1–29.3 define component and CHOICE membership; X.690 (02/2021)
+	// §§8.1.2, 8.9, 8.18.1 encode their tags and constructed contents.
+	ErrUnexpectedElement = errors.New("ber: unexpected or missing element")
+	ErrInvalidLength     = errors.New("ber: invalid length encoding")
+	ErrIndefiniteLength  = errors.New("ber: indefinite length not allowed in DER")
+	ErrExtraData         = errors.New("ber: trailing data after value")
+	ErrInvalidValue      = errors.New("ber: invalid value encoding")
+	ErrUnsupported       = errors.New("ber: unsupported encoding")
+	ErrResourceLimit     = errors.New("ber: resource limit exceeded")
 )
 
 // DecodeError provides context about where a decode failure occurred.

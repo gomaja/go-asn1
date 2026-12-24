@@ -2153,10 +2153,7 @@ func (destination *AAREApdu) UnmarshalBER(data []byte, opts ...ber.DecodeOption)
 		if err != nil {
 			return qualifyBERError(err, "result", "decoding", false)
 		}
-		var named_result AssociateResult
-		if namedErr := named_result.UnmarshalText([]byte(val_result.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "result", "decoding", false)
-		}
+		named_result := NewAssociateResult(val_result)
 		v.Result = named_result
 		if offset < 0 || offset >
 			len(content) || n_result < 0 || n_result > len(content[offset:]) {
@@ -2549,10 +2546,7 @@ func (destination *RLRQApdu) UnmarshalBER(data []byte, opts ...ber.DecodeOption)
 				if intErr != nil {
 					return qualifyBERError(intErr, "reason", "decoding", false)
 				}
-				var named_reason ReleaseRequestReason
-				if namedErr := named_reason.UnmarshalText([]byte(decVal_reason.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "reason", "decoding", false)
-				}
+				named_reason := NewReleaseRequestReason(decVal_reason)
 				v.Reason = &named_reason
 				if offset > len(content) || n_reason < 0 || n_reason > len(content[offset:]) {
 					return fmt.Errorf("invalid BER content window")
@@ -2902,10 +2896,7 @@ func (destination *RLREApdu) UnmarshalBER(data []byte, opts ...ber.DecodeOption)
 				if intErr != nil {
 					return qualifyBERError(intErr, "reason", "decoding", false)
 				}
-				var named_reason ReleaseResponseReason
-				if namedErr := named_reason.UnmarshalText([]byte(decVal_reason.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "reason", "decoding", false)
-				}
+				named_reason := NewReleaseResponseReason(decVal_reason)
 				v.Reason = &named_reason
 				if offset > len(content) || n_reason < 0 || n_reason > len(content[offset:]) {
 					return fmt.Errorf("invalid BER content window")
@@ -3254,10 +3245,7 @@ func (destination *ABRTApdu) UnmarshalBER(data []byte, opts ...ber.DecodeOption)
 		if intErr != nil {
 			return qualifyBERError(intErr, "abort-source", "decoding", false)
 		}
-		var named_abortsource ABRTSource
-		if namedErr := named_abortsource.UnmarshalText([]byte(decVal_abortsource.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "abort-source", "decoding", false)
-		}
+		named_abortsource := NewABRTSource(decVal_abortsource)
 		v.AbortSource = named_abortsource
 		if offset > len(content) || n_abortsource < 0 || n_abortsource > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -3549,10 +3537,7 @@ func (destination *AssociateSourceDiagnostic) UnmarshalBER(data []byte, opts ...
 		if intErr != nil {
 			return qualifyBERError(intErr, "dialogue-service-user", "decoding", false)
 		}
-		var named_dialogueserviceuser AssociateSourceDiagnosticDialogueServiceUserValue
-		if namedErr := named_dialogueserviceuser.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "dialogue-service-user", "decoding", false)
-		}
+		named_dialogueserviceuser := NewAssociateSourceDiagnosticDialogueServiceUserValue(decVal)
 		v.DialogueServiceUser = &named_dialogueserviceuser
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 2 && peekTag.Constructed == true {
 		v.Choice = AssociateSourceDiagnosticChoiceDialogueServiceProvider
@@ -3576,10 +3561,7 @@ func (destination *AssociateSourceDiagnostic) UnmarshalBER(data []byte, opts ...
 		if intErr != nil {
 			return qualifyBERError(intErr, "dialogue-service-provider", "decoding", false)
 		}
-		var named_dialogueserviceprovider AssociateSourceDiagnosticDialogueServiceProviderValue
-		if namedErr := named_dialogueserviceprovider.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "dialogue-service-provider", "decoding", false)
-		}
+		named_dialogueserviceprovider := NewAssociateSourceDiagnosticDialogueServiceProviderValue(decVal)
 		v.DialogueServiceProvider = &named_dialogueserviceprovider
 	} else {
 		return fmt.Errorf("%w: unknown tag %s for Associate-source-diagnostic CHOICE", ber.ErrUnexpectedElement, peekTag)

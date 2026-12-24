@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/work.go; SHA-256 e3556bc86896fdadf3d21f93787125dbd7668178478653fe6b914bdf33217cee.
+// Runtime source: runtime/ber/work.go; SHA-256 25e763cdecdf100b4011e0c9a4322c8a09a6dcd3cadd918c8376aaa3fbea986c.
 package ber
 
 import (
@@ -38,6 +38,9 @@ func ValidateBEREncodedElement(data []byte) error {
 
 // ValidateBERElement checks exactly one complete BER value, including universal
 // contents and recursive string segment rules, with a single linear scan.
+// For TIME, DATE, TIME-OF-DAY, DATE-TIME, DURATION, OID-IRI and RELATIVE-OID-IRI,
+// generic BER and DER validation check only the primitive form (X.690
+// §§8.21–8.22, 8.26). The shipped modules do not use these types.
 // X.690 (02/2021) §§8.1.3 and 8.7 permit indefinite constructed values;
 // the limits are operational safeguards, not restrictions in X.690.
 // Wire failures wrap their original cause in an ElementError; invalid options
@@ -163,19 +166,9 @@ func validateBERElement(data []byte, options []DecodeOption, config decodeConfig
 			}
 		}
 		failureOffset, failureDepth, failureIndex = closed.offset, len(stack)-1, closed.index
-		// X.690 (02/2021) §8.14.3: "the contents octets shall be the
-		// complete base encoding". The explicit associated-type wrapper
-		// therefore contains exactly one value; EOC is not a value (§8.1.5).
 		if closed.associatedType != berNoAssociatedType {
-			if closed.associatedType == berExplicitAssociatedValue || closed.associatedType == berIdentification {
-				if closed.nextChild != 1 {
-					return ErrUnexpectedElement
-				}
-			} else if closed.associatedType == berEmbeddedPDV || closed.associatedType == berCharacterString ||
-				closed.associatedType >= berSyntaxes && closed.associatedType <= berInvalidAssociatedComponents {
-				if err := closed.associatedType.closeAssociated(closed.nextChild); err != nil {
-					return err
-				}
+			if err := closed.associatedType.closeAssociated(closed.nextChild); err != nil {
+				return err
 			}
 		}
 
@@ -870,31 +863,14 @@ func markBERForm(form *berFormState, t tag.Tag, lengthOctets []byte, indefinite 
 	}
 }
 
-// berAssociatedState combines associated-type identity and EXTERNAL progress.
-// EXTERNAL components advance in the order of X.690 (02/2021) §8.18.1.
-type berAssociatedState byte
-
+// Profile-owned components defer schema diagnostics to their typed decoder.
+// These states are separate from the shared X.690 grammar.
 const (
-	berNoAssociatedType berAssociatedState = iota
-	berEmbeddedPDV
-	berCharacterString
-	berExternalBeforeDirect
+	berExternalBeforeDirect berAssociatedState = berInvalidAssociatedComponents + 1 + iota
 	berExternalAfterDirect
 	berExternalAfterIndirect
 	berExternalAfterDescriptor
 	berExternalAfterEncoding
-	berExplicitAssociatedValue
-	berIdentification
-	berSyntaxes
-	berContextNegotiation
-	berCheckedExternalBeforeDirect
-	berCheckedExternalAfterDirect
-	berCheckedExternalAfterIndirect
-	berCheckedExternalAfterDescriptor
-	berCheckedExternalDescriptorWithoutReference
-	berCheckedExternalAfterEncoding
-	berCheckedExternalEncodingWithoutReference
-	berInvalidAssociatedComponents
 	berProfileEmbeddedPDV
 	berProfileCharacterString
 )
@@ -924,11 +900,6 @@ func associatedProfileOwnsElement(data []byte, stack []berScanFrame, parent berS
 // §§8.9.2, 8.14.3–8.14.4, 8.17.1, 8.18.1, 8.24.1).
 func scanAssociatedComponents(data []byte, stack []berScanFrame, parent *berScanFrame, rootKind tcapKind, t tag.Tag, indefinite bool, kind tcapKind, config *decodeConfig) (berAssociatedState, int, error) {
 	childIndex := parent.nextChild
-	var associatedType berAssociatedState
-	if t.Constructed {
-		associatedType = berAssociatedType(t)
-	}
-	var implicitUniversal int
 	// X.690 (02/2021) §8.18.1 defines encoding after optional
 	// UNIVERSAL 6, 2, 7, each recognized only in that order. Mirror
 	// decodeExternalValue in external.go; later children are schema
@@ -947,39 +918,17 @@ func scanAssociatedComponents(data []byte, stack []berScanFrame, parent *berScan
 			parent.associatedType = berExternalAfterEncoding
 		}
 	}
-	// X.690 (02/2021) §8.18.1 assumes EXPLICIT TAGS, so
-	// single-ASN1-type is explicit by X.680 (02/2021) §31.2.7 b)
-	// and constructed by X.690 §8.14.3. EMBEDDED PDV/CHARACTER
-	// STRING identification is explicit by X.680 §§36.5, 44.5,
-	// 31.2.7 c), encoded by X.690 §§8.17.1, 8.24.1.
-	if parent.associatedType != berNoAssociatedType && t.Class == tag.ClassContextSpecific && t.Number == 0 && !t.Constructed && !indefinite &&
-		(externalEncoding || (parent.associatedType < berExternalBeforeDirect) && childIndex == 0) {
-		if externalEncoding {
-			// Profile-owned EXTERNALs have an explicit-form rule and
-			// typed decoder. Retain their first error and schema Path.
-			if !config.profile || !tcapExplicitType(kind) || !tcapProfileOwnsElement(data, stack, *parent, rootKind) {
-				return berNoAssociatedType, 0, fmt.Errorf("%w: single-ASN1-type must be explicit", ErrInvalidTag)
-			}
-		} else {
-			return berNoAssociatedType, 0, fmt.Errorf("%w: identification must be explicit", ErrInvalidTag)
-		}
-	}
-	var childAssociated berAssociatedState
-	// Only grammar-tracked states inspect child components. Explicit wrappers
-	// count children at close; profile-owned states use their typed decoder.
-	if parent.associatedType == berCheckedExternalBeforeDirect && t.Class == tag.ClassUniversal && t.Number == tag.TagObjectID {
-		parent.associatedType = berCheckedExternalAfterDirect
-	} else if parent.associatedType >= berCheckedExternalAfterDirect && parent.associatedType <= berCheckedExternalAfterDescriptor && t.Class == tag.ClassContextSpecific && t.Number == 0 {
-		parent.associatedType = berCheckedExternalAfterEncoding
-		childAssociated = berExplicitAssociatedValue
-	} else if parent.associatedType == berEmbeddedPDV || parent.associatedType == berCharacterString ||
-		parent.associatedType >= berIdentification && parent.associatedType <= berCheckedExternalEncodingWithoutReference {
-		childAssociated, implicitUniversal = parent.associatedType.associatedChild(t, childIndex)
-	}
-	if childAssociated != berNoAssociatedType {
-		associatedType = childAssociated
-	}
 
+	associatedType, implicitUniversal, err := parent.associatedType.stepAssociated(t, childIndex, indefinite)
+	if err != nil {
+		// A standalone TCAP profile scan reports its explicit-wrapper
+		// diagnostic at this position before the generic EXTERNAL rule.
+		if (parent.associatedType == berCheckedExternalAfterEncoding || parent.associatedType == berCheckedExternalEncodingWithoutReference) &&
+			t.Class == tag.ClassContextSpecific && t.Number == 0 && config.profile && tcapExplicitType(kind) && tcapProfileOwnsElement(data, stack, *parent, rootKind) {
+			return berNoAssociatedType, 0, nil
+		}
+		return 0, 0, err
+	}
 	// Profile-owned EXTERNAL positions retain the typed decoder's first diagnostic,
 	// Path and Prefix. Foreign universal values still use the full grammar
 	// (X.690 (02/2021) §§8.15, 8.18.1).
@@ -997,161 +946,16 @@ func scanAssociatedComponents(data []byte, stack []berScanFrame, parent *berScan
 		}
 	}
 
-	// X.690 (02/2021) §8.18.1: "an environment of EXPLICIT TAGS";
-	// X.680 (02/2021) §31.2.7 b) makes single-ASN1-type explicit.
-	// X.680 §§36.5, 44.5: "assuming an automatic tagging environment";
-	// their untagged identification CHOICE is explicit under §31.2.7 c).
-	// X.690 §§8.17.1, 8.24.1 encode those associated types. Only the
-	// outer identification [0] is explicit; its alternatives are implicit.
-	// Generated preflight retains the typed decoder's error and Path
-	// at profile-owned positions; standalone scans enforce cardinality.
-	if childAssociated == berNoAssociatedType && t.Class == tag.ClassContextSpecific && t.Number == 0 && t.Constructed &&
-		(externalEncoding || (parent.associatedType == berEmbeddedPDV || parent.associatedType == berCharacterString || parent.associatedType == berProfileEmbeddedPDV || parent.associatedType == berProfileCharacterString) && childIndex == 0) &&
-		(!(config.generatedPreflight || config.form != nil && config.form.generated) || !config.profile || !tcapExplicitType(kind) || !tcapProfileOwnsElement(data, stack, *parent, rootKind)) {
-		associatedType = berExplicitAssociatedValue
-	}
-
-	if childAssociated == berExplicitAssociatedValue && !t.Constructed && !indefinite &&
-		(!config.profile || !tcapExplicitType(kind) || !tcapProfileOwnsElement(data, stack, *parent, rootKind)) {
-		return berNoAssociatedType, 0, fmt.Errorf("%w: single-ASN1-type must be explicit", ErrInvalidTag)
-	}
-	// X.690 §8.14.4 retains the base form under IMPLICIT tags;
-	// §8.1.3.2(a)'s primitive-indefinite error keeps precedence.
-	if implicitUniversal != 0 && (!indefinite || t.Constructed) {
-		if err := checkUniversalForm(tag.Tag{Class: tag.ClassUniversal, Number: implicitUniversal, Constructed: t.Constructed}); err != nil {
-			return berNoAssociatedType, 0, err
+	// Only profile-owned wrappers are outside the shared cardinality check.
+	if t.Class == tag.ClassContextSpecific && t.Number == 0 &&
+		(externalEncoding || (parent.associatedType == berProfileEmbeddedPDV || parent.associatedType == berProfileCharacterString) && childIndex == 0) {
+		typed := config.profile && tcapExplicitType(kind) && tcapProfileOwnsElement(data, stack, *parent, rootKind)
+		if externalEncoding && !t.Constructed && !indefinite && !typed {
+			return 0, 0, fmt.Errorf("%w: single-ASN1-type must be explicit", ErrInvalidTag)
+		}
+		if t.Constructed && (!typed || !(config.generatedPreflight || config.form != nil && config.form.generated)) {
+			associatedType = berExplicitAssociatedValue
 		}
 	}
 	return associatedType, implicitUniversal, nil
-}
-
-// berAssociatedType returns the initial universal associated-type state; it
-// does not infer a schema for application or context-specific open values.
-// X.690 (02/2021) §§8.17.1, 8.18.1, 8.24.1.
-func berAssociatedType(t tag.Tag) berAssociatedState {
-	if t.Class == tag.ClassUniversal {
-		switch t.Number {
-		case tag.TagExternal:
-			return berCheckedExternalBeforeDirect
-		case tag.TagEmbeddedPDV:
-			return berEmbeddedPDV
-		case tag.TagCharacterString:
-			return berCharacterString
-		}
-	}
-	return berNoAssociatedType
-}
-
-// associatedChild follows the automatically tagged components of X.680
-// (02/2021) §§36.5, 44.5 and the EXTERNAL sequence of X.690 §8.18.1.
-// Structural mismatches are delayed until close: §8.9.2 requires "one data value"
-// per mandatory component, but malformed TLVs retain their
-// encoding errors. No child is rescanned or materialized.
-func (s *berAssociatedState) associatedChild(t tag.Tag, index int) (berAssociatedState, int) {
-	switch *s {
-	case berEmbeddedPDV, berCharacterString:
-		switch {
-		case index == 0 && t.Class == tag.ClassContextSpecific && t.Number == 0:
-			return berIdentification, 0
-		case index == 1 && t.Class == tag.ClassContextSpecific && t.Number == 2:
-			// X.680 §§36.5, 44.5: "data-value-descriptor ABSENT".
-			// X.690 §§8.7.1, 8.17.1, 8.24.1 allow constructed OCTET STRINGs.
-			return berNoAssociatedType, tag.TagOctetString
-		default:
-			*s = berInvalidAssociatedComponents
-		}
-	case berIdentification:
-		// X.690 (02/2021) §8.14.3 admits one complete base value.
-		// Later context tags have no inferred base type; close checks the
-		// cardinality after ordinary BER validation of every extra value.
-		if index != 0 {
-			return berNoAssociatedType, 0
-		}
-		if t.Class != tag.ClassContextSpecific || t.Number > 5 {
-			*s = berInvalidAssociatedComponents
-			return berNoAssociatedType, 0
-		}
-		// X.680 §§36.5, 44.5 list six identification alternatives. X.690
-		// §8.14.4: implicit tagging retains "the contents octets" of the base
-		// encoding, including INTEGER minimality (§8.3.2), OIDs (§8.19), NULL (§8.8).
-		switch t.Number {
-		case 0:
-			return berSyntaxes, tag.TagSequence
-		case 1, 4:
-			return berNoAssociatedType, tag.TagObjectID
-		case 2:
-			return berNoAssociatedType, tag.TagInteger
-		case 3:
-			return berContextNegotiation, tag.TagSequence
-		case 5:
-			return berNoAssociatedType, tag.TagNull
-		}
-	case berSyntaxes, berContextNegotiation:
-		if index > 1 || t.Class != tag.ClassContextSpecific || t.Number != index {
-			*s = berInvalidAssociatedComponents
-			return berNoAssociatedType, 0
-		}
-		if *s == berContextNegotiation && index == 0 {
-			return berNoAssociatedType, tag.TagInteger
-		}
-		return berNoAssociatedType, tag.TagObjectID
-	case berCheckedExternalBeforeDirect, berCheckedExternalAfterDirect, berCheckedExternalAfterIndirect, berCheckedExternalAfterDescriptor, berCheckedExternalDescriptorWithoutReference:
-		switch {
-		case *s == berCheckedExternalBeforeDirect && t.Class == tag.ClassUniversal && t.Number == tag.TagObjectID:
-			*s = berCheckedExternalAfterDirect
-		case *s <= berCheckedExternalAfterDirect && t.Class == tag.ClassUniversal && t.Number == tag.TagInteger:
-			*s = berCheckedExternalAfterIndirect
-		case *s <= berCheckedExternalAfterIndirect && t.Class == tag.ClassUniversal && t.Number == tag.TagObjectDesc:
-			if *s == berCheckedExternalBeforeDirect {
-				*s = berCheckedExternalDescriptorWithoutReference
-			} else {
-				*s = berCheckedExternalAfterDescriptor
-			}
-		default:
-			if t.Class != tag.ClassContextSpecific || t.Number > 2 {
-				*s = berInvalidAssociatedComponents
-				return berNoAssociatedType, 0
-			}
-			// X.690 §8.18.4 requires the reference mapping in "Table 2".
-			// Every admitted identification needs a reference.
-			if *s == berCheckedExternalBeforeDirect || *s == berCheckedExternalDescriptorWithoutReference {
-				*s = berCheckedExternalEncodingWithoutReference
-			} else {
-				*s = berCheckedExternalAfterEncoding
-			}
-			switch t.Number {
-			case 0:
-				return berExplicitAssociatedValue, 0
-			case 1:
-				return berNoAssociatedType, tag.TagOctetString
-			case 2:
-				return berNoAssociatedType, tag.TagBitString
-			}
-		}
-	case berCheckedExternalAfterEncoding, berCheckedExternalEncodingWithoutReference:
-		*s = berInvalidAssociatedComponents
-	}
-	return berNoAssociatedType, 0
-}
-
-func (s berAssociatedState) closeAssociated(count int) error {
-	switch s {
-	case berExplicitAssociatedValue, berIdentification:
-		// X.690 §8.14.3: "the complete base encoding" is one value.
-		if count != 1 {
-			return ErrUnexpectedElement
-		}
-	case berEmbeddedPDV, berCharacterString, berSyntaxes, berContextNegotiation:
-		// X.690 §8.9.2 requires every listed mandatory component once.
-		if count != 2 {
-			return ErrUnexpectedElement
-		}
-	case berCheckedExternalBeforeDirect, berCheckedExternalDescriptorWithoutReference, berCheckedExternalEncodingWithoutReference:
-		// X.690 §8.18.4 Table 2 admits syntax, presentation-context-id,
-		// context-negotiation; none omits both reference components.
-		return fmt.Errorf("%w: EXTERNAL identification requires a direct or indirect reference", ErrInvalidValue)
-	case berCheckedExternalAfterDirect, berCheckedExternalAfterIndirect, berCheckedExternalAfterDescriptor, berInvalidAssociatedComponents:
-		return ErrUnexpectedElement
-	}
-	return nil
 }

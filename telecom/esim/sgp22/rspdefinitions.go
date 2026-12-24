@@ -7599,10 +7599,7 @@ func (v *ErrorResult) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 		if intErr != nil {
 			return qualifyBERError(intErr, "bppCommandId", "decoding", false)
 		}
-		var named_bppcommandid BppCommandId
-		if namedErr := named_bppcommandid.UnmarshalText([]byte(decVal_bppcommandid.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "bppCommandId", "decoding", false)
-		}
+		named_bppcommandid := NewBppCommandId(decVal_bppcommandid)
 		v.BppCommandId = named_bppcommandid
 		if offset > len(content) || n_bppcommandid < 0 || n_bppcommandid > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -7632,10 +7629,7 @@ func (v *ErrorResult) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 		if intErr != nil {
 			return qualifyBERError(intErr, "errorReason", "decoding", false)
 		}
-		var named_errorreason ErrorReason
-		if namedErr := named_errorreason.UnmarshalText([]byte(decVal_errorreason.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "errorReason", "decoding", false)
-		}
+		named_errorreason := NewErrorReason(decVal_errorreason)
 		v.ErrorReason = named_errorreason
 		if offset < 0 || offset >
 			len(content) || n_errorreason < 0 || n_errorreason >
@@ -10336,10 +10330,7 @@ func (v *UpdateMetadataRequest) UnmarshalBER(data []byte, opts ...ber.DecodeOpti
 				if intErr != nil {
 					return qualifyBERError(intErr, "iconType", "decoding", false)
 				}
-				var named_icontype IconType
-				if namedErr := named_icontype.UnmarshalText([]byte(decVal_icontype.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "iconType", "decoding", false)
-				}
+				named_icontype := NewIconType(decVal_icontype)
 				v.IconType = &named_icontype
 				if offset < 0 || offset >
 					len(content) || n_icontype < 0 || n_icontype > len(content[offset:]) {
@@ -10785,10 +10776,7 @@ func (v *InitialiseSecureChannelRequest) UnmarshalBER(data []byte, opts ...ber.D
 		if intErr != nil {
 			return qualifyBERError(intErr, "remoteOpId", "decoding", false)
 		}
-		var named_remoteopid RemoteOpId
-		if namedErr := named_remoteopid.UnmarshalText([]byte(decVal_remoteopid.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "remoteOpId", "decoding", false)
-		}
+		named_remoteopid := NewRemoteOpId(decVal_remoteopid)
 		v.RemoteOpId = named_remoteopid
 		if offset > len(content) || n_remoteopid < 0 || n_remoteopid > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -12384,10 +12372,7 @@ func (v *StoreMetadataRequest) UnmarshalBER(data []byte, opts ...ber.DecodeOptio
 				if intErr != nil {
 					return qualifyBERError(intErr, "iconType", "decoding", false)
 				}
-				var named_icontype IconType
-				if namedErr := named_icontype.UnmarshalText([]byte(decVal_icontype.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "iconType", "decoding", false)
-				}
+				named_icontype := NewIconType(decVal_icontype)
 				v.IconType = &named_icontype
 				if offset < 0 || offset >
 					len(content) || n_icontype < 0 || n_icontype > len(content[offset:]) {
@@ -12448,10 +12433,7 @@ func (v *StoreMetadataRequest) UnmarshalBER(data []byte, opts ...ber.DecodeOptio
 				if intErr != nil {
 					return qualifyBERError(intErr, "profileClass", "decoding", false)
 				}
-				var named_profileclass ProfileClass
-				if namedErr := named_profileclass.UnmarshalText([]byte(decVal_profileclass.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "profileClass", "decoding", false)
-				}
+				named_profileclass := NewProfileClass(decVal_profileclass)
 				v.ProfileClass = &named_profileclass
 				if offset < 0 || offset >
 					len(content) || n_profileclass < 0 || n_profileclass > len(content[offset:]) {
@@ -14177,10 +14159,7 @@ func (v *LpaeActivationResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOpt
 		if intErr != nil {
 			return qualifyBERError(intErr, "lpaeActivationResult", "decoding", false)
 		}
-		var named_lpaeactivationresult LpaeActivationResponseLpaeActivationResultValue
-		if namedErr := named_lpaeactivationresult.UnmarshalText([]byte(decVal_lpaeactivationresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "lpaeActivationResult", "decoding", false)
-		}
+		named_lpaeactivationresult := NewLpaeActivationResponseLpaeActivationResultValue(decVal_lpaeactivationresult)
 		v.LpaeActivationResult = named_lpaeactivationresult
 		if offset > len(content) || n_lpaeactivationresult < 0 || n_lpaeactivationresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -14951,10 +14930,7 @@ func (v *SetDefaultDpAddressResponse) UnmarshalBER(data []byte, opts ...ber.Deco
 		if intErr != nil {
 			return qualifyBERError(intErr, "setDefaultDpAddressResult", "decoding", false)
 		}
-		var named_setdefaultdpaddressresult SetDefaultDpAddressResponseSetDefaultDpAddressResultValue
-		if namedErr := named_setdefaultdpaddressresult.UnmarshalText([]byte(decVal_setdefaultdpaddressresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "setDefaultDpAddressResult", "decoding", false)
-		}
+		named_setdefaultdpaddressresult := NewSetDefaultDpAddressResponseSetDefaultDpAddressResultValue(decVal_setdefaultdpaddressresult)
 		v.SetDefaultDpAddressResult = named_setdefaultdpaddressresult
 		if offset > len(content) || n_setdefaultdpaddressresult < 0 || n_setdefaultdpaddressresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -16644,10 +16620,7 @@ func (v *PrepareDownloadResponseError) UnmarshalBER(data []byte, opts ...ber.Dec
 		if err != nil {
 			return qualifyBERError(err, "downloadErrorCode", "decoding", false)
 		}
-		var named_downloaderrorcode DownloadErrorCode
-		if namedErr := named_downloaderrorcode.UnmarshalText([]byte(val_downloaderrorcode.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "downloadErrorCode", "decoding", false)
-		}
+		named_downloaderrorcode := NewDownloadErrorCode(val_downloaderrorcode)
 		v.DownloadErrorCode = named_downloaderrorcode
 		if offset < 0 || offset >
 			len(content) || n < 0 || n > len(content[offset:]) {
@@ -19011,10 +18984,7 @@ func (v *EUICCInfo2) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (return
 				if intErr != nil {
 					return qualifyBERError(intErr, "euiccCategory", "decoding", false)
 				}
-				var named_euicccategory EUICCInfo2EuiccCategoryValue
-				if namedErr := named_euicccategory.UnmarshalText([]byte(decVal_euicccategory.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "euiccCategory", "decoding", false)
-				}
+				named_euicccategory := NewEUICCInfo2EuiccCategoryValue(decVal_euicccategory)
 				v.EuiccCategory = &named_euicccategory
 				if offset < 0 || offset >
 					len(content) || n_euicccategory < 0 || n_euicccategory >
@@ -20373,10 +20343,7 @@ func (v *ListNotificationResponse) UnmarshalBER(data []byte, opts ...ber.DecodeO
 		if intErr != nil {
 			return qualifyBERError(intErr, "listNotificationsResultError", "decoding", false)
 		}
-		var named_listnotificationsresulterror ListNotificationResponseListNotificationsResultErrorValue
-		if namedErr := named_listnotificationsresulterror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "listNotificationsResultError", "decoding", false)
-		}
+		named_listnotificationsresulterror := NewListNotificationResponseListNotificationsResultErrorValue(decVal)
 		v.ListNotificationsResultError = &named_listnotificationsresulterror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -21262,10 +21229,7 @@ func (v *RetrieveNotificationsListResponse) UnmarshalBER(data []byte, opts ...be
 		if intErr != nil {
 			return qualifyBERError(intErr, "notificationsListResultError", "decoding", false)
 		}
-		var named_notificationslistresulterror RetrieveNotificationsListResponseNotificationsListResultErrorValue
-		if namedErr := named_notificationslistresulterror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "notificationsListResultError", "decoding", false)
-		}
+		named_notificationslistresulterror := NewRetrieveNotificationsListResponseNotificationsListResultErrorValue(decVal)
 		v.NotificationsListResultError = &named_notificationslistresulterror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -22141,10 +22105,7 @@ func (v *NotificationSentResponse) UnmarshalBER(data []byte, opts ...ber.DecodeO
 		if intErr != nil {
 			return qualifyBERError(intErr, "deleteNotificationStatus", "decoding", false)
 		}
-		var named_deletenotificationstatus NotificationSentResponseDeleteNotificationStatusValue
-		if namedErr := named_deletenotificationstatus.UnmarshalText([]byte(decVal_deletenotificationstatus.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "deleteNotificationStatus", "decoding", false)
-		}
+		named_deletenotificationstatus := NewNotificationSentResponseDeleteNotificationStatusValue(decVal_deletenotificationstatus)
 		v.DeleteNotificationStatus = named_deletenotificationstatus
 		if offset > len(content) || n_deletenotificationstatus < 0 || n_deletenotificationstatus >
 			len(content[offset:]) {
@@ -22638,10 +22599,7 @@ func (v *LoadCRLResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "loadCRLResponseError", "decoding", false)
 		}
-		var named_loadcrlresponseerror LoadCRLResponseError
-		if namedErr := named_loadcrlresponseerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "loadCRLResponseError", "decoding", false)
-		}
+		named_loadcrlresponseerror := NewLoadCRLResponseError(decVal)
 		v.LoadCRLResponseError = &named_loadcrlresponseerror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -25235,10 +25193,7 @@ func (v *AuthenticateResponseError) UnmarshalBER(data []byte, opts ...ber.Decode
 		if err != nil {
 			return qualifyBERError(err, "authenticateErrorCode", "decoding", false)
 		}
-		var named_authenticateerrorcode AuthenticateErrorCode
-		if namedErr := named_authenticateerrorcode.UnmarshalText([]byte(val_authenticateerrorcode.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "authenticateErrorCode", "decoding", false)
-		}
+		named_authenticateerrorcode := NewAuthenticateErrorCode(val_authenticateerrorcode)
 		v.AuthenticateErrorCode = named_authenticateerrorcode
 		if offset < 0 || offset >
 			len(content) || n < 0 || n > len(content[offset:]) {
@@ -25496,10 +25451,7 @@ func (v *CancelSessionRequest) UnmarshalBER(data []byte, opts ...ber.DecodeOptio
 		if intErr != nil {
 			return qualifyBERError(intErr, "reason", "decoding", false)
 		}
-		var named_reason CancelSessionReason
-		if namedErr := named_reason.UnmarshalText([]byte(decVal_reason.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "reason", "decoding", false)
-		}
+		named_reason := NewCancelSessionReason(decVal_reason)
 		v.Reason = named_reason
 		if offset < 0 || offset >
 			len(content) || n_reason < 0 || n_reason > len(content[offset:]) {
@@ -25793,10 +25745,7 @@ func (v *CancelSessionResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOpti
 		if intErr != nil {
 			return qualifyBERError(intErr, "cancelSessionResponseError", "decoding", false)
 		}
-		var named_cancelsessionresponseerror CancelSessionResponseCancelSessionResponseErrorValue
-		if namedErr := named_cancelsessionresponseerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "cancelSessionResponseError", "decoding", false)
-		}
+		named_cancelsessionresponseerror := NewCancelSessionResponseCancelSessionResponseErrorValue(decVal)
 		v.CancelSessionResponseError = &named_cancelsessionresponseerror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -26295,10 +26244,7 @@ func (v *EuiccCancelSessionSigned) UnmarshalBER(data []byte, opts ...ber.DecodeO
 		if intErr != nil {
 			return qualifyBERError(intErr, "reason", "decoding", false)
 		}
-		var named_reason CancelSessionReason
-		if namedErr := named_reason.UnmarshalText([]byte(decVal_reason.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "reason", "decoding", false)
-		}
+		named_reason := NewCancelSessionReason(decVal_reason)
 		v.Reason = named_reason
 		if offset < 0 || offset >
 			len(content) || n_reason < 0 || n_reason > len(content[offset:]) {
@@ -26923,10 +26869,7 @@ func (v *ProfileInfoListResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOp
 		if intErr != nil {
 			return qualifyBERError(intErr, "profileInfoListError", "decoding", false)
 		}
-		var named_profileinfolisterror ProfileInfoListError
-		if namedErr := named_profileinfolisterror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "profileInfoListError", "decoding", false)
-		}
+		named_profileinfolisterror := NewProfileInfoListError(decVal)
 		v.ProfileInfoListError = &named_profileinfolisterror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -27695,10 +27638,7 @@ func (v *ProfileInfo) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 				if intErr != nil {
 					return qualifyBERError(intErr, "profileState", "decoding", false)
 				}
-				var named_profilestate ProfileState
-				if namedErr := named_profilestate.UnmarshalText([]byte(decVal_profilestate.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "profileState", "decoding", false)
-				}
+				named_profilestate := NewProfileState(decVal_profilestate)
 				v.ProfileState = &named_profilestate
 				if offset < 0 || offset >
 					len(content) || n_profilestate < 0 || n_profilestate >
@@ -27826,10 +27766,7 @@ func (v *ProfileInfo) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 				if intErr != nil {
 					return qualifyBERError(intErr, "iconType", "decoding", false)
 				}
-				var named_icontype IconType
-				if namedErr := named_icontype.UnmarshalText([]byte(decVal_icontype.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "iconType", "decoding", false)
-				}
+				named_icontype := NewIconType(decVal_icontype)
 				v.IconType = &named_icontype
 				if offset < 0 || offset >
 					len(content) || n_icontype < 0 || n_icontype > len(content[offset:]) {
@@ -27890,10 +27827,7 @@ func (v *ProfileInfo) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retur
 				if intErr != nil {
 					return qualifyBERError(intErr, "profileClass", "decoding", false)
 				}
-				var named_profileclass ProfileClass
-				if namedErr := named_profileclass.UnmarshalText([]byte(decVal_profileclass.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "profileClass", "decoding", false)
-				}
+				named_profileclass := NewProfileClass(decVal_profileclass)
 				v.ProfileClass = &named_profileclass
 				if offset < 0 || offset >
 					len(content) || n_profileclass < 0 || n_profileclass >
@@ -28712,10 +28646,7 @@ func (v *EnableProfileResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOpti
 		if intErr != nil {
 			return qualifyBERError(intErr, "enableResult", "decoding", false)
 		}
-		var named_enableresult EnableProfileResponseEnableResultValue
-		if namedErr := named_enableresult.UnmarshalText([]byte(decVal_enableresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "enableResult", "decoding", false)
-		}
+		named_enableresult := NewEnableProfileResponseEnableResultValue(decVal_enableresult)
 		v.EnableResult = named_enableresult
 		if offset > len(content) || n_enableresult < 0 || n_enableresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -29167,10 +29098,7 @@ func (v *DisableProfileResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOpt
 		if intErr != nil {
 			return qualifyBERError(intErr, "disableResult", "decoding", false)
 		}
-		var named_disableresult DisableProfileResponseDisableResultValue
-		if namedErr := named_disableresult.UnmarshalText([]byte(decVal_disableresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "disableResult", "decoding", false)
-		}
+		named_disableresult := NewDisableProfileResponseDisableResultValue(decVal_disableresult)
 		v.DisableResult = named_disableresult
 		if offset > len(content) || n_disableresult < 0 || n_disableresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -29618,10 +29546,7 @@ func (v *DeleteProfileResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOpti
 		if intErr != nil {
 			return qualifyBERError(intErr, "deleteResult", "decoding", false)
 		}
-		var named_deleteresult DeleteProfileResponseDeleteResultValue
-		if namedErr := named_deleteresult.UnmarshalText([]byte(decVal_deleteresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "deleteResult", "decoding", false)
-		}
+		named_deleteresult := NewDeleteProfileResponseDeleteResultValue(decVal_deleteresult)
 		v.DeleteResult = named_deleteresult
 		if offset > len(content) || n_deleteresult < 0 || n_deleteresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -30027,10 +29952,7 @@ func (v *EuiccMemoryResetResponse) UnmarshalBER(data []byte, opts ...ber.DecodeO
 		if intErr != nil {
 			return qualifyBERError(intErr, "resetResult", "decoding", false)
 		}
-		var named_resetresult EuiccMemoryResetResponseResetResultValue
-		if namedErr := named_resetresult.UnmarshalText([]byte(decVal_resetresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "resetResult", "decoding", false)
-		}
+		named_resetresult := NewEuiccMemoryResetResponseResetResultValue(decVal_resetresult)
 		v.ResetResult = named_resetresult
 		if offset > len(content) || n_resetresult < 0 || n_resetresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -30910,10 +30832,7 @@ func (v *SetNicknameResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOption
 		if intErr != nil {
 			return qualifyBERError(intErr, "setNicknameResult", "decoding", false)
 		}
-		var named_setnicknameresult SetNicknameResponseSetNicknameResultValue
-		if namedErr := named_setnicknameresult.UnmarshalText([]byte(decVal_setnicknameresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "setNicknameResult", "decoding", false)
-		}
+		named_setnicknameresult := NewSetNicknameResponseSetNicknameResultValue(decVal_setnicknameresult)
 		v.SetNicknameResult = named_setnicknameresult
 		if offset > len(content) || n_setnicknameresult < 0 || n_setnicknameresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -33181,10 +33100,7 @@ func (v *InitiateAuthenticationResponse) UnmarshalBER(data []byte, opts ...ber.D
 		if intErr != nil {
 			return qualifyBERError(intErr, "initiateAuthenticationError", "decoding", false)
 		}
-		var named_initiateauthenticationerror InitiateAuthenticationResponseInitiateAuthenticationErrorValue
-		if namedErr := named_initiateauthenticationerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "initiateAuthenticationError", "decoding", false)
-		}
+		named_initiateauthenticationerror := NewInitiateAuthenticationResponseInitiateAuthenticationErrorValue(decVal)
 		v.InitiateAuthenticationError = &named_initiateauthenticationerror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -34159,10 +34075,7 @@ func (v *AuthenticateClientResponseEs9) UnmarshalBER(data []byte, opts ...ber.De
 		if intErr != nil {
 			return qualifyBERError(intErr, "authenticateClientError", "decoding", false)
 		}
-		var named_authenticateclienterror AuthenticateClientResponseEs9AuthenticateClientErrorValue
-		if namedErr := named_authenticateclienterror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "authenticateClientError", "decoding", false)
-		}
+		named_authenticateclienterror := NewAuthenticateClientResponseEs9AuthenticateClientErrorValue(decVal)
 		v.AuthenticateClientError = &named_authenticateclienterror
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 5 && peekTag.Constructed == true {
 		v.Choice = AuthenticateClientResponseEs9ChoiceAuthenticateClientOkAcr
@@ -35310,10 +35223,7 @@ func (v *GetBoundProfilePackageResponse) UnmarshalBER(data []byte, opts ...ber.D
 		if intErr != nil {
 			return qualifyBERError(intErr, "getBoundProfilePackageError", "decoding", false)
 		}
-		var named_getboundprofilepackageerror GetBoundProfilePackageResponseGetBoundProfilePackageErrorValue
-		if namedErr := named_getboundprofilepackageerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "getBoundProfilePackageError", "decoding", false)
-		}
+		named_getboundprofilepackageerror := NewGetBoundProfilePackageResponseGetBoundProfilePackageErrorValue(decVal)
 		v.GetBoundProfilePackageError = &named_getboundprofilepackageerror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -36299,10 +36209,7 @@ func (v *CancelSessionResponseEs9) UnmarshalBER(data []byte, opts ...ber.DecodeO
 		if intErr != nil {
 			return qualifyBERError(intErr, "cancelSessionError", "decoding", false)
 		}
-		var named_cancelsessionerror CancelSessionResponseEs9CancelSessionErrorValue
-		if namedErr := named_cancelsessionerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "cancelSessionError", "decoding", false)
-		}
+		named_cancelsessionerror := NewCancelSessionResponseEs9CancelSessionErrorValue(decVal)
 		v.CancelSessionError = &named_cancelsessionerror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -36707,10 +36614,7 @@ func (v *AuthenticateClientResponseEs11) UnmarshalBER(data []byte, opts ...ber.D
 		if intErr != nil {
 			return qualifyBERError(intErr, "authenticateClientError", "decoding", false)
 		}
-		var named_authenticateclienterror AuthenticateClientResponseEs11AuthenticateClientErrorValue
-		if namedErr := named_authenticateclienterror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "authenticateClientError", "decoding", false)
-		}
+		named_authenticateclienterror := NewAuthenticateClientResponseEs11AuthenticateClientErrorValue(decVal)
 		v.AuthenticateClientError = &named_authenticateclienterror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -40481,10 +40385,7 @@ func (v *ProfileInfoListRequestSearchCriteria) UnmarshalBER(data []byte, opts ..
 		if intErr != nil {
 			return qualifyBERError(intErr, "profileClass", "decoding", false)
 		}
-		var named_profileclass ProfileClass
-		if namedErr := named_profileclass.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "profileClass", "decoding", false)
-		}
+		named_profileclass := NewProfileClass(decVal)
 		v.ProfileClass = &named_profileclass
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {

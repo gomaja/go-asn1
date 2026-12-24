@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/provenance.go; SHA-256 f2b779e2d1df1de9d233f8aa6507e936b33ca7bd19acf934585f98af24944e54.
+// Runtime source: runtime/ber/provenance.go; SHA-256 e4cfa1d7699bc14b48907a66af5c3855e43a81a9fe23263cd720196d834b3a9c.
 package ber
 
 import (
@@ -1152,9 +1152,10 @@ func setDeferredEntryPath(entry *deferredAlphabetEntry, qualified string, journa
 	entry.path = qualified
 }
 
-func deferAlphabetString(form *berFormState, data []byte, offset, end int, source *byte, number int, childIndexes []int, enclosingPath string, journal *stageJournal) {
+func deferAlphabetString(config decodeConfig, data []byte, offset, end int, source *byte, number int, childIndexes []int, enclosingPath string) error {
+	form := config.form
 	if form == nil || offset < 0 || end < offset || end > len(data) {
-		return
+		return nil
 	}
 	diag := form.ensureDiag()
 	var elementStart *byte
@@ -1166,8 +1167,11 @@ func deferAlphabetString(form *berFormState, data []byte, offset, end int, sourc
 		diag.deferredBySource = make(map[*byte]*deferredAlphabetEntry)
 	}
 	if existing := diag.deferredBySource[canonicalSource]; existing != nil && existing.elementStart == elementStart {
-		setDeferredEntryPath(existing, enclosingPath, journal)
-		return
+		setDeferredEntryPath(existing, enclosingPath, config.reportJournal)
+		return nil
+	}
+	if len(diag.deferredOrder) >= config.diagnostics.MaxRecords {
+		return ErrResourceLimit
 	}
 	var copiedIndexes []int
 	if len(childIndexes) != 0 {
@@ -1194,6 +1198,7 @@ func deferAlphabetString(form *berFormState, data []byte, offset, end int, sourc
 		diag.deferredByOffset[rootOff] = entry
 	}
 	form.markPreserve()
+	return nil
 }
 
 func claimDeferredAlphabet(form *berFormState, source *byte, journal *stageJournal) {

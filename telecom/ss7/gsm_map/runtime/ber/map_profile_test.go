@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/map_profile_test.go; SHA-256 31807f76d3a3c5af2b0d200791098a2305288b1b543beaf44de876318cb09a1d.
+// Runtime source: runtime/ber/map_profile_test.go; SHA-256 8499c30247d63303ad7f9e928ced8034be59675e92e1d37216e1755243438f15.
 package ber
 
 import (
@@ -66,6 +66,11 @@ func TestMAPProfileEntryDepthGuard(t *testing.T) {
 	beginMAPDecode(form, nil, nil, nil)
 	if err := finishMAPDecode(nil, config); !errors.Is(err, ErrResourceLimit) {
 		t.Fatalf("depth error=%v", err)
+	}
+	first := form.mapPending.failure
+	beginMAPDecode(form, nil, nil, nil)
+	if form.mapPending.failure != first {
+		t.Fatal("repeated entry replaced the first resource limit failure")
 	}
 }
 
@@ -392,5 +397,47 @@ func TestMAPProfileTrackingCaptureOptOutAllocations(t *testing.T) {
 	profile := testing.AllocsPerRun(100, func() { _ = TrackMAPSyntax(options, true) })
 	if profile > base {
 		t.Fatalf("profile tracking adds allocations: base=%g profile=%g", base, profile)
+	}
+}
+
+func TestDeferredStringSiblingPaths(t *testing.T) {
+	wire := []byte{0x30, 9, 18, 1, 'A', 18, 1, 'B', 18, 1, 'C'}
+	scanSiblings := func(opts []DecodeOption, data []byte) {
+		for offset := 2; offset < len(data); offset += 3 {
+			CheckGeneratedUnknownContents(opts, data[offset:], 3)
+		}
+	}
+	rows, err := profileDecode(t, wire, true, func(opts []DecodeOption, data []byte) {
+		scanSiblings(opts, data)
+		// At the record limit the middle addition may still refine its own path.
+		CheckGeneratedUnknownContents(ChildDecodeOptions(opts, "middle"), data[5:], 3)
+	}, WithDiagnosticLimits(DiagnosticLimits{MaxRecords: 3}))
+	if err != nil || len(rows) != 3 || rows[0].Path != "child[0]" || rows[1].Path != "middle.child[1]" || rows[2].Path != "child[2]" {
+		t.Fatalf("sibling paths = %+v, error = %v", rows, err)
+	}
+	for _, tolerant := range []bool{false, true} {
+		rows, err := profileDecode(t, wire, tolerant, scanSiblings, WithDiagnosticLimits(DiagnosticLimits{MaxRecords: 1}))
+		var element *ElementError
+		if !errors.Is(err, ErrResourceLimit) || !errors.As(err, &element) || len(rows) != 0 {
+			t.Errorf("tolerant=%t: error=%v, records=%+v", tolerant, err, rows)
+		} else if element.Offset() != 5 || !slices.Equal(element.ChildIndexes(), []int{1}) {
+			t.Errorf("tolerant=%t: first overflow at offset %d, indexes %v, want 5 and [1]", tolerant, element.Offset(), element.ChildIndexes())
+		}
+	}
+}
+
+func TestDeferredStringDefaultRecordLimit(t *testing.T) {
+	for _, count := range []int{1024, 1025} {
+		wire := mustEncode(t)(EncodeSequence(bytes.Repeat([]byte{18, 1, 'A'}, count)))
+		rows, err := profileDecode(t, wire, true, func(opts []DecodeOption, data []byte) {
+			CheckGeneratedUnknownContents(opts, data, len(data))
+		})
+		if count == 1024 {
+			if err != nil || len(rows) != count {
+				t.Errorf("at limit: error=%v, records=%d", err, len(rows))
+			}
+		} else if !errors.Is(err, ErrResourceLimit) || len(rows) != 0 {
+			t.Errorf("over limit: error=%v, records=%d", err, len(rows))
+		}
 	}
 }

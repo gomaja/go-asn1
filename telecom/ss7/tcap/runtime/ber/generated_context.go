@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/generated_context.go; SHA-256 b3e7a4335d59c1a9ede35fe66d800e25436ba8ff445846f3e4ac35f848fcac8a.
+// Runtime source: runtime/ber/generated_context.go; SHA-256 ea60bafc11758e3171a0c2ec7f2eb7437b773e4592357ad110eb4afa7072ae94.
 package ber
 
 import (
@@ -557,6 +557,13 @@ func decodeValidatedTLV(data []byte, context *generatedDecodeOption, form *berFo
 	if !exists {
 		return tag.Tag{}, 0, nil, fmt.Errorf("%w: BER prefix is not a validated element", ErrInvalidValue), true
 	}
+	// The caller may pass the remaining siblings. Only this span was
+	// recorded for the current identifier during preflight.
+	elementLen := end - offset
+	if elementLen < 0 || elementLen > len(data) {
+		return tag.Tag{}, 0, nil, ErrInvalidLength, true
+	}
+	data = data[:elementLen]
 	if !context.source.matchesValidated(data) {
 		if err := ValidateBERElement(data, context); err != nil {
 			return tag.Tag{}, 0, nil, err, true
@@ -566,7 +573,7 @@ func decodeValidatedTLV(data []byte, context *generatedDecodeOption, form *berFo
 	if err != nil {
 		return tag.Tag{}, 0, nil, err, true
 	}
-	if total != end-offset {
+	if total != elementLen {
 		return tag.Tag{}, 0, nil, ErrInvalidLength, true
 	}
 	return decodedTag, total, contents, nil, true

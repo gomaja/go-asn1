@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/preflight_path.go; SHA-256 7eb640255a1f94a5b4647ebbeeec26c1f22aba1a9a47925711f3ef20c01cd9d6.
+// Runtime source: runtime/ber/preflight_path.go; SHA-256 10577aad81c4bab5d69e146d745e21ae6506dfc45a0b2d35fb0a7024508d3606.
 package ber
 
 import (
@@ -50,8 +50,8 @@ func (e *preflightPathError) ASN1BERPath() string {
 }
 
 // DiagnosePreflight adds a generated schema path to a whole-element failure.
-// The callback runs once with nested preflight disabled; generated markers
-// supply the path. Its error is ignored. The original failure, including its
+// For inputs up to 64 KiB within resource limits, the callback can supply
+// a schema path with nested preflight disabled. The original failure, including its
 // ElementError and sentinel, remains the cause. X.680 (02/2021) §§25, 27–29
 // define the named components.
 // If a decoder cannot name an opaque or unknown position, child[n] denotes
@@ -82,7 +82,7 @@ func DiagnosePreflight(err error, data []byte, options []DecodeOption, rootChild
 	// optional work after preflight has already refused the input, rather
 	// than copying a large rejected value just to name its schema field.
 	// Larger inputs retain the exact identifier offset and BER child path.
-	if len(data) <= 64<<10 {
+	if len(data) <= 64<<10 && !errors.Is(err, ErrResourceLimit) {
 		_ = runPreflightProbe(decode, probeOptions)
 	}
 	state.active = false

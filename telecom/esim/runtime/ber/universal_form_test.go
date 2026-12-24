@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/universal_form_test.go; SHA-256 964917ef0092b1122fe740498ba2fbfa4e6732fa22ed26b6232ab3a4197c74b4.
+// Runtime source: runtime/ber/universal_form_test.go; SHA-256 0111895055575593c42f377715e65a96256553661b5afbfcce58ba8ede147df6.
 package ber
 
 import (
@@ -62,7 +62,7 @@ func TestValidateBERElementUniversalForms(t *testing.T) {
 	}
 	valid := []string{
 		"0101ff", "020101", "0a0101", "0900", "0500", "06012a", "0d0101",
-		"3000", "3100", "30800000", "2800", "2b00", "3d00", "1f230130", "0e0130", "1f1f00", "a2030201ff", "a280020101" + "0000",
+		"3000", "3100", "30800000", "280506012a8100", "2b06a00285008200", "3d06a00285008200", "1f230130", "0e0130", "1f1f00", "a2030201ff", "a280020101" + "0000",
 		"2403040107", "24800401070000", "300302010a",
 	}
 	for _, wire := range valid {
@@ -108,7 +108,7 @@ func TestTypedDecodersRejectIndefiniteConstructedPrimitives(t *testing.T) {
 
 // The DER validator applies the same universal forms.
 func TestValidateDERElementUniversalForms(t *testing.T) {
-	for _, wire := range []string{"1d00", "3f1f00", "3f2000", "3f2100", "3f2200", "3f2300", "3f2400", "2e03" + "0e0130"} {
+	for _, wire := range []string{"2800", "2b00", "3d00", "1d00", "3f1f00", "3f2000", "3f2100", "3f2200", "3f2300", "3f2400", "2e03" + "0e0130"} {
 		data, err := hex.DecodeString(wire)
 		if err != nil {
 			t.Fatal(err)
@@ -117,7 +117,7 @@ func TestValidateDERElementUniversalForms(t *testing.T) {
 			t.Errorf("DER %s: error = %v, want ErrInvalidValue", wire, err)
 		}
 	}
-	for _, wire := range []string{"3d00", "1f230130", "0e0130", "1f1f00"} {
+	for _, wire := range []string{"3d06a00285008200", "1f230130", "0e0130", "1f1f00"} {
 		data, err := hex.DecodeString(wire)
 		if err != nil {
 			t.Fatal(err)

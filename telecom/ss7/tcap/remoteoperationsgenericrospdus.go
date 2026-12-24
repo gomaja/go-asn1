@@ -4289,10 +4289,7 @@ func (destination *RejectProblemChoice) UnmarshalBER(data []byte, opts ...ber.De
 		if intErr != nil {
 			return qualifyBERError(intErr, "general", "decoding", false)
 		}
-		var named_general GeneralProblem
-		if namedErr := named_general.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "general", "decoding", false)
-		}
+		named_general := NewGeneralProblem(decVal)
 		v.General = &named_general
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 1 && peekTag.Constructed == false {
 		v.Choice = RejectProblemChoiceChoiceInvoke
@@ -4306,10 +4303,7 @@ func (destination *RejectProblemChoice) UnmarshalBER(data []byte, opts ...ber.De
 		if intErr != nil {
 			return qualifyBERError(intErr, "invoke", "decoding", false)
 		}
-		var named_invoke InvokeProblem
-		if namedErr := named_invoke.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "invoke", "decoding", false)
-		}
+		named_invoke := NewInvokeProblem(decVal)
 		v.Invoke = &named_invoke
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 2 && peekTag.Constructed == false {
 		v.Choice = RejectProblemChoiceChoiceReturnResult
@@ -4323,10 +4317,7 @@ func (destination *RejectProblemChoice) UnmarshalBER(data []byte, opts ...ber.De
 		if intErr != nil {
 			return qualifyBERError(intErr, "returnResult", "decoding", false)
 		}
-		var named_returnresult ReturnResultProblem
-		if namedErr := named_returnresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "returnResult", "decoding", false)
-		}
+		named_returnresult := NewReturnResultProblem(decVal)
 		v.ReturnResult = &named_returnresult
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 3 && peekTag.Constructed == false {
 		v.Choice = RejectProblemChoiceChoiceReturnError
@@ -4340,10 +4331,7 @@ func (destination *RejectProblemChoice) UnmarshalBER(data []byte, opts ...ber.De
 		if intErr != nil {
 			return qualifyBERError(intErr, "returnError", "decoding", false)
 		}
-		var named_returnerror ReturnErrorProblem
-		if namedErr := named_returnerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "returnError", "decoding", false)
-		}
+		named_returnerror := NewReturnErrorProblem(decVal)
 		v.ReturnError = &named_returnerror
 	} else {
 		return fmt.Errorf("%w: unknown tag %s for Reject-problem CHOICE", ber.ErrUnexpectedElement, peekTag)

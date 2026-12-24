@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/external.go; SHA-256 ebe86e4ca2239f0dd3db36622a6143ebfdc9982429b7648abd229c2f9ddc0ac2.
+// Runtime source: runtime/ber/external.go; SHA-256 ee11563633701af1ffb0bd9aae75bb8f169220517b5da8d086b460ec761156c7.
 package ber
 
 import (
@@ -327,7 +327,11 @@ func encodeExternal(value runtime.External, der bool, options ...EncodeOption) (
 		children = append(children, integer...)
 	}
 	if value.DataValueDescriptor != nil {
-		descriptor, err := EncodeStringTagChecked(tag.TagObjectDesc, *value.DataValueDescriptor)
+		encodeDescriptor := EncodeStringTagChecked
+		if der {
+			encodeDescriptor = EncodeStringTagCheckedDER
+		}
+		descriptor, err := encodeDescriptor(tag.TagObjectDesc, *value.DataValueDescriptor)
 		if err != nil {
 			return nil, err
 		}

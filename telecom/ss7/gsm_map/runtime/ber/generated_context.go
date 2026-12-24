@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/generated_context.go; SHA-256 740e3c3b97e89f9a617a2d99012eca3a6d73fb2c4b3d2cde96b0185b45dce020.
+// Runtime source: runtime/ber/generated_context.go; SHA-256 73dd427b3baa2de30afe95fe39d62cda56f567e4099459b86d924f911d4e4d76.
 package ber
 
 import (
@@ -593,6 +593,13 @@ func decodeValidatedTLV(data []byte, context *generatedDecodeOption, form *berFo
 	if !exists {
 		return tag.Tag{}, 0, nil, fmt.Errorf("%w: BER prefix is not a validated element", ErrInvalidValue), true
 	}
+	// The caller may pass the remaining siblings. Only this span was
+	// recorded for the current identifier during preflight.
+	elementLen := end - offset
+	if elementLen < 0 || elementLen > len(data) {
+		return tag.Tag{}, 0, nil, ErrInvalidLength, true
+	}
+	data = data[:elementLen]
 	if !context.source.matchesValidated(data) {
 		if err := validateGeneratedBERElement(data, []DecodeOption{context}); err != nil {
 			return tag.Tag{}, 0, nil, err, true
@@ -602,7 +609,7 @@ func decodeValidatedTLV(data []byte, context *generatedDecodeOption, form *berFo
 	if err != nil {
 		return tag.Tag{}, 0, nil, err, true
 	}
-	if total != end-offset {
+	if total != elementLen {
 		return tag.Tag{}, 0, nil, ErrInvalidLength, true
 	}
 	return decodedTag, total, contents, nil, true
