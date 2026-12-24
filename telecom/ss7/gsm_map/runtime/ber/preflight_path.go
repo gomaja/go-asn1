@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/preflight_path.go; SHA-256 c95572f59c21cd47233ab0142a6a0d04d38067582436447851536d9b15abe32c.
+// Runtime source: runtime/ber/preflight_path.go; SHA-256 60dd7773bb072fef08f701781203e701f6574bb20c43326d23b3e81ac9ca8e06.
 package ber
 
 import (
@@ -48,8 +48,8 @@ func (e *preflightPathError) Unwrap() error { return e.cause }
 func (e *preflightPathError) ASN1BERPath() string { return e.path }
 
 // DiagnosePreflight adds a generated schema path to a whole-element failure.
-// The callback runs once with nested preflight disabled; generated markers
-// supply the path. Its error is ignored. The original failure, including its
+// For inputs up to 64 KiB within resource limits, the callback can supply
+// a schema path with nested preflight disabled. The original failure, including its
 // ElementError and sentinel, remains the cause. X.680 (02/2021) §§25, 27–29
 // define the named components.
 // If a decoder cannot name an opaque or unknown position, child[n] denotes
@@ -97,7 +97,7 @@ func DiagnosePreflight(err error, data []byte, options []DecodeOption, rootChild
 	// optional work after preflight has already refused the input, rather
 	// than copying a large rejected value just to name its schema field.
 	// Larger inputs retain the exact identifier offset and BER child path.
-	if len(data) <= 64<<10 {
+	if len(data) <= 64<<10 && !errors.Is(err, ErrResourceLimit) {
 		_ = runPreflightProbe(decode, probeOptions)
 	}
 	state.active = false

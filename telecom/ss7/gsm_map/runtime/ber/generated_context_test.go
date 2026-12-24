@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/generated_context_test.go; SHA-256 afc8dfecdfc5f49eef0b4ebce7c7e621d8ac23654cec504fdb7e8e7fab83acb6.
+// Runtime source: runtime/ber/generated_context_test.go; SHA-256 ec71a4dc05bcbf6b530f67987d845332c4fa966c67a1e9abdff4d17565f0018e.
 package ber
 
 import (
@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"testing"
 )
 
@@ -800,5 +801,71 @@ func TestGeneratedTypedReplaySnapshotsRootBeforeMutation(t *testing.T) {
 	encoded, err := encode(decoded, prepared...)
 	if err != nil || !bytes.Equal(encoded, []byte{0x04, 0x01, 'B'}) {
 		t.Fatalf("edited encode=%x: %v", encoded, err)
+	}
+}
+
+func validatedSiblingInput(t *testing.T, wire []byte) ([]byte, []DecodeOption) {
+	t.Helper()
+	opts := TrackBERForm([]DecodeOption{ForceGeneratedBERProofForTesting()})
+	owned, err := OwnGeneratedBERInput(wire, opts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	owned, opts, err = PrepareGeneratedBERInput(owned, opts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return owned, opts
+}
+
+func TestValidatedSiblingWindow(t *testing.T) {
+	owned, opts := validatedSiblingInput(t, []byte{0x30, 6, 4, 1, 'A', 4, 1, 'B'})
+	first := owned[2:]
+	if _, _, _, err := DecodeTLV(first[:2], opts...); !errors.Is(err, ErrInvalidLength) {
+		t.Errorf("short window: %v", err)
+	}
+	first[5] = 'C'
+	if _, n, value, err := DecodeTLV(first, opts...); err != nil || n != 3 || !bytes.Equal(value, []byte{'A'}) {
+		t.Errorf("unchanged first sibling: n=%d value=%x error=%v", n, value, err)
+	}
+	first[2] = 'D'
+	if _, n, value, err := DecodeTLV(first, opts...); err != nil || n != 3 || !bytes.Equal(value, []byte{'D'}) {
+		t.Errorf("changed first sibling: n=%d value=%x error=%v", n, value, err)
+	}
+	first[1] = 4
+	if _, _, _, err := DecodeTLV(first, opts...); err == nil {
+		t.Fatal("accepted a length spanning the next sibling")
+	}
+}
+
+func TestValidatedSiblingScaling(t *testing.T) {
+	walk := func(count int) func() {
+		element := mustEncode(t)(EncodeOctetString(make([]byte, 1024)))
+		wire := mustEncode(t)(EncodeSequence(bytes.Repeat(element, count)))
+		owned, opts := validatedSiblingInput(t, wire)
+		_, _, contents, err := DecodeTLV(owned, opts...)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return func() {
+			for rest := contents; len(rest) > 0; {
+				_, n, _, err := DecodeTLV(rest, opts...)
+				if err != nil || n != len(element) {
+					t.Fatalf("sibling length %d: %v", n, err)
+				}
+				rest = rest[n:]
+			}
+		}
+	}
+	small, large := walk(1024), walk(2048)
+	// A scheduling pause in one batch should not decide the growth rate.
+	var ratios [5]float64
+	for i := range ratios {
+		times := growthTimes(t, small, large)
+		ratios[i] = float64(times[1]) / float64(times[0])
+	}
+	slices.Sort(ratios[:])
+	if median := ratios[len(ratios)/2]; median >= 3 {
+		t.Fatalf("doubling siblings grew decode time %.2fx, samples %v", median, ratios)
 	}
 }

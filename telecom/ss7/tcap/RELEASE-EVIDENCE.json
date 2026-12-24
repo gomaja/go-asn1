@@ -2,13 +2,13 @@
   "format": 2,
   "development": false,
   "compiler": {
-    "commit": "1f5b233fe5519ad8a3ece070e4016508de8d2844",
+    "commit": "545ca3441689661b3183c44c3779f3f3ab3a55b3",
     "dirty": false,
-    "binary_sha256": "ef8131f348e6bc51211c9df8f27757d1c23e7c3f07016f76233fe813181f01b2"
+    "binary_sha256": "7445e9ea36528ae71aca744e9ad1b7ca1988328e95a0749817e914e979d9172b"
   },
   "checkout": {
-    "commit": "1f5b233fe5519ad8a3ece070e4016508de8d2844",
-    "tree": "82dbad9ed8a3bcd4e0e0a9be4d76c2c71e00e34c",
+    "commit": "545ca3441689661b3183c44c3779f3f3ab3a55b3",
+    "tree": "30a5e163306431605a2f7d3bc61b26ae7931d36a",
     "dirty": false,
     "manifest_sha256": "0399c35fc068e0b9649495d976d477934ebac0877b516d62245da906c89bb9e7"
   },
@@ -195,14 +195,20 @@
     {
       "path": "ber/associated_components_test.go",
       "mode": "0644",
-      "size": 11230,
-      "sha256": "62dd29e5b40b839f721b926e565c06566aa1871adef9940e9d104c1fec238bfb"
+      "size": 9677,
+      "sha256": "64c2741f50a8f0acdb690e3ed0ac8b92d922c980d0f75332138ac31d47dbdc1d"
     },
     {
       "path": "ber/associated_explicit_test.go",
       "mode": "0644",
       "size": 2976,
       "sha256": "52d797c9544b14014d751b8a87312a53ecbfd04d31df38855f5857007f0212d6"
+    },
+    {
+      "path": "ber/associated_type.go",
+      "mode": "0644",
+      "size": 13219,
+      "sha256": "ca7ca9f089362fee5a9921738db8b592f88bb6958b9aa106c8156a8f699ca90b"
     },
     {
       "path": "ber/ber_test.go",
@@ -309,8 +315,8 @@
     {
       "path": "ber/decoder.go",
       "mode": "0644",
-      "size": 67228,
-      "sha256": "8a281d06633e46a19372974e50b55985d03e1661f885b334244b28f42b0da70a"
+      "size": 62517,
+      "sha256": "ad17ef4d85419bf26e01c0979932386c195f3b2446efe6250967f92a4cfe22dd"
     },
     {
       "path": "ber/depth_overflow_test.go",
@@ -369,8 +375,8 @@
     {
       "path": "ber/encoder.go",
       "mode": "0644",
-      "size": 29683,
-      "sha256": "c213e6112bcdb320957135f89f425c1bf4d0a3682e4d058c9a160672c546758f"
+      "size": 30361,
+      "sha256": "bf47652501ef066b37783efbf2f451c089ac705fd0ddd3266929d3a4ed41252b"
     },
     {
       "path": "ber/encoder_limit_test.go",
@@ -387,8 +393,8 @@
     {
       "path": "ber/entry_options_test.go",
       "mode": "0644",
-      "size": 8615,
-      "sha256": "ea4e26efd52d9e728349c48489814e8fab4be1778026837ac4bc5e5051ae6bee"
+      "size": 8683,
+      "sha256": "45484c186a9899b35e73ddbb868615d74777efcf7e9329371b1e52f223bb0614"
     },
     {
       "path": "ber/errors.go",
@@ -405,8 +411,8 @@
     {
       "path": "ber/external.go",
       "mode": "0644",
-      "size": 20278,
-      "sha256": "0776182be5465c60d7597db73e4336091470f5fe75cb78f8be328a2e285c325c"
+      "size": 21532,
+      "sha256": "197d556d274001ebf8f4e71a8364db420fdee8907c7432656ab533ed7d228709"
     },
     {
       "path": "ber/external_context_guard_test.go",
@@ -423,8 +429,8 @@
     {
       "path": "ber/external_generated_test.go",
       "mode": "0644",
-      "size": 6513,
-      "sha256": "bdc3854da88f06e38ea7e06796bd57a57a97a379defa571cb1929c11a6c76309"
+      "size": 8633,
+      "sha256": "18ff893571d9e66512687fd39c3bd4511f08cccb409a1962cdf38c0fd5eba7d2"
     },
     {
       "path": "ber/external_limits_test.go",
@@ -495,8 +501,8 @@
     {
       "path": "ber/generated_context.go",
       "mode": "0644",
-      "size": 30367,
-      "sha256": "b3e7a4335d59c1a9ede35fe66d800e25436ba8ff445846f3e4ac35f848fcac8a"
+      "size": 30647,
+      "sha256": "ea60bafc11758e3171a0c2ec7f2eb7437b773e4592357ad110eb4afa7072ae94"
     },
     {
       "path": "ber/generated_context_external_test.go",
@@ -507,8 +513,8 @@
     {
       "path": "ber/generated_context_test.go",
       "mode": "0644",
-      "size": 24948,
-      "sha256": "2bed6c4239a042d98602fa5257318b8560c85ea861d16dab1aee88240819765d"
+      "size": 27150,
+      "sha256": "af013c6f73e81e1858e3d8c8a67858e41e79a7188163d60caf8b15c7f41a18f4"
     },
     {
       "path": "ber/generated_encode_options.go",
@@ -539,6 +545,12 @@
       "mode": "0644",
       "size": 14421,
       "sha256": "16869cfae93fb3291a02cca6cec624f5feb9da663257fe9027ed2fe5acb9cded"
+    },
+    {
+      "path": "ber/graphic_string.go",
+      "mode": "0644",
+      "size": 7637,
+      "sha256": "49cd8d5d95d1f97dfd20d5a53a57d207c60fd9f441822022cd499c8c030b87cd"
     },
     {
       "path": "ber/growth_timing_test.go",
@@ -657,14 +669,14 @@
     {
       "path": "ber/preflight_path.go",
       "mode": "0644",
-      "size": 6672,
-      "sha256": "7eb640255a1f94a5b4647ebbeeec26c1f22aba1a9a47925711f3ef20c01cd9d6"
+      "size": 6715,
+      "sha256": "10577aad81c4bab5d69e146d745e21ae6506dfc45a0b2d35fb0a7024508d3606"
     },
     {
       "path": "ber/preflight_path_test.go",
       "mode": "0644",
-      "size": 7531,
-      "sha256": "e9bc74f34a9ec52f4a1cb0fd3cf8ad51c8b9dcb94e2facc79f607b3263e0bf06"
+      "size": 8285,
+      "sha256": "7aae4bdd3730f26d69fa919a9797d6b5f31de86c3f1c96d45358326ce9234375"
     },
     {
       "path": "ber/preflight_reports_test.go",
@@ -801,8 +813,8 @@
     {
       "path": "ber/replay_context.go",
       "mode": "0644",
-      "size": 54198,
-      "sha256": "cca07575c7b2fea6f2eee59c0b4e72e18235e120c2154633cd501bfbe9b313ee"
+      "size": 54942,
+      "sha256": "61979eace018f59b9743e6aed5c0f910ca8f00db060efb77189ba9dacf5b7cf2"
     },
     {
       "path": "ber/replay_context_test.go",
@@ -861,14 +873,14 @@
     {
       "path": "ber/restricted_string.go",
       "mode": "0644",
-      "size": 8893,
-      "sha256": "dab516ec1c8e1cf351a6c8074217c72c9bc93c67701089c3593e3d797ecf3b7b"
+      "size": 9326,
+      "sha256": "b59485adf8cc0f9d8e402da899ed1354af9595d51c7f413376e7d84044e05e41"
     },
     {
       "path": "ber/restricted_string_contents_test.go",
       "mode": "0644",
-      "size": 14998,
-      "sha256": "16327e4a87f7aa9bc6c31fc54dab393cac94d5f7e74bbb6059cb30aa70c7b273"
+      "size": 15612,
+      "sha256": "ba7da5da0c341bf0c2b30d2036166f4ca32c362dd9ff862ce5cdfb9d7f2e2fcb"
     },
     {
       "path": "ber/restricted_tolerance.go",
@@ -1185,8 +1197,8 @@
     {
       "path": "ber/work.go",
       "mode": "0644",
-      "size": 46951,
-      "sha256": "e3556bc86896fdadf3d21f93787125dbd7668178478653fe6b914bdf33217cee"
+      "size": 38128,
+      "sha256": "25e763cdecdf100b4011e0c9a4322c8a09a6dcd3cadd918c8376aaa3fbea986c"
     },
     {
       "path": "ber/work_encode_test.go",
@@ -1317,8 +1329,8 @@
     {
       "path": "time.go",
       "mode": "0644",
-      "size": 20304,
-      "sha256": "88d84cf65d23f27682ec8be038aff65421a63223faac606c04fec49587ec2d90"
+      "size": 20460,
+      "sha256": "ba2d2ef2f73fb188988f1750a9bf2768ed251e2b63afbc1f22211129a5c2931f"
     },
     {
       "path": "time_leap_second_test.go",
@@ -1361,14 +1373,20 @@
     {
       "path": "ber/associated_components_test.go",
       "mode": "0644",
-      "size": 4743,
-      "sha256": "25f456e767cc5e4d75a4d0c6c7d20a3029ec85199403fcfcdc81027bd7cf2683"
+      "size": 5399,
+      "sha256": "fd88ed0b877075b9d79b172c48ba637fb4edbfa5fd23ca921f122dc865e78271"
     },
     {
       "path": "ber/associated_explicit_test.go",
       "mode": "0644",
       "size": 3176,
       "sha256": "98a358765345ab89aef9f37db88c7ebf4103ae431121b982e21acb35b4511349"
+    },
+    {
+      "path": "ber/associated_type.go",
+      "mode": "0644",
+      "size": 13410,
+      "sha256": "b2fb48ae6855b35b5e9ec11d49fe9c7e8db4ef9d9852bb32c2f85b652b69aa3e"
     },
     {
       "path": "ber/ber_test.go",
@@ -1463,8 +1481,8 @@
     {
       "path": "ber/decoder.go",
       "mode": "0644",
-      "size": 54179,
-      "sha256": "e066b07fd119dec0cf7b532f163267f2589eb0ff1effb27953c221479c9a50b1"
+      "size": 49468,
+      "sha256": "7241ff859ead85344385d99851213607c406e356e99bf59933c2762b27684caa"
     },
     {
       "path": "ber/der_real_cost_test.go",
@@ -1505,8 +1523,8 @@
     {
       "path": "ber/encoder.go",
       "mode": "0644",
-      "size": 20278,
-      "sha256": "ca75eaa4bd3ff2450d99535c5288c0a2bf4a582499d87b4bae9d502e012b4c74"
+      "size": 20956,
+      "sha256": "d1fd61dd3ac6d7c4eb959536aad894ac91f3dd5fa80d874994a833c7ae139f8d"
     },
     {
       "path": "ber/encoder_limit_test.go",
@@ -1535,8 +1553,8 @@
     {
       "path": "ber/external.go",
       "mode": "0644",
-      "size": 20463,
-      "sha256": "bf10946adec121dcd6d3d0b5a4735a47c5b7f3b6a4cb1b769ca1ee5a3d5fbf5b"
+      "size": 21717,
+      "sha256": "9b1ad0bfd2466e1c2defd81728a061accefddf81c50499f4e305d76008d80efc"
     },
     {
       "path": "ber/external_context_guard_test.go",
@@ -1553,8 +1571,8 @@
     {
       "path": "ber/external_generated_test.go",
       "mode": "0644",
-      "size": 6712,
-      "sha256": "af902499ea9b1973f59eaad4480d13f0f4af02505a1c5bf83d6f3d60b0d897ca"
+      "size": 8832,
+      "sha256": "75648ee7da477d639c55c8a24fc60b6b94c8842ccbacac735341fa3b99e65a05"
     },
     {
       "path": "ber/external_limits_test.go",
@@ -1613,8 +1631,8 @@
     {
       "path": "ber/generated_context.go",
       "mode": "0644",
-      "size": 29175,
-      "sha256": "0ce2c10f50c0968c78e7ef19e5d85555ad34a98a5b1ff0dbfc9d67e02fdc73a6"
+      "size": 29455,
+      "sha256": "a650d72c94221b8cd4a57afb7a4d2669a882d1e1722141da472c9e9fb4c65a75"
     },
     {
       "path": "ber/generated_context_external_test.go",
@@ -1625,8 +1643,8 @@
     {
       "path": "ber/generated_context_test.go",
       "mode": "0644",
-      "size": 18176,
-      "sha256": "cc144b364d057bc4a2997e7a79928a0d29c7d9f48924340c4a12e84c4b68f446"
+      "size": 20378,
+      "sha256": "db7a306f1b539a3db2d8b1f051b1b5b4a9df90741a090f4151d4d94f54fca3a2"
     },
     {
       "path": "ber/generated_encode_options.go",
@@ -1657,6 +1675,12 @@
       "mode": "0644",
       "size": 10952,
       "sha256": "723d35dd556732fdf863b629e85453aee5ff4bfb02f194ac07a841a98c093f18"
+    },
+    {
+      "path": "ber/graphic_string.go",
+      "mode": "0644",
+      "size": 7827,
+      "sha256": "6f8eb3ec295c6acdf4befd91b3dde6e339ab0ed2a8c549bbcc91e3dd8fb935c6"
     },
     {
       "path": "ber/growth_timing_test.go",
@@ -1763,14 +1787,14 @@
     {
       "path": "ber/preflight_path.go",
       "mode": "0644",
-      "size": 6862,
-      "sha256": "c3e8489e3cb2fad3a13cf0fb1695df63298d124df11eb4d2edff5539d18a6fcd"
+      "size": 6905,
+      "sha256": "0db5909faa8c0ee4a6a6f4fd38950e508474b7660a1e951439634808dfb77262"
     },
     {
       "path": "ber/preflight_path_test.go",
       "mode": "0644",
-      "size": 7706,
-      "sha256": "080654e8099a682658baf0ffe45ce7a5f627799097acf05ddd5ed669abb26225"
+      "size": 8460,
+      "sha256": "4b7a83cb8a94ee78824ddc9f4db34aeac437df65271a244d1c6c10ff51d95c46"
     },
     {
       "path": "ber/preflight_reports_test.go",
@@ -1853,8 +1877,8 @@
     {
       "path": "ber/replay_context.go",
       "mode": "0644",
-      "size": 54095,
-      "sha256": "3d1cfb7600d642eff062eafeb39efd11a4ed5d4d7424e6f66c6331c6df084a50"
+      "size": 54839,
+      "sha256": "1f15b1bb64acd13d85a161a30d13da8edee0a109ffcf46d900cb6e6c8d8d6e9f"
     },
     {
       "path": "ber/replay_context_test.go",
@@ -1913,14 +1937,14 @@
     {
       "path": "ber/restricted_string.go",
       "mode": "0644",
-      "size": 9087,
-      "sha256": "0731c4fa9684aeab6884c5370a6b8ab5f9a8699953b2951b4a7ebc56eb3c5aae"
+      "size": 9520,
+      "sha256": "6630d594f3575e8d254859dc60c77856b5254b71b69b98d71907c5a76cab7c87"
     },
     {
       "path": "ber/restricted_string_contents_test.go",
       "mode": "0644",
       "size": 6072,
-      "sha256": "767e1590defa769eadf2a6f021f845867c78e4bb2357002c63efa3331b511518"
+      "sha256": "8734aa0b4740fd38af03c8a0781b7a15b20f8dab49d1bdcc07a06c9f343f1009"
     },
     {
       "path": "ber/restricted_tolerance.go",
@@ -2195,8 +2219,8 @@
     {
       "path": "ber/work.go",
       "mode": "0644",
-      "size": 47131,
-      "sha256": "29af8873bc46fbac52eca9ab29dec8a9adef5d74ff9d5e92e984f32f5fd9f76f"
+      "size": 38308,
+      "sha256": "5ce4a8869e92a383bbeabfab54d1e74d4dd55aea7fd2381a5f4f5a870ff13330"
     },
     {
       "path": "ber/work_encode_test.go",
@@ -2309,8 +2333,8 @@
     {
       "path": "time.go",
       "mode": "0644",
-      "size": 9919,
-      "sha256": "0207b7969e2911ec86b6af2f9cfe1302a285baf3ba0af1830692f943a4d7bffa"
+      "size": 10075,
+      "sha256": "662e92364c024ea6c7bebe8869ec852ade94256393bb821f1580a2bf13151224"
     },
     {
       "path": "types.go",
@@ -2347,14 +2371,14 @@
     {
       "path": "dialoguepdus.go",
       "mode": "0644",
-      "size": 201285,
-      "sha256": "b558e962a2e7dd5639a4a89be37de7d2de11d09937569aade263e01340a49347"
+      "size": 200316,
+      "sha256": "158e57f720ad59c87c11d43ee12f00ab2ab2c218fc660d0605d44870d5850ed4"
     },
     {
       "path": "remoteoperationsgenericrospdus.go",
       "mode": "0644",
-      "size": 213118,
-      "sha256": "b9863492db682e83ff9ef1a35478e51f70bbd85c73c390139a1977c8fb2e7fa6"
+      "size": 212506,
+      "sha256": "b99ae2a3a6aed59d5375fd19167051928d0f731eacf3628f8691b6c77aefdb2d"
     },
     {
       "path": "remoteoperationsinformationobjects.go",
@@ -2383,14 +2407,20 @@
     {
       "path": "runtime/ber/associated_components_test.go",
       "mode": "0644",
-      "size": 4743,
-      "sha256": "25f456e767cc5e4d75a4d0c6c7d20a3029ec85199403fcfcdc81027bd7cf2683"
+      "size": 5399,
+      "sha256": "fd88ed0b877075b9d79b172c48ba637fb4edbfa5fd23ca921f122dc865e78271"
     },
     {
       "path": "runtime/ber/associated_explicit_test.go",
       "mode": "0644",
       "size": 3176,
       "sha256": "98a358765345ab89aef9f37db88c7ebf4103ae431121b982e21acb35b4511349"
+    },
+    {
+      "path": "runtime/ber/associated_type.go",
+      "mode": "0644",
+      "size": 13410,
+      "sha256": "b2fb48ae6855b35b5e9ec11d49fe9c7e8db4ef9d9852bb32c2f85b652b69aa3e"
     },
     {
       "path": "runtime/ber/ber_test.go",
@@ -2485,8 +2515,8 @@
     {
       "path": "runtime/ber/decoder.go",
       "mode": "0644",
-      "size": 54179,
-      "sha256": "e066b07fd119dec0cf7b532f163267f2589eb0ff1effb27953c221479c9a50b1"
+      "size": 49468,
+      "sha256": "7241ff859ead85344385d99851213607c406e356e99bf59933c2762b27684caa"
     },
     {
       "path": "runtime/ber/der_real_cost_test.go",
@@ -2527,8 +2557,8 @@
     {
       "path": "runtime/ber/encoder.go",
       "mode": "0644",
-      "size": 20278,
-      "sha256": "ca75eaa4bd3ff2450d99535c5288c0a2bf4a582499d87b4bae9d502e012b4c74"
+      "size": 20956,
+      "sha256": "d1fd61dd3ac6d7c4eb959536aad894ac91f3dd5fa80d874994a833c7ae139f8d"
     },
     {
       "path": "runtime/ber/encoder_limit_test.go",
@@ -2557,8 +2587,8 @@
     {
       "path": "runtime/ber/external.go",
       "mode": "0644",
-      "size": 20463,
-      "sha256": "bf10946adec121dcd6d3d0b5a4735a47c5b7f3b6a4cb1b769ca1ee5a3d5fbf5b"
+      "size": 21717,
+      "sha256": "9b1ad0bfd2466e1c2defd81728a061accefddf81c50499f4e305d76008d80efc"
     },
     {
       "path": "runtime/ber/external_context_guard_test.go",
@@ -2575,8 +2605,8 @@
     {
       "path": "runtime/ber/external_generated_test.go",
       "mode": "0644",
-      "size": 6712,
-      "sha256": "af902499ea9b1973f59eaad4480d13f0f4af02505a1c5bf83d6f3d60b0d897ca"
+      "size": 8832,
+      "sha256": "75648ee7da477d639c55c8a24fc60b6b94c8842ccbacac735341fa3b99e65a05"
     },
     {
       "path": "runtime/ber/external_limits_test.go",
@@ -2635,8 +2665,8 @@
     {
       "path": "runtime/ber/generated_context.go",
       "mode": "0644",
-      "size": 29175,
-      "sha256": "0ce2c10f50c0968c78e7ef19e5d85555ad34a98a5b1ff0dbfc9d67e02fdc73a6"
+      "size": 29455,
+      "sha256": "a650d72c94221b8cd4a57afb7a4d2669a882d1e1722141da472c9e9fb4c65a75"
     },
     {
       "path": "runtime/ber/generated_context_external_test.go",
@@ -2647,8 +2677,8 @@
     {
       "path": "runtime/ber/generated_context_test.go",
       "mode": "0644",
-      "size": 18176,
-      "sha256": "cc144b364d057bc4a2997e7a79928a0d29c7d9f48924340c4a12e84c4b68f446"
+      "size": 20378,
+      "sha256": "db7a306f1b539a3db2d8b1f051b1b5b4a9df90741a090f4151d4d94f54fca3a2"
     },
     {
       "path": "runtime/ber/generated_encode_options.go",
@@ -2679,6 +2709,12 @@
       "mode": "0644",
       "size": 10952,
       "sha256": "723d35dd556732fdf863b629e85453aee5ff4bfb02f194ac07a841a98c093f18"
+    },
+    {
+      "path": "runtime/ber/graphic_string.go",
+      "mode": "0644",
+      "size": 7827,
+      "sha256": "6f8eb3ec295c6acdf4befd91b3dde6e339ab0ed2a8c549bbcc91e3dd8fb935c6"
     },
     {
       "path": "runtime/ber/growth_timing_test.go",
@@ -2785,14 +2821,14 @@
     {
       "path": "runtime/ber/preflight_path.go",
       "mode": "0644",
-      "size": 6862,
-      "sha256": "c3e8489e3cb2fad3a13cf0fb1695df63298d124df11eb4d2edff5539d18a6fcd"
+      "size": 6905,
+      "sha256": "0db5909faa8c0ee4a6a6f4fd38950e508474b7660a1e951439634808dfb77262"
     },
     {
       "path": "runtime/ber/preflight_path_test.go",
       "mode": "0644",
-      "size": 7706,
-      "sha256": "080654e8099a682658baf0ffe45ce7a5f627799097acf05ddd5ed669abb26225"
+      "size": 8460,
+      "sha256": "4b7a83cb8a94ee78824ddc9f4db34aeac437df65271a244d1c6c10ff51d95c46"
     },
     {
       "path": "runtime/ber/preflight_reports_test.go",
@@ -2875,8 +2911,8 @@
     {
       "path": "runtime/ber/replay_context.go",
       "mode": "0644",
-      "size": 54095,
-      "sha256": "3d1cfb7600d642eff062eafeb39efd11a4ed5d4d7424e6f66c6331c6df084a50"
+      "size": 54839,
+      "sha256": "1f15b1bb64acd13d85a161a30d13da8edee0a109ffcf46d900cb6e6c8d8d6e9f"
     },
     {
       "path": "runtime/ber/replay_context_test.go",
@@ -2935,14 +2971,14 @@
     {
       "path": "runtime/ber/restricted_string.go",
       "mode": "0644",
-      "size": 9087,
-      "sha256": "0731c4fa9684aeab6884c5370a6b8ab5f9a8699953b2951b4a7ebc56eb3c5aae"
+      "size": 9520,
+      "sha256": "6630d594f3575e8d254859dc60c77856b5254b71b69b98d71907c5a76cab7c87"
     },
     {
       "path": "runtime/ber/restricted_string_contents_test.go",
       "mode": "0644",
       "size": 6072,
-      "sha256": "767e1590defa769eadf2a6f021f845867c78e4bb2357002c63efa3331b511518"
+      "sha256": "8734aa0b4740fd38af03c8a0781b7a15b20f8dab49d1bdcc07a06c9f343f1009"
     },
     {
       "path": "runtime/ber/restricted_tolerance.go",
@@ -3217,8 +3253,8 @@
     {
       "path": "runtime/ber/work.go",
       "mode": "0644",
-      "size": 47131,
-      "sha256": "29af8873bc46fbac52eca9ab29dec8a9adef5d74ff9d5e92e984f32f5fd9f76f"
+      "size": 38308,
+      "sha256": "5ce4a8869e92a383bbeabfab54d1e74d4dd55aea7fd2381a5f4f5a870ff13330"
     },
     {
       "path": "runtime/ber/work_encode_test.go",
@@ -3331,8 +3367,8 @@
     {
       "path": "runtime/time.go",
       "mode": "0644",
-      "size": 9919,
-      "sha256": "0207b7969e2911ec86b6af2f9cfe1302a285baf3ba0af1830692f943a4d7bffa"
+      "size": 10075,
+      "sha256": "662e92364c024ea6c7bebe8869ec852ade94256393bb821f1580a2bf13151224"
     },
     {
       "path": "runtime/types.go",
@@ -3355,8 +3391,8 @@
     {
       "path": "tcap-dialogue.go",
       "mode": "0644",
-      "size": 24196,
-      "sha256": "c153a752862e7d88394c00f3ba99af0203ecdcd7f81ae45e21582bff74349289"
+      "size": 27233,
+      "sha256": "a1860c83325f4c86b333208391cc6f1794c175cbf9c85b18d153ad93523d2a53"
     },
     {
       "path": "tcap-payload.go",
@@ -3367,8 +3403,8 @@
     {
       "path": "tcapmessages.go",
       "mode": "0644",
-      "size": 190998,
-      "sha256": "880b945518d70575b824a7ef2eb90a2c086de50bb1356c96844a54e4ef5352d1"
+      "size": 191164,
+      "sha256": "9ad34ac7241050a919ba55319e00ed6dd7e04feb0c091e103834d1b48efee7e9"
     },
     {
       "path": "unidialoguepdus.go",

@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/external_test.go; SHA-256 a937ce7ebe5b6a5fc5f7fa04504043a2b0d7df0726b22ca6b42efa73f5ea1208.
+// Runtime source: runtime/ber/external_test.go; SHA-256 f343efbec1d9039f99526830e9b38f8290d356c6fca4e19bf2f9b32aab1d37d8.
 package ber
 
 import (
@@ -133,4 +133,18 @@ func FuzzDecodeExternalSemanticRoundTrip(f *testing.F) {
 			t.Fatalf("EXTERNAL changed bytes %x -> %x: %v", wire[:n], encoded, err)
 		}
 	})
+}
+
+func TestExternalSingleIdentifier(t *testing.T) {
+	// X.690 §§8.1.2, 8.18.6. The open value carries its own identifier.
+	data := []byte{0x28, 9, 6, 1, 42, 0xa0, 4, 0x63, 2, 5, 0}
+	value, _, err := DecodeExternal(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	clear(data)
+	raw := value.SingleASN1Type
+	if raw.Class != 1 || raw.Tag != 3 || !raw.Constructed || !bytes.Equal(raw.Bytes, []byte{0x63, 2, 5, 0}) {
+		t.Fatalf("inner value = %+v", raw)
+	}
 }

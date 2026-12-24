@@ -2303,10 +2303,7 @@ func UnmarshalBERGeneralProblem(data []byte, opts ...ber.DecodeOption) (returnVa
 		if err != nil {
 			return fmt.Errorf("%s: %w", "decoding GeneralProblem", qualifyBERError(err, "", "decoding", false))
 		}
-		var named_value GeneralProblem
-		if namedErr := named_value.UnmarshalText([]byte(val_value.String())); namedErr != nil {
-			return fmt.Errorf("%s: %w", "decoding GeneralProblem", qualifyBERError(namedErr, "", "decoding", false))
-		}
+		named_value := NewGeneralProblem(val_value)
 		v.Value = named_value
 		if offset > len(content) || n < 0 || n > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -2400,10 +2397,7 @@ func UnmarshalBERInvokeProblem(data []byte, opts ...ber.DecodeOption) (returnVal
 		if err != nil {
 			return fmt.Errorf("%s: %w", "decoding InvokeProblem", qualifyBERError(err, "", "decoding", false))
 		}
-		var named_value InvokeProblem
-		if namedErr := named_value.UnmarshalText([]byte(val_value.String())); namedErr != nil {
-			return fmt.Errorf("%s: %w", "decoding InvokeProblem", qualifyBERError(namedErr, "", "decoding", false))
-		}
+		named_value := NewInvokeProblem(val_value)
 		v.Value = named_value
 		if offset > len(content) || n < 0 || n > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -2497,10 +2491,7 @@ func UnmarshalBERReturnResultProblem(data []byte, opts ...ber.DecodeOption) (ret
 		if err != nil {
 			return fmt.Errorf("%s: %w", "decoding ReturnResultProblem", qualifyBERError(err, "", "decoding", false))
 		}
-		var named_value ReturnResultProblem
-		if namedErr := named_value.UnmarshalText([]byte(val_value.String())); namedErr != nil {
-			return fmt.Errorf("%s: %w", "decoding ReturnResultProblem", qualifyBERError(namedErr, "", "decoding", false))
-		}
+		named_value := NewReturnResultProblem(val_value)
 		v.Value = named_value
 		if offset > len(content) || n < 0 || n > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -2594,10 +2585,7 @@ func UnmarshalBERReturnErrorProblem(data []byte, opts ...ber.DecodeOption) (retu
 		if err != nil {
 			return fmt.Errorf("%s: %w", "decoding ReturnErrorProblem", qualifyBERError(err, "", "decoding", false))
 		}
-		var named_value ReturnErrorProblem
-		if namedErr := named_value.UnmarshalText([]byte(val_value.String())); namedErr != nil {
-			return fmt.Errorf("%s: %w", "decoding ReturnErrorProblem", qualifyBERError(namedErr, "", "decoding", false))
-		}
+		named_value := NewReturnErrorProblem(val_value)
 		v.Value = named_value
 		if offset > len(content) || n < 0 || n > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -2691,10 +2679,7 @@ func UnmarshalBERRejectProblem(data []byte, opts ...ber.DecodeOption) (returnVal
 		if err != nil {
 			return fmt.Errorf("%s: %w", "decoding RejectProblem", qualifyBERError(err, "", "decoding", false))
 		}
-		var named_value RejectProblem
-		if namedErr := named_value.UnmarshalText([]byte(val_value.String())); namedErr != nil {
-			return fmt.Errorf("%s: %w", "decoding RejectProblem", qualifyBERError(namedErr, "", "decoding", false))
-		}
+		named_value := NewRejectProblem(val_value)
 		v.Value = named_value
 		if offset > len(content) || n < 0 || n > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -4187,10 +4172,7 @@ func (destination *OperationsRejectProblem) UnmarshalBER(data []byte, opts ...be
 		if intErr != nil {
 			return qualifyBERError(intErr, "general", "decoding", false)
 		}
-		var named_general GeneralProblem
-		if namedErr := named_general.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "general", "decoding", false)
-		}
+		named_general := NewGeneralProblem(decVal)
 		v.General = &named_general
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 1 && peekTag.Constructed == false {
 		v.Choice = OperationsRejectProblemChoiceInvoke
@@ -4204,10 +4186,7 @@ func (destination *OperationsRejectProblem) UnmarshalBER(data []byte, opts ...be
 		if intErr != nil {
 			return qualifyBERError(intErr, "invoke", "decoding", false)
 		}
-		var named_invoke InvokeProblem
-		if namedErr := named_invoke.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "invoke", "decoding", false)
-		}
+		named_invoke := NewInvokeProblem(decVal)
 		v.Invoke = &named_invoke
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 2 && peekTag.Constructed == false {
 		v.Choice = OperationsRejectProblemChoiceReturnResult
@@ -4221,10 +4200,7 @@ func (destination *OperationsRejectProblem) UnmarshalBER(data []byte, opts ...be
 		if intErr != nil {
 			return qualifyBERError(intErr, "returnResult", "decoding", false)
 		}
-		var named_returnresult ReturnResultProblem
-		if namedErr := named_returnresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "returnResult", "decoding", false)
-		}
+		named_returnresult := NewReturnResultProblem(decVal)
 		v.ReturnResult = &named_returnresult
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 3 && peekTag.Constructed == false {
 		v.Choice = OperationsRejectProblemChoiceReturnError
@@ -4238,10 +4214,7 @@ func (destination *OperationsRejectProblem) UnmarshalBER(data []byte, opts ...be
 		if intErr != nil {
 			return qualifyBERError(intErr, "returnError", "decoding", false)
 		}
-		var named_returnerror ReturnErrorProblem
-		if namedErr := named_returnerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "returnError", "decoding", false)
-		}
+		named_returnerror := NewReturnErrorProblem(decVal)
 		v.ReturnError = &named_returnerror
 	} else {
 		return fmt.Errorf("%w: unknown tag %s for Reject-problem CHOICE", ber.ErrUnexpectedElement, peekTag)

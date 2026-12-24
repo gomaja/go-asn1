@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/associated_components_test.go; SHA-256 62dd29e5b40b839f721b926e565c06566aa1871adef9940e9d104c1fec238bfb.
+// Runtime source: runtime/ber/associated_components_test.go; SHA-256 64c2741f50a8f0acdb690e3ed0ac8b92d922c980d0f75332138ac31d47dbdc1d.
 package ber
 
 import (
@@ -108,5 +108,26 @@ func TestAssociatedComponentsGeneratedProfilePositions(t *testing.T) {
 		}
 		config.generatedPreflight = true
 		checkAssociatedCardinalityError(t, validateBERElement(wire, opts, config), row.want)
+	}
+}
+
+func TestGraphicStringCanonicalAllocation(t *testing.T) {
+	for _, tc := range []struct {
+		input, want string
+		allocations float64
+	}{
+		{"abc", "abc", 0},
+		{"abc\x1b-A\x1b~\xa0\xff", "abc\x1b-A\x1b~\xa0\xff", 0},
+		{"\x1b(Ba\x1b-A\x1b~b\xe9\x1b~\xe9", "ab\x1b-A\x1b~\xe9\xe9", 1},
+	} {
+		got := testing.AllocsPerRun(100, func() {
+			canonical, err := canonicalGraphicString(tc.input)
+			if err != nil || canonical != tc.want || len(canonical) > len(tc.input) {
+				t.Fatalf("canonical %x: %x %v", tc.input, canonical, err)
+			}
+		})
+		if got > tc.allocations {
+			t.Errorf("%x: %g allocations, want at most %g", tc.input, got, tc.allocations)
+		}
 	}
 }

@@ -3812,7 +3812,7 @@ func (v *BasicConstraints) marshalBER(opts ...ber.EncodeOption) ([]byte, error) 
 	}
 	if v.PathLenConstraint != nil {
 		if !(v.PathLenConstraint.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-			if constraintErr := ber.CheckEncodedValue(opts, "pathLenConstraint", "(0..MAX)", fmt.Sprint(v.PathLenConstraint)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "pathLenConstraint", "(0..MAX)", ber.ObserveInteger(v.PathLenConstraint)); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -3840,7 +3840,7 @@ func (v *BasicConstraints) MarshalDER() ([]byte, error) {
 	}
 	if v.PathLenConstraint != nil {
 		if !(v.PathLenConstraint.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-			if constraintErr := ber.CheckEncodedValue(nil, "pathLenConstraint", "(0..MAX)", fmt.Sprint(v.PathLenConstraint)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "pathLenConstraint", "(0..MAX)", ber.ObserveInteger(v.PathLenConstraint)); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -3935,7 +3935,7 @@ func (v *BasicConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (
 
 				offset += n
 				if !(v.PathLenConstraint.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-					if constraintErr := ber.CheckDecodedValue(opts, "pathLenConstraint", "(0..MAX)", fmt.Sprint(v.PathLenConstraint)); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "pathLenConstraint", "(0..MAX)", ber.ObserveInteger(v.PathLenConstraint)); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -4442,7 +4442,7 @@ func (v *GeneralSubtree) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	children = append(children, enc_base...)
 	if v.Minimum != nil {
 		if !(v.Minimum.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-			if constraintErr := ber.CheckEncodedValue(opts, "minimum", "(0..MAX)", fmt.Sprint(v.Minimum)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "minimum", "(0..MAX)", ber.ObserveInteger(v.Minimum)); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -4459,7 +4459,7 @@ func (v *GeneralSubtree) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 	}
 	if v.Maximum != nil {
 		if !(v.Maximum.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-			if constraintErr := ber.CheckEncodedValue(opts, "maximum", "(0..MAX)", fmt.Sprint(v.Maximum)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "maximum", "(0..MAX)", ber.ObserveInteger(v.Maximum)); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -4491,7 +4491,7 @@ func (v *GeneralSubtree) MarshalDER() ([]byte, error) {
 	children = append(children, enc_base...)
 	if v.Minimum != nil {
 		if !(v.Minimum.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-			if constraintErr := ber.CheckEncodedValue(nil, "minimum", "(0..MAX)", fmt.Sprint(v.Minimum)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "minimum", "(0..MAX)", ber.ObserveInteger(v.Minimum)); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -4510,7 +4510,7 @@ func (v *GeneralSubtree) MarshalDER() ([]byte, error) {
 	}
 	if v.Maximum != nil {
 		if !(v.Maximum.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-			if constraintErr := ber.CheckEncodedValue(nil, "maximum", "(0..MAX)", fmt.Sprint(v.Maximum)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "maximum", "(0..MAX)", ber.ObserveInteger(v.Maximum)); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -4621,7 +4621,7 @@ func (v *GeneralSubtree) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (re
 
 				offset += n_minimum
 				if !(v.Minimum.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-					if constraintErr := ber.CheckDecodedValue(opts, "minimum", "(0..MAX)", fmt.Sprint(v.Minimum)); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "minimum", "(0..MAX)", ber.ObserveInteger(v.Minimum)); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -4653,7 +4653,7 @@ func (v *GeneralSubtree) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (re
 
 				offset += n_maximum
 				if !(v.Maximum.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-					if constraintErr := ber.CheckDecodedValue(opts, "maximum", "(0..MAX)", fmt.Sprint(v.Maximum)); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "maximum", "(0..MAX)", ber.ObserveInteger(v.Maximum)); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -4697,7 +4697,7 @@ func (v *PolicyConstraints) marshalBER(opts ...ber.EncodeOption) ([]byte, error)
 	var children []byte
 	if v.RequireExplicitPolicy != nil {
 		if !(v.RequireExplicitPolicy.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-			if constraintErr := ber.CheckEncodedValue(opts, "requireExplicitPolicy", "(0..MAX)", fmt.Sprint(v.RequireExplicitPolicy)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "requireExplicitPolicy", "(0..MAX)", ber.ObserveInteger(v.RequireExplicitPolicy)); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -4714,7 +4714,7 @@ func (v *PolicyConstraints) marshalBER(opts ...ber.EncodeOption) ([]byte, error)
 	}
 	if v.InhibitPolicyMapping != nil {
 		if !(v.InhibitPolicyMapping.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-			if constraintErr := ber.CheckEncodedValue(opts, "inhibitPolicyMapping", "(0..MAX)", fmt.Sprint(v.InhibitPolicyMapping)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(opts, "inhibitPolicyMapping", "(0..MAX)", ber.ObserveInteger(v.InhibitPolicyMapping)); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -4741,7 +4741,7 @@ func (v *PolicyConstraints) MarshalDER() ([]byte, error) {
 	var children []byte
 	if v.RequireExplicitPolicy != nil {
 		if !(v.RequireExplicitPolicy.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-			if constraintErr := ber.CheckEncodedValue(nil, "requireExplicitPolicy", "(0..MAX)", fmt.Sprint(v.RequireExplicitPolicy)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "requireExplicitPolicy", "(0..MAX)", ber.ObserveInteger(v.RequireExplicitPolicy)); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -4758,7 +4758,7 @@ func (v *PolicyConstraints) MarshalDER() ([]byte, error) {
 	}
 	if v.InhibitPolicyMapping != nil {
 		if !(v.InhibitPolicyMapping.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-			if constraintErr := ber.CheckEncodedValue(nil, "inhibitPolicyMapping", "(0..MAX)", fmt.Sprint(v.InhibitPolicyMapping)); constraintErr != nil {
+			if constraintErr := ber.CheckEncodedValue(nil, "inhibitPolicyMapping", "(0..MAX)", ber.ObserveInteger(v.InhibitPolicyMapping)); constraintErr != nil {
 				return nil, constraintErr
 			}
 		}
@@ -4845,7 +4845,7 @@ func (v *PolicyConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) 
 
 				offset += n_requireexplicitpolicy
 				if !(v.RequireExplicitPolicy.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-					if constraintErr := ber.CheckDecodedValue(opts, "requireExplicitPolicy", "(0..MAX)", fmt.Sprint(v.RequireExplicitPolicy)); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "requireExplicitPolicy", "(0..MAX)", ber.ObserveInteger(v.RequireExplicitPolicy)); constraintErr != nil {
 						return constraintErr
 					}
 				}
@@ -4878,7 +4878,7 @@ func (v *PolicyConstraints) UnmarshalBER(data []byte, opts ...ber.DecodeOption) 
 
 				offset += n_inhibitpolicymapping
 				if !(v.InhibitPolicyMapping.Cmp(runtime.MustParseBigIntDecimal("0")) >= 0) {
-					if constraintErr := ber.CheckDecodedValue(opts, "inhibitPolicyMapping", "(0..MAX)", fmt.Sprint(v.InhibitPolicyMapping)); constraintErr != nil {
+					if constraintErr := ber.CheckDecodedValue(opts, "inhibitPolicyMapping", "(0..MAX)", ber.ObserveInteger(v.InhibitPolicyMapping)); constraintErr != nil {
 						return constraintErr
 					}
 				}

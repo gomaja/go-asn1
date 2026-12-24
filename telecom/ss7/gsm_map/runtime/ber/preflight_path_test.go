@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/preflight_path_test.go; SHA-256 2a68ee13a188ab9770215a3df52a490bd1cfc1436303cd3cbde2fbcd05c4d144.
+// Runtime source: runtime/ber/preflight_path_test.go; SHA-256 95e301fd2671805782fef4b469945a7f507becc7804deea23ca37a4eb59778f0.
 package ber
 
 import (
@@ -545,5 +545,28 @@ func TestDiagnosePreflightEmptyNameKeepsRootElementLabel(t *testing.T) {
 				t.Fatalf("diagnostic=%v want path %s and unchanged cause", err, want)
 			}
 		})
+	}
+}
+
+func TestDiagnosePreflightProbeBounds(t *testing.T) {
+	for _, tc := range []struct {
+		size  int
+		cause error
+		probe bool
+	}{
+		{64 << 10, ErrInvalidValue, true},
+		{64<<10 + 1, ErrInvalidValue, false},
+		{4, ErrResourceLimit, false},
+	} {
+		original := &ElementError{offset: 2, childIndexes: []int{0}, cause: tc.cause}
+		called := false
+		err := DiagnosePreflight(original, make([]byte, tc.size), nil, "element", func([]DecodeOption) error {
+			called = true
+			return nil
+		})
+		var path interface{ ASN1BERPath() string }
+		if called != tc.probe || !errors.Is(err, original) || !errors.As(err, &path) || path.ASN1BERPath() != "element[0]" {
+			t.Errorf("%d bytes, %v: probe=%t, want %t; error=%v", tc.size, tc.cause, called, tc.probe, err)
+		}
 	}
 }

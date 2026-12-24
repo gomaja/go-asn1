@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/provenance_test.go; SHA-256 79b6d29f1570439bfb5548dc0024d6158f35009de28f326b4d7b280ea9da5d8e.
+// Runtime source: runtime/ber/provenance_test.go; SHA-256 d304a03b605557b7827d69261ca4c4c1c39eb44f51e8a44d102bd9134ae54058.
 package ber
 
 import (
@@ -597,7 +597,9 @@ func TestNestedDualTaggedChoiceRetagPreservesRootProvenance(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			deferAlphabetString(formBad, retaggedBad[2:], 0, 3, &retaggedBad[4], tag.TagNumericString, nil, "choice.num", nil)
+			if err := deferAlphabetString(decodeConfig{form: formBad, diagnostics: DefaultDiagnosticLimits()}, retaggedBad[2:], 0, 3, &retaggedBad[4], tag.TagNumericString, nil, "choice.num"); err != nil {
+				t.Fatal(err)
+			}
 			if formBad.diag == nil || len(formBad.diag.deferredOrder) != 1 {
 				t.Fatal("missing deferred alphabet entry for nested dual-tagged CHOICE")
 			}

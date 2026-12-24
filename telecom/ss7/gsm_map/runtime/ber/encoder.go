@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/encoder.go; SHA-256 2f8ed27b9afd02efca64b5c2d1bd01e4efbfc2a828921d998edd687e4e6d07ad.
+// Runtime source: runtime/ber/encoder.go; SHA-256 fbd8486fb4b68dd45375cef97933f5b43fb35d6bb4af5b8ae274857a2b25d692.
 package ber
 
 import (
@@ -473,6 +473,19 @@ func EncodeStringTagChecked(tagNum int, v string) ([]byte, error) {
 	return EncodeTLV(tag.Tag{Class: tag.ClassUniversal, Number: tagNum}, value)
 }
 
+// EncodeStringTagCheckedDER applies X.690 (02/2021) §11.4 to GraphicString
+// and ObjectDescriptor. Other string tags use the same forms as EncodeStringTagChecked.
+func EncodeStringTagCheckedDER(tagNum int, v string) ([]byte, error) {
+	if tagNum != tag.TagGraphicString && tagNum != tag.TagObjectDesc {
+		return EncodeStringTagChecked(tagNum, v)
+	}
+	canonical, err := canonicalGraphicString(v)
+	if err != nil {
+		return nil, err
+	}
+	return EncodeTLV(tag.Tag{Class: tag.ClassUniversal, Number: tagNum}, []byte(canonical))
+}
+
 // EncodeStringValueTagChecked returns the contents octets for a restricted
 // character string with the supplied UNIVERSAL tag number.
 func EncodeStringValueTagChecked(tagNum int, v string) ([]byte, error) {
@@ -481,6 +494,11 @@ func EncodeStringValueTagChecked(tagNum int, v string) ([]byte, error) {
 
 func encodeStringValueTag(tagNum int, v string) ([]byte, error) {
 	switch tagNum {
+	case tag.TagGraphicString, tag.TagObjectDesc:
+		if err := validateGraphicString(v, false); err != nil {
+			return nil, err
+		}
+		return []byte(v), nil
 	case tag.TagNumericString, tag.TagPrintableString, tag.TagIA5String, tag.TagVisibleString, tag.TagUTCTime, tag.TagGeneralizedTime:
 		if err := validateRestrictedStringContents(tagNum, []byte(v)); err != nil {
 			return nil, err

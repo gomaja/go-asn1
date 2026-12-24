@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/replay_context.go; SHA-256 cca07575c7b2fea6f2eee59c0b4e72e18235e120c2154633cd501bfbe9b313ee.
+// Runtime source: runtime/ber/replay_context.go; SHA-256 61979eace018f59b9743e6aed5c0f910ca8f00db060efb77189ba9dacf5b7cf2.
 package ber
 
 import (
@@ -729,6 +729,17 @@ func PrepareBERReplay(node *ReplayNode, options []EncodeOption, canonical func(E
 	if strict && state.decodeTolerant && !unchanged[node] {
 		rootDirty = true
 	}
+	// Removing a generated child (for example DialoguePortion) can move a
+	// tolerated sibling to a different position. Its received profile finding
+	// no longer describes that position. Rebuild such spans under Q.773
+	// §4.1.1, retaining the original bytes of profile-clean siblings.
+	if !strict && state.decodeTolerant && !unchanged[node] && len(unchanged) < len(state.baselineNodes) {
+		for child := range unchanged {
+			if !child.canReplayProfile() {
+				delete(unchanged, child)
+			}
+		}
+	}
 	mode := replayModeOption{state: state, top: node, unchanged: unchanged, rebuildChildren: rootDirty && state.decodeTolerant}
 	mode.shortcut = strict && mode.unchanged[node]
 	if fastBytes != nil && (nodeValues != nil || state.eagerBaseline) && !(state.decodeTolerant && rootUnknown) {
@@ -851,8 +862,13 @@ func PreserveEncodedBERNode(encoded []byte, node *ReplayNode, options []EncodeOp
 			return mode.fast.leave(node, encoded, allowReceived)
 		}
 		if mode.comparison {
-			if mode.unchanged != nil && replayNodeMatchesBaseline(node, encoded, mode.state) {
-				mode.unchanged[node] = true
+			if mode.unchanged != nil {
+				matches := replayNodeMatchesBaseline(node, encoded, mode.state)
+				// For tolerant comparison distinguish a changed child from
+				// a removed child, which never visits this encoder.
+				if matches || !mode.strict && mode.state.decodeTolerant && mode.state.baselineNodes[node] != nil {
+					mode.unchanged[node] = matches
+				}
 			}
 			return encoded
 		}

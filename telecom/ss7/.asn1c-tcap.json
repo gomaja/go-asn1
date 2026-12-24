@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "tcap/RELEASE-EVIDENCE.json",
-      "sha256": "8ee43e731d292ca4fb3c586956f860ac63858599319ec35c2e42c0aaa9905ed5",
+      "sha256": "af31a2b572f30223f108d8186b7c6107af4352f5c31a69c2d439a0fc99d98de2",
       "role": "evidence"
     },
     {
@@ -24,12 +24,12 @@
     },
     {
       "path": "tcap/dialoguepdus.go",
-      "sha256": "b558e962a2e7dd5639a4a89be37de7d2de11d09937569aade263e01340a49347",
+      "sha256": "158e57f720ad59c87c11d43ee12f00ab2ab2c218fc660d0605d44870d5850ed4",
       "role": "source"
     },
     {
       "path": "tcap/remoteoperationsgenericrospdus.go",
-      "sha256": "b9863492db682e83ff9ef1a35478e51f70bbd85c73c390139a1977c8fb2e7fa6",
+      "sha256": "b99ae2a3a6aed59d5375fd19167051928d0f731eacf3628f8691b6c77aefdb2d",
       "role": "source"
     },
     {
@@ -54,12 +54,17 @@
     },
     {
       "path": "tcap/runtime/ber/associated_components_test.go",
-      "sha256": "25f456e767cc5e4d75a4d0c6c7d20a3029ec85199403fcfcdc81027bd7cf2683",
+      "sha256": "fd88ed0b877075b9d79b172c48ba637fb4edbfa5fd23ca921f122dc865e78271",
       "role": "runtime"
     },
     {
       "path": "tcap/runtime/ber/associated_explicit_test.go",
       "sha256": "98a358765345ab89aef9f37db88c7ebf4103ae431121b982e21acb35b4511349",
+      "role": "runtime"
+    },
+    {
+      "path": "tcap/runtime/ber/associated_type.go",
+      "sha256": "b2fb48ae6855b35b5e9ec11d49fe9c7e8db4ef9d9852bb32c2f85b652b69aa3e",
       "role": "runtime"
     },
     {
@@ -139,7 +144,7 @@
     },
     {
       "path": "tcap/runtime/ber/decoder.go",
-      "sha256": "e066b07fd119dec0cf7b532f163267f2589eb0ff1effb27953c221479c9a50b1",
+      "sha256": "7241ff859ead85344385d99851213607c406e356e99bf59933c2762b27684caa",
       "role": "runtime"
     },
     {
@@ -174,7 +179,7 @@
     },
     {
       "path": "tcap/runtime/ber/encoder.go",
-      "sha256": "ca75eaa4bd3ff2450d99535c5288c0a2bf4a582499d87b4bae9d502e012b4c74",
+      "sha256": "d1fd61dd3ac6d7c4eb959536aad894ac91f3dd5fa80d874994a833c7ae139f8d",
       "role": "runtime"
     },
     {
@@ -199,7 +204,7 @@
     },
     {
       "path": "tcap/runtime/ber/external.go",
-      "sha256": "bf10946adec121dcd6d3d0b5a4735a47c5b7f3b6a4cb1b769ca1ee5a3d5fbf5b",
+      "sha256": "9b1ad0bfd2466e1c2defd81728a061accefddf81c50499f4e305d76008d80efc",
       "role": "runtime"
     },
     {
@@ -214,7 +219,7 @@
     },
     {
       "path": "tcap/runtime/ber/external_generated_test.go",
-      "sha256": "af902499ea9b1973f59eaad4480d13f0f4af02505a1c5bf83d6f3d60b0d897ca",
+      "sha256": "75648ee7da477d639c55c8a24fc60b6b94c8842ccbacac735341fa3b99e65a05",
       "role": "runtime"
     },
     {
@@ -264,7 +269,7 @@
     },
     {
       "path": "tcap/runtime/ber/generated_context.go",
-      "sha256": "0ce2c10f50c0968c78e7ef19e5d85555ad34a98a5b1ff0dbfc9d67e02fdc73a6",
+      "sha256": "a650d72c94221b8cd4a57afb7a4d2669a882d1e1722141da472c9e9fb4c65a75",
       "role": "runtime"
     },
     {
@@ -274,7 +279,7 @@
     },
     {
       "path": "tcap/runtime/ber/generated_context_test.go",
-      "sha256": "cc144b364d057bc4a2997e7a79928a0d29c7d9f48924340c4a12e84c4b68f446",
+      "sha256": "db7a306f1b539a3db2d8b1f051b1b5b4a9df90741a090f4151d4d94f54fca3a2",
       "role": "runtime"
     },
     {
@@ -300,6 +305,11 @@
     {
       "path": "tcap/runtime/ber/generated_resolved_options_test.go",
       "sha256": "723d35dd556732fdf863b629e85453aee5ff4bfb02f194ac07a841a98c093f18",
+      "role": "runtime"
+    },
+    {
+      "path": "tcap/runtime/ber/graphic_string.go",
+      "sha256": "6f8eb3ec295c6acdf4befd91b3dde6e339ab0ed2a8c549bbcc91e3dd8fb935c6",
       "role": "runtime"
     },
     {
@@ -389,12 +399,12 @@
     },
     {
       "path": "tcap/runtime/ber/preflight_path.go",
-      "sha256": "c3e8489e3cb2fad3a13cf0fb1695df63298d124df11eb4d2edff5539d18a6fcd",
+      "sha256": "0db5909faa8c0ee4a6a6f4fd38950e508474b7660a1e951439634808dfb77262",
       "role": "runtime"
     },
     {
       "path": "tcap/runtime/ber/preflight_path_test.go",
-      "sha256": "080654e8099a682658baf0ffe45ce7a5f627799097acf05ddd5ed669abb26225",
+      "sha256": "4b7a83cb8a94ee78824ddc9f4db34aeac437df65271a244d1c6c10ff51d95c46",
       "role": "runtime"
     },
     {
@@ -464,7 +474,7 @@
     },
     {
       "path": "tcap/runtime/ber/replay_context.go",
-      "sha256": "3d1cfb7600d642eff062eafeb39efd11a4ed5d4d7424e6f66c6331c6df084a50",
+      "sha256": "1f15b1bb64acd13d85a161a30d13da8edee0a109ffcf46d900cb6e6c8d8d6e9f",
       "role": "runtime"
     },
     {
@@ -514,12 +524,12 @@
     },
     {
       "path": "tcap/runtime/ber/restricted_string.go",
-      "sha256": "0731c4fa9684aeab6884c5370a6b8ab5f9a8699953b2951b4a7ebc56eb3c5aae",
+      "sha256": "6630d594f3575e8d254859dc60c77856b5254b71b69b98d71907c5a76cab7c87",
       "role": "runtime"
     },
     {
       "path": "tcap/runtime/ber/restricted_string_contents_test.go",
-      "sha256": "767e1590defa769eadf2a6f021f845867c78e4bb2357002c63efa3331b511518",
+      "sha256": "8734aa0b4740fd38af03c8a0781b7a15b20f8dab49d1bdcc07a06c9f343f1009",
       "role": "runtime"
     },
     {
@@ -749,7 +759,7 @@
     },
     {
       "path": "tcap/runtime/ber/work.go",
-      "sha256": "29af8873bc46fbac52eca9ab29dec8a9adef5d74ff9d5e92e984f32f5fd9f76f",
+      "sha256": "5ce4a8869e92a383bbeabfab54d1e74d4dd55aea7fd2381a5f4f5a870ff13330",
       "role": "runtime"
     },
     {
@@ -844,7 +854,7 @@
     },
     {
       "path": "tcap/runtime/time.go",
-      "sha256": "0207b7969e2911ec86b6af2f9cfe1302a285baf3ba0af1830692f943a4d7bffa",
+      "sha256": "662e92364c024ea6c7bebe8869ec852ade94256393bb821f1580a2bf13151224",
       "role": "runtime"
     },
     {
@@ -864,7 +874,7 @@
     },
     {
       "path": "tcap/tcap-dialogue.go",
-      "sha256": "c153a752862e7d88394c00f3ba99af0203ecdcd7f81ae45e21582bff74349289",
+      "sha256": "a1860c83325f4c86b333208391cc6f1794c175cbf9c85b18d153ad93523d2a53",
       "role": "source"
     },
     {
@@ -874,7 +884,7 @@
     },
     {
       "path": "tcap/tcapmessages.go",
-      "sha256": "880b945518d70575b824a7ef2eb90a2c086de50bb1356c96844a54e4ef5352d1",
+      "sha256": "9ad34ac7241050a919ba55319e00ed6dd7e04feb0c091e103834d1b48efee7e9",
       "role": "source"
     },
     {

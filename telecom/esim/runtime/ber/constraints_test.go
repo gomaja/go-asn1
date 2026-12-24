@@ -1,10 +1,11 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/constraints_test.go; SHA-256 eea82c74ce1a4d771a74be7e6d053efa22f7d6e47e161e907b1a7dff2233eb99.
+// Runtime source: runtime/ber/constraints_test.go; SHA-256 4848cf3cdf6ac496f56f77f47fb5298570f8d840bba47f01e29a9ce9b19485d6.
 package ber
 
 import (
 	"errors"
+	"math/big"
 	"sync"
 	"testing"
 )
@@ -123,4 +124,15 @@ func TestViolationLogSnapshotConcurrentMutation(t *testing.T) {
 		}
 	}()
 	group.Wait()
+}
+
+func TestIntegerObservationsStayBounded(t *testing.T) {
+	if got := ObserveInteger(big.NewInt(-23)); got != "-23" {
+		t.Fatal(got)
+	}
+	value := new(big.Int).Lsh(big.NewInt(1), 65535)
+	got := ObserveInteger(value)
+	if len(got) > 128 || got == ObserveInteger(new(big.Int).Neg(value)) || got == ObserveInteger(new(big.Int).Add(value, big.NewInt(1))) {
+		t.Fatalf("unexpected integer observation %q", got)
+	}
 }

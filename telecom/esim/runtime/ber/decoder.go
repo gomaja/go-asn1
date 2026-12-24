@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/decoder.go; SHA-256 e873d79f7601509e825e5b415d4d324cee3a1c96fc6990dbf71d1d58ff4f1ade.
+// Runtime source: runtime/ber/decoder.go; SHA-256 781e2b539b36f7707a93c0379c35f7db9d4a3a40255b6723745a403dbc0d2348.
 package ber
 
 import (
@@ -310,12 +310,12 @@ func ValidateDERTLV(data []byte) (int, error) {
 	return validateDERTLV(data, 0, DefaultDecodeLimits().MaxDepth, 0)
 }
 
-// ValidateDEREncodedElement validates a caller-supplied encoding without
-// imposing the depth budget used when examining untrusted DER input.
+// ValidateDEREncodedElement validates a caller-supplied encoding with a
+// nesting limit of 10,000 levels. ValidateDERElement uses the default limit.
 // It rejects universal SETs that satisfy neither SET nor SET OF order
 // (X.690 (02/2021) §§10.3, 11.6). Byte offsets are relative to data.
 func ValidateDEREncodedElement(data []byte) error {
-	n, err := validateDERTLV(data, 0, len(data), 0)
+	n, err := validateDERTLV(data, 0, maxRecursiveDepth, 0)
 	if err != nil {
 		return err
 	}
@@ -513,9 +513,11 @@ func validateDERUniversalValue(t tag.Tag, value []byte) error {
 		if err := validateBase128Subidentifiers(value); err != nil {
 			return invalid("invalid RELATIVE-OID")
 		}
+	case tag.TagGraphicString, tag.TagObjectDesc:
+		return validateDERGraphicString(value)
 	case tag.TagExternal:
 		if err := validateDERExternal(value); err != nil {
-			return invalid(err.Error())
+			return fmt.Errorf("%w: DER universal tag %d: %w", ErrInvalidValue, t.Number, err)
 		}
 	case tag.TagUTF8String:
 		if !validUTF8Contents(value) {
@@ -525,8 +527,15 @@ func validateDERUniversalValue(t tag.Tag, value []byte) error {
 		if err := validateRestrictedStringContents(t.Number, value); err != nil {
 			return invalid(err.Error())
 		}
-	case tag.TagEmbeddedPDV:
-		if err := validateDEREmbeddedPDV(value); err != nil {
+	case tag.TagEmbeddedPDV, tag.TagCharacterString:
+		// X.690 (02/2021) §§8.17.1, 8.24.1 use the associated types
+		// of X.680 (02/2021) §§36.5, 44.5. X.690 §§10–11 apply DER
+		// to both: "shall be the CER or DER encoding, as appropriate".
+		name := "EMBEDDED PDV"
+		if t.Number == tag.TagCharacterString {
+			name = "CHARACTER STRING"
+		}
+		if err := validateDERAssociatedType(value, name); err != nil {
 			return invalid(err.Error())
 		}
 	case tag.TagUTCTime:
@@ -547,99 +556,6 @@ func validateDERUniversalValue(t tag.Tag, value []byte) error {
 		if !parsed.IsCanonical() {
 			return invalid("GeneralizedTime requires YYYYMMDDhhmmss[.f]Z without trailing fraction zeros")
 		}
-	}
-	return nil
-}
-
-// X.690 (02/2021) §8.17.1 encodes the associated type in X.680
-// (02/2021) §36.5. Automatic tags give identification [0] EXPLICIT,
-// its alternatives [0]–[5], and data-value [2] IMPLICIT OCTET STRING.
-// The associated type forbids data-value-descriptor.
-func validateDEREmbeddedPDV(value []byte) error {
-	ident, n, choice, err := DecodeTLV(value, encodingStructureOption(value))
-	if err != nil {
-		return err
-	}
-	if ident.Class != tag.ClassContextSpecific || ident.Number != 0 || !ident.Constructed {
-		return fmt.Errorf("EMBEDDED PDV identification must be [0] EXPLICIT")
-	}
-	alt, altLen, altValue, err := DecodeTLV(choice, encodingStructureOption(choice))
-	if err != nil {
-		return err
-	}
-	if altLen != len(choice) || alt.Class != tag.ClassContextSpecific {
-		return fmt.Errorf("EMBEDDED PDV identification must contain one alternative")
-	}
-	checkImplicit := func(number int, constructed bool, contents []byte) error {
-		return validateDERUniversalValue(tag.Tag{Class: tag.ClassUniversal, Number: number, Constructed: constructed}, contents)
-	}
-	checkPair := func(contents []byte, first, second int) error {
-		left, used, leftValue, err := DecodeTLV(contents, encodingStructureOption(contents))
-		if err != nil {
-			return err
-		}
-		if used < 0 || used > len(contents) {
-			return fmt.Errorf("EMBEDDED PDV identification pair exceeds contents")
-		}
-		right, rightLen, rightValue, err := DecodeTLV(contents[used:], encodingStructureOption(contents[used:]))
-		if err != nil {
-			return err
-		}
-		if rightLen < 0 || rightLen > len(contents)-used {
-			return fmt.Errorf("EMBEDDED PDV identification pair exceeds contents")
-		}
-		if used+rightLen != len(contents) || left.Class != tag.ClassContextSpecific || left.Number != 0 || left.Constructed || right.Class != tag.ClassContextSpecific || right.Number != 1 || right.Constructed {
-			return fmt.Errorf("EMBEDDED PDV identification pair has invalid components")
-		}
-		if err := checkImplicit(first, false, leftValue); err != nil {
-			return err
-		}
-		return checkImplicit(second, false, rightValue)
-	}
-	switch alt.Number {
-	case 0: // syntaxes: SEQUENCE { abstract OID, transfer OID }
-		if !alt.Constructed {
-			return fmt.Errorf("EMBEDDED PDV syntaxes must be constructed")
-		}
-		err = checkPair(altValue, tag.TagObjectID, tag.TagObjectID)
-	case 1, 4: // syntax or transfer-syntax: OID
-		if alt.Constructed {
-			return fmt.Errorf("EMBEDDED PDV OID identification must be primitive")
-		}
-		err = checkImplicit(tag.TagObjectID, false, altValue)
-	case 2: // presentation-context-id: INTEGER
-		if alt.Constructed {
-			return fmt.Errorf("EMBEDDED PDV context id must be primitive")
-		}
-		err = checkImplicit(tag.TagInteger, false, altValue)
-	case 3: // context-negotiation: SEQUENCE { context id, transfer OID }
-		if !alt.Constructed {
-			return fmt.Errorf("EMBEDDED PDV context negotiation must be constructed")
-		}
-		err = checkPair(altValue, tag.TagInteger, tag.TagObjectID)
-	case 5: // fixed: NULL
-		if alt.Constructed {
-			return fmt.Errorf("EMBEDDED PDV fixed must be primitive")
-		}
-		err = checkImplicit(tag.TagNull, false, altValue)
-	default:
-		return fmt.Errorf("EMBEDDED PDV identification alternative %d", alt.Number)
-	}
-	if err != nil {
-		return err
-	}
-	if n < 0 || n > len(value) {
-		return fmt.Errorf("EMBEDDED PDV data-value exceeds contents")
-	}
-	dataTag, dataLen, _, err := DecodeTLV(value[n:], encodingStructureOption(value[n:]))
-	if err != nil {
-		return err
-	}
-	if dataLen < 0 || dataLen > len(value)-n {
-		return fmt.Errorf("EMBEDDED PDV data-value exceeds contents")
-	}
-	if n+dataLen != len(value) || dataTag.Class != tag.ClassContextSpecific || dataTag.Number != 2 || dataTag.Constructed {
-		return fmt.Errorf("EMBEDDED PDV requires one primitive [2] data-value")
 	}
 	return nil
 }
@@ -665,49 +581,6 @@ func validateBase128Subidentifiers(value []byte) error {
 			if b&0x80 == 0 {
 				break
 			}
-		}
-	}
-	return nil
-}
-
-func validateDERExternal(value []byte) error {
-	// X.690 (02/2021) §8.18.1 and §§11.2–11.3: the encoding CHOICE
-	// is the final component; DER uses primitive octet-aligned/arbitrary.
-	decoded, err := DecodeExternalValue(value, encodingStructureOption(value))
-	if err != nil {
-		return err
-	}
-	children, err := DecodeSequenceChildren(value, encodingStructureOption(value))
-	if err != nil {
-		return err
-	}
-	choice, _, choiceContents, err := DecodeTLV(children[len(children)-1], encodingStructureOption(children[len(children)-1]))
-	if err != nil {
-		return err
-	}
-	if choice.Constructed && choice.Number != 0 {
-		return fmt.Errorf("EXTERNAL DER encoding choice must be primitive")
-	}
-	if decoded.Encoding == runtime.ExternalArbitrary {
-		// Inspect the received implicit contents before normalization; a typed
-		// value no longer carries nonzero unused wire bits (X.690 §11.2.1).
-		if err := validateDERUniversalValue(tag.Tag{Class: tag.ClassUniversal, Number: tag.TagBitString}, choiceContents); err != nil {
-			return err
-		}
-		bits := decoded.Arbitrary
-		if bits.BitLength < 0 {
-			return fmt.Errorf("%w: invalid EXTERNAL arbitrary bit length", ErrInvalidValue)
-		}
-		unused := (8 - bits.BitLength%8) % 8
-		if unused < 0 || unused > 7 || unused > 0 && len(bits.Bytes) == 0 {
-			return fmt.Errorf("%w: invalid EXTERNAL arbitrary unused-bit count", ErrInvalidValue)
-		}
-		length, err := externalBitLength(len(bits.Bytes), unused)
-		if err != nil || length != bits.BitLength {
-			return fmt.Errorf("%w: invalid EXTERNAL arbitrary bit length", ErrInvalidValue)
-		}
-		if unused > 0 && bits.Bytes[len(bits.Bytes)-1]&byte((1<<unused)-1) != 0 {
-			return fmt.Errorf("EXTERNAL DER arbitrary has nonzero unused bits")
 		}
 	}
 	return nil
@@ -895,7 +768,7 @@ func decodeOctetStringBounded(data []byte, depth int, budget *berWorkBudget) ([]
 // 8.7.3.2, 8.23.3: only the last BIT STRING segment may have unused bits;
 // restricted character string fragments retain universal OCTET STRING tags.
 func decodeStringSegments(data []byte, expectedTag, depth int, budget *berWorkBudget, result *[]byte) (int, int, error) {
-	if depth > budget.limits.MaxDepth {
+	if depth > min(budget.limits.MaxDepth, maxRecursiveDepth) {
 		return 0, 0, fmt.Errorf("%w: BER nesting depth exceeded", ErrResourceLimit)
 	}
 	t, tagLen, err := DecodeTag(data)
@@ -958,7 +831,7 @@ func decodeStringSegments(data []byte, expectedTag, depth int, budget *berWorkBu
 			if unused != 0 {
 				return 0, 0, fmt.Errorf("%w: non-final BIT STRING segment has unused bits", ErrInvalidValue)
 			}
-			if depth >= budget.limits.MaxDepth {
+			if depth >= min(budget.limits.MaxDepth, maxRecursiveDepth) {
 				return 0, 0, fmt.Errorf("%w: BER nesting depth exceeded", ErrResourceLimit)
 			}
 			n, childUnused, err := decodeStringSegments(data[pos:end], childTag, depth+1, budget, result)
@@ -1450,7 +1323,7 @@ func DecodeStringValueTag(tagNum int, value []byte) (string, error) {
 			return "", err
 		}
 		return string(value), nil
-	case tag.TagNumericString, tag.TagPrintableString, tag.TagIA5String, tag.TagVisibleString:
+	case tag.TagGraphicString, tag.TagObjectDesc, tag.TagNumericString, tag.TagPrintableString, tag.TagIA5String, tag.TagVisibleString:
 		if err := validateRestrictedStringContents(tagNum, value); err != nil {
 			return "", err
 		}

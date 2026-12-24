@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/time.go; SHA-256 88d84cf65d23f27682ec8be038aff65421a63223faac606c04fec49587ec2d90.
+// Runtime source: runtime/time.go; SHA-256 ba2d2ef2f73fb188988f1750a9bf2768ed251e2b63afbc1f22211129a5c2931f.
 package runtime
 
 import (
@@ -144,6 +144,10 @@ func parseTimeZone(s string, allowLocal, allowHours bool) (TimeZoneKind, int, bo
 }
 
 func timeSyntaxError(kind, s string) error {
+	const maxQuotedBytes = 64
+	if len(s) > maxQuotedBytes {
+		return fmt.Errorf("%w: %s %q... (%d bytes)", ErrTimeSyntax, kind, s[:maxQuotedBytes], len(s))
+	}
 	return fmt.Errorf("%w: %s %q", ErrTimeSyntax, kind, s)
 }
 

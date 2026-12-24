@@ -10256,10 +10256,7 @@ func (v *EimConfigurationData) UnmarshalBER(data []byte, opts ...ber.DecodeOptio
 				if intErr != nil {
 					return qualifyBERError(intErr, "eimIdType", "decoding", false)
 				}
-				var named_eimidtype EimIdType
-				if namedErr := named_eimidtype.UnmarshalText([]byte(decVal_eimidtype.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "eimIdType", "decoding", false)
-				}
+				named_eimidtype := NewEimIdType(decVal_eimidtype)
 				v.EimIdType = &named_eimidtype
 				if offset < 0 || offset >
 					len(content) || n_eimidtype < 0 || n_eimidtype > len(content[offset:]) {
@@ -14224,10 +14221,7 @@ func (v *EuiccResultData) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "enableResult", "decoding", false)
 		}
-		var named_enableresult EnableProfileResult
-		if namedErr := named_enableresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "enableResult", "decoding", false)
-		}
+		named_enableresult := NewEnableProfileResult(decVal)
 		v.EnableResult = &named_enableresult
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 4 && peekTag.Constructed == false {
 		v.Choice = EuiccResultDataChoiceDisableResult
@@ -14241,10 +14235,7 @@ func (v *EuiccResultData) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "disableResult", "decoding", false)
 		}
-		var named_disableresult DisableProfileResult
-		if namedErr := named_disableresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "disableResult", "decoding", false)
-		}
+		named_disableresult := NewDisableProfileResult(decVal)
 		v.DisableResult = &named_disableresult
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 5 && peekTag.Constructed == false {
 		v.Choice = EuiccResultDataChoiceDeleteResult
@@ -14258,10 +14249,7 @@ func (v *EuiccResultData) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "deleteResult", "decoding", false)
 		}
-		var named_deleteresult DeleteProfileResult
-		if namedErr := named_deleteresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "deleteResult", "decoding", false)
-		}
+		named_deleteresult := NewDeleteProfileResult(decVal)
 		v.DeleteResult = &named_deleteresult
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 45 {
 		v.Choice = EuiccResultDataChoiceListProfileInfoResult
@@ -14300,10 +14288,7 @@ func (v *EuiccResultData) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "configureImmediateEnableResult", "decoding", false)
 		}
-		var named_configureimmediateenableresult ConfigureImmediateEnableResult
-		if namedErr := named_configureimmediateenableresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "configureImmediateEnableResult", "decoding", false)
-		}
+		named_configureimmediateenableresult := NewConfigureImmediateEnableResult(decVal)
 		v.ConfigureImmediateEnableResult = &named_configureimmediateenableresult
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 8 && peekTag.Constructed == true {
 		v.Choice = EuiccResultDataChoiceAddEimResult
@@ -14337,10 +14322,7 @@ func (v *EuiccResultData) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "deleteEimResult", "decoding", false)
 		}
-		var named_deleteeimresult DeleteEimResult
-		if namedErr := named_deleteeimresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "deleteEimResult", "decoding", false)
-		}
+		named_deleteeimresult := NewDeleteEimResult(decVal)
 		v.DeleteEimResult = &named_deleteeimresult
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 10 && peekTag.Constructed == false {
 		v.Choice = EuiccResultDataChoiceUpdateEimResult
@@ -14354,10 +14336,7 @@ func (v *EuiccResultData) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "updateEimResult", "decoding", false)
 		}
-		var named_updateeimresult UpdateEimResult
-		if namedErr := named_updateeimresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "updateEimResult", "decoding", false)
-		}
+		named_updateeimresult := NewUpdateEimResult(decVal)
 		v.UpdateEimResult = &named_updateeimresult
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 11 && peekTag.Constructed == true {
 		v.Choice = EuiccResultDataChoiceListEimResult
@@ -14391,10 +14370,7 @@ func (v *EuiccResultData) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "rollbackResult", "decoding", false)
 		}
-		var named_rollbackresult RollbackProfileResult
-		if namedErr := named_rollbackresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "rollbackResult", "decoding", false)
-		}
+		named_rollbackresult := NewRollbackProfileResult(decVal)
 		v.RollbackResult = &named_rollbackresult
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 13 && peekTag.Constructed == false {
 		v.Choice = EuiccResultDataChoiceSetFallbackAttributeResult
@@ -14408,10 +14384,7 @@ func (v *EuiccResultData) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "setFallbackAttributeResult", "decoding", false)
 		}
-		var named_setfallbackattributeresult SetFallbackAttributeResult
-		if namedErr := named_setfallbackattributeresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "setFallbackAttributeResult", "decoding", false)
-		}
+		named_setfallbackattributeresult := NewSetFallbackAttributeResult(decVal)
 		v.SetFallbackAttributeResult = &named_setfallbackattributeresult
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 14 && peekTag.Constructed == false {
 		v.Choice = EuiccResultDataChoiceUnsetFallbackAttributeResult
@@ -14425,10 +14398,7 @@ func (v *EuiccResultData) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "unsetFallbackAttributeResult", "decoding", false)
 		}
-		var named_unsetfallbackattributeresult UnsetFallbackAttributeResult
-		if namedErr := named_unsetfallbackattributeresult.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "unsetFallbackAttributeResult", "decoding", false)
-		}
+		named_unsetfallbackattributeresult := NewUnsetFallbackAttributeResult(decVal)
 		v.UnsetFallbackAttributeResult = &named_unsetfallbackattributeresult
 	} else if peekTag.Class == tag.ClassUniversal && peekTag.Number == 2 && peekTag.Constructed == false {
 		v.Choice = EuiccResultDataChoiceProcessingTerminated
@@ -14437,10 +14407,7 @@ func (v *EuiccResultData) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (r
 		if intErr != nil {
 			return qualifyBERError(intErr, "processingTerminated", "decoding", false)
 		}
-		var named_processingterminated EuiccResultDataProcessingTerminatedValue
-		if namedErr := named_processingterminated.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "processingTerminated", "decoding", false)
-		}
+		named_processingterminated := NewEuiccResultDataProcessingTerminatedValue(decVal)
 		v.ProcessingTerminated = &named_processingterminated
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 101 && peekTag.Constructed == true {
 		v.Choice = EuiccResultDataChoiceSetDefaultDpAddressResult
@@ -14997,10 +14964,7 @@ func (v *EuiccPackageErrorDataSigned) UnmarshalBER(data []byte, opts ...ber.Deco
 		if err != nil {
 			return qualifyBERError(err, "euiccPackageErrorCode", "decoding", false)
 		}
-		var named_euiccpackageerrorcode EuiccPackageErrorCode
-		if namedErr := named_euiccpackageerrorcode.UnmarshalText([]byte(val_euiccpackageerrorcode.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "euiccPackageErrorCode", "decoding", false)
-		}
+		named_euiccpackageerrorcode := NewEuiccPackageErrorCode(val_euiccpackageerrorcode)
 		v.EuiccPackageErrorCode = named_euiccpackageerrorcode
 		if offset < 0 || offset >
 			len(content) || n < 0 || n > len(content[offset:]) {
@@ -15383,10 +15347,7 @@ func (v *EuiccPackageErrorUnsigned) UnmarshalBER(data []byte, opts ...ber.Decode
 				if intErr != nil {
 					return qualifyBERError(intErr, "euiccPackageUnsignedErrorCode", "decoding", false)
 				}
-				var named_euiccpackageunsignederrorcode EuiccPackageUnsignedErrorCode
-				if namedErr := named_euiccpackageunsignederrorcode.UnmarshalText([]byte(decVal_euiccpackageunsignederrorcode.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "euiccPackageUnsignedErrorCode", "decoding", false)
-				}
+				named_euiccpackageunsignederrorcode := NewEuiccPackageUnsignedErrorCode(decVal_euiccpackageunsignederrorcode)
 				v.EuiccPackageUnsignedErrorCode = &named_euiccpackageunsignederrorcode
 				if offset < 0 || offset >
 					len(content) || n_euiccpackageunsignederrorcode < 0 || n_euiccpackageunsignederrorcode >
@@ -15686,10 +15647,7 @@ func (v *SGPProfileInfoListResponse) UnmarshalBER(data []byte, opts ...ber.Decod
 		if intErr != nil {
 			return qualifyBERError(intErr, "profileInfoListError", "decoding", false)
 		}
-		var named_profileinfolisterror SGPProfileInfoListError
-		if namedErr := named_profileinfolisterror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "profileInfoListError", "decoding", false)
-		}
+		named_profileinfolisterror := NewSGPProfileInfoListError(decVal)
 		v.ProfileInfoListError = &named_profileinfolisterror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -15887,10 +15845,7 @@ func (v *AddEimResult) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (retu
 		if intErr != nil {
 			return qualifyBERError(intErr, "addEimResultCode", "decoding", false)
 		}
-		var named_addeimresultcode AddEimResultAddEimResultCodeValue
-		if namedErr := named_addeimresultcode.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "addEimResultCode", "decoding", false)
-		}
+		named_addeimresultcode := NewAddEimResultAddEimResultCodeValue(decVal)
 		v.AddEimResultCode = &named_addeimresultcode
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -16115,10 +16070,7 @@ func (v *ListEimResult) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (ret
 		if intErr != nil {
 			return qualifyBERError(intErr, "listEimError", "decoding", false)
 		}
-		var named_listeimerror ListEimResultListEimErrorValue
-		if namedErr := named_listeimerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "listEimError", "decoding", false)
-		}
+		named_listeimerror := NewListEimResultListEimErrorValue(decVal)
 		v.ListEimError = &named_listeimerror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -16359,10 +16311,7 @@ func (v *EimIdInfo) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (returnE
 				if intErr != nil {
 					return qualifyBERError(intErr, "eimIdType", "decoding", false)
 				}
-				var named_eimidtype EimIdType
-				if namedErr := named_eimidtype.UnmarshalText([]byte(decVal_eimidtype.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "eimIdType", "decoding", false)
-				}
+				named_eimidtype := NewEimIdType(decVal_eimidtype)
 				v.EimIdType = &named_eimidtype
 				if offset < 0 || offset >
 					len(content) || n_eimidtype < 0 || n_eimidtype > len(content[offset:]) {
@@ -16603,10 +16552,7 @@ func (v *IpaEuiccDataResponseError) UnmarshalBER(data []byte, opts ...ber.Decode
 		if err != nil {
 			return qualifyBERError(err, "ipaEuiccDataErrorCode", "decoding", false)
 		}
-		var named_ipaeuiccdataerrorcode IpaEuiccDataErrorCode
-		if namedErr := named_ipaeuiccdataerrorcode.UnmarshalText([]byte(val_ipaeuiccdataerrorcode.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "ipaEuiccDataErrorCode", "decoding", false)
-		}
+		named_ipaeuiccdataerrorcode := NewIpaEuiccDataErrorCode(val_ipaeuiccdataerrorcode)
 		v.IpaEuiccDataErrorCode = named_ipaeuiccdataerrorcode
 		if offset < 0 || offset >
 			len(content) || n < 0 || n > len(content[offset:]) {
@@ -18986,10 +18932,7 @@ func (v *IpaeActivationResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOpt
 		if intErr != nil {
 			return qualifyBERError(intErr, "ipaeActivationResult", "decoding", false)
 		}
-		var named_ipaeactivationresult IpaeActivationResponseIpaeActivationResultValue
-		if namedErr := named_ipaeactivationresult.UnmarshalText([]byte(decVal_ipaeactivationresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "ipaeActivationResult", "decoding", false)
-		}
+		named_ipaeactivationresult := NewIpaeActivationResponseIpaeActivationResultValue(decVal_ipaeactivationresult)
 		v.IpaeActivationResult = named_ipaeactivationresult
 		if offset > len(content) || n_ipaeactivationresult < 0 || n_ipaeactivationresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -20176,10 +20119,7 @@ func (v *SGPProfileInfo) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (re
 				if intErr != nil {
 					return qualifyBERError(intErr, "profileState", "decoding", false)
 				}
-				var named_profilestate ProfileState
-				if namedErr := named_profilestate.UnmarshalText([]byte(decVal_profilestate.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "profileState", "decoding", false)
-				}
+				named_profilestate := NewProfileState(decVal_profilestate)
 				v.ProfileState = &named_profilestate
 				if offset < 0 || offset >
 					len(content) || n_profilestate < 0 || n_profilestate >
@@ -20306,10 +20246,7 @@ func (v *SGPProfileInfo) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (re
 				if intErr != nil {
 					return qualifyBERError(intErr, "iconType", "decoding", false)
 				}
-				var named_icontype IconType
-				if namedErr := named_icontype.UnmarshalText([]byte(decVal_icontype.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "iconType", "decoding", false)
-				}
+				named_icontype := NewIconType(decVal_icontype)
 				v.IconType = &named_icontype
 				if offset < 0 || offset >
 					len(content) || n_icontype < 0 || n_icontype > len(content[offset:]) {
@@ -20370,10 +20307,7 @@ func (v *SGPProfileInfo) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (re
 				if intErr != nil {
 					return qualifyBERError(intErr, "profileClass", "decoding", false)
 				}
-				var named_profileclass ProfileClass
-				if namedErr := named_profileclass.UnmarshalText([]byte(decVal_profileclass.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "profileClass", "decoding", false)
-				}
+				named_profileclass := NewProfileClass(decVal_profileclass)
 				v.ProfileClass = &named_profileclass
 				if offset < 0 || offset >
 					len(content) || n_profileclass < 0 || n_profileclass >
@@ -21217,10 +21151,7 @@ func (v *SGPUpdateMetadataRequest) UnmarshalBER(data []byte, opts ...ber.DecodeO
 				if intErr != nil {
 					return qualifyBERError(intErr, "iconType", "decoding", false)
 				}
-				var named_icontype IconType
-				if namedErr := named_icontype.UnmarshalText([]byte(decVal_icontype.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "iconType", "decoding", false)
-				}
+				named_icontype := NewIconType(decVal_icontype)
 				v.IconType = &named_icontype
 				if offset < 0 || offset >
 					len(content) || n_icontype < 0 || n_icontype > len(content[offset:]) {
@@ -22103,10 +22034,7 @@ func (v *SGPStoreMetadataRequest) UnmarshalBER(data []byte, opts ...ber.DecodeOp
 				if intErr != nil {
 					return qualifyBERError(intErr, "iconType", "decoding", false)
 				}
-				var named_icontype IconType
-				if namedErr := named_icontype.UnmarshalText([]byte(decVal_icontype.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "iconType", "decoding", false)
-				}
+				named_icontype := NewIconType(decVal_icontype)
 				v.IconType = &named_icontype
 				if offset < 0 || offset >
 					len(content) || n_icontype < 0 || n_icontype > len(content[offset:]) {
@@ -22167,10 +22095,7 @@ func (v *SGPStoreMetadataRequest) UnmarshalBER(data []byte, opts ...ber.DecodeOp
 				if intErr != nil {
 					return qualifyBERError(intErr, "profileClass", "decoding", false)
 				}
-				var named_profileclass ProfileClass
-				if namedErr := named_profileclass.UnmarshalText([]byte(decVal_profileclass.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "profileClass", "decoding", false)
-				}
+				named_profileclass := NewProfileClass(decVal_profileclass)
 				v.ProfileClass = &named_profileclass
 				if offset < 0 || offset >
 					len(content) || n_profileclass < 0 || n_profileclass > len(content[offset:]) {
@@ -24089,10 +24014,7 @@ func (v *SGPEUICCInfo2) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (ret
 				if intErr != nil {
 					return qualifyBERError(intErr, "euiccCategory", "decoding", false)
 				}
-				var named_euicccategory SGPEUICCInfo2EuiccCategoryValue
-				if namedErr := named_euicccategory.UnmarshalText([]byte(decVal_euicccategory.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "euiccCategory", "decoding", false)
-				}
+				named_euicccategory := NewSGPEUICCInfo2EuiccCategoryValue(decVal_euicccategory)
 				v.EuiccCategory = &named_euicccategory
 				if offset < 0 || offset >
 					len(content) || n_euicccategory < 0 || n_euicccategory >
@@ -24351,10 +24273,7 @@ func (v *SGPEUICCInfo2) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (ret
 				if intErr != nil {
 					return qualifyBERError(intErr, "ipaMode", "decoding", false)
 				}
-				var named_ipamode IpaMode
-				if namedErr := named_ipamode.UnmarshalText([]byte(decVal_ipamode.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "ipaMode", "decoding", false)
-				}
+				named_ipamode := NewIpaMode(decVal_ipamode)
 				v.IpaMode = &named_ipamode
 				if offset < 0 || offset >
 					len(content) || n_ipamode < 0 || n_ipamode > len(content[offset:]) {
@@ -25466,10 +25385,7 @@ func (v *AddInitialEimResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOpti
 		if intErr != nil {
 			return qualifyBERError(intErr, "addInitialEimError", "decoding", false)
 		}
-		var named_addinitialeimerror AddInitialEimResponseAddInitialEimErrorValue
-		if namedErr := named_addinitialeimerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "addInitialEimError", "decoding", false)
-		}
+		named_addinitialeimerror := NewAddInitialEimResponseAddInitialEimErrorValue(decVal)
 		v.AddInitialEimError = &named_addinitialeimerror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -25916,10 +25832,7 @@ func (v *SGPEuiccMemoryResetResponse) UnmarshalBER(data []byte, opts ...ber.Deco
 		if intErr != nil {
 			return qualifyBERError(intErr, "resetResult", "decoding", false)
 		}
-		var named_resetresult SGPEuiccMemoryResetResponseResetResultValue
-		if namedErr := named_resetresult.UnmarshalText([]byte(decVal_resetresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "resetResult", "decoding", false)
-		}
+		named_resetresult := NewSGPEuiccMemoryResetResponseResetResultValue(decVal_resetresult)
 		v.ResetResult = named_resetresult
 		if offset > len(content) || n_resetresult < 0 || n_resetresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -25944,10 +25857,7 @@ func (v *SGPEuiccMemoryResetResponse) UnmarshalBER(data []byte, opts ...ber.Deco
 				if intErr != nil {
 					return qualifyBERError(intErr, "resetEimResult", "decoding", false)
 				}
-				var named_reseteimresult EuiccMemoryResetResponseResetEimResultValue
-				if namedErr := named_reseteimresult.UnmarshalText([]byte(decVal_reseteimresult.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "resetEimResult", "decoding", false)
-				}
+				named_reseteimresult := NewEuiccMemoryResetResponseResetEimResultValue(decVal_reseteimresult)
 				v.ResetEimResult = &named_reseteimresult
 				if offset < 0 || offset >
 					len(content) || n_reseteimresult < 0 || n_reseteimresult > len(content[offset:]) {
@@ -25975,10 +25885,7 @@ func (v *SGPEuiccMemoryResetResponse) UnmarshalBER(data []byte, opts ...ber.Deco
 				if intErr != nil {
 					return qualifyBERError(intErr, "resetImmediateEnableConfigResult", "decoding", false)
 				}
-				var named_resetimmediateenableconfigresult EuiccMemoryResetResponseResetImmediateEnableConfigResultValue
-				if namedErr := named_resetimmediateenableconfigresult.UnmarshalText([]byte(decVal_resetimmediateenableconfigresult.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "resetImmediateEnableConfigResult", "decoding", false)
-				}
+				named_resetimmediateenableconfigresult := NewEuiccMemoryResetResponseResetImmediateEnableConfigResultValue(decVal_resetimmediateenableconfigresult)
 				v.ResetImmediateEnableConfigResult = &named_resetimmediateenableconfigresult
 				if offset < 0 || offset >
 					len(content) || n_resetimmediateenableconfigresult < 0 || n_resetimmediateenableconfigresult >
@@ -26503,10 +26410,7 @@ func (v *GetCertsResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOption) (
 		if intErr != nil {
 			return qualifyBERError(intErr, "getCertsError", "decoding", false)
 		}
-		var named_getcertserror GetCertsResponseGetCertsErrorValue
-		if namedErr := named_getcertserror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "getCertsError", "decoding", false)
-		}
+		named_getcertserror := NewGetCertsResponseGetCertsErrorValue(decVal)
 		v.GetCertsError = &named_getcertserror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -27046,10 +26950,7 @@ func (v *SGPRetrieveNotificationsListResponse) UnmarshalBER(data []byte, opts ..
 		if intErr != nil {
 			return qualifyBERError(intErr, "notificationsListResultError", "decoding", false)
 		}
-		var named_notificationslistresulterror SGPRetrieveNotificationsListResponseNotificationsListResultErrorValue
-		if namedErr := named_notificationslistresulterror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "notificationsListResultError", "decoding", false)
-		}
+		named_notificationslistresulterror := NewSGPRetrieveNotificationsListResponseNotificationsListResultErrorValue(decVal)
 		v.NotificationsListResultError = &named_notificationslistresulterror
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 2 && peekTag.Constructed == true {
 		v.Choice = SGPRetrieveNotificationsListResponseChoiceEuiccPackageResultList
@@ -27433,10 +27334,7 @@ func (v *ImmediateEnableResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOp
 		if intErr != nil {
 			return qualifyBERError(intErr, "immediateEnableResult", "decoding", false)
 		}
-		var named_immediateenableresult ImmediateEnableResponseImmediateEnableResultValue
-		if namedErr := named_immediateenableresult.UnmarshalText([]byte(decVal_immediateenableresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "immediateEnableResult", "decoding", false)
-		}
+		named_immediateenableresult := NewImmediateEnableResponseImmediateEnableResultValue(decVal_immediateenableresult)
 		v.ImmediateEnableResult = named_immediateenableresult
 		if offset > len(content) || n_immediateenableresult < 0 || n_immediateenableresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -27835,10 +27733,7 @@ func (v *ProfileRollbackResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOp
 		if err != nil {
 			return qualifyBERError(err, "cmdResult", "decoding", false)
 		}
-		var named_cmdresult ProfileRollbackResponseCmdResultValue
-		if namedErr := named_cmdresult.UnmarshalText([]byte(val_cmdresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "cmdResult", "decoding", false)
-		}
+		named_cmdresult := NewProfileRollbackResponseCmdResultValue(val_cmdresult)
 		v.CmdResult = named_cmdresult
 		if offset > len(content) || n < 0 || n > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -28386,10 +28281,7 @@ func (v *ConfigureImmediateProfileEnablingResponse) UnmarshalBER(data []byte, op
 		if intErr != nil {
 			return qualifyBERError(intErr, "configImmediateEnableResult", "decoding", false)
 		}
-		var named_configimmediateenableresult ConfigureImmediateProfileEnablingResponseConfigImmediateEnableResultValue
-		if namedErr := named_configimmediateenableresult.UnmarshalText([]byte(decVal_configimmediateenableresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "configImmediateEnableResult", "decoding", false)
-		}
+		named_configimmediateenableresult := NewConfigureImmediateProfileEnablingResponseConfigImmediateEnableResultValue(decVal_configimmediateenableresult)
 		v.ConfigImmediateEnableResult = named_configimmediateenableresult
 		if offset > len(content) || n_configimmediateenableresult < 0 || n_configimmediateenableresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -29245,10 +29137,7 @@ func (v *ExecuteFallbackMechanismResponse) UnmarshalBER(data []byte, opts ...ber
 		if intErr != nil {
 			return qualifyBERError(intErr, "executeFallbackMechanismResult", "decoding", false)
 		}
-		var named_executefallbackmechanismresult ExecuteFallbackMechanismResponseExecuteFallbackMechanismResultValue
-		if namedErr := named_executefallbackmechanismresult.UnmarshalText([]byte(decVal_executefallbackmechanismresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "executeFallbackMechanismResult", "decoding", false)
-		}
+		named_executefallbackmechanismresult := NewExecuteFallbackMechanismResponseExecuteFallbackMechanismResultValue(decVal_executefallbackmechanismresult)
 		v.ExecuteFallbackMechanismResult = named_executefallbackmechanismresult
 		if offset > len(content) || n_executefallbackmechanismresult < 0 || n_executefallbackmechanismresult >
 			len(content[offset:]) {
@@ -29639,10 +29528,7 @@ func (v *ReturnFromFallbackResponse) UnmarshalBER(data []byte, opts ...ber.Decod
 		if intErr != nil {
 			return qualifyBERError(intErr, "returnFromFallbackResult", "decoding", false)
 		}
-		var named_returnfromfallbackresult ReturnFromFallbackResponseReturnFromFallbackResultValue
-		if namedErr := named_returnfromfallbackresult.UnmarshalText([]byte(decVal_returnfromfallbackresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "returnFromFallbackResult", "decoding", false)
-		}
+		named_returnfromfallbackresult := NewReturnFromFallbackResponseReturnFromFallbackResultValue(decVal_returnfromfallbackresult)
 		v.ReturnFromFallbackResult = named_returnfromfallbackresult
 		if offset > len(content) || n_returnfromfallbackresult < 0 || n_returnfromfallbackresult > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")
@@ -30032,10 +29918,7 @@ func (v *EnableEmergencyProfileResponse) UnmarshalBER(data []byte, opts ...ber.D
 		if intErr != nil {
 			return qualifyBERError(intErr, "enableEmergencyProfileResult", "decoding", false)
 		}
-		var named_enableemergencyprofileresult EnableEmergencyProfileResponseEnableEmergencyProfileResultValue
-		if namedErr := named_enableemergencyprofileresult.UnmarshalText([]byte(decVal_enableemergencyprofileresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "enableEmergencyProfileResult", "decoding", false)
-		}
+		named_enableemergencyprofileresult := NewEnableEmergencyProfileResponseEnableEmergencyProfileResultValue(decVal_enableemergencyprofileresult)
 		v.EnableEmergencyProfileResult = named_enableemergencyprofileresult
 		if offset > len(content) || n_enableemergencyprofileresult < 0 || n_enableemergencyprofileresult >
 			len(content[offset:]) {
@@ -30426,10 +30309,7 @@ func (v *DisableEmergencyProfileResponse) UnmarshalBER(data []byte, opts ...ber.
 		if intErr != nil {
 			return qualifyBERError(intErr, "disableEmergencyProfileResult", "decoding", false)
 		}
-		var named_disableemergencyprofileresult DisableEmergencyProfileResponseDisableEmergencyProfileResultValue
-		if namedErr := named_disableemergencyprofileresult.UnmarshalText([]byte(decVal_disableemergencyprofileresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "disableEmergencyProfileResult", "decoding", false)
-		}
+		named_disableemergencyprofileresult := NewDisableEmergencyProfileResponseDisableEmergencyProfileResultValue(decVal_disableemergencyprofileresult)
 		v.DisableEmergencyProfileResult = named_disableemergencyprofileresult
 		if offset > len(content) || n_disableemergencyprofileresult < 0 || n_disableemergencyprofileresult >
 			len(content[offset:]) {
@@ -30866,10 +30746,7 @@ func (v *GetConnectivityParametersResponse) UnmarshalBER(data []byte, opts ...be
 		if intErr != nil {
 			return qualifyBERError(intErr, "connectivityParametersError", "decoding", false)
 		}
-		var named_connectivityparameterserror ConnectivityParametersError
-		if namedErr := named_connectivityparameterserror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "connectivityParametersError", "decoding", false)
-		}
+		named_connectivityparameterserror := NewConnectivityParametersError(decVal)
 		v.ConnectivityParametersError = &named_connectivityparameterserror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -31442,10 +31319,7 @@ func (v *SGPSetDefaultDpAddressResponse) UnmarshalBER(data []byte, opts ...ber.D
 		if intErr != nil {
 			return qualifyBERError(intErr, "setDefaultDpAddressResult", "decoding", false)
 		}
-		var named_setdefaultdpaddressresult SGPSetDefaultDpAddressResponseSetDefaultDpAddressResultValue
-		if namedErr := named_setdefaultdpaddressresult.UnmarshalText([]byte(decVal_setdefaultdpaddressresult.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "setDefaultDpAddressResult", "decoding", false)
-		}
+		named_setdefaultdpaddressresult := NewSGPSetDefaultDpAddressResponseSetDefaultDpAddressResultValue(decVal_setdefaultdpaddressresult)
 		v.SetDefaultDpAddressResult = named_setdefaultdpaddressresult
 		if offset > len(content) || n_setdefaultdpaddressresult < 0 || n_setdefaultdpaddressresult > len(
 			content[offset:]) {
@@ -36069,10 +35943,7 @@ func (v *SGPCancelSessionResponse) UnmarshalBER(data []byte, opts ...ber.DecodeO
 		if intErr != nil {
 			return qualifyBERError(intErr, "cancelSessionResponseError", "decoding", false)
 		}
-		var named_cancelsessionresponseerror SGPCancelSessionResponseCancelSessionResponseErrorValue
-		if namedErr := named_cancelsessionresponseerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "cancelSessionResponseError", "decoding", false)
-		}
+		named_cancelsessionresponseerror := NewSGPCancelSessionResponseCancelSessionResponseErrorValue(decVal)
 		v.CancelSessionResponseError = &named_cancelsessionresponseerror
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 2 && peekTag.Constructed == true {
 		v.Choice = SGPCancelSessionResponseChoiceCompactCancelSessionResponseOk
@@ -36489,10 +36360,7 @@ func (v *CompactEuiccCancelSessionSigned) UnmarshalBER(data []byte, opts ...ber.
 				if intErr != nil {
 					return qualifyBERError(intErr, "reason", "decoding", false)
 				}
-				var named_reason CancelSessionReason
-				if namedErr := named_reason.UnmarshalText([]byte(decVal_reason.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "reason", "decoding", false)
-				}
+				named_reason := NewCancelSessionReason(decVal_reason)
 				v.Reason = &named_reason
 				if offset > len(content) || n_reason < 0 || n_reason > len(content[offset:]) {
 					return fmt.Errorf("invalid BER content window")
@@ -37964,10 +37832,7 @@ func (v *InitiateAuthenticationResponseEsipa) UnmarshalBER(data []byte, opts ...
 		if intErr != nil {
 			return qualifyBERError(intErr, "initiateAuthenticationErrorEsipa", "decoding", false)
 		}
-		var named_initiateauthenticationerroresipa InitiateAuthenticationResponseEsipaInitiateAuthenticationErrorEsipaValue
-		if namedErr := named_initiateauthenticationerroresipa.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "initiateAuthenticationErrorEsipa", "decoding", false)
-		}
+		named_initiateauthenticationerroresipa := NewInitiateAuthenticationResponseEsipaInitiateAuthenticationErrorEsipaValue(decVal)
 		v.InitiateAuthenticationErrorEsipa = &named_initiateauthenticationerroresipa
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -39032,10 +38897,7 @@ func (v *AuthenticateClientResponseEsipa) UnmarshalBER(data []byte, opts ...ber.
 		if intErr != nil {
 			return qualifyBERError(intErr, "authenticateClientErrorEsipa", "decoding", false)
 		}
-		var named_authenticateclienterroresipa AuthenticateClientResponseEsipaAuthenticateClientErrorEsipaValue
-		if namedErr := named_authenticateclienterroresipa.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "authenticateClientErrorEsipa", "decoding", false)
-		}
+		named_authenticateclienterroresipa := NewAuthenticateClientResponseEsipaAuthenticateClientErrorEsipaValue(decVal)
 		v.AuthenticateClientErrorEsipa = &named_authenticateclienterroresipa
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -40272,10 +40134,7 @@ func (v *GetBoundProfilePackageResponseEsipa) UnmarshalBER(data []byte, opts ...
 		if intErr != nil {
 			return qualifyBERError(intErr, "getBoundProfilePackageErrorEsipa", "decoding", false)
 		}
-		var named_getboundprofilepackageerroresipa GetBoundProfilePackageResponseEsipaGetBoundProfilePackageErrorEsipaValue
-		if namedErr := named_getboundprofilepackageerroresipa.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "getBoundProfilePackageErrorEsipa", "decoding", false)
-		}
+		named_getboundprofilepackageerroresipa := NewGetBoundProfilePackageResponseEsipaGetBoundProfilePackageErrorEsipaValue(decVal)
 		v.GetBoundProfilePackageErrorEsipa = &named_getboundprofilepackageerroresipa
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -41341,10 +41200,7 @@ func (v *CancelSessionResponseEsipa) UnmarshalBER(data []byte, opts ...ber.Decod
 		if intErr != nil {
 			return qualifyBERError(intErr, "cancelSessionError", "decoding", false)
 		}
-		var named_cancelsessionerror CancelSessionResponseEsipaCancelSessionErrorValue
-		if namedErr := named_cancelsessionerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "cancelSessionError", "decoding", false)
-		}
+		named_cancelsessionerror := NewCancelSessionResponseEsipaCancelSessionErrorValue(decVal)
 		v.CancelSessionError = &named_cancelsessionerror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -41807,10 +41663,7 @@ func (v *GetEimPackageRequest) UnmarshalBER(data []byte, opts ...ber.DecodeOptio
 				if intErr != nil {
 					return qualifyBERError(intErr, "stateChangeCause", "decoding", false)
 				}
-				var named_statechangecause StateChangeCause
-				if namedErr := named_statechangecause.UnmarshalText([]byte(decVal_statechangecause.String())); namedErr != nil {
-					return qualifyBERError(namedErr, "stateChangeCause", "decoding", false)
-				}
+				named_statechangecause := NewStateChangeCause(decVal_statechangecause)
 				v.StateChangeCause = &named_statechangecause
 				if offset < 0 || offset >
 					len(content) || n_statechangecause < 0 || n_statechangecause >
@@ -42216,10 +42069,7 @@ func (v *GetEimPackageResponse) UnmarshalBER(data []byte, opts ...ber.DecodeOpti
 		if intErr != nil {
 			return qualifyBERError(intErr, "eimPackageError", "decoding", false)
 		}
-		var named_eimpackageerror GetEimPackageResponseEimPackageErrorValue
-		if namedErr := named_eimpackageerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "eimPackageError", "decoding", false)
-		}
+		named_eimpackageerror := NewGetEimPackageResponseEimPackageErrorValue(decVal)
 		v.EimPackageError = &named_eimpackageerror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -42425,10 +42275,7 @@ func (v *EimPackageResultResponseError) UnmarshalBER(data []byte, opts ...ber.De
 		if err != nil {
 			return qualifyBERError(err, "eimPackageResultErrorCode", "decoding", false)
 		}
-		var named_eimpackageresulterrorcode EimPackageResultErrorCode
-		if namedErr := named_eimpackageresulterrorcode.UnmarshalText([]byte(val_eimpackageresulterrorcode.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "eimPackageResultErrorCode", "decoding", false)
-		}
+		named_eimpackageresulterrorcode := NewEimPackageResultErrorCode(val_eimpackageresulterrorcode)
 		v.EimPackageResultErrorCode = named_eimpackageresulterrorcode
 		if offset < 0 || offset >
 			len(content) || n < 0 || n > len(content[offset:]) {
@@ -43333,10 +43180,7 @@ func (v *ProvideEimPackageResultResponse) UnmarshalBER(data []byte, opts ...ber.
 		if intErr != nil {
 			return qualifyBERError(intErr, "provideEimPackageResultError", "decoding", false)
 		}
-		var named_provideeimpackageresulterror ProvideEimPackageResultResponseProvideEimPackageResultErrorValue
-		if namedErr := named_provideeimpackageresulterror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "provideEimPackageResultError", "decoding", false)
-		}
+		named_provideeimpackageresulterror := NewProvideEimPackageResultResponseProvideEimPackageResultErrorValue(decVal)
 		v.ProvideEimPackageResultError = &named_provideeimpackageresulterror
 	} else {
 		if err := ber.ValidateBERElement(choiceData, ber.ChildDecodeOptions(opts, "UnknownExtension")...); err != nil {
@@ -44155,10 +43999,7 @@ func (v *TransferEimPackageResponse) UnmarshalBER(data []byte, opts ...ber.Decod
 		if intErr != nil {
 			return qualifyBERError(intErr, "eimPackageError", "decoding", false)
 		}
-		var named_eimpackageerror TransferEimPackageResponseEimPackageErrorValue
-		if namedErr := named_eimpackageerror.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "eimPackageError", "decoding", false)
-		}
+		named_eimpackageerror := NewTransferEimPackageResponseEimPackageErrorValue(decVal)
 		v.EimPackageError = &named_eimpackageerror
 	} else if peekTag.Class == tag.ClassContextSpecific && peekTag.Number == 97 && peekTag.Constructed == true {
 		v.Choice = TransferEimPackageResponseChoiceEimPackageErrorWithCid
@@ -44625,10 +44466,7 @@ func (v *EimPackageErrorWithCid) UnmarshalBER(data []byte, opts ...ber.DecodeOpt
 		if intErr != nil {
 			return qualifyBERError(intErr, "eimPackageError", "decoding", false)
 		}
-		var named_eimpackageerror EimPackageResultErrorCode
-		if namedErr := named_eimpackageerror.UnmarshalText([]byte(decVal_eimpackageerror.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "eimPackageError", "decoding", false)
-		}
+		named_eimpackageerror := NewEimPackageResultErrorCode(decVal_eimpackageerror)
 		v.EimPackageError = named_eimpackageerror
 		if offset < 0 || offset >
 			len(content) || n_eimpackageerror < 0 || n_eimpackageerror > len(content[offset:]) {
@@ -48643,10 +48481,7 @@ func (v *ProfileDownloadTriggerResultProfileDownloadTriggerResultDataProfileDown
 		if intErr != nil {
 			return qualifyBERError(intErr, "profileDownloadErrorReason", "decoding", false)
 		}
-		var named_profiledownloaderrorreason ProfileDownloadTriggerResultProfileDownloadTriggerResultDataProfileDownloadErrorProfileDownloadErrorReasonValue
-		if namedErr := named_profiledownloaderrorreason.UnmarshalText([]byte(decVal_profiledownloaderrorreason.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "profileDownloadErrorReason", "decoding", false)
-		}
+		named_profiledownloaderrorreason := NewProfileDownloadTriggerResultProfileDownloadTriggerResultDataProfileDownloadErrorProfileDownloadErrorReasonValue(decVal_profiledownloaderrorreason)
 		v.ProfileDownloadErrorReason = named_profiledownloaderrorreason
 		if offset > len(content) || n_profiledownloaderrorreason < 0 || n_profiledownloaderrorreason > len(content[offset:]) {
 			return fmt.Errorf("invalid BER content window")

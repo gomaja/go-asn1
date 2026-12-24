@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/external.go; SHA-256 01a3ba3dbb2e3c667153b642357b584795bbfd2e568f00c6e3e1f54f955b2ff0.
+// Runtime source: runtime/ber/external.go; SHA-256 9b349b65d7c805ee7f63b0d524b47ae719e08c6657cedff8212454e351f11af6.
 package ber
 
 import (
@@ -112,7 +112,7 @@ func DecodeExternalValue(value []byte, options ...DecodeOption) (runtime.Externa
 		if !t.Constructed {
 			return result, fmt.Errorf("%w: single-ASN1-type must be explicit", ErrInvalidTag)
 		}
-		_, innerLen, _, err := DecodeTLV(choice, options...)
+		innerTag, innerLen, _, err := DecodeTLV(choice, options...)
 		if err != nil {
 			return result, err
 		}
@@ -134,7 +134,8 @@ func DecodeExternalValue(value []byte, options ...DecodeOption) (runtime.Externa
 			commit(true)
 		}
 		result.Encoding = runtime.ExternalSingleASN1Type
-		result.SingleASN1Type = runtime.RawValue{Bytes: append([]byte(nil), choice...)}
+		// X.690 (02/2021) §§8.1.2.1, 8.1.2.5, 8.18.6: identify the inner value.
+		result.SingleASN1Type = runtime.RawValue{Class: int(innerTag.Class), Tag: innerTag.Number, Constructed: innerTag.Constructed, Bytes: append([]byte(nil), choice...)}
 	case 1:
 		octets, err := DecodeImplicitOctetStringValue(t.Constructed, choice, options...)
 		if err != nil {
@@ -204,7 +205,11 @@ func encodeExternal(value runtime.External, der bool, options ...EncodeOption) (
 		children = append(children, integer...)
 	}
 	if value.DataValueDescriptor != nil {
-		descriptor, err := EncodeStringTagChecked(tag.TagObjectDesc, *value.DataValueDescriptor)
+		encodeDescriptor := EncodeStringTagChecked
+		if der {
+			encodeDescriptor = EncodeStringTagCheckedDER
+		}
+		descriptor, err := encodeDescriptor(tag.TagObjectDesc, *value.DataValueDescriptor)
 		if err != nil {
 			return nil, err
 		}

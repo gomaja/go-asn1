@@ -1,21 +1,30 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/external.go; SHA-256 0776182be5465c60d7597db73e4336091470f5fe75cb78f8be328a2e285c325c.
+// Runtime source: runtime/ber/external.go; SHA-256 197d556d274001ebf8f4e71a8364db420fdee8907c7432656ab533ed7d228709.
 package ber
 
 import (
+	"bytes"
 	"fmt"
 	"github.com/gomaja/go-asn1/telecom/ss7/tcap/runtime"
 	"github.com/gomaja/go-asn1/telecom/ss7/tcap/runtime/tag"
 	"math"
 )
 
+type externalDecodeMode uint8
+
+const (
+	externalStandalone externalDecodeMode = iota
+	externalPrepared
+	externalView
+)
+
 // DecodeExternal decodes X.690 (02/2021) §8.18.1's UNIVERSAL 8 sequence.
 func DecodeExternal(data []byte, options ...DecodeOption) (runtime.External, int, error) {
-	return decodeExternal(data, options, false)
+	return decodeExternal(data, options, externalStandalone)
 }
 
-func decodeExternal(data []byte, options []DecodeOption, preflight bool) (runtime.External, int, error) {
+func decodeExternal(data []byte, options []DecodeOption, mode externalDecodeMode) (runtime.External, int, error) {
 	t, total, value, err := DecodeTLV(data, options...)
 	if err != nil {
 		return runtime.External{}, 0, err
@@ -26,11 +35,11 @@ func decodeExternal(data []byte, options []DecodeOption, preflight bool) (runtim
 	if !t.Constructed {
 		return runtime.External{}, 0, fmt.Errorf("%w: expected constructed EXTERNAL, got %s", ErrInvalidTag, t)
 	}
-	result, err := decodeExternalValue(value, data[:total], options, preflight)
+	result, err := decodeExternalValue(value, data[:total], options, mode)
 	if err != nil {
 		return runtime.External{}, 0, err
 	}
-	if ReplayCaptureEnabled(options) {
+	if mode != externalView && ReplayCaptureEnabled(options) {
 		result.RememberBER(data[:total])
 	}
 	return result, total, nil
@@ -38,10 +47,10 @@ func decodeExternal(data []byte, options []DecodeOption, preflight bool) (runtim
 
 // DecodeExternalValue decodes the contents of an implicitly tagged EXTERNAL.
 func DecodeExternalValue(value []byte, options ...DecodeOption) (runtime.External, error) {
-	return decodeExternalValue(value, nil, options, false)
+	return decodeExternalValue(value, nil, options, externalStandalone)
 }
 
-func decodeExternalValue(value, element []byte, options []DecodeOption, preflight bool) (runtime.External, error) {
+func decodeExternalValue(value, element []byte, options []DecodeOption, mode externalDecodeMode) (runtime.External, error) {
 	if err := ValidateDecodeOptions(options...); err != nil {
 		return runtime.External{}, err
 	}
@@ -128,7 +137,7 @@ func decodeExternalValue(value, element []byte, options []DecodeOption, prefligh
 	}
 	// Q.773 §4.1.1 was already checked by generated preflight. A direct
 	// EXTERNAL call supplies the same TLV position before its typed form check.
-	if !preflight && t.Constructed && (t.Number == 1 || t.Number == 2) {
+	if mode == externalStandalone && t.Constructed && (t.Number == 1 || t.Number == 2) {
 		if err := checkExternalStringForm(value, element, offset, &result, t.Number, options); err != nil {
 			return result, err
 		}
@@ -155,7 +164,7 @@ func decodeExternalValue(value, element []byte, options []DecodeOption, prefligh
 			}
 			return result, ErrUnexpectedElement
 		}
-		if !preflight {
+		if mode == externalStandalone {
 			// X.690 (02/2021) §§8.9.2, 8.18.1, 8.18.9 require complete
 			// encodings throughout the open value. The validator reuses an
 			// unchanged generated context's validated-element proof. Scan the
@@ -187,14 +196,20 @@ func decodeExternalValue(value, element []byte, options []DecodeOption, prefligh
 
 		result.Encoding = runtime.ExternalSingleASN1Type
 		// X.690 (02/2021) §§8.1.2.1, 8.1.2.5, 8.18.6: identify the inner value.
-		result.SingleASN1Type = runtime.RawValue{Class: int(innerTag.Class), Tag: innerTag.Number, Constructed: innerTag.Constructed, Bytes: append([]byte(nil), choice...)}
+		if mode != externalView {
+			choice = bytes.Clone(choice)
+		}
+		result.SingleASN1Type = runtime.RawValue{Class: int(innerTag.Class), Tag: innerTag.Number, Constructed: innerTag.Constructed, Bytes: choice}
 	case 1:
 		octets, err := decodeImplicitOctetStringValue(t.Constructed, choice, options, true)
 		if err != nil {
 			return result, err
 		}
 		result.Encoding = runtime.ExternalOctetAligned
-		result.OctetAligned = append([]byte(nil), octets...)
+		if mode != externalView && !t.Constructed {
+			octets = bytes.Clone(octets)
+		}
+		result.OctetAligned = octets
 	case 2:
 		bits, unused, err := decodeImplicitBitStringValue(t.Constructed, choice, options, true)
 		if err != nil {
@@ -205,7 +220,10 @@ func decodeExternalValue(value, element []byte, options []DecodeOption, prefligh
 		if err != nil {
 			return result, err
 		}
-		result.Arbitrary = runtime.BitString{Bytes: append([]byte(nil), bits...), BitLength: bitLength}
+		if mode != externalView && !t.Constructed {
+			bits = bytes.Clone(bits)
+		}
+		result.Arbitrary = runtime.BitString{Bytes: bits, BitLength: bitLength}
 	default:
 		return result, fmt.Errorf("%w: EXTERNAL encoding choice %d", unexpectedElementError(value[offset:], options), t.Number)
 	}
@@ -242,6 +260,18 @@ func prepareGeneratedExternalInput(data []byte, options []DecodeOption) ([]byte,
 // or caller-made marker can claim it. Callers must not mutate input during
 // decoding, as required by PrepareGeneratedBERInput.
 func DecodeGeneratedExternal(data []byte, options []DecodeOption, tagging string) (runtime.External, []byte, []DecodeOption, error) {
+	return decodeGeneratedExternal(data, options, tagging, externalPrepared)
+}
+
+// DecodeGeneratedExternalView is for generated dialogue decoders. It performs
+// the same validation as DecodeGeneratedExternal and omits the replay snapshot.
+// Treat the returned payload as read-only. It borrows the prepared input
+// unless constructed segments or unused bits require reassembly or normalization.
+func DecodeGeneratedExternalView(data []byte, options []DecodeOption, tagging string) (runtime.External, []byte, []DecodeOption, error) {
+	return decodeGeneratedExternal(data, options, tagging, externalView)
+}
+
+func decodeGeneratedExternal(data []byte, options []DecodeOption, tagging string, mode externalDecodeMode) (runtime.External, []byte, []DecodeOption, error) {
 	if tagging != "" && tagging != "EXPLICIT" && tagging != "IMPLICIT" {
 		return runtime.External{}, nil, nil, fmt.Errorf("%w: invalid generated EXTERNAL tagging", ErrInvalidValue)
 	}
@@ -262,7 +292,7 @@ func DecodeGeneratedExternal(data []byte, options []DecodeOption, tagging string
 			return runtime.External{}, prepared, context, ErrInvalidTag
 		}
 		if tagging == "IMPLICIT" {
-			result, err := decodeExternalValue(value, input, context, true)
+			result, err := decodeExternalValue(value, input, context, mode)
 			return result, prepared, context, err
 		}
 		input = value
@@ -272,7 +302,7 @@ func DecodeGeneratedExternal(data []byte, options []DecodeOption, tagging string
 			return runtime.External{}, prepared, context, ErrUnexpectedElement
 		}
 	}
-	result, n, err := decodeExternal(input, context, true)
+	result, n, err := decodeExternal(input, context, mode)
 	if err == nil && n != len(input) {
 		err = ErrUnexpectedElement
 	}
@@ -327,7 +357,7 @@ func DecodeGeneratedExternalSequence(data []byte, options []DecodeOption) ([]run
 				}
 			}
 		}
-		external, n, err := decodeExternal(child, context, true)
+		external, n, err := decodeExternal(child, context, externalPrepared)
 		if err != nil {
 			return result, prepared, context, err
 		}
@@ -395,7 +425,11 @@ func encodeExternal(value runtime.External, der bool, options ...EncodeOption) (
 		children = append(children, integer...)
 	}
 	if value.DataValueDescriptor != nil {
-		descriptor, err := EncodeStringTagChecked(tag.TagObjectDesc, *value.DataValueDescriptor)
+		encodeDescriptor := EncodeStringTagChecked
+		if der {
+			encodeDescriptor = EncodeStringTagCheckedDER
+		}
+		descriptor, err := encodeDescriptor(tag.TagObjectDesc, *value.DataValueDescriptor)
 		if err != nil {
 			return nil, err
 		}

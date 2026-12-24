@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/replay_compare_test.go; SHA-256 b7cc3781f364ed5707a807b2edfe171ce01abcdbe0ce0fbdd47ac6207d6392f1.
+// Runtime source: runtime/ber/replay_compare_test.go; SHA-256 4d587a8645863a0470947bc87b29b59bbabce7e389e0cb9e89a1e75ff6d0fe35.
 package ber
 
 import (
@@ -429,7 +429,9 @@ func TestInlineWireProvenanceFastPathSpilloverNestedAndDeferred(t *testing.T) {
 	if form3.diag != nil {
 		t.Fatal("single retag unexpectedly allocated diag")
 	}
-	deferAlphabetString(form3, retaggedIA5, 0, len(retaggedIA5), &retaggedIA5[2], tag.TagIA5String, nil, "field", nil)
+	if err := deferAlphabetString(decodeConfig{form: form3, diagnostics: DefaultDiagnosticLimits()}, retaggedIA5, 0, len(retaggedIA5), &retaggedIA5[2], tag.TagIA5String, nil, "field"); err != nil {
+		t.Fatal(err)
+	}
 	if form3.diag == nil || len(form3.diag.deferredOrder) != 1 {
 		t.Fatal("deferAlphabetString did not record deferred entry")
 	}

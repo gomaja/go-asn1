@@ -989,6 +989,7 @@ func (v *Unidirectional) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if extErr != nil {
 			return nil, qualifyBERError(extErr, "dialoguePortion", "encoding", false)
 		}
+		ber.RecordGeneratedBERChildPlacement(opts, len(children), enc_dialogueportion)
 		children = append(children, enc_dialogueportion...)
 	}
 
@@ -1349,6 +1350,7 @@ func (v *Begin) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if extErr != nil {
 			return nil, qualifyBERError(extErr, "dialoguePortion", "encoding", false)
 		}
+		ber.RecordGeneratedBERChildPlacement(opts, len(children), enc_dialogueportion)
 		children = append(children, enc_dialogueportion...)
 	}
 	if v.Components != nil {
@@ -1775,6 +1777,7 @@ func (v *End) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if extErr != nil {
 			return nil, qualifyBERError(extErr, "dialoguePortion", "encoding", false)
 		}
+		ber.RecordGeneratedBERChildPlacement(opts, len(children), enc_dialogueportion)
 		children = append(children, enc_dialogueportion...)
 	}
 	if v.Components != nil {
@@ -2212,6 +2215,7 @@ func (v *Continue) marshalBER(opts ...ber.EncodeOption) ([]byte, error) {
 		if extErr != nil {
 			return nil, qualifyBERError(extErr, "dialoguePortion", "encoding", false)
 		}
+		ber.RecordGeneratedBERChildPlacement(opts, len(children), enc_dialogueportion)
 		children = append(children, enc_dialogueportion...)
 	}
 	if v.Components != nil {
@@ -3942,10 +3946,7 @@ func (destination *AbortReason) UnmarshalBER(data []byte, opts ...ber.DecodeOpti
 		if intErr != nil {
 			return qualifyBERError(intErr, "p-abortCause", "decoding", false)
 		}
-		var named_pabortcause PAbortCause
-		if namedErr := named_pabortcause.UnmarshalText([]byte(decVal.String())); namedErr != nil {
-			return qualifyBERError(namedErr, "p-abortCause", "decoding", false)
-		}
+		named_pabortcause := NewPAbortCause(decVal)
 		v.PAbortCause = &named_pabortcause
 		if !(v.PAbortCause.BigInt().Cmp(runtime.MustParseBigIntDecimal("0")) >= 0 && v.PAbortCause.BigInt().Cmp(runtime.MustParseBigIntDecimal("127")) <= 0) {
 			if constraintErr := ber.CheckDecodedValue(opts, "p-abortCause", "(0..127)", ber.ObserveInteger(v.PAbortCause.BigInt())); constraintErr != nil {

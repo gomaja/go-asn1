@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/restricted_string_contents_test.go; SHA-256 16327e4a87f7aa9bc6c31fc54dab393cac94d5f7e74bbb6059cb30aa70c7b273.
+// Runtime source: runtime/ber/restricted_string_contents_test.go; SHA-256 ba7da5da0c341bf0c2b30d2036166f4ca32c362dd9ff862ce5cdfb9d7f2e2fcb.
 package ber
 
 import (
