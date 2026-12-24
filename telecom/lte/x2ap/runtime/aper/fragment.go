@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/fragment.go; SHA-256 8c3d7a54417769d0cf1ec11c11cca234f6365ffe1dc204d5dda3d20c5964e752.
+// Runtime source: runtime/aper/fragment.go; SHA-256 5f78cd2b26ddad55b281473c53b58fe2e7bb58bd4a0783a8d98ec0a4933134ef.
 package aper
 
 import (
@@ -370,15 +370,14 @@ func decodeLengthDelimitedOctetsObserved(bb *BitBuffer, aligned bool, maximum in
 		if observe != nil && length != 0 {
 			observe(offset, length, bitStart)
 		}
-		if bb.ownsInput() && len(result) == 0 {
+		// The reader already allocated and charged an independent slice.
+		// Only subsequent fragments need to be joined (X.691 §11.9.3.8).
+		if offset == 0 {
 			result = fragment
-		} else {
-			result, err = AppendValues(bb, result, fragment...)
-			if err != nil {
-				return err
-			}
+			return nil
 		}
-		return nil
+		result, err = AppendValues(bb, result, fragment...)
+		return err
 	})
 	if err != nil {
 		return nil, err

@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/decoder.go; SHA-256 781e2b539b36f7707a93c0379c35f7db9d4a3a40255b6723745a403dbc0d2348.
+// Runtime source: runtime/ber/decoder.go; SHA-256 78c851efa29b81a57916ac0ae39a8c19907ecea14ec42e3e197e0735028dc8e7.
 package ber
 
 import (
@@ -203,25 +203,22 @@ func decodeTLV(data []byte, limits DecodeLimits, form *berFormState) (tag.Tag, i
 		if !t.Constructed {
 			return tag.Tag{}, 0, nil, fmt.Errorf("%w: indefinite length used with primitive tag %s", ErrInvalidLength, t)
 		}
-		// Scan for end-of-contents octets (0x00, 0x00).
+		// X.690 (02/2021) §§8.1.3.6, 8.1.5. Count the outer TLV and
+		// every scanned child. An EOC costs two octets but no element.
 		pos := headerLen
-		depth := 0
-		elements := 0
+		depth, elements := 1, 1
 		for {
 			if pos < headerLen || pos > len(data) {
 				return tag.Tag{}, 0, nil, ErrInvalidLength
 			}
-			if pos > limits.MaxWork || elements > limits.MaxElements {
-				return tag.Tag{}, 0, nil, fmt.Errorf("%w: BER scan work limit exceeded", ErrResourceLimit)
-			}
 			if len(data)-pos < 2 {
 				return tag.Tag{}, 0, nil, ErrTruncated
 			}
+			if limits.MaxWork-pos < 2 {
+				return tag.Tag{}, 0, nil, fmt.Errorf("%w: BER scan work limit exceeded", ErrResourceLimit)
+			}
 			if data[pos] == 0x00 && data[pos+1] == 0x00 {
-				if limits.MaxWork-pos < 2 {
-					return tag.Tag{}, 0, nil, fmt.Errorf("%w: BER scan work limit exceeded", ErrResourceLimit)
-				}
-				if depth == 0 {
+				if depth == 1 {
 					value := data[headerLen:pos:pos]
 					markBERForm(form, t, data[tagLen:headerLen], true, nil)
 					return t, pos + 2, value, nil
@@ -256,12 +253,12 @@ func decodeTLV(data []byte, limits DecodeLimits, form *berFormState) (tag.Tag, i
 				return tag.Tag{}, 0, nil, ErrTruncated
 			}
 			start := pos + innerTagLen + innerLenLen
+			if innerTag.Constructed && depth >= limits.MaxDepth {
+				return tag.Tag{}, 0, nil, fmt.Errorf("%w: BER nesting depth exceeded", ErrResourceLimit)
+			}
 			if innerIndef {
 				if !innerTag.Constructed {
 					return tag.Tag{}, 0, nil, fmt.Errorf("%w: indefinite length used with primitive tag %s", ErrInvalidLength, innerTag)
-				}
-				if depth >= limits.MaxDepth {
-					return tag.Tag{}, 0, nil, fmt.Errorf("%w: BER nesting depth exceeded", ErrResourceLimit)
 				}
 				depth++
 				pos = start
@@ -336,11 +333,8 @@ func validateDERTLV(data []byte, depth, maxDepth, baseOffset int) (int, error) {
 	if tagLen < 0 || tagLen > len(data) {
 		return 0, ErrTruncated
 	}
-	// X.690 (02/2021) 8.1.2.2 and 8.1.2.4 require the shortest
-	// identifier representation for the decoded tag number.
-	if canonical, err := t.Encode(); err != nil || !bytes.Equal(data[:tagLen], canonical) {
-		return 0, fmt.Errorf("%w: identifier is not encoded in its shortest form", ErrInvalidTag)
-	}
+	// DecodeTag already enforces X.690 (02/2021) §§8.1.2.2–5 and
+	// Erratum 1 (Figure 4), including minimal high-tag identifiers.
 	length, indefinite, lenLen, err := DecodeLength(data[tagLen:])
 	if err != nil {
 		return 0, err
@@ -351,9 +345,9 @@ func validateDERTLV(data []byte, depth, maxDepth, baseOffset int) (int, error) {
 	if indefinite {
 		return 0, ErrIndefiniteLength
 	}
-	// X.690 (02/2021) 10.1 requires DER lengths to use the minimum
-	// number of octets.
-	if canonical := EncodeLength(length); !bytes.Equal(data[tagLen:tagLen+lenLen], canonical) {
+	// X.690 (02/2021) §10.1 requires the shortest definite length.
+	var canonical [9]byte
+	if n := encodeLengthFixed(&canonical, length); !bytes.Equal(data[tagLen:tagLen+lenLen], canonical[:n]) {
 		return 0, fmt.Errorf("%w: DER length is not encoded in its shortest form", ErrInvalidLength)
 	}
 
@@ -400,6 +394,10 @@ func validateDERTLV(data []byte, depth, maxDepth, baseOffset int) (int, error) {
 		}
 	}
 	if t.Constructed {
+		// An empty constructed value occupies a level too (X.690 §8.1.1).
+		if depth >= maxDepth {
+			return 0, fmt.Errorf("%w: DER nesting depth exceeded", ErrResourceLimit)
+		}
 		// X.690 (02/2021) §10.3 orders SET components by class and tag
 		// number (X.680 (02/2021) §8.6), with distinct tags (§27.3).
 		// X.690 §11.6 orders SET OF by zero-padded complete encodings.
@@ -411,9 +409,6 @@ func validateDERTLV(data []byte, depth, maxDepth, baseOffset int) (int, error) {
 		var previousTag tag.Tag
 		offset := headerLen
 		for offset < end {
-			if depth >= maxDepth {
-				return 0, fmt.Errorf("%w: DER nesting depth exceeded", ErrResourceLimit)
-			}
 			n, err := validateDERTLV(data[offset:end], depth+1, maxDepth, baseOffset+offset)
 			if err != nil {
 				return 0, err

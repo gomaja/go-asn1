@@ -1,6 +1,6 @@
 // Code generated from UMTS RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/uper.go; SHA-256 4a0be4f09ef6bb886760571b9f1f7518ff7df806b9dbb22371bcf9134c401bc3.
+// Runtime source: runtime/uper/uper.go; SHA-256 ff695f09caef7fcd9a783b82e592179166f8418c890a21204128f7aeaa29fd1c.
 package uper
 
 import (
@@ -743,7 +743,12 @@ func decodeLengthDelimitedBitsBounded(bb *BitBuffer, maximum int64) ([]byte, int
 			return fmt.Errorf("%w: fragment offset exceeds host int", ErrInvalidValue)
 		}
 		paddingRuns = bb.appendPaddingRuns(paddingRuns, fragment, len(result)*8)
-		result = append(result, fragment...)
+		// The first read owns its storage, even for an empty string.
+		if len(result) == 0 {
+			result = fragment
+		} else {
+			result = append(result, fragment...)
+		}
 		return nil
 	})
 	if err != nil {

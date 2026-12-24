@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/limits_operation_test.go; SHA-256 2347c9ac028722e59ff8e18863e845863393e1909935c20eeabf1281a22201d3.
+// Runtime source: runtime/aper/limits_operation_test.go; SHA-256 3b2b76e5e000e5e73cd3220bd98eb8ae22adb78d87ed9f41ac7b139af18dc3af.
 package aper
 
 import (
@@ -82,8 +82,10 @@ func TestInvalidOperationalLimitRejectedBeforeRead(t *testing.T) {
 }
 
 func TestFragmentAccountingGrowsLinearly(t *testing.T) {
-	var previousAllocation, previousWork uint64
-	for _, size := range []int{65536, 131072, 262144} {
+	// ReadBytes owns each fragment. Joining 2 and 4 fragments additionally
+	// reserves arrays of 2 and 4 fragments as the result doubles in capacity.
+	const chunk = 65536
+	for i, size := range []int{chunk, 2 * chunk, 4 * chunk} {
 		writer := NewBitBuffer()
 		if err := EncodeOpenTypeAligned(writer, make([]byte, size)); err != nil {
 			t.Fatal(err)
@@ -96,10 +98,10 @@ func TestFragmentAccountingGrowsLinearly(t *testing.T) {
 			t.Fatal(err)
 		}
 		budget := bb.decodeBudget()
-		if previousAllocation != 0 && (budget.allocated > previousAllocation*3 || budget.usage.Work > previousWork*3) {
-			t.Fatalf("nonlinear size=%d allocation=%d work=%d", size, budget.allocated, budget.usage.Work)
+		want := operationMetadataBytes + uint64(size) + []uint64{0, 2 * chunk, 6 * chunk}[i]
+		if budget.allocated != want || budget.usage.Work > operationMetadataBytes+13*uint64(size) {
+			t.Fatalf("size=%d allocation=%d want=%d work=%d", size, budget.allocated, want, budget.usage.Work)
 		}
-		previousAllocation, previousWork = budget.allocated, budget.usage.Work
 	}
 }
 

@@ -164,7 +164,7 @@
     },
     {
       "path": "rrc/runtime/uper/fragment.go",
-      "sha256": "4a82589ece6da9259be9cd39c33c43a44639914acd50c352d028e1de980373c0",
+      "sha256": "b8fead288e9e3dfa22301bf81d6ba16c42d907803b292fcc7b9ae7dce097bbf4",
       "role": "runtime"
     },
     {
@@ -303,6 +303,11 @@
       "role": "runtime"
     },
     {
+      "path": "rrc/runtime/uper/strings_fuzz_test.go",
+      "sha256": "9df9ed7ee089362ae2c62e33933c5c4d70adbf94569af0c50cf6679aaed07b17",
+      "role": "runtime"
+    },
+    {
       "path": "rrc/runtime/uper/tolerance.go",
       "sha256": "9763e64304fd285b00a7c8662b941a8eb625f05d4244db2c67ed5027f3de9254",
       "role": "runtime"
@@ -329,7 +334,7 @@
     },
     {
       "path": "rrc/runtime/uper/uper.go",
-      "sha256": "118ea5041f14a6485bfa1a5b933191718c180369409ebcc91958243767d44846",
+      "sha256": "567d70033059ac881309fd36336b84a017cf17f6859e03ae080651a5bcbb03ea",
       "role": "runtime"
     },
     {

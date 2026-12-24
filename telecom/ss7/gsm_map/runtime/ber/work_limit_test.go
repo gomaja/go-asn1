@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/work_limit_test.go; SHA-256 bfdff6d0074ac8e41e832cc2bb9734a15f59bc464935e8389ca95f459da64382.
+// Runtime source: runtime/ber/work_limit_test.go; SHA-256 985d0c2ab187ceefbd86369f26c5b44184d467caa043d7c9c6deeac0cc3c806d.
 package ber
 
 import (
@@ -116,5 +116,86 @@ func BenchmarkConstructedBEROctetString(b *testing.B) {
 		if _, _, err := DecodeOctetString(wire); err != nil {
 			b.Fatal(err)
 		}
+	}
+}
+
+// X.690 (02/2021) §§8.1.3.6, 8.1.5. The outer identifier, length
+// and EOC belong to the value. A following sibling does not.
+func TestIndefinitePrefixLimits(t *testing.T) {
+	wire := []byte{0xbf, 0x1f, 0x80, 0x30, 0x80, 0, 0, 0, 0, 5, 0}
+	const end = 9
+	exact := DecodeLimits{MaxWork: end, MaxDepth: 2, MaxElements: 2}
+	if _, n, v, err := DecodeTLV(wire, WithDecodeLimits(exact)); err != nil || n != end || len(v) != 4 || cap(v) != len(v) {
+		t.Fatalf("prefix n=%d value=%x cap=%d err=%v", n, v, cap(v), err)
+	}
+	for _, limits := range []DecodeLimits{{MaxWork: end - 1}, {MaxWork: 2}, {MaxDepth: 1}, {MaxElements: 1}} {
+		if _, _, _, err := DecodeTLV(wire, WithDecodeLimits(limits)); !errors.Is(err, ErrResourceLimit) {
+			t.Errorf("limits %+v: %v", limits, err)
+		}
+	}
+}
+
+func TestDEREmptyConstructedDepth(t *testing.T) {
+	wire := []byte{0x30, 0}
+	for range DefaultDecodeLimits().MaxDepth - 1 {
+		wire = mustEncode(t)(EncodeSequence(wire))
+	}
+	if err := ValidateDERElement(wire); err != nil {
+		t.Fatal(err)
+	}
+	if err := ValidateDERElement(mustEncode(t)(EncodeSequence(wire))); !errors.Is(err, ErrResourceLimit) {
+		t.Fatalf("extra empty SEQUENCE: %v", err)
+	}
+}
+
+// X.690 (02/2021) §§8.1.3.6, 8.1.5, 8.6.2 and 11.2.1.
+// Zero octets in a primitive child cannot terminate the enclosing value.
+func FuzzIndefiniteBitString(f *testing.F) {
+	f.Add([]byte{}, uint8(0))
+	f.Add([]byte{0, 0, 0xff}, uint8(5))
+	f.Add(bytes.Repeat([]byte{0}, 127), uint8(7))
+	f.Fuzz(func(t *testing.T, data []byte, tail uint8) {
+		if len(data) > 65536 {
+			t.Skip()
+		}
+		unused := int(tail & 7)
+		if len(data) == 0 {
+			unused = 0
+		}
+		want := bytes.Clone(data)
+		if unused != 0 {
+			want[len(want)-1] &= 0xff << unused
+		}
+		child, err := EncodeBitString(data, unused)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := ValidateDEREncodedElement(child); err != nil {
+			t.Fatal(err)
+		}
+		wire := append([]byte{0x23, 0x80}, child...)
+		wire = append(wire, 0, 0, 5, 0)
+		end := len(wire) - 2
+		if _, _, _, err := DecodeTLV(wire, WithDecodeLimits(DecodeLimits{MaxWork: end - 1})); !errors.Is(err, ErrResourceLimit) {
+			t.Fatalf("short work budget: %v", err)
+		}
+		got, u, n, err := DecodeBitString(wire)
+		if err != nil || n != end || u != unused || !bytes.Equal(got, want) {
+			t.Fatalf("consumed %d/%d unused %d/%d err %v", n, end, u, unused, err)
+		}
+		if _, _, _, err := DecodeTLV(wire[:end-1]); !errors.Is(err, ErrTruncated) {
+			t.Fatalf("truncated EOC: %v", err)
+		}
+	})
+}
+
+// A budget equal to the input cannot turn a missing EOC into a limit error.
+func TestTruncatedIndefiniteIsNotALimit(t *testing.T) {
+	wire := []byte{0x30, 0x80, 0x04, 0x01, 0xaa}
+	if _, _, _, err := DecodeEncodedTLV(wire); !errors.Is(err, ErrTruncated) {
+		t.Errorf("DecodeEncodedTLV: %v", err)
+	}
+	if _, _, _, err := DecodeTLV(wire, WithDecodeLimits(DecodeLimits{MaxWork: len(wire)})); !errors.Is(err, ErrTruncated) {
+		t.Errorf("DecodeTLV: %v", err)
 	}
 }

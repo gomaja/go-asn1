@@ -2,13 +2,13 @@
   "format": 2,
   "development": false,
   "compiler": {
-    "commit": "32687cbb3dd5ff579d841f134ce2f640532d3a8f",
+    "commit": "d4d377101cbc404c56200d2ab0bc8564ad3fd7ff",
     "dirty": false,
-    "binary_sha256": "1ab57ea2c7ff44ec45d8b890706b678d299083e045ee4955c40761cefe50a832"
+    "binary_sha256": "b5c73581e7e30e3534bf652cbe642b5884b57f8bbe835ada99b76c6100bf79ca"
   },
   "checkout": {
-    "commit": "32687cbb3dd5ff579d841f134ce2f640532d3a8f",
-    "tree": "fc86fee3a813fba80ce0c97a6295c2540d2ecf06",
+    "commit": "d4d377101cbc404c56200d2ab0bc8564ad3fd7ff",
+    "tree": "9320c21a909f82e3305d0bd637751c2917661bcd",
     "dirty": false,
     "manifest_sha256": "0399c35fc068e0b9649495d976d477934ebac0877b516d62245da906c89bb9e7"
   },
@@ -315,8 +315,8 @@
     {
       "path": "ber/decoder.go",
       "mode": "0644",
-      "size": 62517,
-      "sha256": "ad17ef4d85419bf26e01c0979932386c195f3b2446efe6250967f92a4cfe22dd"
+      "size": 62471,
+      "sha256": "4105868bd8310aa29e84d9564dad32b0fe34179beceb63227cdd43c17f3670a3"
     },
     {
       "path": "ber/depth_overflow_test.go",
@@ -1209,8 +1209,8 @@
     {
       "path": "ber/work_limit_test.go",
       "mode": "0644",
-      "size": 3865,
-      "sha256": "bfdff6d0074ac8e41e832cc2bb9734a15f59bc464935e8389ca95f459da64382"
+      "size": 5493,
+      "sha256": "260544dc8fcd9b749cda594b59995b5b51819138c5e6f22fa565c482e45013f4"
     },
     {
       "path": "ber_choice.go",
@@ -1481,8 +1481,8 @@
     {
       "path": "ber/decoder.go",
       "mode": "0644",
-      "size": 49468,
-      "sha256": "7241ff859ead85344385d99851213607c406e356e99bf59933c2762b27684caa"
+      "size": 49422,
+      "sha256": "d05ed1b07588c42c4a866cf35a435d7cf77cac82391bd7bf0f66929ff76a0b02"
     },
     {
       "path": "ber/der_real_cost_test.go",
@@ -2231,8 +2231,8 @@
     {
       "path": "ber/work_limit_test.go",
       "mode": "0644",
-      "size": 2255,
-      "sha256": "27fa36ad4b474fae29f077c78d796cb0998937ded1958b3b2d52b5b4708a34e6"
+      "size": 3883,
+      "sha256": "887915dca45688f8e60c2bbac4a5215773f555ffec72212bee5ed451d08da410"
     },
     {
       "path": "ber_choice.go",
@@ -2515,8 +2515,8 @@
     {
       "path": "runtime/ber/decoder.go",
       "mode": "0644",
-      "size": 49468,
-      "sha256": "7241ff859ead85344385d99851213607c406e356e99bf59933c2762b27684caa"
+      "size": 49422,
+      "sha256": "d05ed1b07588c42c4a866cf35a435d7cf77cac82391bd7bf0f66929ff76a0b02"
     },
     {
       "path": "runtime/ber/der_real_cost_test.go",
@@ -3265,8 +3265,8 @@
     {
       "path": "runtime/ber/work_limit_test.go",
       "mode": "0644",
-      "size": 2255,
-      "sha256": "27fa36ad4b474fae29f077c78d796cb0998937ded1958b3b2d52b5b4708a34e6"
+      "size": 3883,
+      "sha256": "887915dca45688f8e60c2bbac4a5215773f555ffec72212bee5ed451d08da410"
     },
     {
       "path": "runtime/ber_choice.go",

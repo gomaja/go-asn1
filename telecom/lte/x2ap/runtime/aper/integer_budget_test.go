@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/integer_budget_test.go; SHA-256 5ae932a5fb67ecc5b5043652469da2fe0c52966f1f2094d9c553c334879966ef.
+// Runtime source: runtime/aper/integer_budget_test.go; SHA-256 b9c40fb087d011825d00d742a11a729fc750ec97c00e6fe3d254d3b24308ccc1.
 package aper
 
 import (
@@ -94,9 +94,9 @@ func TestOIDValidationScanIsCharged(t *testing.T) {
 	if _, err := DecodeObjectIdentifierAligned(reader); err != nil {
 		t.Fatal(err)
 	}
-	// 32 read bits, one fragment, three 3-byte reservations/copies in the
+	// 32 read bits, one fragment, one 3-byte reservation/copy in the
 	// octet reader, one 3-byte string copy and one 3-byte validation scan.
-	if got := reader.Usage().Work; got != operationMetadataBytes+48 {
+	if got := reader.Usage().Work; got != operationMetadataBytes+42 {
 		t.Fatalf("OID scan work=%d", got)
 	}
 }

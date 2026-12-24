@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/fragment.go; SHA-256 4d1f372afc28a67f7cfd1b2d5cf778238dcf62a61aa65b86fd813ede934a8947.
+// Runtime source: runtime/aper/fragment.go; SHA-256 5f78cd2b26ddad55b281473c53b58fe2e7bb58bd4a0783a8d98ec0a4933134ef.
 package aper
 
 import (
@@ -348,10 +348,9 @@ func decodeLengthDelimitedOctetsBounded(bb *BitBuffer, aligned bool, maximum int
 }
 
 // decodeLengthDelimitedOctetsObserved preserves each payload fragment's
-// position before joining it. X.691 (02/2021) §11.9.3.7 permits fragmented
+// position before joining it. X.691 (02/2021) §11.9.3.8 permits fragmented
 // open values; their joined offsets are not original wire offsets.
 func decodeLengthDelimitedOctetsObserved(bb *BitBuffer, aligned bool, maximum int64, observe func(offset, length int64, bitStart int)) ([]byte, error) {
-
 	result := []byte{} // present empty is not absent (go-asn1#91); no allocation
 	_, err := decodeLengthFragmentsBounded(bb, aligned, maximum, func(offset int64, length int64) error {
 		if length < 0 || length > int64(math.MaxInt) {
@@ -371,15 +370,14 @@ func decodeLengthDelimitedOctetsObserved(bb *BitBuffer, aligned bool, maximum in
 		if observe != nil && length != 0 {
 			observe(offset, length, bitStart)
 		}
+		// The reader already allocated and charged an independent slice.
+		// Only subsequent fragments need to be joined (X.691 §11.9.3.8).
 		if offset == 0 {
 			result = fragment
-		} else {
-			result, err = AppendValues(bb, result, fragment...)
-			if err != nil {
-				return err
-			}
+			return nil
 		}
-		return nil
+		result, err = AppendValues(bb, result, fragment...)
+		return err
 	})
 	if err != nil {
 		return nil, err

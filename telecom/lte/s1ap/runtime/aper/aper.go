@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/aper.go; SHA-256 ba45d385bd31ec7549f50f17fabd2302b03e8e5bd6c802a8dd0ee6eb26681234.
+// Runtime source: runtime/aper/aper.go; SHA-256 1b49d7fdaabd18b454535affbabfa2f8cf02b6fd9293c4bc8fc5c02c7b55be7a.
 package aper
 
 import (
@@ -397,6 +397,11 @@ func DecodeExtensionBitmapAligned(bb *BitBuffer) (int64, []bool, error) {
 
 // EncodeIntegerAligned encodes an integer using APER rules.
 func EncodeIntegerAligned(bb *BitBuffer, v int64, lb, ub *int64, extensible bool) error {
+	// X.691 (02/2021) §§11.5.2–3, 13.1. Check the root interval
+	// before classifying a value as an extension.
+	if lb != nil && ub != nil && *lb > *ub {
+		return fmt.Errorf("%w: invalid INTEGER range [%d..%d]", ErrInvalidValue, *lb, *ub)
+	}
 	if extensible {
 		inRoot := true
 		if lb != nil && v < *lb {
@@ -431,6 +436,11 @@ func DecodeIntegerAligned(bb *BitBuffer, lb, ub *int64, extensible bool) (result
 	sourceStart := bb.BitPos()
 	defer bb.locateDecodeFailure(sourceStart, integerClause(lb, ub, extensible), &result1)
 
+	// X.691 (02/2021) §§11.5.2–3, 13.1. Check the root interval
+	// before classifying a value as an extension.
+	if lb != nil && ub != nil && *lb > *ub {
+		return 0, fmt.Errorf("%w: invalid INTEGER range [%d..%d]", ErrInvalidValue, *lb, *ub)
+	}
 	if extensible {
 		isExtension, err := DecodeBoolean(bb)
 		if err != nil {
