@@ -179,7 +179,7 @@
     },
     {
       "path": "rrc/runtime/uper/fragment.go",
-      "sha256": "61fac5ec77823b9bd9222af469f236968dc75a2b676ec3793618a8e6f1511167",
+      "sha256": "9cab9482d976572c490eff573c12f20b6650216e7515f6592938c6a27167fe7b",
       "role": "runtime"
     },
     {
@@ -349,7 +349,7 @@
     },
     {
       "path": "rrc/runtime/uper/uper.go",
-      "sha256": "f5e573f05a180e4313f2e2bf810da5afb7b8dea0f10184d16a60c631a9e89b88",
+      "sha256": "602ec6edfe267f76265d69427c34f4cd8a2f4a8482c6c0ef19132fad81bca690",
       "role": "runtime"
     },
     {

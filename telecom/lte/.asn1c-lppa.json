@@ -154,7 +154,7 @@
     },
     {
       "path": "lppa/runtime/aper/aper.go",
-      "sha256": "3a8bcc451cccfa3a6b8e3ccf9005aa80e64bc8dd57d9c5a40157e0847f40ebb9",
+      "sha256": "94dd4f8df0c474ce4257228f13101c9a4589143edad36259b15bf796592e61d9",
       "role": "runtime"
     },
     {
@@ -229,7 +229,7 @@
     },
     {
       "path": "lppa/runtime/aper/fragment.go",
-      "sha256": "b53d5ca112443bc5abbaadf3716c98bcf293f9fea82ad3a049edc468cb63ed4c",
+      "sha256": "98d8c9aa8fe3104ea0e96ebd9d7945e57d7e1c979e168a01536e1b88d072d20f",
       "role": "runtime"
     },
     {
@@ -264,7 +264,7 @@
     },
     {
       "path": "lppa/runtime/aper/integer_budget_test.go",
-      "sha256": "3ae45eca4968255b6d82e279ae5f7a505c515c67b89405eecf046506d6f88b6f",
+      "sha256": "579372e5f1e1ac3f7b411a7f533521e5cf804d63aa277f736b159f676b138fd4",
       "role": "runtime"
     },
     {
@@ -274,7 +274,7 @@
     },
     {
       "path": "lppa/runtime/aper/integer_int64_boundary_test.go",
-      "sha256": "4b9f930e90cc756e79e6b49aba49f76818d83248895ba59ea2dbe603c1eebc71",
+      "sha256": "f125992a354f89acdaf3bddb304b5281dd50f13f06ccdf500f834a0e412b7df7",
       "role": "runtime"
     },
     {
@@ -284,7 +284,7 @@
     },
     {
       "path": "lppa/runtime/aper/limits_operation_test.go",
-      "sha256": "1878116bfbc89a311820dea59beb14b5b2201fee15007bf47dcdc5fe393b8a5e",
+      "sha256": "cd4e6599785251d9fd644a745ed6fcff550a8bfdb37e3b43e8f25f7aed569371",
       "role": "runtime"
     },
     {
@@ -404,7 +404,7 @@
     },
     {
       "path": "lppa/runtime/aper/primitives.go",
-      "sha256": "e0fa2a91578b06559b9cde2a25668af87cb833f7eb62544a9d9dd1507537d2db",
+      "sha256": "c086c72c85cdcb4f5e3c1c34a7497f37df03ee595a5f13f648e4afcc2296720a",
       "role": "runtime"
     },
     {
@@ -475,6 +475,11 @@
     {
       "path": "lppa/runtime/aper/strict_padding_test.go",
       "sha256": "1697e7218f9045c08bb05db94827a9a27b85096251f6277054091e0460bac947",
+      "role": "runtime"
+    },
+    {
+      "path": "lppa/runtime/aper/strings_fuzz_test.go",
+      "sha256": "89a96589a32eb56b54bd9857a038830785501a0740842e4b97f316272fcd974a",
       "role": "runtime"
     },
     {

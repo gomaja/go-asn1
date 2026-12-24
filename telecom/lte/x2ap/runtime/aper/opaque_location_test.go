@@ -1,6 +1,6 @@
 // Code generated from X2AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/opaque_location_test.go; SHA-256 dda8ac8e1febba7b40ced536de7fad3e2709db1b6c37adad9805676dedd25cf5.
+// Runtime source: runtime/aper/opaque_location_test.go; SHA-256 3e0c0fabbd0daa25980e38d15f2ee6ae200e43543d4645f381db46de612bb49c.
 package aper
 
 import (
@@ -184,7 +184,8 @@ func TestOpaqueLocationAllocationFailureIsReturned(t *testing.T) {
 				t.Fatal(err)
 			}
 			value, err := DecodeOpaqueOpenTypeAligned(bb, UnknownSelector, SourceRule{})
-			if maximum < 1042 {
+			// One owned octet and a 16-byte location span follow the operation metadata.
+			if maximum < operationMetadataBytes+17 {
 				if !errors.Is(err, ErrLimit) || value.bytes != nil {
 					t.Fatalf("limit=%d returned contents after failed location allocation: err=%v", maximum, err)
 				}

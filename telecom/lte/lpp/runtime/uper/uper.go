@@ -1,6 +1,6 @@
 // Code generated from LPP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/uper.go; SHA-256 3dfd302fa84aca77edaaf8c74c34983aa4e1f073057d75734016908c8f258dc3.
+// Runtime source: runtime/uper/uper.go; SHA-256 538baabdddd35379c12e70e77a869fb9acaae886cabc7779eef01a4ac7d139de.
 package uper
 
 import (
@@ -774,7 +774,12 @@ func decodeLengthDelimitedBitsBounded(bb *BitBuffer, maximum int64) ([]byte, int
 			return fmt.Errorf("%w: fragment offset exceeds host int", ErrInvalidValue)
 		}
 		paddingRuns = bb.appendPaddingRuns(paddingRuns, fragment, len(result)*8)
-		result = append(result, fragment...)
+		// The first read owns its storage, even for an empty string.
+		if len(result) == 0 {
+			result = fragment
+		} else {
+			result = append(result, fragment...)
+		}
 		return nil
 	})
 	if err != nil {

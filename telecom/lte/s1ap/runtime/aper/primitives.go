@@ -1,6 +1,6 @@
 // Code generated from S1AP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/primitives.go; SHA-256 1997b4f0883d04321cf48de402bbc24eb7e863ada70b02d246f53eeb31901b85.
+// Runtime source: runtime/aper/primitives.go; SHA-256 13b1dac6f4b65887b3354dbb40153d4d502fd9c0b9563b3cc2bb44f2cd5ccb91.
 package aper
 
 import (
@@ -29,8 +29,8 @@ func DecodeBoolean(bb *BitBuffer) (result0 bool, result1 error) {
 	return bit != 0, nil
 }
 
-// EncodeConstrainedWholeNumber encodes v in [lb..ub] using minimal bits.
-// ITU-T X.691 (02/2021), clause 11.5.
+// EncodeConstrainedWholeNumber uses X.691 §11.5.6 (UNALIGNED). It matches ALIGNED only when ub-lb < 255 (range <= 255).
+// For ALIGNED see s1ap/runtime/aper/aper.go:12,86 and X.691 §§11.5.7–11.5.7.1.
 func EncodeConstrainedWholeNumber(bb *BitBuffer, v, lb, ub int64) error {
 	if lb > ub {
 		return fmt.Errorf("%w: invalid range [%d..%d]", ErrInvalidValue, lb, ub)
@@ -46,7 +46,7 @@ func EncodeConstrainedWholeNumber(bb *BitBuffer, v, lb, ub int64) error {
 	return bb.WriteBits(offset, bits.Len64(rangeValue))
 }
 
-// DecodeConstrainedWholeNumber decodes a value from [lb..ub].
+// DecodeConstrainedWholeNumber reads the same UNALIGNED field (§11.5.6).
 func DecodeConstrainedWholeNumber(bb *BitBuffer, lb, ub int64) (result0 int64, result1 error) {
 	sourceStart := bb.BitPos()
 
@@ -200,11 +200,14 @@ func decodeLengthDelimitedBitsBounded(bb *BitBuffer, aligned bool, maximum int64
 		if err != nil {
 			return err
 		}
-		result, err = AppendValues(bb, result, fragment...)
-		if err != nil {
-			return err
+		// The reader already allocated and charged an independent slice.
+		// Only subsequent fragments need to be joined (X.691 §11.9.3.8).
+		if offset == 0 {
+			result = fragment
+			return nil
 		}
-		return nil
+		result, err = AppendValues(bb, result, fragment...)
+		return err
 	})
 	if err != nil {
 		return nil, 0, err

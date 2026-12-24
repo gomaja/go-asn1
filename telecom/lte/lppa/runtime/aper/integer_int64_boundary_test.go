@@ -1,6 +1,6 @@
 // Code generated from LPPa runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/aper/integer_int64_boundary_test.go; SHA-256 f0a56decb3c10a8eb08dd1d93ab84b35fec6d21f28dc4f758471530c9948ef8e.
+// Runtime source: runtime/aper/integer_int64_boundary_test.go; SHA-256 94d75f1e8e22ec27cc0b5659b6264f0fb39180ee74bb00d80b3c69bb804ca181.
 package aper
 
 import (
@@ -105,4 +105,38 @@ func TestExtensionInt64Boundary(t *testing.T) {
 			}
 		}
 	}
+}
+
+// X.691 (02/2021) §§11.5.2–3, 13.1. The root must be a valid
+// interval before either side can interpret the extension bit.
+func FuzzIntegerAlignedExtension(f *testing.F) {
+	f.Add(int64(0), int64(7), int64(3))
+	f.Add(int64(7), int64(0), int64(3))
+	f.Add(int64(math.MinInt64), int64(math.MaxInt64), int64(0))
+	f.Add(int64(0), int64(65536), int64(-1))
+	f.Fuzz(func(t *testing.T, lo, hi, v int64) {
+		w := NewBitBuffer()
+		err := EncodeIntegerAligned(w, v, &lo, &hi, true)
+		if lo > hi {
+			if !errors.Is(err, ErrInvalidValue) || w.BitPos() != 0 {
+				t.Errorf("reversed range encoded %x, err %v", w.Bytes(), err)
+			}
+			r := NewBitBufferFromBytes([]byte{0x80, 1, 3})
+			if _, err := DecodeIntegerAligned(r, &lo, &hi, true); !errors.Is(err, ErrInvalidValue) || r.BitPos() != 0 {
+				t.Errorf("reversed range consumed %d bits, err %v", r.BitPos(), err)
+			}
+			return
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		wire := w.Bytes()
+		if len(wire) == 0 || (wire[0]&0x80 != 0) != (v < lo || v > hi) {
+			t.Fatalf("incorrect extension bit in %x", wire)
+		}
+		r := NewBitBufferFromBytes(wire)
+		if got, err := DecodeIntegerAligned(r, &lo, &hi, true); err != nil || got != v || r.BitPos() != w.BitPos() {
+			t.Fatalf("decoded %d, want %d, err %v", got, v, err)
+		}
+	})
 }

@@ -2,13 +2,13 @@
   "format": 2,
   "development": false,
   "compiler": {
-    "commit": "32687cbb3dd5ff579d841f134ce2f640532d3a8f",
+    "commit": "d4d377101cbc404c56200d2ab0bc8564ad3fd7ff",
     "dirty": false,
-    "binary_sha256": "9bb9cba4f6bf4d25dde9b97c0dd9c8d714037ecbf348baf5d1ffc6a8ef53c246"
+    "binary_sha256": "87286ba077f6ff395bf4e3d3efe183b3a3978d26fdbb6ab365da7867c3f9ac79"
   },
   "checkout": {
-    "commit": "32687cbb3dd5ff579d841f134ce2f640532d3a8f",
-    "tree": "fc86fee3a813fba80ce0c97a6295c2540d2ecf06",
+    "commit": "d4d377101cbc404c56200d2ab0bc8564ad3fd7ff",
+    "tree": "9320c21a909f82e3305d0bd637751c2917661bcd",
     "dirty": false,
     "manifest_sha256": "d66440ad4fe8dbcbd9d907c36f894f6c1234c2c79700a5080e41612ea3d2779f"
   },
@@ -431,8 +431,8 @@
     {
       "path": "ber/decoder.go",
       "mode": "0644",
-      "size": 63918,
-      "sha256": "809d6fa5985626ef8523bfee3e1764e58906c066b26374717a4a5143c86e594c"
+      "size": 63872,
+      "sha256": "54bdf685f4274b68a5eabb535fe1c24b64567f86ec144215336f2b2f3c3dbe1f"
     },
     {
       "path": "ber/depth_overflow_test.go",
@@ -1373,8 +1373,8 @@
     {
       "path": "ber/work_limit_test.go",
       "mode": "0644",
-      "size": 3865,
-      "sha256": "bfdff6d0074ac8e41e832cc2bb9734a15f59bc464935e8389ca95f459da64382"
+      "size": 6787,
+      "sha256": "985d0c2ab187ceefbd86369f26c5b44184d467caa043d7c9c6deeac0cc3c806d"
     },
     {
       "path": "ber_choice.go",

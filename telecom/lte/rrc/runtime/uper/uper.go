@@ -1,6 +1,6 @@
 // Code generated from LTE RRC runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/uper/uper.go; SHA-256 46a185c6a60dac8958fccc226a06cb4abfcdb3ebd418bd11f5e3b08396f12331.
+// Runtime source: runtime/uper/uper.go; SHA-256 42565ee3ea7177002719bd9715bf43f4cc346a139a179c0f7790c65a7c6885eb.
 package uper
 
 import (
@@ -755,7 +755,12 @@ func decodeLengthDelimitedBitsBounded(bb *BitBuffer, maximum int64) ([]byte, int
 			return fmt.Errorf("%w: fragment offset exceeds host int", ErrInvalidValue)
 		}
 		paddingRuns = bb.appendPaddingRuns(paddingRuns, fragment, len(result)*8)
-		result = append(result, fragment...)
+		// The first read owns its storage, even for an empty string.
+		if len(result) == 0 {
+			result = fragment
+		} else {
+			result = append(result, fragment...)
+		}
 		return nil
 	})
 	if err != nil {

@@ -1,6 +1,6 @@
 // Code generated from eSIM runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/work_limit_test.go; SHA-256 a78b68b6b7e152b4dd8c85e748b620b14903b23da46389c58df550a23745236a.
+// Runtime source: runtime/ber/work_limit_test.go; SHA-256 ed838867f6d1bca37ecaf309476030969e06ef3ad8daede59ca47b540e208973.
 package ber
 
 import (
@@ -116,5 +116,45 @@ func BenchmarkConstructedBEROctetString(b *testing.B) {
 		if _, _, err := DecodeOctetString(wire); err != nil {
 			b.Fatal(err)
 		}
+	}
+}
+
+// X.690 (02/2021) §§8.1.3.6, 8.1.5. The outer identifier, length
+// and EOC belong to the value. A following sibling does not.
+func TestIndefinitePrefixLimits(t *testing.T) {
+	wire := []byte{0xbf, 0x1f, 0x80, 0x30, 0x80, 0, 0, 0, 0, 5, 0}
+	const end = 9
+	exact := DecodeLimits{MaxWork: end, MaxDepth: 2, MaxElements: 2}
+	if _, n, v, err := DecodeTLV(wire, WithDecodeLimits(exact)); err != nil || n != end || len(v) != 4 || cap(v) != len(v) {
+		t.Fatalf("prefix n=%d value=%x cap=%d err=%v", n, v, cap(v), err)
+	}
+	for _, limits := range []DecodeLimits{{MaxWork: end - 1}, {MaxWork: 2}, {MaxDepth: 1}, {MaxElements: 1}} {
+		if _, _, _, err := DecodeTLV(wire, WithDecodeLimits(limits)); !errors.Is(err, ErrResourceLimit) {
+			t.Errorf("limits %+v: %v", limits, err)
+		}
+	}
+}
+
+func TestDEREmptyConstructedDepth(t *testing.T) {
+	wire := []byte{0x30, 0}
+	for range DefaultDecodeLimits().MaxDepth - 1 {
+		wire = mustEncode(t)(EncodeSequence(wire))
+	}
+	if err := ValidateDERElement(wire); err != nil {
+		t.Fatal(err)
+	}
+	if err := ValidateDERElement(mustEncode(t)(EncodeSequence(wire))); !errors.Is(err, ErrResourceLimit) {
+		t.Fatalf("extra empty SEQUENCE: %v", err)
+	}
+}
+
+// A budget equal to the input cannot turn a missing EOC into a limit error.
+func TestTruncatedIndefiniteIsNotALimit(t *testing.T) {
+	wire := []byte{0x30, 0x80, 0x04, 0x01, 0xaa}
+	if _, _, _, err := DecodeEncodedTLV(wire); !errors.Is(err, ErrTruncated) {
+		t.Errorf("DecodeEncodedTLV: %v", err)
+	}
+	if _, _, _, err := DecodeTLV(wire, WithDecodeLimits(DecodeLimits{MaxWork: len(wire)})); !errors.Is(err, ErrTruncated) {
+		t.Errorf("DecodeTLV: %v", err)
 	}
 }
