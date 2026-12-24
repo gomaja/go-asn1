@@ -1,10 +1,9 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/generated_string_contents.go; SHA-256 95ff9de3d1535054ce6f6ab6e5372052b1659311c59a5edd150adc24ba416488.
+// Runtime source: runtime/ber/generated_string_contents.go; SHA-256 d67d45d452129d77e890f9fda0373f951ccfd0cae142d4837814c083b5a91406.
 package ber
 
 import (
-	"fmt"
 	"slices"
 	"sort"
 	"strings"
@@ -117,20 +116,15 @@ func locateGeneratedStringContents(config decodeConfig, location *decodeLocation
 	if len(offsets) == 0 || offsets[0]-start >= length {
 		return
 	}
-	baseOffset, ok := location.wireOffset(pathBase)
-	if !ok {
-		return
-	}
-	base, err := location.decodeOrigin().ancestry(baseOffset)
-	if err != nil {
-		return
-	}
 	prefix := qualifyConstraintPath(options, name)
 	depth := 0
 	if prefix != "" {
 		depth = 1 + strings.Count(prefix, ".")
 	}
-	source := sourceField(location.source, name)
+	// A deeper schema may already own every candidate. Resolve the common
+	// ancestor only for the first eligible hit, including an empty root path.
+	baseDepth := -1
+	var source string
 	for _, offset := range offsets {
 		if offset-start >= length {
 			break
@@ -139,7 +133,19 @@ func locateGeneratedStringContents(config decodeConfig, location *decodeLocation
 		if candidate == nil || depth < candidate.position.schemaDepth {
 			continue
 		}
-		candidate.pathChildren = candidate.position.ChildIndexes[min(len(base), len(candidate.position.ChildIndexes)):]
+		if baseDepth < 0 {
+			baseOffset, ok := location.wireOffset(pathBase)
+			if !ok {
+				return
+			}
+			base, err := location.decodeOrigin().ancestry(baseOffset)
+			if err != nil {
+				return
+			}
+			baseDepth = len(base)
+			source = sourceField(location.source, name)
+		}
+		candidate.pathChildren = candidate.position.ChildIndexes[min(baseDepth, len(candidate.position.ChildIndexes)):]
 		candidate.position.Path, candidate.position.Source, candidate.position.schemaDepth = prefix, source, depth
 	}
 }
@@ -155,9 +161,7 @@ func finishGeneratedStringContents(config decodeConfig) error {
 			continue
 		}
 		position := candidate.position
-		for _, child := range candidate.pathChildren {
-			position.Path = joinUTF8Path(position.Path, fmt.Sprintf("child[%d]", child))
-		}
+		position.Path = stringChildPath(position.Path, candidate.pathChildren)
 		// Decoding the already structurally checked element reassembles segments
 		// once, only for a refused or tolerated open string (X.690 §8.23.3).
 		budget, err := newBERWorkBudget(nil)

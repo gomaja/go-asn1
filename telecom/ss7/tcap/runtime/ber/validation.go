@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/validation.go; SHA-256 b5d4e1f154fae7acb3d37948432b9034e5d79355db3ffea205e40e505916cb14.
+// Runtime source: runtime/ber/validation.go; SHA-256 23a64b33e344b3f87ec7c71bbfa99da13d87240f6a8d470845a72c8a4db3beee.
 package ber
 
 import (
@@ -408,15 +408,15 @@ func (origin *decodeOrigin) ancestry(target int) ([]int, error) {
 	}
 	search := origin.search
 	search.target, search.indexes, search.visits = target, nil, &origin.ancestryVisits
-	collect := decodeOptionFunc(func(c *decodeConfig) error {
-		c.limits = origin.limits
-		c.profile = true
-		c.profileType = origin.profileType
-		c.positionSearch = search
-		c.collectPositionsOnly = true
-		return nil
+	config, err := validateDecodeConfig(decodeConfig{
+		limits: origin.limits, diagnostics: DefaultDiagnosticLimits(),
+		positionSearch: search, collectPositionsOnly: true,
+		profile: true, profileType: origin.profileType,
 	})
-	if err := ValidateBERElement(origin.root, collect); err != nil {
+	if err != nil {
+		return nil, err
+	}
+	if err := validateBERElement(origin.root, nil, config); err != nil {
 		return nil, err
 	}
 	if origin.located == nil {

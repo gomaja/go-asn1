@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/string_reporting.go; SHA-256 979f289e1d1379889e502d523e2fc74c88fcf1c110891aa34f724246864c0874.
+// Runtime source: runtime/ber/string_reporting.go; SHA-256 7a1dc949e0162785d282eff8cd050552d23244652d1edc646364d20727a99c53.
 package ber
 
 import (
@@ -10,6 +10,18 @@ import (
 
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime/tag"
 )
+
+// A strict opaque refusal rescan uses only the first string finding.
+// Check before resolving ancestry or formatting a path for another one.
+// Structural validation continues through the end (X.690 (02/2021) §8.1).
+func (config decodeConfig) needsStringReport() bool {
+	if !config.firstUTF8Only {
+		return true
+	}
+	config.violations.mu.Lock()
+	defer config.violations.mu.Unlock()
+	return len(config.violations.records) == 0
+}
 
 // X.690 (02/2021) §§8.23.3–8.23.5, 8.23.10: report each invalid
 // octet once, with offsets in the concatenated string. Resolve its element
@@ -21,17 +33,6 @@ func reportStringOctets(number int, contents []byte, source *byte, logicalOffset
 // Generated alphabets own repertoire/FROM diagnostics; their control check
 // reports only forbidden sequences, without repeating an out-of-alphabet octet.
 func reportStringContents(number int, contents []byte, source *byte, logicalOffset int, config decodeConfig, options []DecodeOption, preflight bool, position *Violation, controlsOnly bool, initial ...stringControlState) error {
-	// Strict opaque refusal rescans need one finding, independent of the
-	// tolerant report budget. The enclosing BER scan still checks all later
-	// structure (X.690 (02/2021) §§8.1.1, 8.23.10).
-	if config.firstUTF8Only {
-		config.violations.mu.Lock()
-		found := len(config.violations.records) != 0
-		config.violations.mu.Unlock()
-		if found {
-			return nil
-		}
-	}
 	if position == nil {
 		var located Violation
 		leaf := ""

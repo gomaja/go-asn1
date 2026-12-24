@@ -1,6 +1,6 @@
 // Code generated from ASN.1 module "TCAPMessages". DO NOT EDIT.
 
-// Runtime source: runtime/ber/work.go; SHA-256 25e763cdecdf100b4011e0c9a4322c8a09a6dcd3cadd918c8376aaa3fbea986c.
+// Runtime source: runtime/ber/work.go; SHA-256 5091d0ee4559e8f31481b498a2d01e0127e7186df638d4028b0db48c3456a0a2.
 package ber
 
 import (
@@ -144,7 +144,9 @@ func validateBERElement(data []byte, options []DecodeOption, config decodeConfig
 	if search := config.positionSearch; search != nil {
 		work = search.work
 		if search.stack != nil && search.target >= search.pos {
-			stack, pos, elements = append(initial[:0], search.stack...), search.pos, search.elements
+			// The suspended cursor owns these frames. Resume in place so a
+			// wide set of siblings does not copy the full stack per lookup.
+			stack, pos, elements = search.stack, search.pos, search.elements
 		}
 		defer func() {
 			search.stack, search.pos, search.elements, search.work = append(search.stack[:0], stack...), pos, elements, work
@@ -254,11 +256,8 @@ func validateBERElement(data []byte, options []DecodeOption, config decodeConfig
 			continue
 		}
 		if search := config.positionSearch; search != nil && pos >= search.target {
-			if pos == search.target && len(stack) > 1 {
-				for _, ancestor := range stack[2:] {
-					search.indexes = append(search.indexes, ancestor.index)
-				}
-				search.indexes = append(search.indexes, childIndex)
+			if pos == search.target {
+				search.indexes = scanChildIndexes(stack, childIndex)
 			}
 			return nil
 		}
@@ -506,7 +505,9 @@ func validateBERElement(data []byte, options []DecodeOption, config decodeConfig
 					if restrictedDepth != 0 {
 						restricted.controls = controls
 					}
-					if !valid {
+					// Later malformed siblings cannot replace the first strict
+					// contents failure. Framing and work checks still apply.
+					if !valid && (firstContentsFailure == nil || config.tolerant) {
 						rootOffset, rootIndex, rootStack := pos, childIndex, stack
 						if restrictedDepth != 0 {
 							root := stack[restrictedDepth-1]

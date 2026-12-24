@@ -1,11 +1,14 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/work.go; SHA-256 bdb81460033c8620f99a59088a1773e388f3d900551085451d5ac6e3a5bb0da6.
+// Runtime source: runtime/ber/work.go; SHA-256 15b757091f8884a8aab1620d992375b04d3cefa411e6c41446fe08819644b4ba.
 package ber
 
 import (
 	"bytes"
 	"fmt"
+	"math"
+	"strconv"
+	"strings"
 	"weak"
 
 	"github.com/gomaja/go-asn1/telecom/ss7/gsm_map/runtime/tag"
@@ -152,7 +155,9 @@ func validateBERElement(data []byte, options []DecodeOption, config decodeConfig
 	if search := config.positionSearch; search != nil {
 		work = search.work
 		if search.stack != nil && search.target >= search.pos {
-			stack, pos, elements = append(initial[:0], search.stack...), search.pos, search.elements
+			// The suspended cursor owns these frames. Resume in place so a
+			// wide set of siblings does not copy the full stack per lookup.
+			stack, pos, elements = search.stack, search.pos, search.elements
 		}
 		defer func() {
 			search.stack, search.pos, search.elements, search.work = append(search.stack[:0], stack...), pos, elements, work
@@ -190,7 +195,7 @@ func validateBERElement(data []byte, options []DecodeOption, config decodeConfig
 			}
 		}
 
-		if closed.utf8Root && reportUTF8 && !validUTF8Contents(*closed.utf8Contents) {
+		if closed.utf8Root && reportUTF8 && !validUTF8Contents(*closed.utf8Contents) && config.needsStringReport() {
 			position, err := scannedUTF8Location(data, closed.offset, stack[:len(stack)-1], closed.index, config, options)
 			if err != nil {
 				return err
@@ -242,11 +247,8 @@ func validateBERElement(data []byte, options []DecodeOption, config decodeConfig
 			continue
 		}
 		if search := config.positionSearch; search != nil && pos >= search.target {
-			if pos == search.target && len(stack) > 1 {
-				for _, ancestor := range stack[2:] {
-					search.indexes = append(search.indexes, ancestor.index)
-				}
-				search.indexes = append(search.indexes, childIndex)
+			if pos == search.target {
+				search.indexes = scanChildIndexes(stack, childIndex)
 			}
 			return nil
 		}
@@ -382,7 +384,7 @@ func validateBERElement(data []byte, options []DecodeOption, config decodeConfig
 				if start < end {
 					source = &data[start]
 				}
-				if reportUTF8 && !validUTF8Contents(data[start:end]) {
+				if reportUTF8 && !validUTF8Contents(data[start:end]) && config.needsStringReport() {
 					position, err := scannedUTF8Location(data, pos, stack, childIndex, config, options)
 					if err != nil {
 						return err
@@ -393,7 +395,9 @@ func validateBERElement(data []byte, options []DecodeOption, config decodeConfig
 				}
 			}
 
-			if checkRestricted && (restricted.depth != 0 || isCheckedRestrictedString(t.Number)) {
+			// Only the first strict contents failure can be returned. Keep
+			// checking framing, work and all other universal types below.
+			if checkRestricted && (firstContentsFailure == nil || config.tolerant) && (restricted.depth != 0 || isCheckedRestrictedString(t.Number)) {
 				if err, fatal := restricted.consumePrimitive(data, pos, start, end, stack, childIndex, config, options, reportUTF8, t.Number); err != nil {
 					if fatal {
 						return err
@@ -708,13 +712,13 @@ func scannedUTF8Location(data []byte, offset int, stack []berScanFrame, index in
 	if err != nil {
 		return Violation{}, err
 	}
-	position.Path = qualifyConstraintPath(options, "")
-	if len(stack) > 1 {
-		for _, ancestor := range stack[2:] {
-			position.Path = joinUTF8Path(position.Path, fmt.Sprintf("child[%d]", ancestor.index))
-		}
-		position.Path = joinUTF8Path(position.Path, fmt.Sprintf("child[%d]", index))
+	relative := position.ChildIndexes
+	if config.location != nil {
+		// The received indexes include outer containers. Only the local
+		// scan's indexes belong after the schema prefix.
+		relative = scanChildIndexes(stack, index)
 	}
+	position.Path = stringChildPath(qualifyConstraintPath(options, ""), relative)
 	return position, nil
 }
 
@@ -739,12 +743,8 @@ func scannedStringPosition(data []byte, offset int, stack []berScanFrame, index 
 			return Violation{}, err
 		}
 		v.Source = config.location.source
-	} else if len(stack) > 1 {
-		v.ChildIndexes = make([]int, 0, len(stack)-1)
-		for _, ancestor := range stack[2:] {
-			v.ChildIndexes = append(v.ChildIndexes, ancestor.index)
-		}
-		v.ChildIndexes = append(v.ChildIndexes, index)
+	} else {
+		v.ChildIndexes = scanChildIndexes(stack, index)
 	}
 	if len(root) != 0 {
 		v.origin = weak.Make(&root[0])
@@ -761,4 +761,37 @@ func joinUTF8Path(prefix, leaf string) string {
 		return prefix
 	}
 	return prefix + "." + leaf
+}
+
+func scanChildIndexes(stack []berScanFrame, index int) []int {
+	if len(stack) <= 1 {
+		return nil
+	}
+	indexes := make([]int, 0, len(stack)-1)
+	for _, ancestor := range stack[2:] {
+		indexes = append(indexes, ancestor.index)
+	}
+	return append(indexes, index)
+}
+
+// Format one path per finding without copying each intermediate prefix.
+func stringChildPath(prefix string, indexes []int) string {
+	if len(indexes) == 0 {
+		return prefix
+	}
+	var path strings.Builder
+	const step = len(".child[0]")
+	if len(indexes) <= (math.MaxInt-len(prefix))/step {
+		path.Grow(len(prefix) + step*len(indexes))
+	}
+	path.WriteString(prefix)
+	for _, index := range indexes {
+		if path.Len() != 0 {
+			path.WriteByte('.')
+		}
+		path.WriteString("child[")
+		path.WriteString(strconv.Itoa(index))
+		path.WriteByte(']')
+	}
+	return path.String()
 }

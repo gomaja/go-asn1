@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "gsm_map/RELEASE-EVIDENCE.json",
-      "sha256": "084a3815d76d8fa964ddb56b4e1c507ad5d8cfb4279559f085b30fe82ca50df0",
+      "sha256": "cae409d132c555bb1033acbf3294d39f94c8761ac1a3c418b5a9ea613e5bf313",
       "role": "evidence"
     },
     {
@@ -419,7 +419,7 @@
     },
     {
       "path": "gsm_map/runtime/ber/external.go",
-      "sha256": "f16028ee21d6e49e8dd84ebd74ea73d733d39a02319587eef6b14c02a3883eaa",
+      "sha256": "3715f75f59d8b66c67b1ae543411470f5f8d65ae6d7d3ba95017de67eade8b30",
       "role": "runtime"
     },
     {
@@ -524,7 +524,12 @@
     },
     {
       "path": "gsm_map/runtime/ber/generated_string_contents.go",
-      "sha256": "036b793f9b6f720b71a25c7ea54a8594f85cf0c713417314ebea4480f66e23d8",
+      "sha256": "de44818ba4573d7430582ff150c569e8be09d5e409bf5b394bba1c832d15adc1",
+      "role": "runtime"
+    },
+    {
+      "path": "gsm_map/runtime/ber/generated_string_cost_test.go",
+      "sha256": "4d46d7980bed609fa028a5cfe2764cb44e52e30b4a72d4ce634a5e3e9e45772a",
       "role": "runtime"
     },
     {
@@ -799,7 +804,7 @@
     },
     {
       "path": "gsm_map/runtime/ber/replay_context.go",
-      "sha256": "4965610f933760710a9623cfef379a5f157f4545e3f159bfab97ef654ceecd6d",
+      "sha256": "2a78aaf68fdf793b52276c8604ac513d08ac45d57c27f367c3d0553bf0a08508",
       "role": "runtime"
     },
     {
@@ -864,7 +869,7 @@
     },
     {
       "path": "gsm_map/runtime/ber/restricted_scan.go",
-      "sha256": "780637bbf66038ebb4c650c95d1682b815188fdf1fbb80e1853921093a9595c2",
+      "sha256": "d9eb5a8bf0f17ffc064e722820a2753e5556a9bf89fa59e7f2c0b0d36d2c8568",
       "role": "runtime"
     },
     {
@@ -874,7 +879,7 @@
     },
     {
       "path": "gsm_map/runtime/ber/restricted_string_contents_test.go",
-      "sha256": "acaf306cb272c6840453db8da6119a56bcf0998b7bfa44531291ff228927c78e",
+      "sha256": "bdf0ea7c8e5de9e4d86ef10c616989a1c9176441762d9775e6a711a593e1bd68",
       "role": "runtime"
     },
     {
@@ -979,7 +984,7 @@
     },
     {
       "path": "gsm_map/runtime/ber/string_reporting.go",
-      "sha256": "1e4754177cd9fe9e850091be0d24e4e1c9174acd54d99d3235344232b46f5511",
+      "sha256": "b0f097c05d2e760320589015bd3c4137c3b41b2b588725dd304712d7937a9748",
       "role": "runtime"
     },
     {
@@ -1089,7 +1094,7 @@
     },
     {
       "path": "gsm_map/runtime/ber/utf8_location_test.go",
-      "sha256": "d05f3f9f33c13ad26eb0a4ebc95aa8d8edd1573e9a2734e33372ace17903be24",
+      "sha256": "b6f8f55c279c6cda1922b1e37c9fc084216549b19fa65df3b5bde25f89c8228e",
       "role": "runtime"
     },
     {
@@ -1104,12 +1109,12 @@
     },
     {
       "path": "gsm_map/runtime/ber/validation.go",
-      "sha256": "1680519a5da5c4783772b4e551af101291af7120961f2bbe334b2a86a96b547e",
+      "sha256": "892c1e20020c6b3b37d4abdb073e5f18f5512cc282859fce64d455639072ce82",
       "role": "runtime"
     },
     {
       "path": "gsm_map/runtime/ber/work.go",
-      "sha256": "25f9670cfef3938c932eef21ae0c50dab63bbe59058ada0c263d5dd7628401b2",
+      "sha256": "8897d06e96e6dc1ac3ba378db0ffe885e4e8036b145019f0ae345b43360cb328",
       "role": "runtime"
     },
     {

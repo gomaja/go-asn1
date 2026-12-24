@@ -402,7 +402,8 @@ func (value *DialoguePortion) MarshalBER(opts ...ber.EncodeOption) (encoded []by
 	if err != nil {
 		return nil, err
 	}
-	if ber.BERReplayEnabled(opts) && value.originalBER != nil && value.dialogueUnchanged() {
+	typed := value.kind == Structured || value.kind == Unstructured
+	if ber.BERReplayEnabled(opts) && value.originalBER != nil && value.dialogueUnchanged() && !(typed && ber.BERReplayRebuilds(value.dialogueReplayNode(), opts)) {
 		return ber.PreserveEncodedBERNode(bytes.Clone(value.originalBER), value.dialogueReplayNode(), opts), nil
 	}
 	external, err := value.dialogueExternal(inner)

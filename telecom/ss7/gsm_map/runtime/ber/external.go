@@ -1,6 +1,6 @@
 // Code generated from MAP runtime source. DO NOT EDIT.
 
-// Runtime source: runtime/ber/external.go; SHA-256 ee11563633701af1ffb0bd9aae75bb8f169220517b5da8d086b460ec761156c7.
+// Runtime source: runtime/ber/external.go; SHA-256 02b2817f1aeb05eba3aec7cd7d7fbd6d8a8f68a837be41962c531ea3f5e557d5.
 package ber
 
 import (
@@ -247,10 +247,7 @@ func validateExternalSingleASN1(scan, value []byte, index int, implicit bool, op
 		offset := base + *record.Offset
 		record.Offset = &offset
 		record.ChildIndexes = append([]int{index, 0}, record.ChildIndexes...)
-		record.Path = qualifyConstraintPath(options, "")
-		for _, child := range record.ChildIndexes {
-			record.Path = joinUTF8Path(record.Path, fmt.Sprintf("child[%d]", child))
-		}
+		record.Path = stringChildPath(qualifyConstraintPath(options, ""), record.ChildIndexes)
 		record.origin = weak.Make(&value[0])
 		record.scope = config.reportScope
 		if reportErr := config.violations.append(record, config.diagnostics); reportErr != nil {
